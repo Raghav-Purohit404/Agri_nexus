@@ -1,0 +1,102 @@
+# Farm Digital Twin — System Status Report
+
+> Generated automatically by `tools/gen_status.py` from `tasks.yaml` and `status.yaml`.
+
+## 1. High-Level Progress Summary
+
+- **Total Tasks**: 28
+- **DONE**: 1 (3.6%)
+- **TODO**: 27 (96.4%)
+
+## 2. Module Four-Level Status (`status.yaml`)
+
+| Module | Coded | Tested | Integrated | Validated | Milestone | Evidence / Notes |
+|---|:---:|:---:|:---:|:---:|:---:|---|
+| `farm_twin.assimilation` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 3 (W3-ASM) |
+| `farm_twin.calibration.backends` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 3 (W3-CAL) |
+| `farm_twin.coach` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 5 (W5-B) |
+| `farm_twin.core.config` | ✅ | ✅ | ✅ | ❌ | - | Pydantic settings configuration loaded in runtime |
+| `farm_twin.core.errors` | ✅ | ✅ | ✅ | ❌ | - | Domain exceptions defined including MassBalanceError and MissingDataError |
+| `farm_twin.core.ids` | ✅ | ✅ | ✅ | ❌ | - | Deterministic ID helpers implemented and tested |
+| `farm_twin.core.provenance` | ✅ | ✅ | ✅ | ❌ | - | Implemented 5-way provenance with tests in test_scientific_kernels.py |
+| `farm_twin.core.units` | ✅ | ✅ | ✅ | ❌ | - | Pint-based conversions tested in test_scientific_kernels.py |
+| `farm_twin.domain.farm_state` | ✅ | ✅ | ✅ | ❌ | - | Unified state snapshots and deltas tested in test_p09_p16_contracts.py |
+| `farm_twin.domain.property_plot` | ✅ | ✅ | ✅ | ❌ | - | Property and Plot schemas defined and validated in contract tests |
+| `farm_twin.emulator` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 3 (W3-EMU) |
+| `farm_twin.halo.config` | ✅ | ❌ | ❌ | ❌ | M0 | HaloConfig pure data model fully implemented with App C defaults |
+| `farm_twin.halo.context` | ❌ | ❌ | ❌ | ❌ | M0 | Stub only (NotImplementedError) |
+| `farm_twin.halo.design` | ❌ | ❌ | ❌ | ❌ | M5 | Stub only (NotImplementedError) |
+| `farm_twin.halo.diagnostics` | ❌ | ❌ | ❌ | ❌ | M1 | Stub only (NotImplementedError) |
+| `farm_twin.halo.discrepancy` | ❌ | ❌ | ❌ | ❌ | M4 | Stub only (NotImplementedError) |
+| `farm_twin.halo.encoder` | ❌ | ❌ | ❌ | ❌ | M2 | Stub only (NotImplementedError) |
+| `farm_twin.halo.flows` | ❌ | ❌ | ❌ | ❌ | M2 | Stub only (NotImplementedError) |
+| `farm_twin.halo.hierarchy` | ❌ | ❌ | ❌ | ❌ | M3 | Stub only (NotImplementedError) |
+| `farm_twin.halo.infer` | ❌ | ❌ | ❌ | ❌ | M7 | Stub only (NotImplementedError) |
+| `farm_twin.halo.interfaces` | ✅ | ❌ | ❌ | ❌ | M0 | Typing protocols / seams fully implemented |
+| `farm_twin.halo.obs_process` | ❌ | ❌ | ❌ | ❌ | M0 | Stub only (NotImplementedError) |
+| `farm_twin.halo.plotpure.baseline_naive` | ❌ | ❌ | ❌ | ❌ | M6 | Stub only (NotImplementedError) |
+| `farm_twin.halo.plotpure.geometry` | ❌ | ❌ | ❌ | ❌ | M6 | Stub only (NotImplementedError) |
+| `farm_twin.halo.plotpure.operator` | ❌ | ❌ | ❌ | ❌ | M6 | Stub only (NotImplementedError) |
+| `farm_twin.halo.plotpure.synth_mixtures` | ❌ | ❌ | ❌ | ❌ | M6 | Stub only (NotImplementedError) |
+| `farm_twin.halo.plotpure.temporal_prior` | ❌ | ❌ | ❌ | ❌ | M6 | Stub only (NotImplementedError) |
+| `farm_twin.halo.plotpure.unmixing` | ❌ | ❌ | ❌ | ❌ | M6 | Stub only (NotImplementedError) |
+| `farm_twin.halo.poc_baseline` | ❌ | ❌ | ❌ | ❌ | M1 | Stub only (NotImplementedError) |
+| `farm_twin.halo.prior` | ❌ | ❌ | ❌ | ❌ | M0 | Stub only (NotImplementedError) |
+| `farm_twin.halo.registry` | ❌ | ❌ | ❌ | ❌ | M7 | Stub only (NotImplementedError) |
+| `farm_twin.halo.sim.aquacrop_wrapper` | ❌ | ❌ | ❌ | ❌ | M0 | Stub only (NotImplementedError) |
+| `farm_twin.halo.sim.external_audit` | ❌ | ❌ | ❌ | ❌ | M4 | Stub only (NotImplementedError) |
+| `farm_twin.halo.tokenizer` | ❌ | ❌ | ❌ | ❌ | M2 | Stub only (NotImplementedError) |
+| `farm_twin.halo.train` | ❌ | ❌ | ❌ | ❌ | M2 | Stub only (NotImplementedError) |
+| `farm_twin.halo.types` | ✅ | ❌ | ❌ | ❌ | M0 | Pure dataclasses, Enums, and Pydantic types fully implemented |
+| `farm_twin.mlops` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 6 (W6-A) |
+| `farm_twin.models.crop.aquacrop_native` | ✅ | ✅ | ❌ | ❌ | - | AquaCrop modular kernel coded; Tunis wheat golden pending in Wave 2 |
+| `farm_twin.models.crop.crop_library` | ✅ | ✅ | ✅ | ❌ | - | Wheat defined; analog crops need provenance and validation flags in Wave 2 |
+| `farm_twin.models.et.reference_et` | ✅ | ✅ | ❌ | ❌ | - | FAO-56 PM implemented; Uccle validation test pending in Wave 2 |
+| `farm_twin.models.hydraulics` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 3 (W3-HYD) |
+| `farm_twin.models.soil.nutrients` | ✅ | ✅ | ❌ | ❌ | - | Justes curve and gypsum equations coded; daily coupled ledger pending Wave 2 |
+| `farm_twin.models.soil.pedotransfer` | ✅ | ✅ | ❌ | ❌ | - | Saxton-Rawls PTF implemented; worked test cases pending in Wave 2 |
+| `farm_twin.models.soil.rothc` | ✅ | ✅ | ❌ | ❌ | - | 5-pool RothC monthly model coded; 1000-year equilibrium test pending Wave 2 |
+| `farm_twin.models.soil.salinity` | ✅ | ✅ | ❌ | ❌ | - | Maas-Hoffman and S0 formulas implemented; marked unvalidated locally |
+| `farm_twin.models.soil.water_balance` | ✅ | ✅ | ❌ | ❌ | - | Basic bucket tested; full 10-step layered order pending in Wave 2 |
+| `farm_twin.models.solar.agrivoltaics` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 3 (W3-SHD) |
+| `farm_twin.models.solar.pv_engine` | ✅ | ✅ | ❌ | ❌ | - | Solar position and PV generation coded; Jodhpur solar noon fix pending W0-1 |
+| `farm_twin.models.solar.shading` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 3 (W3-SHD) |
+| `farm_twin.optimization.milp_cvar` | ✅ | ✅ | ❌ | ❌ | - | Pyomo formulation implemented; solver benchmark pending Wave 4 |
+| `farm_twin.personalization` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 1 (W1-A) |
+| `farm_twin.spacing` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 1 (W1-B) |
+| `farm_twin.uncertainty.sensitivity` | ✅ | ✅ | ❌ | ❌ | - | Sobol sensitivity coded; Ishigami recovery test pending Wave 4 |
+| `farm_twin.voi.value_of_information` | ✅ | ✅ | ❌ | ❌ | - | EVPI / EVSI calculation implemented; MeasurementRanker seam pending Wave 4 |
+| `farm_twin.zones` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 1 (W1-A) |
+
+## 3. Complete Task Ledger (`tasks.yaml`)
+
+| ID | Wave | Title | Tier | Status | Coded | Tested | Integrated | Validated | Pytest | Next Step |
+|---|---|---|:---:|:---:|:---:|:---:|:---:|:---:|---|---|
+| `T00` | SETUP | SETUP: repo layout map, spec digest, update log, task ledger, status tools, licence register | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 15 passed, 2 failed | None (completed) |
+| `WH-SKELETON` | WAVE_H | HALO SKELETON + SEAMS: types, config, protocols, stubs, B1-B8/A1-A8 tests, pyproject halo extra | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Create farm_twin/halo package with all required stubs, types, config, protocols, and tests |
+| `W0-1` | WAVE_0 | BASELINE REPAIR: PV golden fix per D6 (+ 1-minute scan test) | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Fix Jodhpur solar noon fixtures and add 1-minute grid scan test |
+| `W0-2` | WAVE_0 | BASELINE REPAIR: Alembic up/down against real PostGIS & ORM-schema divergence test | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Add automated ORM-to-Alembic migration consistency check |
+| `W0-3` | WAVE_0 | BASELINE REPAIR: Fix doc drift, crop validated API status, TEST_INDEX, CI check | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Add ADR for React frontend, serve crop validated status from python library |
+| `W0-4` | WAVE_0 | BASELINE REPAIR: Reproduction scripts under experiments/ (E1-E4, HALO PoC inputs) | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Implement reproducible scripts for E1-E4 and record data/simulator hashes |
+| `W1-A` | WAVE_1 | PERSONALISATION: FarmerProfile, PreferenceProfile CRRA, ConstraintSet, LocalKnowledge, Zones, Hierarchy | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Build personalization domain models, zone conservation invariants, and coupling registry |
+| `W1-B` | WAVE_1 | SPACING: C1-C14 taxonomy, CropSpacingProfile, planting points in polygon, CC0, Holliday/Duncan | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Implement spacing taxonomy, profile library, point generator, and yield-density fitters |
+| `W2-A` | WAVE_2 | ENGINE: Composed engine (ET0, layered water balance, AquaCrop, salinity, nutrients, RothC, Tunis golden) | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Assemble composite daily simulation engine with R14 mass-balance enforcement |
+| `W2-B` | WAVE_2 | CROP LIBRARY: Crop library with parameter provenance, analog placeholders, out-of-process DSSAT adapter | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Add parameter-level provenance to crop definitions and implement DSSAT runner |
+| `W2-C` | WAVE_2 | INGESTION: Provider live verification, report ingestion, Sentinel-2 mixed-pixel policy & HALO hook | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Verify providers, add sub-pixel plot mixed-pixel logic, and hook to HALO observation store |
+| `W3-HYD` | WAVE_3 | HYDRAULICS: Emitter q=k*h^x, Hazen-Williams, EU, pump kW/energy, dual-Kc partial wetting | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Implement hydraulic network simulation, pump sizing, and partial wetting |
+| `W3-SHD` | WAVE_3 | SHADING & PV: 3D obstacles, shadow polygons, Perez PV chain, agrivoltaic strip ground-radiation | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Extrude 3D obstacles, compute sun fractions, and model agrivoltaic radiation |
+| `W3-ASM` | WAVE_3 | DATA ASSIMILATION: EnKF with inflation/localisation, accepting external initial ensemble | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Implement EnKF update step with support for HALO posterior initial ensembles |
+| `W3-CAL` | WAVE_3 | CALIBRATION SEAM: CalibrationBackend Protocol, MultiplierBackend, AbcSmcBackend, HaloBackend stub | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Define CalibrationBackend protocol and implement Multiplier and ABC-SMC backends |
+| `W3-GATE` | WAVE_3 | PROMOTION GATE: Persisted promotion gate, leave-one-season-out CRPS, baseline ladder, drift monitor | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Implement promotion gate comparing candidates against baseline ladder with PIT checks |
+| `W3-GP` | WAVE_3 | SPATIAL SOIL GP: Kriging / Gaussian Process soil property mapping with LOO CV | T2 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Implement spatial interpolation with leave-one-out cross validation |
+| `W3-EMU` | WAVE_3 | FASTTWIN EMULATOR: Latin hypercube/Sobol, GBDT/NN, split-conformal intervals, input-range guard | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Build FastTwin surrogate model with mandatory range guard and conformal calibration |
+| `W4-A` | WAVE_4 | DECISION & FINANCE: Payoff tables, CVaR MILP, Pyomo + HiGHS, financial metrics, MeasurementRanker | T2 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Implement zone payoff generator, exact CVaR MILP formulation, and VOI ranker |
+| `W4-B` | WAVE_4 | API & OPERATIONS: 501 operations, RBAC, leased job queue, TS typegen, contract tests, compose | T2 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Complete API endpoints, RBAC policies, and leased background worker |
+| `W5-A` | WAVE_5 | FRONTEND: React production UI, demo mode banner, split tool, plant spacing & drip views, a11y | T2 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Wire React frontend to real backend API endpoints and add zone split tool |
+| `W5-B` | WAVE_5 | FARM COACH: Welcome, situation questionnaire, Today screen, voice/text, PWA, PDF stake-out sheet | T2 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Build Farm Coach vernacular workflow and PDF stake-out sheet generator |
+| `W5-C` | WAVE_5 | AGENTS: LangGraph supervisor + workers, tool catalogue, durable checkpointing, approval tokens | T2 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Implement agent workflow, tool restrictions, and security evals |
+| `W6-A` | WAVE_6 | MLOPS: Dataset versioning, feature store with leakage tests, model registry, feedback loop T1-T18 | T3 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Create MLOps pipelines and feedback ledger for error attribution |
+| `W6-B` | WAVE_6 | VISION: Permissive backbone point-supervised density-map counting, photo protocol, experimental design | T3 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Build permissive stand counter and field trial power calculator |
+| `W6-C` | WAVE_6 | VALIDATION: Pilot protocol, immutable pre-registered predictions, skill vs baselines | T3 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Implement validation harness for pre-registered field trial evaluation |
+| `W6-D` | WAVE_6 | HARDENING: Profiling, load testing, security review, privacy consent/delete, runbooks | T3 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Perform security and performance audits and write operations runbook |
+| `FINAL-HALO` | FINAL | FINAL: HALO Integration Checklist & Verification (RESULT_INTEGRATION.md) | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Verify all HALO seams and protocols across the repository |

@@ -1,0 +1,485 @@
+version: '1.0'
+tasks:
+- id: T00
+  wave: SETUP
+  title: 'SETUP: repo layout map, spec digest, update log, task ledger, status tools,
+    licence register'
+  tier: T1
+  status: DONE
+  coded: true
+  tested: true
+  integrated: true
+  validated: false
+  key_files:
+  - docs/spec_to_repo_map.md
+  - docs/spec_digest.md
+  - docs/UPDATE_LOG.md
+  - tasks.yaml
+  - status.yaml
+  - tools/gen_status.py
+  - docs/model_decisions.md
+  - docs/verification_log.md
+  - docs/licence_register.csv
+  pytest: 15 passed, 2 failed
+  date: '2026-11-23'
+  next_step: None (completed)
+- id: WH-SKELETON
+  wave: WAVE_H
+  title: 'HALO SKELETON + SEAMS: types, config, protocols, stubs, B1-B8/A1-A8 tests,
+    pyproject halo extra'
+  tier: T1
+  status: TODO
+  coded: false
+  tested: false
+  integrated: false
+  validated: false
+  key_files:
+  - farm_twin/halo/interfaces.py
+  - farm_twin/halo/types.py
+  - farm_twin/halo/config.py
+  - farm_twin/halo/__init__.py
+  - farm_twin/halo/README_HALO.md
+  - farm_twin/halo/IMPLEMENTATION_CHECKLIST.md
+  - tests/halo/test_types.py
+  - tests/halo/test_benchmarks.py
+  - RESULT_HALO_SKELETON.md
+  pytest: NOT RUN
+  date: '2026-11-23'
+  next_step: Create farm_twin/halo package with all required stubs, types, config,
+    protocols, and tests
+- id: W0-1
+  wave: WAVE_0
+  title: 'BASELINE REPAIR: PV golden fix per D6 (+ 1-minute scan test)'
+  tier: T1
+  status: TODO
+  coded: false
+  tested: false
+  integrated: false
+  validated: false
+  key_files:
+  - farm_twin/models/solar/pv_engine.py
+  - tests/test_golden_pv.py
+  pytest: NOT RUN
+  date: '2026-11-23'
+  next_step: Fix Jodhpur solar noon fixtures and add 1-minute grid scan test
+- id: W0-2
+  wave: WAVE_0
+  title: 'BASELINE REPAIR: Alembic up/down against real PostGIS & ORM-schema divergence
+    test'
+  tier: T1
+  status: TODO
+  coded: false
+  tested: false
+  integrated: false
+  validated: false
+  key_files:
+  - migrations/env.py
+  - tests/test_migrations.py
+  pytest: NOT RUN
+  date: '2026-11-23'
+  next_step: Add automated ORM-to-Alembic migration consistency check
+- id: W0-3
+  wave: WAVE_0
+  title: 'BASELINE REPAIR: Fix doc drift, crop validated API status, TEST_INDEX, CI
+    check'
+  tier: T1
+  status: TODO
+  coded: false
+  tested: false
+  integrated: false
+  validated: false
+  key_files:
+  - docs/architecture_decisions/ADR_002_react_frontend.md
+  - farm_twin/models/crop/crop_library.py
+  - tests/TEST_INDEX.md
+  pytest: NOT RUN
+  date: '2026-11-23'
+  next_step: Add ADR for React frontend, serve crop validated status from python library
+- id: W0-4
+  wave: WAVE_0
+  title: 'BASELINE REPAIR: Reproduction scripts under experiments/ (E1-E4, HALO PoC
+    inputs)'
+  tier: T1
+  status: TODO
+  coded: false
+  tested: false
+  integrated: false
+  validated: false
+  key_files:
+  - experiments/reproduce_e1_emulator.py
+  - experiments/reproduce_e2_multiplier.py
+  - experiments/reproduce_e3_residual_ml.py
+  - experiments/reproduce_e4_cvar_planner.py
+  - experiments/reproduce_halo_poc_inputs.py
+  pytest: NOT RUN
+  date: '2026-11-23'
+  next_step: Implement reproducible scripts for E1-E4 and record data/simulator hashes
+- id: W1-A
+  wave: WAVE_1
+  title: 'PERSONALISATION: FarmerProfile, PreferenceProfile CRRA, ConstraintSet, LocalKnowledge,
+    Zones, Hierarchy'
+  tier: T1
+  status: TODO
+  coded: false
+  tested: false
+  integrated: false
+  validated: false
+  key_files:
+  - farm_twin/personalization/profile.py
+  - farm_twin/personalization/constraints.py
+  - farm_twin/personalization/knowledge.py
+  - farm_twin/zones/layout.py
+  - farm_twin/state/hierarchy.py
+  - farm_twin/state/coupling.py
+  pytest: NOT RUN
+  date: '2026-11-23'
+  next_step: Build personalization domain models, zone conservation invariants, and
+    coupling registry
+- id: W1-B
+  wave: WAVE_1
+  title: 'SPACING: C1-C14 taxonomy, CropSpacingProfile, planting points in polygon,
+    CC0, Holliday/Duncan'
+  tier: T1
+  status: TODO
+  coded: false
+  tested: false
+  integrated: false
+  validated: false
+  key_files:
+  - farm_twin/spacing/taxonomy.py
+  - farm_twin/spacing/profile.py
+  - farm_twin/spacing/engine.py
+  - farm_twin/spacing/density.py
+  - farm_twin/spacing/stakeout.py
+  pytest: NOT RUN
+  date: '2026-11-23'
+  next_step: Implement spacing taxonomy, profile library, point generator, and yield-density
+    fitters
+- id: W2-A
+  wave: WAVE_2
+  title: 'ENGINE: Composed engine (ET0, layered water balance, AquaCrop, salinity,
+    nutrients, RothC, Tunis golden)'
+  tier: T1
+  status: TODO
+  coded: false
+  tested: false
+  integrated: false
+  validated: false
+  key_files:
+  - farm_twin/state/engine.py
+  - farm_twin/models/et/reference_et.py
+  - farm_twin/models/soil/water_balance.py
+  - farm_twin/models/crop/aquacrop_native.py
+  - farm_twin/models/soil/salinity.py
+  - farm_twin/models/soil/nutrients.py
+  - farm_twin/models/soil/rothc.py
+  pytest: NOT RUN
+  date: '2026-11-23'
+  next_step: Assemble composite daily simulation engine with R14 mass-balance enforcement
+- id: W2-B
+  wave: WAVE_2
+  title: 'CROP LIBRARY: Crop library with parameter provenance, analog placeholders,
+    out-of-process DSSAT adapter'
+  tier: T1
+  status: TODO
+  coded: false
+  tested: false
+  integrated: false
+  validated: false
+  key_files:
+  - farm_twin/models/crop/crop_library.py
+  - farm_twin/models/crop/dssat_adapter.py
+  pytest: NOT RUN
+  date: '2026-11-23'
+  next_step: Add parameter-level provenance to crop definitions and implement DSSAT
+    runner
+- id: W2-C
+  wave: WAVE_2
+  title: 'INGESTION: Provider live verification, report ingestion, Sentinel-2 mixed-pixel
+    policy & HALO hook'
+  tier: T1
+  status: TODO
+  coded: false
+  tested: false
+  integrated: false
+  validated: false
+  key_files:
+  - farm_twin/data/providers/weather_providers.py
+  - farm_twin/data/providers/soil_providers.py
+  - farm_twin/data/ingestion/soil_report.py
+  - farm_twin/gis/sentinel.py
+  pytest: NOT RUN
+  date: '2026-11-23'
+  next_step: Verify providers, add sub-pixel plot mixed-pixel logic, and hook to HALO
+    observation store
+- id: W3-HYD
+  wave: WAVE_3
+  title: 'HYDRAULICS: Emitter q=k*h^x, Hazen-Williams, EU, pump kW/energy, dual-Kc
+    partial wetting'
+  tier: T1
+  status: TODO
+  coded: false
+  tested: false
+  integrated: false
+  validated: false
+  key_files:
+  - farm_twin/models/hydraulics/drip.py
+  pytest: NOT RUN
+  date: '2026-11-23'
+  next_step: Implement hydraulic network simulation, pump sizing, and partial wetting
+- id: W3-SHD
+  wave: WAVE_3
+  title: 'SHADING & PV: 3D obstacles, shadow polygons, Perez PV chain, agrivoltaic
+    strip ground-radiation'
+  tier: T1
+  status: TODO
+  coded: false
+  tested: false
+  integrated: false
+  validated: false
+  key_files:
+  - farm_twin/models/solar/pv_engine.py
+  - farm_twin/models/solar/shading.py
+  - farm_twin/models/solar/agrivoltaics.py
+  pytest: NOT RUN
+  date: '2026-11-23'
+  next_step: Extrude 3D obstacles, compute sun fractions, and model agrivoltaic radiation
+- id: W3-ASM
+  wave: WAVE_3
+  title: 'DATA ASSIMILATION: EnKF with inflation/localisation, accepting external
+    initial ensemble'
+  tier: T1
+  status: TODO
+  coded: false
+  tested: false
+  integrated: false
+  validated: false
+  key_files:
+  - farm_twin/assimilation/enkf.py
+  pytest: NOT RUN
+  date: '2026-11-23'
+  next_step: Implement EnKF update step with support for HALO posterior initial ensembles
+- id: W3-CAL
+  wave: WAVE_3
+  title: 'CALIBRATION SEAM: CalibrationBackend Protocol, MultiplierBackend, AbcSmcBackend,
+    HaloBackend stub'
+  tier: T1
+  status: TODO
+  coded: false
+  tested: false
+  integrated: false
+  validated: false
+  key_files:
+  - farm_twin/calibration/backends.py
+  - farm_twin/calibration/hierarchy.py
+  pytest: NOT RUN
+  date: '2026-11-23'
+  next_step: Define CalibrationBackend protocol and implement Multiplier and ABC-SMC
+    backends
+- id: W3-GATE
+  wave: WAVE_3
+  title: 'PROMOTION GATE: Persisted promotion gate, leave-one-season-out CRPS, baseline
+    ladder, drift monitor'
+  tier: T1
+  status: TODO
+  coded: false
+  tested: false
+  integrated: false
+  validated: false
+  key_files:
+  - farm_twin/calibration/promotion_gate.py
+  pytest: NOT RUN
+  date: '2026-11-23'
+  next_step: Implement promotion gate comparing candidates against baseline ladder
+    with PIT checks
+- id: W3-GP
+  wave: WAVE_3
+  title: 'SPATIAL SOIL GP: Kriging / Gaussian Process soil property mapping with LOO
+    CV'
+  tier: T2
+  status: TODO
+  coded: false
+  tested: false
+  integrated: false
+  validated: false
+  key_files:
+  - farm_twin/gis/soil_kriging.py
+  pytest: NOT RUN
+  date: '2026-11-23'
+  next_step: Implement spatial interpolation with leave-one-out cross validation
+- id: W3-EMU
+  wave: WAVE_3
+  title: 'FASTTWIN EMULATOR: Latin hypercube/Sobol, GBDT/NN, split-conformal intervals,
+    input-range guard'
+  tier: T1
+  status: TODO
+  coded: false
+  tested: false
+  integrated: false
+  validated: false
+  key_files:
+  - farm_twin/emulator/fast_twin.py
+  pytest: NOT RUN
+  date: '2026-11-23'
+  next_step: Build FastTwin surrogate model with mandatory range guard and conformal
+    calibration
+- id: W4-A
+  wave: WAVE_4
+  title: 'DECISION & FINANCE: Payoff tables, CVaR MILP, Pyomo + HiGHS, financial metrics,
+    MeasurementRanker'
+  tier: T2
+  status: TODO
+  coded: false
+  tested: false
+  integrated: false
+  validated: false
+  key_files:
+  - farm_twin/optimization/milp_cvar.py
+  - farm_twin/models/finance/cashflow.py
+  - farm_twin/voi/value_of_information.py
+  pytest: NOT RUN
+  date: '2026-11-23'
+  next_step: Implement zone payoff generator, exact CVaR MILP formulation, and VOI
+    ranker
+- id: W4-B
+  wave: WAVE_4
+  title: 'API & OPERATIONS: 501 operations, RBAC, leased job queue, TS typegen, contract
+    tests, compose'
+  tier: T2
+  status: TODO
+  coded: false
+  tested: false
+  integrated: false
+  validated: false
+  key_files:
+  - farm_twin/api/routers.py
+  - farm_twin/api/jobs.py
+  - farm_twin/api/service.py
+  pytest: NOT RUN
+  date: '2026-11-23'
+  next_step: Complete API endpoints, RBAC policies, and leased background worker
+- id: W5-A
+  wave: WAVE_5
+  title: 'FRONTEND: React production UI, demo mode banner, split tool, plant spacing
+    & drip views, a11y'
+  tier: T2
+  status: TODO
+  coded: false
+  tested: false
+  integrated: false
+  validated: false
+  key_files:
+  - frontend/src/App.tsx
+  - frontend/src/components/
+  pytest: NOT RUN
+  date: '2026-11-23'
+  next_step: Wire React frontend to real backend API endpoints and add zone split
+    tool
+- id: W5-B
+  wave: WAVE_5
+  title: 'FARM COACH: Welcome, situation questionnaire, Today screen, voice/text,
+    PWA, PDF stake-out sheet'
+  tier: T2
+  status: TODO
+  coded: false
+  tested: false
+  integrated: false
+  validated: false
+  key_files:
+  - farm_twin/coach/service.py
+  pytest: NOT RUN
+  date: '2026-11-23'
+  next_step: Build Farm Coach vernacular workflow and PDF stake-out sheet generator
+- id: W5-C
+  wave: WAVE_5
+  title: 'AGENTS: LangGraph supervisor + workers, tool catalogue, durable checkpointing,
+    approval tokens'
+  tier: T2
+  status: TODO
+  coded: false
+  tested: false
+  integrated: false
+  validated: false
+  key_files:
+  - farm_twin/agents/graph.py
+  - farm_twin/agents/governance.py
+  - farm_twin/agents/evals.py
+  pytest: NOT RUN
+  date: '2026-11-23'
+  next_step: Implement agent workflow, tool restrictions, and security evals
+- id: W6-A
+  wave: WAVE_6
+  title: 'MLOPS: Dataset versioning, feature store with leakage tests, model registry,
+    feedback loop T1-T18'
+  tier: T3
+  status: TODO
+  coded: false
+  tested: false
+  integrated: false
+  validated: false
+  key_files:
+  - farm_twin/mlops/registry.py
+  - farm_twin/mlops/feature_store.py
+  pytest: NOT RUN
+  date: '2026-11-23'
+  next_step: Create MLOps pipelines and feedback ledger for error attribution
+- id: W6-B
+  wave: WAVE_6
+  title: 'VISION: Permissive backbone point-supervised density-map counting, photo
+    protocol, experimental design'
+  tier: T3
+  status: TODO
+  coded: false
+  tested: false
+  integrated: false
+  validated: false
+  key_files:
+  - farm_twin/ml/vision_counting.py
+  - farm_twin/ml/experimental_design.py
+  pytest: NOT RUN
+  date: '2026-11-23'
+  next_step: Build permissive stand counter and field trial power calculator
+- id: W6-C
+  wave: WAVE_6
+  title: 'VALIDATION: Pilot protocol, immutable pre-registered predictions, skill
+    vs baselines'
+  tier: T3
+  status: TODO
+  coded: false
+  tested: false
+  integrated: false
+  validated: false
+  key_files:
+  - experiments/pilot_protocol.py
+  pytest: NOT RUN
+  date: '2026-11-23'
+  next_step: Implement validation harness for pre-registered field trial evaluation
+- id: W6-D
+  wave: WAVE_6
+  title: 'HARDENING: Profiling, load testing, security review, privacy consent/delete,
+    runbooks'
+  tier: T3
+  status: TODO
+  coded: false
+  tested: false
+  integrated: false
+  validated: false
+  key_files:
+  - docs/runbooks/
+  pytest: NOT RUN
+  date: '2026-11-23'
+  next_step: Perform security and performance audits and write operations runbook
+- id: FINAL-HALO
+  wave: FINAL
+  title: 'FINAL: HALO Integration Checklist & Verification (RESULT_INTEGRATION.md)'
+  tier: T1
+  status: TODO
+  coded: false
+  tested: false
+  integrated: false
+  validated: false
+  key_files:
+  - RESULT_INTEGRATION.md
+  pytest: NOT RUN
+  date: '2026-11-23'
+  next_step: Verify all HALO seams and protocols across the repository

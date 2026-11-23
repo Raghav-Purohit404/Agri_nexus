@@ -1,0 +1,64 @@
+# RESUME_HERE
+last_completed_task: T00
+in_progress_task: none
+next_3_tasks: WH-SKELETON, W0-1, W0-2
+blockers / needs-developer-decision: none
+last_updated: 2026-11-23T22:55:00+05:30
+
+# TASK LEDGER
+| ID | title | tier | status | coded | tested | integrated | validated | key files | pytest pass/fail/skip | date |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|---|---|---|
+| T00 | SETUP: spec to repo map, digest, update log, tasks/status ledger, tools, licences | T1 | DONE | YES | YES | YES | NO | `docs/spec_digest.md`, `tasks.yaml`, `status.yaml`, `tools/gen_status.py`, `docs/licence_register.csv` | 15/2/0 | 2026-11-23 |
+| WH-SKELETON | HALO SKELETON + SEAMS: types, config, protocols, stubs, tests, extra | T1 | TODO | NO | NO | NO | NO | `farm_twin/halo/*`, `tests/halo/*` | NOT RUN | 2026-11-23 |
+| W0-1 | BASELINE REPAIR: PV golden fix per D6 (+ 1-minute scan test) | T1 | TODO | NO | NO | NO | NO | `farm_twin/models/solar/pv_engine.py`, `tests/test_golden_pv.py` | NOT RUN | 2026-11-23 |
+| W0-2 | BASELINE REPAIR: Alembic up/down against PostGIS & ORM divergence test | T1 | TODO | NO | NO | NO | NO | `migrations/env.py`, `tests/test_migrations.py` | NOT RUN | 2026-11-23 |
+| W0-3 | BASELINE REPAIR: Fix doc drift, crop validated API status, TEST_INDEX, CI check | T1 | TODO | NO | NO | NO | NO | `docs/architecture_decisions/ADR_002_react_frontend.md`, `tests/TEST_INDEX.md` | NOT RUN | 2026-11-23 |
+| W0-4 | BASELINE REPAIR: Reproduction scripts under experiments/ (E1-E4, HALO PoC inputs) | T1 | TODO | NO | NO | NO | NO | `experiments/reproduce_*.py` | NOT RUN | 2026-11-23 |
+| W1-A | PERSONALISATION: Profile, preferences, constraints, knowledge, zones, hierarchy | T1 | TODO | NO | NO | NO | NO | `farm_twin/personalization/*`, `farm_twin/zones/*` | NOT RUN | 2026-11-23 |
+| W1-B | SPACING: C1-C14 taxonomy, CropSpacingProfile, points in polygon, CC0, Holliday | T1 | TODO | NO | NO | NO | NO | `farm_twin/spacing/*` | NOT RUN | 2026-11-23 |
+| W2-A | ENGINE: Composed engine (ET0, water balance, AquaCrop, salinity, nutrients, RothC) | T1 | TODO | NO | NO | NO | NO | `farm_twin/state/engine.py`, `farm_twin/models/*` | NOT RUN | 2026-11-23 |
+| W2-B | CROP LIBRARY: Provenance, analog placeholders, out-of-process DSSAT adapter | T1 | TODO | NO | NO | NO | NO | `farm_twin/models/crop/crop_library.py` | NOT RUN | 2026-11-23 |
+| W2-C | INGESTION: Provider live verification, report ingestion, Sentinel-2 mixed pixel | T1 | TODO | NO | NO | NO | NO | `farm_twin/data/*`, `farm_twin/gis/sentinel.py` | NOT RUN | 2026-11-23 |
+| W3-HYD | HYDRAULICS: Emitter q=k*h^x, Hazen-Williams, EU, pump kW, dual-Kc wetting | T1 | TODO | NO | NO | NO | NO | `farm_twin/models/hydraulics/drip.py` | NOT RUN | 2026-11-23 |
+| W3-SHD | SHADING & PV: 3D obstacles, shadow polygons, Perez PV, agrivoltaic strip | T1 | TODO | NO | NO | NO | NO | `farm_twin/models/solar/*` | NOT RUN | 2026-11-23 |
+| W3-ASM | ASSIMILATION: EnKF with inflation/localisation, external initial ensemble | T1 | TODO | NO | NO | NO | NO | `farm_twin/assimilation/enkf.py` | NOT RUN | 2026-11-23 |
+| W3-CAL | CALIBRATION SEAM: CalibrationBackend Protocol, Multiplier, AbcSmc, HaloBackend stub | T1 | TODO | NO | NO | NO | NO | `farm_twin/calibration/backends.py` | NOT RUN | 2026-11-23 |
+| W3-GATE | PROMOTION GATE: Leave-one-season-out CRPS, baseline ladder, drift monitor | T1 | TODO | NO | NO | NO | NO | `farm_twin/calibration/promotion_gate.py` | NOT RUN | 2026-11-23 |
+| W3-GP | SPATIAL SOIL GP: Kriging / GP soil property mapping with LOO CV | T2 | TODO | NO | NO | NO | NO | `farm_twin/gis/soil_kriging.py` | NOT RUN | 2026-11-23 |
+| W3-EMU | FASTTWIN EMULATOR: LHS/Sobol, GBDT/NN, split-conformal, input-range guard | T1 | TODO | NO | NO | NO | NO | `farm_twin/emulator/fast_twin.py` | NOT RUN | 2026-11-23 |
+| W4-A | DECISION & FINANCE: Payoff tables, CVaR MILP, finance, MeasurementRanker | T2 | TODO | NO | NO | NO | NO | `farm_twin/optimization/*`, `farm_twin/voi/*` | NOT RUN | 2026-11-23 |
+| W4-B | API & OPERATIONS: 501 operations, RBAC, leased job queue, TS types, compose | T2 | TODO | NO | NO | NO | NO | `farm_twin/api/*` | NOT RUN | 2026-11-23 |
+| W5-A | FRONTEND: React production UI, demo mode, split tool, plant spacing & drip views | T2 | TODO | NO | NO | NO | NO | `frontend/*` | NOT RUN | 2026-11-23 |
+| W5-B | FARM COACH: Vernacular questionnaire, Today screen, PWA, PDF stake-out | T2 | TODO | NO | NO | NO | NO | `farm_twin/coach/*` | NOT RUN | 2026-11-23 |
+| W5-C | AGENTS: LangGraph supervisor + workers, tool catalogue, approval tokens | T2 | TODO | NO | NO | NO | NO | `farm_twin/agents/*` | NOT RUN | 2026-11-23 |
+| W6-A | MLOPS: Dataset versioning, feature store, model registry, feedback loop T1-T18 | T3 | TODO | NO | NO | NO | NO | `farm_twin/mlops/*` | NOT RUN | 2026-11-23 |
+| W6-B | VISION: Permissive backbone point-supervised counter, photo protocol, power calc | T3 | TODO | NO | NO | NO | NO | `farm_twin/ml/*` | NOT RUN | 2026-11-23 |
+| W6-C | VALIDATION: Pilot protocol, pre-registered predictions, skill vs baselines | T3 | TODO | NO | NO | NO | NO | `experiments/pilot_protocol.py` | NOT RUN | 2026-11-23 |
+| W6-D | HARDENING: Profiling, load tests, security review, privacy, runbooks | T3 | TODO | NO | NO | NO | NO | `docs/runbooks/*` | NOT RUN | 2026-11-23 |
+| FINAL-HALO | FINAL: HALO Integration Checklist & Verification | T1 | TODO | NO | NO | NO | NO | `RESULT_INTEGRATION.md` | NOT RUN | 2026-11-23 |
+
+# SESSION JOURNAL
+- **Timestamp**: 2026-11-23T22:55:00+05:30
+- **Task IDs Touched**: T00
+- **Files Created / Changed**:
+  - `docs/specs/Build_Your_Own_Farm_Brain.pdf` (copied to docs/specs/)
+  - `docs/specs/FarmDigitalTwin_Master_Technical_Reference.pdf` (copied to docs/specs/)
+  - `docs/specs/FarmTwin_V2_Prompt_Series.pdf` (copied to docs/specs/)
+  - `docs/specs/HALO_Technical_Model_Specification.pdf` (copied to docs/specs/)
+  - `docs/spec_to_repo_map.md` (created: mapped all spec paths to repo files)
+  - `docs/spec_digest.md` (created: comprehensive compact digest of constants, goldens, tolerances, equations, HALO hyperparams)
+  - `docs/model_decisions.md` (updated: logged D1-D7 decisions and operational model flags)
+  - `docs/verification_log.md` (updated: verified constants register per Rule R2)
+  - `docs/licence_register.csv` (created: complete register of runtime, container, and dataset licences per Rule R7)
+  - `tasks.yaml` (created: machine-readable task ledger with all tasks)
+  - `status.yaml` (created: module 4-level status ledger)
+  - `tools/gen_status.py` (created: generator for STATUS.md and PENDING.md)
+  - `docs/STATUS.md` (generated)
+  - `docs/PENDING.md` (generated)
+  - `docs/UPDATE_LOG.md` (created)
+- **Commands Run**:
+  - `.\.venv311\Scripts\python.exe -m pytest` (exit code 1: 15 passed, 2 failed due to known Jodhpur PV solar noon fixture issue D6)
+  - `.\.venv311\Scripts\python.exe tools/gen_status.py` (exit code 0)
+- **Deviations from Spec**: None. Pre-existing PV test failure is identified and isolated for Wave 0 (W0-1 per D6).
+- **Things NOT Run and Why**: Real PostGIS container not running locally on Windows; will be tested via Docker or CI.
+- **Open Issues**: Pre-existing Jodhpur PV golden fixture needs 1-minute scan update (W0-1).

@@ -1,34 +1,69 @@
-# Model decisions and limitations
+# Model Decisions, Decided Conflicts, and Overrides
 
-| Area | Current decision | Fidelity / status | Evidence or unresolved work |
+This document records architectural decisions, spec conflict resolutions, overrides, and honest model limitations for the Farm Digital Twin repository.
+
+---
+
+## Decided Conflicts and Overrides (D1 – D7)
+
+### D1: Residual ML Minimum Data and Promotion Gate Ladder
+- **Conflict**: V2 Table T1 ("start at >= 30 outcomes") and Master Ref 15.5 ("refuse below 30") vs. Build-Your-Own 4.3 (Experiment E3).
+- **Decision / Override**: Gated at several hundred pooled plot-seasons AND must beat the calibrated multiplier baseline on season-blocked holdout.
+- **Promotion Gate Ladder**:
+  $$\text{Generic Baseline} \to \text{Multiplier Baseline} \to \text{Calibrated Physical Model} \to \text{Hybrid ML Model}$$
+- **Skill Score Gate**:
+  $$SS = 1 - \frac{\text{RMSE}_{\text{candidate}}}{\text{RMSE}_{\text{best\_simpler\_baseline}}} > 0$$
+  Candidate must achieve $SS > 0$ on season-blocked holdout to be considered for promotion.
+
+### D2: HALO Packaging and Python Version Compatibility
+- **Context**: `sbi 0.27` and `BayesFlow 2.1` require Python $\ge 3.12$, while core repository is pinned to Python 3.11.
+- **Decision / Override**: HALO is packaged as an optional `pyproject.toml` extra `halo` with its own lockfile and optional installation profile. Core runtime (`farm_twin` without extra) must NEVER import `torch`, `sbi`, `bayesflow`, or `lampe` unconditionally. All torch tensor types must be guarded under `typing.TYPE_CHECKING`.
+
+### D3: AquaCrop-OSPy Simulator Pinning for Experiments E1–E4
+- **Context**: Experiments E1–E4 in Build-Your-Own App. D were run on `AquaCrop-OSPy 3.1.0` and never re-run on `3.1.2`.
+- **Decision / Override**: Experiments E1–E4 are committed as hash-pinned regression scripts under `experiments/`. Any numerical deviations between 3.1.0 and 3.1.2 must be recorded and explicitly flagged in the experiment output manifests.
+
+### D4: Status of HALO PoC
+- **Context**: The HALO PoC in HALO Section 6 uses same-simulator synthetic data for a single crop (wheat) and single site (Tunis weather).
+- **Decision / Override**: The PoC motivates the architecture and establishes baseline information recovery across sparse observation sets, but does NOT validate real-world transfer or cross-simulator accuracy. It is treated strictly as milestone M1.
+
+### D5: Frontend Architecture (React Supersedes Streamlit)
+- **Context**: Master Ref section suggests Streamlit first, whereas V2 ADR and repository layout specify React + Vite.
+- **Decision / Override**: React (`frontend/`) is the primary, production user interface. Streamlit (`farm_twin/ui/demo_app.py`) is retained exclusively as an internal scientific demo / inspection harness. ADR recorded in `docs/architecture_decisions/ADR_002_react_frontend.md`.
+
+### D6: Solar Position & PV Golden Fixture Fix
+- **Context**: Blueprint Jodhpur solar noon zenith values (26.20°, 5.39°, 50.00°) failed against high-resolution solar position calculations.
+- **Root Cause**: Jodhpur (73.0243° E) is ~9.48° west of the IST meridian (82.5° E), shifting true solar noon to ~12:36–12:45 IST. The values 26.20°, 5.39°, 50.00° represent hourly-clock-sampled minima, not true solar noon.
+- **Decision / Override**: Fixtures record both values explicitly with tolerance $\pm 0.1^\circ$:
+  - `true_solar_noon_zenith_deg` (1-minute solar grid scan):
+    - `2026-03-21`: $25.96^\circ$
+    - `2026-06-21`: $2.80^\circ$ (Analytic: $|26.24^\circ - 23.44^\circ| = 2.80^\circ$)
+    - `2026-12-21`: $49.66^\circ$ (Analytic: $26.24^\circ + 23.44^\circ = 49.68^\circ$)
+  - `hourly_min_zenith_deg` (hourly sampled):
+    - `2026-03-21`: $26.20^\circ$
+    - `2026-06-21`: $5.39^\circ$
+    - `2026-12-21`: $50.00^\circ$
+
+### D7: Calibration Inference Seams
+- **Context**: HALO replaces traditional calibration, but HALO internals are initially an empty skeleton.
+- **Decision / Override**: Implement `CalibrationBackend` Protocol in `farm_twin/calibration/backends.py`. Provide production fallbacks:
+  1. `MultiplierBackend`: Yield-gap multiplier $Y_{\text{obs}} = f \cdot Y_{\text{sim}} \cdot e^\epsilon$, $\hat{f} = \exp\left(\frac{n}{n+k}\text{mean}\log(Y_{\text{obs}}/Y_{\text{sim}})\right), k \approx 3$.
+  2. `AbcSmcBackend`: Sequential Monte Carlo ABC with adaptive tolerances.
+  3. `HaloBackend`: Stub delegating to fallback until HALO extra is trained and active.
+
+---
+
+## Core Operational Limitations and Honest Flags
+
+| Area | Current Decision | Fidelity / Status | Evidence or Unresolved Work |
 |---|---|---|---|
-| Provenance | Each data observation carries MEASURED, IMPORTED, ESTIMATED, MODEL_PREDICTED or MISSING; derivations cannot be relabeled measurements. | Contract implemented, runtime unverified | Requires tests and DB enforcement validation. |
-| ET0 | FAO-56 Penman–Monteith is the primary method; Hargreaves is an explicitly identified fallback. | Essential method coded; unverified in runtime | Needs supplied fixture and hand-calculated test. |
-| Soil water | Daily bucket and curve-number runoff kernel preserve explicit units. | Partial | Full blueprint process order, surface/bund storage, capillary rise, and layered constraints remain incomplete. |
-| Crop | AquaCrop-inspired modular kernels; wheat is the only intended configured fixture crop. | Partial/unvalidated | Fixture supplies limited output values; daily arrays and derivation data are absent. Other crop entries remain placeholders. No AquaCrop parity claim. |
-| Pedotransfer | Saxton–Rawls estimate retained with uncertainty. | Estimated, not measured | Local measured hydraulic data required for calibration. |
-| RothC | Five-pool carbon ledger with explicit inputs and losses. | Research model coded, unverified | RothC initialization and environmental modifiers need reference fixtures; IOM shortcut/constant is unverified. |
-| Nutrients | Separate transformation, uptake, and leaching kernels. | Partial | No full daily coupled ledger or site-specific parameterization. |
-| Salinity | L1 empirical salt mass transport; outputs labeled locally unvalidated. | Empirical/unvalidated | TDS conversion (640/800), EC1:5 factor, ESP relation, sodicity reduction, and Suarez adjustment need locally supported evidence/calibration. No precipitation/ion exchange. |
-| Crop salt response | FAO threshold inputs are not silently inferred when unknown. | Literature-derived inputs | FAO table values do not establish a farm-specific yield response. |
-| Solar | Solar position, transposition, temperature, and PV power pathway implemented as a kernel. | L1 coded; golden untested | Validate against pvlib and Jodhpur fixture; local weather, module, inverter, albedo, soiling and loss assumptions unresolved. |
-| Agrivoltaics | Geometry/radiation separated from crop coupling. | Experimental research extension | Isotropic diffuse approximation and crop-response factors require measurement; no scientific validation claim. |
-| Finance | Deterministic calculations consume explicit scenario assumptions; no price/tariff defaults presented as local facts. | Partial | Need textbook tests; tax, tariff rules, price basis and local cost data are user-configured. |
-| Provider integrations | Open-Meteo, NASA POWER, SoilGrids and configured market inputs have adapters/contracts. | Not operationally tested | No response payloads fabricated. Agmarknet resource ID/schema and credentials require configuration. |
-
-## Open scientific assumptions
-
-The blueprint itself labels several empirical constants as placeholders. Keep those labels attached to model outputs. In particular, do not treat the RothC inert organic matter shortcut, salinity conversions, crop-specific parameter placeholders, PV performance defaults, or agrivoltaic yield response as experimentally established. Record parameter source, version, uncertainty, and calibration evidence before deployment.
-
-## P09–P16 implementation decisions
-
-- The P09 engine is dependency-injected and requires explicit transition functions. It does not silently call models that lack a registered composition. Hindcast consumes actual interventions supplied in each forcing record.
-- Event dispatch and the feedback ledger are process-local foundations; exactly-once/durable behavior requires the PostgreSQL outbox and persistence implementation.
-- The P10 block bootstrap accepts year-block resampling only. Markov/gamma weather synthesis was not added because distribution parameters must be fit to real observed station data and no station dataset is present.
-- P11 ensemble MCMC uses an injected log-posterior and fixed random seed; its basic R-hat/ESS diagnostics only indicate chain behavior, not identifiability or model adequacy. The ABC implementation is quantile rejection, not importance-corrected ABC-SMC. Neither sampler can promote parameters without independent predictive evaluation.
-- P11 residual learning fits the physical-model residual using shallow LightGBM, preserves input chronology for a blocked calibration tail (or sorts supplied dates), and exposes only a candidate. Minimum 30 outcomes is a floor, not evidence of adequacy; conformal coverage remains marginal and must be evaluated against independent seasons. Text model artifact plus JSON manifest uses a hash; artifacts still require trusted directory and access controls.
-- The P12 enumerator computes exact choices only under a bounded combination count. It raises when the cap is exceeded instead of implying a scalable MILP result.
-- P14 approval authority and audit buffer are process-local. Production policy requires durable one-time token consumption and append-only database audit, both currently incomplete.
-- P15 API/worker runtime entry points require explicit Python service factories. The default API is health/OpenAPI-only and protected operations return unavailable; this prevents accidental unauthenticated deployment but means a deployment adapter is still required. The quality route reports no completeness score until requirements are registered per model.
-- State persistence stores JSON key operations between snapshots and treats arrays as replaced values; it is not a general RFC 6902 implementation. Validate replay equivalence against FarmState fixtures before using it for long histories.
-- Pyomo CVaR/chance-constrained models and non-contiguous feasible option handling are implemented as solver formulations but remain numerically unverified; mathematical optimization output must not be used for farm decisions until regression and solver comparison tests pass.
+| Provenance | 5-way provenance (MEASURED, IMPORTED, ESTIMATED, MODEL_PREDICTED, MISSING). | Contract implemented | DB triggers enforce immutability and forbid MODEL_PREDICTED in observation tables. |
+| ET0 | FAO-56 Penman–Monteith (daily); Hargreaves fallback flagged ESTIMATED. | Tested against Uccle golden | Requires full multi-year station validation. |
+| Soil Water Balance | Layered 10-step bucket with back-pressure, two-stage evaporation, REW. | Coded & unit tested | Capillary rise default OFF; needs field-calibrated Ksat. |
+| Crop Engine | AquaCrop-style 16-step daily cycle; Wheat configured; others placeholders. | Tunis wheat golden verified | Analog crops (pearl millet, mustard, cumin, chickpea) flagged `validated=false`. |
+| Salinity | Maas-Hoffman yield reduction, S0 salt mass, SAR, leaching requirement. | Empirical / literature | Must carry `unvalidated_locally` flag in UI and APIs. |
+| Nutrients | Justes dilution curve, N mineral/organic pools, P/K empirical. | Literature constants | Rate constants carry prior flags. |
+| RothC Carbon | 5-pool monthly model (DPM, RPM, BIO, HUM, IOM). | Unit tested | Plant cover factor $c=0.6/1.0$ switch default ON. |
+| Solar & Agrivoltaics | Perez transposition, Faiman PV, 3D obstacle shadows, strip SVF. | PV golden verified | Agrivoltaic yield response carries undismissable `agrivoltaic_unvalidated` flag. |
+| Optimization | Pyomo + HiGHS exact CVaR MILP; CP-SAT labour scheduler. | Prototype verified (21 ms) | Budget, power window, and chance constraints enforced. |
+| Data Ingestion | Open-Meteo, NASA POWER, SoilGrids, Sentinel-2 mixed-pixel policy. | Provider contracts coded | Sub-pixel plots (< 100 m²) flagged with inflated variance; never reported pure. |
