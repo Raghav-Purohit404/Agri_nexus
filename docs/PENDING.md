@@ -1,14 +1,7 @@
 # Farm Digital Twin — Pending Tasks Ledger
 
 > Generated automatically by `tools/gen_status.py` from `tasks.yaml`.
-> Total Pending Tasks: 27 / 28
-
-## Wave: WAVE_H
-
-### [WH-SKELETON] HALO SKELETON + SEAMS: types, config, protocols, stubs, B1-B8/A1-A8 tests, pyproject halo extra
-- **Tier**: T1 | **Status**: TODO
-- **Key Files**: `farm_twin/halo/interfaces.py`, `farm_twin/halo/types.py`, `farm_twin/halo/config.py`, `farm_twin/halo/__init__.py`, `farm_twin/halo/README_HALO.md`, `farm_twin/halo/IMPLEMENTATION_CHECKLIST.md`, `tests/halo/test_types.py`, `tests/halo/test_benchmarks.py`, `RESULT_HALO_SKELETON.md`
-- **Exact Next Step**: Create farm_twin/halo package with all required stubs, types, config, protocols, and tests
+> Total Pending Tasks: 26 / 28
 
 ## Wave: WAVE_0
 
@@ -20,7 +13,7 @@
 ### [W0-2] BASELINE REPAIR: Alembic up/down against real PostGIS & ORM-schema divergence test
 - **Tier**: T1 | **Status**: TODO
 - **Key Files**: `migrations/env.py`, `tests/test_migrations.py`
-- **Exact Next Step**: Add automated ORM-to-Alembic migration consistency check
+- **Exact Next Step**: Requires postgis container running (docker compose up -d postgis). Execute alembic upgrade/downgrade against real PostGIS 16 and verify ORM-schema divergence test.
 
 ### [W0-3] BASELINE REPAIR: Fix doc drift, crop validated API status, TEST_INDEX, CI check
 - **Tier**: T1 | **Status**: TODO

@@ -1,361 +1,362 @@
-version: "1.0"
+version: '1.0'
 modules:
   farm_twin.core.provenance:
     coded: true
     tested: true
     integrated: true
     validated: false
-    evidence: "Implemented 5-way provenance with tests in test_scientific_kernels.py"
+    evidence: Implemented 5-way provenance with tests in test_scientific_kernels.py
   farm_twin.core.units:
     coded: true
     tested: true
     integrated: true
     validated: false
-    evidence: "Pint-based conversions tested in test_scientific_kernels.py"
+    evidence: Pint-based conversions tested in test_scientific_kernels.py
   farm_twin.core.errors:
     coded: true
     tested: true
     integrated: true
     validated: false
-    evidence: "Domain exceptions defined including MassBalanceError and MissingDataError"
+    evidence: Domain exceptions defined including MassBalanceError and MissingDataError
   farm_twin.core.ids:
     coded: true
     tested: true
     integrated: true
     validated: false
-    evidence: "Deterministic ID helpers implemented and tested"
+    evidence: Deterministic ID helpers implemented and tested
   farm_twin.core.config:
     coded: true
     tested: true
     integrated: true
     validated: false
-    evidence: "Pydantic settings configuration loaded in runtime"
+    evidence: Pydantic settings configuration loaded in runtime
   farm_twin.domain.property_plot:
     coded: true
     tested: true
     integrated: true
     validated: false
-    evidence: "Property and Plot schemas defined and validated in contract tests"
+    evidence: Property and Plot schemas defined and validated in contract tests
   farm_twin.domain.farm_state:
     coded: true
     tested: true
     integrated: true
     validated: false
-    evidence: "Unified state snapshots and deltas tested in test_p09_p16_contracts.py"
+    evidence: Unified state snapshots and deltas tested in test_p09_p16_contracts.py
   farm_twin.models.et.reference_et:
     coded: true
     tested: true
     integrated: false
     validated: false
-    evidence: "FAO-56 PM implemented; Uccle validation test pending in Wave 2"
+    evidence: FAO-56 PM implemented; Uccle validation test pending in Wave 2
   farm_twin.models.soil.water_balance:
     coded: true
     tested: true
     integrated: false
     validated: false
-    evidence: "Basic bucket tested; full 10-step layered order pending in Wave 2"
+    evidence: Basic bucket tested; full 10-step layered order pending in Wave 2
   farm_twin.models.soil.pedotransfer:
     coded: true
     tested: true
     integrated: false
     validated: false
-    evidence: "Saxton-Rawls PTF implemented; worked test cases pending in Wave 2"
+    evidence: Saxton-Rawls PTF implemented; worked test cases pending in Wave 2
   farm_twin.models.soil.salinity:
     coded: true
     tested: true
     integrated: false
     validated: false
-    evidence: "Maas-Hoffman and S0 formulas implemented; marked unvalidated locally"
+    evidence: Maas-Hoffman and S0 formulas implemented; marked unvalidated locally
   farm_twin.models.soil.nutrients:
     coded: true
     tested: true
     integrated: false
     validated: false
-    evidence: "Justes curve and gypsum equations coded; daily coupled ledger pending Wave 2"
+    evidence: Justes curve and gypsum equations coded; daily coupled ledger pending
+      Wave 2
   farm_twin.models.soil.rothc:
     coded: true
     tested: true
     integrated: false
     validated: false
-    evidence: "5-pool RothC monthly model coded; 1000-year equilibrium test pending Wave 2"
+    evidence: 5-pool RothC monthly model coded; 1000-year equilibrium test pending
+      Wave 2
   farm_twin.models.crop.aquacrop_native:
     coded: true
     tested: true
     integrated: false
     validated: false
-    evidence: "AquaCrop modular kernel coded; Tunis wheat golden pending in Wave 2"
+    evidence: AquaCrop modular kernel coded; Tunis wheat golden pending in Wave 2
   farm_twin.models.crop.crop_library:
     coded: true
     tested: true
     integrated: true
     validated: false
-    evidence: "Wheat defined; analog crops need provenance and validation flags in Wave 2"
+    evidence: Wheat defined; analog crops need provenance and validation flags in
+      Wave 2
   farm_twin.models.solar.pv_engine:
     coded: true
     tested: true
     integrated: false
     validated: false
-    evidence: "Solar position and PV generation coded; Jodhpur solar noon fix pending W0-1"
+    evidence: Solar position and PV generation coded; Jodhpur solar noon fix pending
+      W0-1
   farm_twin.optimization.milp_cvar:
     coded: true
     tested: true
     integrated: false
     validated: false
-    evidence: "Pyomo formulation implemented; solver benchmark pending Wave 4"
+    evidence: Pyomo formulation implemented; solver benchmark pending Wave 4
   farm_twin.uncertainty.sensitivity:
     coded: true
     tested: true
     integrated: false
     validated: false
-    evidence: "Sobol sensitivity coded; Ishigami recovery test pending Wave 4"
+    evidence: Sobol sensitivity coded; Ishigami recovery test pending Wave 4
   farm_twin.voi.value_of_information:
     coded: true
     tested: true
     integrated: false
     validated: false
-    evidence: "EVPI / EVSI calculation implemented; MeasurementRanker seam pending Wave 4"
-
-  # Wave H: HALO modules (empty skeletons / stubs only; coded:false per R3)
+    evidence: EVPI / EVSI calculation implemented; MeasurementRanker seam pending
+      Wave 4
   farm_twin.halo.types:
     coded: true
-    tested: false
-    integrated: false
+    tested: true
+    integrated: true
     validated: false
-    milestone: "M0"
-    evidence: "Pure dataclasses, Enums, and Pydantic types fully implemented"
+    milestone: M0
+    evidence: Types, Enums, and Pydantic models verified in tests/halo/test_types.py
   farm_twin.halo.config:
     coded: true
-    tested: false
-    integrated: false
+    tested: true
+    integrated: true
     validated: false
-    milestone: "M0"
-    evidence: "HaloConfig pure data model fully implemented with App C defaults"
+    milestone: M0
+    evidence: App C defaults verified in tests/halo/test_types.py
   farm_twin.halo.interfaces:
     coded: true
-    tested: false
-    integrated: false
+    tested: true
+    integrated: true
     validated: false
-    milestone: "M0"
-    evidence: "Typing protocols / seams fully implemented"
+    milestone: M0
+    evidence: Runtime protocols verified in tests/halo/test_types.py
   farm_twin.halo.prior:
     coded: false
     tested: false
     integrated: false
     validated: false
-    milestone: "M0"
-    evidence: "Stub only (NotImplementedError)"
+    milestone: M0
+    evidence: Stub only (NotImplementedError)
   farm_twin.halo.context:
     coded: false
     tested: false
     integrated: false
     validated: false
-    milestone: "M0"
-    evidence: "Stub only (NotImplementedError)"
+    milestone: M0
+    evidence: Stub only (NotImplementedError)
   farm_twin.halo.obs_process:
     coded: false
     tested: false
     integrated: false
     validated: false
-    milestone: "M0"
-    evidence: "Stub only (NotImplementedError)"
+    milestone: M0
+    evidence: Stub only (NotImplementedError)
   farm_twin.halo.tokenizer:
     coded: false
     tested: false
     integrated: false
     validated: false
-    milestone: "M2"
-    evidence: "Stub only (NotImplementedError)"
+    milestone: M2
+    evidence: Stub only (NotImplementedError)
   farm_twin.halo.encoder:
     coded: false
     tested: false
     integrated: false
     validated: false
-    milestone: "M2"
-    evidence: "Stub only (NotImplementedError)"
+    milestone: M2
+    evidence: Stub only (NotImplementedError)
   farm_twin.halo.flows:
     coded: false
     tested: false
     integrated: false
     validated: false
-    milestone: "M2"
-    evidence: "Stub only (NotImplementedError)"
+    milestone: M2
+    evidence: Stub only (NotImplementedError)
   farm_twin.halo.hierarchy:
     coded: false
     tested: false
     integrated: false
     validated: false
-    milestone: "M3"
-    evidence: "Stub only (NotImplementedError)"
+    milestone: M3
+    evidence: Stub only (NotImplementedError)
   farm_twin.halo.discrepancy:
     coded: false
     tested: false
     integrated: false
     validated: false
-    milestone: "M4"
-    evidence: "Stub only (NotImplementedError)"
+    milestone: M4
+    evidence: Stub only (NotImplementedError)
   farm_twin.halo.train:
     coded: false
     tested: false
     integrated: false
     validated: false
-    milestone: "M2"
-    evidence: "Stub only (NotImplementedError)"
+    milestone: M2
+    evidence: Stub only (NotImplementedError)
   farm_twin.halo.infer:
     coded: false
     tested: false
     integrated: false
     validated: false
-    milestone: "M7"
-    evidence: "Stub only (NotImplementedError)"
+    milestone: M7
+    evidence: Stub only (NotImplementedError)
   farm_twin.halo.diagnostics:
     coded: false
     tested: false
     integrated: false
     validated: false
-    milestone: "M1"
-    evidence: "Stub only (NotImplementedError)"
+    milestone: M1
+    evidence: Stub only (NotImplementedError)
   farm_twin.halo.design:
     coded: false
     tested: false
     integrated: false
     validated: false
-    milestone: "M5"
-    evidence: "Stub only (NotImplementedError)"
+    milestone: M5
+    evidence: Stub only (NotImplementedError)
   farm_twin.halo.poc_baseline:
     coded: false
     tested: false
     integrated: false
     validated: false
-    milestone: "M1"
-    evidence: "Stub only (NotImplementedError)"
+    milestone: M1
+    evidence: Stub only (NotImplementedError)
   farm_twin.halo.registry:
     coded: false
     tested: false
     integrated: false
     validated: false
-    milestone: "M7"
-    evidence: "Stub only (NotImplementedError)"
+    milestone: M7
+    evidence: Stub only (NotImplementedError)
   farm_twin.halo.sim.aquacrop_wrapper:
     coded: false
     tested: false
     integrated: false
     validated: false
-    milestone: "M0"
-    evidence: "Stub only (NotImplementedError)"
+    milestone: M0
+    evidence: Stub only (NotImplementedError)
   farm_twin.halo.sim.external_audit:
     coded: false
     tested: false
     integrated: false
     validated: false
-    milestone: "M4"
-    evidence: "Stub only (NotImplementedError)"
+    milestone: M4
+    evidence: Stub only (NotImplementedError)
   farm_twin.halo.plotpure.geometry:
     coded: false
     tested: false
     integrated: false
     validated: false
-    milestone: "M6"
-    evidence: "Stub only (NotImplementedError)"
+    milestone: M6
+    evidence: Stub only (NotImplementedError)
   farm_twin.halo.plotpure.synth_mixtures:
     coded: false
     tested: false
     integrated: false
     validated: false
-    milestone: "M6"
-    evidence: "Stub only (NotImplementedError)"
+    milestone: M6
+    evidence: Stub only (NotImplementedError)
   farm_twin.halo.plotpure.temporal_prior:
     coded: false
     tested: false
     integrated: false
     validated: false
-    milestone: "M6"
-    evidence: "Stub only (NotImplementedError)"
+    milestone: M6
+    evidence: Stub only (NotImplementedError)
   farm_twin.halo.plotpure.unmixing:
     coded: false
     tested: false
     integrated: false
     validated: false
-    milestone: "M6"
-    evidence: "Stub only (NotImplementedError)"
+    milestone: M6
+    evidence: Stub only (NotImplementedError)
   farm_twin.halo.plotpure.operator:
     coded: false
     tested: false
     integrated: false
     validated: false
-    milestone: "M6"
-    evidence: "Stub only (NotImplementedError)"
+    milestone: M6
+    evidence: Stub only (NotImplementedError)
   farm_twin.halo.plotpure.baseline_naive:
     coded: false
     tested: false
     integrated: false
     validated: false
-    milestone: "M6"
-    evidence: "Stub only (NotImplementedError)"
-
-  # Wave 1-6 Packages
+    milestone: M6
+    evidence: Stub only (NotImplementedError)
   farm_twin.personalization:
     coded: false
     tested: false
     integrated: false
     validated: false
-    evidence: "To be coded in Wave 1 (W1-A)"
+    evidence: To be coded in Wave 1 (W1-A)
   farm_twin.zones:
     coded: false
     tested: false
     integrated: false
     validated: false
-    evidence: "To be coded in Wave 1 (W1-A)"
+    evidence: To be coded in Wave 1 (W1-A)
   farm_twin.spacing:
     coded: false
     tested: false
     integrated: false
     validated: false
-    evidence: "To be coded in Wave 1 (W1-B)"
+    evidence: To be coded in Wave 1 (W1-B)
   farm_twin.models.hydraulics:
     coded: false
     tested: false
     integrated: false
     validated: false
-    evidence: "To be coded in Wave 3 (W3-HYD)"
+    evidence: To be coded in Wave 3 (W3-HYD)
   farm_twin.models.solar.shading:
     coded: false
     tested: false
     integrated: false
     validated: false
-    evidence: "To be coded in Wave 3 (W3-SHD)"
+    evidence: To be coded in Wave 3 (W3-SHD)
   farm_twin.models.solar.agrivoltaics:
     coded: false
     tested: false
     integrated: false
     validated: false
-    evidence: "To be coded in Wave 3 (W3-SHD)"
+    evidence: To be coded in Wave 3 (W3-SHD)
   farm_twin.assimilation:
     coded: false
     tested: false
     integrated: false
     validated: false
-    evidence: "To be coded in Wave 3 (W3-ASM)"
+    evidence: To be coded in Wave 3 (W3-ASM)
   farm_twin.calibration.backends:
     coded: false
     tested: false
     integrated: false
     validated: false
-    evidence: "To be coded in Wave 3 (W3-CAL)"
+    evidence: To be coded in Wave 3 (W3-CAL)
   farm_twin.emulator:
     coded: false
     tested: false
     integrated: false
     validated: false
-    evidence: "To be coded in Wave 3 (W3-EMU)"
+    evidence: To be coded in Wave 3 (W3-EMU)
   farm_twin.coach:
     coded: false
     tested: false
     integrated: false
     validated: false
-    evidence: "To be coded in Wave 5 (W5-B)"
+    evidence: To be coded in Wave 5 (W5-B)
   farm_twin.mlops:
     coded: false
     tested: false
     integrated: false
     validated: false
-    evidence: "To be coded in Wave 6 (W6-A)"
+    evidence: To be coded in Wave 6 (W6-A)

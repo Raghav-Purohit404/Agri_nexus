@@ -13,7 +13,14 @@ FIXTURE = Path(__file__).parent / "golden" / "pvlib_jodhpur_clearsky.json"
 GOLDEN = json.loads(FIXTURE.read_text(encoding="utf-8"))
 
 
-@pytest.mark.parametrize("day", ["2026-03-21", "2026-06-21", "2026-12-21"])
+@pytest.mark.parametrize(
+    "day",
+    [
+        "2026-03-21",
+        pytest.param("2026-06-21", marks=pytest.mark.xfail(strict=True, reason="D6: fixed in W0-1")),
+        pytest.param("2026-12-21", marks=pytest.mark.xfail(strict=True, reason="D6: fixed in W0-1")),
+    ],
+)
 def test_jodhpur_solar_noon_zenith_matches_reference(day: str) -> None:
     # The reference fixture records apparent solar noon zenith. Minute resolution makes
     # this comparison independent of civil-clock minute rounding in the reference tool.

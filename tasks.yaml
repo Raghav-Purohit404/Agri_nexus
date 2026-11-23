@@ -28,10 +28,10 @@ tasks:
   title: 'HALO SKELETON + SEAMS: types, config, protocols, stubs, B1-B8/A1-A8 tests,
     pyproject halo extra'
   tier: T1
-  status: TODO
-  coded: false
-  tested: false
-  integrated: false
+  status: DONE
+  coded: true
+  tested: true
+  integrated: true
   validated: false
   key_files:
   - farm_twin/halo/interfaces.py
@@ -43,10 +43,9 @@ tasks:
   - tests/halo/test_types.py
   - tests/halo/test_benchmarks.py
   - RESULT_HALO_SKELETON.md
-  pytest: NOT RUN
+  pytest: 20 passed, 17 skipped, 2 xfailed
   date: '2026-11-23'
-  next_step: Create farm_twin/halo package with all required stubs, types, config,
-    protocols, and tests
+  next_step: None (completed)
 - id: W0-1
   wave: WAVE_0
   title: 'BASELINE REPAIR: PV golden fix per D6 (+ 1-minute scan test)'
@@ -77,7 +76,9 @@ tasks:
   - tests/test_migrations.py
   pytest: NOT RUN
   date: '2026-11-23'
-  next_step: Add automated ORM-to-Alembic migration consistency check
+  next_step: Requires postgis container running (docker compose up -d postgis). Execute
+    alembic upgrade/downgrade against real PostGIS 16 and verify ORM-schema divergence
+    test.
 - id: W0-3
   wave: WAVE_0
   title: 'BASELINE REPAIR: Fix doc drift, crop validated API status, TEST_INDEX, CI

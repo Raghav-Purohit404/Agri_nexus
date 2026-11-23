@@ -5,8 +5,8 @@
 ## 1. High-Level Progress Summary
 
 - **Total Tasks**: 28
-- **DONE**: 1 (3.6%)
-- **TODO**: 27 (96.4%)
+- **DONE**: 2 (7.1%)
+- **TODO**: 26 (92.9%)
 
 ## 2. Module Four-Level Status (`status.yaml`)
 
@@ -23,7 +23,7 @@
 | `farm_twin.domain.farm_state` | ✅ | ✅ | ✅ | ❌ | - | Unified state snapshots and deltas tested in test_p09_p16_contracts.py |
 | `farm_twin.domain.property_plot` | ✅ | ✅ | ✅ | ❌ | - | Property and Plot schemas defined and validated in contract tests |
 | `farm_twin.emulator` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 3 (W3-EMU) |
-| `farm_twin.halo.config` | ✅ | ❌ | ❌ | ❌ | M0 | HaloConfig pure data model fully implemented with App C defaults |
+| `farm_twin.halo.config` | ✅ | ✅ | ✅ | ❌ | M0 | App C defaults verified in tests/halo/test_types.py |
 | `farm_twin.halo.context` | ❌ | ❌ | ❌ | ❌ | M0 | Stub only (NotImplementedError) |
 | `farm_twin.halo.design` | ❌ | ❌ | ❌ | ❌ | M5 | Stub only (NotImplementedError) |
 | `farm_twin.halo.diagnostics` | ❌ | ❌ | ❌ | ❌ | M1 | Stub only (NotImplementedError) |
@@ -32,7 +32,7 @@
 | `farm_twin.halo.flows` | ❌ | ❌ | ❌ | ❌ | M2 | Stub only (NotImplementedError) |
 | `farm_twin.halo.hierarchy` | ❌ | ❌ | ❌ | ❌ | M3 | Stub only (NotImplementedError) |
 | `farm_twin.halo.infer` | ❌ | ❌ | ❌ | ❌ | M7 | Stub only (NotImplementedError) |
-| `farm_twin.halo.interfaces` | ✅ | ❌ | ❌ | ❌ | M0 | Typing protocols / seams fully implemented |
+| `farm_twin.halo.interfaces` | ✅ | ✅ | ✅ | ❌ | M0 | Runtime protocols verified in tests/halo/test_types.py |
 | `farm_twin.halo.obs_process` | ❌ | ❌ | ❌ | ❌ | M0 | Stub only (NotImplementedError) |
 | `farm_twin.halo.plotpure.baseline_naive` | ❌ | ❌ | ❌ | ❌ | M6 | Stub only (NotImplementedError) |
 | `farm_twin.halo.plotpure.geometry` | ❌ | ❌ | ❌ | ❌ | M6 | Stub only (NotImplementedError) |
@@ -47,7 +47,7 @@
 | `farm_twin.halo.sim.external_audit` | ❌ | ❌ | ❌ | ❌ | M4 | Stub only (NotImplementedError) |
 | `farm_twin.halo.tokenizer` | ❌ | ❌ | ❌ | ❌ | M2 | Stub only (NotImplementedError) |
 | `farm_twin.halo.train` | ❌ | ❌ | ❌ | ❌ | M2 | Stub only (NotImplementedError) |
-| `farm_twin.halo.types` | ✅ | ❌ | ❌ | ❌ | M0 | Pure dataclasses, Enums, and Pydantic types fully implemented |
+| `farm_twin.halo.types` | ✅ | ✅ | ✅ | ❌ | M0 | Types, Enums, and Pydantic models verified in tests/halo/test_types.py |
 | `farm_twin.mlops` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 6 (W6-A) |
 | `farm_twin.models.crop.aquacrop_native` | ✅ | ✅ | ❌ | ❌ | - | AquaCrop modular kernel coded; Tunis wheat golden pending in Wave 2 |
 | `farm_twin.models.crop.crop_library` | ✅ | ✅ | ✅ | ❌ | - | Wheat defined; analog crops need provenance and validation flags in Wave 2 |
@@ -73,9 +73,9 @@
 | ID | Wave | Title | Tier | Status | Coded | Tested | Integrated | Validated | Pytest | Next Step |
 |---|---|---|:---:|:---:|:---:|:---:|:---:|:---:|---|---|
 | `T00` | SETUP | SETUP: repo layout map, spec digest, update log, task ledger, status tools, licence register | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 15 passed, 2 failed | None (completed) |
-| `WH-SKELETON` | WAVE_H | HALO SKELETON + SEAMS: types, config, protocols, stubs, B1-B8/A1-A8 tests, pyproject halo extra | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Create farm_twin/halo package with all required stubs, types, config, protocols, and tests |
+| `WH-SKELETON` | WAVE_H | HALO SKELETON + SEAMS: types, config, protocols, stubs, B1-B8/A1-A8 tests, pyproject halo extra | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 20 passed, 17 skipped, 2 xfailed | None (completed) |
 | `W0-1` | WAVE_0 | BASELINE REPAIR: PV golden fix per D6 (+ 1-minute scan test) | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Fix Jodhpur solar noon fixtures and add 1-minute grid scan test |
-| `W0-2` | WAVE_0 | BASELINE REPAIR: Alembic up/down against real PostGIS & ORM-schema divergence test | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Add automated ORM-to-Alembic migration consistency check |
+| `W0-2` | WAVE_0 | BASELINE REPAIR: Alembic up/down against real PostGIS & ORM-schema divergence test | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Requires postgis container running (docker compose up -d postgis). Execute alembic upgrade/downgrade against real PostGIS 16 and verify ORM-schema divergence test. |
 | `W0-3` | WAVE_0 | BASELINE REPAIR: Fix doc drift, crop validated API status, TEST_INDEX, CI check | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Add ADR for React frontend, serve crop validated status from python library |
 | `W0-4` | WAVE_0 | BASELINE REPAIR: Reproduction scripts under experiments/ (E1-E4, HALO PoC inputs) | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Implement reproducible scripts for E1-E4 and record data/simulator hashes |
 | `W1-A` | WAVE_1 | PERSONALISATION: FarmerProfile, PreferenceProfile CRRA, ConstraintSet, LocalKnowledge, Zones, Hierarchy | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Build personalization domain models, zone conservation invariants, and coupling registry |

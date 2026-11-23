@@ -32,6 +32,15 @@ app = ["fastapi==0.162.2", "python-multipart==0.0.33", "streamlit==1.67.0", "uvi
 agents = ["langgraph==1.2.20", "langgraph-checkpoint-postgres==3.2.0"]
 planning = ["pyomo==6.10.1", "highspy==1.15.1"]
 learning = ["emcee==3.1.6", "scikit-learn==1.9.1", "lightgbm==4.7.0"]
+# HALO optional extra: simulation-based inference.
+# NOTE: sbi >= 0.27.0 and bayesflow >= 2.1.0 require Python >= 3.12.
+# Core farm-twin stays on Python 3.11; the halo extra runs in its own Python >= 3.12 environment/container.
+halo = [
+  "torch==2.6.0",
+  "sbi==0.27.0",
+  "bayesflow==2.1.0",
+  "lampe==0.4.5",
+]
 dev = [
   "pytest==8.4.2",
   "hypothesis==6.148.1",
