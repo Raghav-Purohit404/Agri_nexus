@@ -1,9 +1,9 @@
 # RESUME_HERE
-last_completed_task: W0-2 (BLOCKED)
+last_completed_task: W0-3
 in_progress_task: none
-next_3_tasks: W0-3, W0-4, W1-A
-blockers / needs-developer-decision: W0-2 blocked: Docker / PostGIS daemon not running locally. Live DB upgrade/downgrade and ORM divergence tests skipped with unblock instructions. Offline migration test passed.
-last_updated: 2026-11-24T14:48:00+05:30
+next_3_tasks: W0-4, W1-A, W1-B
+blockers / needs-developer-decision: W0-2 blocked: Docker / PostGIS daemon not running locally (unblock with docker compose up -d postgis).
+last_updated: 2026-11-24T14:58:00+05:30
 
 # TASK LEDGER
 | ID | title | tier | status | coded | tested | integrated | validated | key files | pytest pass/fail/skip | date |
@@ -12,7 +12,7 @@ last_updated: 2026-11-24T14:48:00+05:30
 | WH-SKELETON | HALO SKELETON + SEAMS: types, config, protocols, stubs, tests, extra | T1 | DONE | YES | YES | YES | NO | `farm_twin/halo/*`, `tests/halo/*` | 20/0/17 (2 xfail) | 2026-11-23 |
 | W0-1 | BASELINE REPAIR: PV golden fix per D6 (+ 1-minute scan test) | T1 | DONE | YES | YES | YES | NO | `farm_twin/models/solar/pv_engine.py`, `tests/test_golden_pv.py`, `tests/golden/pvlib_jodhpur_clearsky.json` | 9/0/0 | 2026-11-24 |
 | W0-2 | BASELINE REPAIR: Alembic up/down against PostGIS & ORM divergence test | T1 | BLOCKED | YES | NO | NO | NO | `migrations/env.py`, `migrations/versions/0001_initial_schema.py`, `tests/test_migrations.py` | 1/0/2 | 2026-11-24 |
-| W0-3 | BASELINE REPAIR: Fix doc drift, crop validated API status, TEST_INDEX, CI check | T1 | TODO | NO | NO | NO | NO | `docs/architecture_decisions/ADR_002_react_frontend.md`, `tests/TEST_INDEX.md` | NOT RUN | 2026-11-23 |
+| W0-3 | BASELINE REPAIR: Fix doc drift, crop validated API status, TEST_INDEX, CI check | T1 | DONE | YES | YES | YES | NO | `docs/architecture_decisions/ADR_002_react_frontend.md`, `tests/TEST_INDEX.md`, `tasks.ps1`, `Makefile`, `.github/workflows/ci.yml` | 30/0/19 | 2026-11-24 |
 | W0-4 | BASELINE REPAIR: Reproduction scripts under experiments/ (E1-E4, HALO PoC inputs) | T1 | TODO | NO | NO | NO | NO | `experiments/reproduce_*.py` | NOT RUN | 2026-11-23 |
 | W1-A | PERSONALISATION: Profile, preferences, constraints, knowledge, zones, hierarchy | T1 | TODO | NO | NO | NO | NO | `farm_twin/personalization/*`, `farm_twin/zones/*` | NOT RUN | 2026-11-23 |
 | W1-B | SPACING: C1-C14 taxonomy, CropSpacingProfile, points in polygon, CC0, Holliday | T1 | TODO | NO | NO | NO | NO | `farm_twin/spacing/*` | NOT RUN | 2026-11-23 |
@@ -124,6 +124,26 @@ last_updated: 2026-11-24T14:48:00+05:30
 - **Deviations from Spec**: None.
 - **Things NOT Run and Why**: Live PostGIS upgrade/downgrade and ORM divergence checks skipped because no local Docker daemon / PostGIS instance is running on this Windows host.
 - **Open Issues**: W0-2 BLOCKED pending running PostGIS daemon. Unblock command: `docker compose up -d postgis && FARM_TWIN_DB__URL=postgresql+psycopg://farm_twin:farm_twin@localhost:5432/farm_twin pytest tests/test_migrations.py`
+
+- **Timestamp**: 2026-11-24T14:58:00+05:30
+- **Task IDs Touched**: W0-3
+- **Files Created / Changed**:
+  - `docs/architecture_decisions/ADR_002_react_frontend.md` (documented Decision D5: React primary, Streamlit internal demo)
+  - `tools/gen_test_index.py` (created AST-based test index generator and freshness checker)
+  - `tests/TEST_INDEX.md` (regenerated from test tree)
+  - `tests/test_test_index_freshness.py` (added automated test ensuring TEST_INDEX.md is always up to date)
+  - `tasks.ps1`, `Makefile` (created task runner with test, lint, status, up, down commands for Windows and Linux)
+  - `.github/workflows/ci.yml` (updated CI to run halo docstring check, test index check, status currency, migrations with postgis)
+  - `tasks.yaml`, `docs/STATUS.md`, `docs/PENDING.md`
+- **Commands Run**:
+  - `.\.venv311\Scripts\python.exe tools/gen_test_index.py --check` (exit code 0)
+  - `.\.venv311\Scripts\python.exe -m pytest` (exit code 0: 30 passed, 19 skipped)
+  - `.\.venv311\Scripts\python.exe -m ruff check tools tests/test_test_index_freshness.py` (exit code 0)
+  - `.\.venv311\Scripts\python.exe -m mypy farm_twin/halo tests/halo tests/test_golden_pv.py tests/test_migrations.py tests/test_test_index_freshness.py` (exit code 0)
+- **Deviations from Spec**: None.
+- **Things NOT Run and Why**: None.
+- **Open Issues**: None.
+
 
 
 

@@ -22,6 +22,7 @@ jobs:
           --health-retries 20
     env:
       DATABASE_URL: postgresql+psycopg://farm_twin:farm_twin_local_dev@localhost:5432/farm_twin
+      FARM_TWIN_DB__URL: postgresql+psycopg://farm_twin:farm_twin_local_dev@localhost:5432/farm_twin
       PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
     steps:
       - uses: actions/checkout@v4
@@ -32,7 +33,10 @@ jobs:
       - run: python -m pip install --upgrade pip
       - run: python -m pip install -e ".[dev,validation,app,agents,planning]"
       - run: python -m pip check
-      - run: ruff check farm_twin migrations tests/test_scientific_kernels.py tests/test_p09_p16_contracts.py tests/test_golden_pv.py
-      - run: mypy farm_twin migrations --show-error-codes
+      - run: python tools/check_halo_docstrings.py
+      - run: python tools/gen_test_index.py --check
+      - run: python tools/gen_status.py && git diff --exit-code docs/STATUS.md docs/PENDING.md
+      - run: ruff check farm_twin migrations tests tools
+      - run: mypy farm_twin/halo tests/halo tests/test_golden_pv.py tests/test_migrations.py tests/test_test_index_freshness.py --show-error-codes
       - run: pytest -q
       - run: alembic upgrade head

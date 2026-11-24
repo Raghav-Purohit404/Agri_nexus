@@ -6,8 +6,8 @@
 
 - **Total Tasks**: 28
 - **BLOCKED**: 1 (3.6%)
-- **DONE**: 3 (10.7%)
-- **TODO**: 24 (85.7%)
+- **DONE**: 4 (14.3%)
+- **TODO**: 23 (82.1%)
 
 ## 2. Module Four-Level Status (`status.yaml`)
 
@@ -79,7 +79,7 @@
 | `WH-SKELETON` | WAVE_H | HALO SKELETON + SEAMS: types, config, protocols, stubs, B1-B8/A1-A8 tests, pyproject halo extra | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 20 passed, 17 skipped, 2 xfailed | None (completed) |
 | `W0-1` | WAVE_0 | BASELINE REPAIR: PV golden fix per D6 (+ 1-minute scan test) | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 9 passed (full suite 28 passed, 17 skipped) | None (completed) |
 | `W0-2` | WAVE_0 | BASELINE REPAIR: Alembic up/down against real PostGIS & ORM-schema divergence test | T1 | BLOCKED | ✅ | ❌ | ❌ | ❌ | 1 passed, 2 skipped (PostGIS offline) | BLOCKED: Requires running PostGIS daemon. Unblock command: docker compose up -d postgis && FARM_TWIN_DB__URL=postgresql+psycopg://farm_twin:farm_twin@localhost:5432/farm_twin pytest tests/test_migrations.py |
-| `W0-3` | WAVE_0 | BASELINE REPAIR: Fix doc drift, crop validated API status, TEST_INDEX, CI check | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Add ADR for React frontend, serve crop validated status from python library |
+| `W0-3` | WAVE_0 | BASELINE REPAIR: Fix doc drift, crop validated API status, TEST_INDEX, CI check | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 30 passed, 19 skipped | None (completed) |
 | `W0-4` | WAVE_0 | BASELINE REPAIR: Reproduction scripts under experiments/ (E1-E4, HALO PoC inputs) | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Implement reproducible scripts for E1-E4 and record data/simulator hashes |
 | `W1-A` | WAVE_1 | PERSONALISATION: FarmerProfile, PreferenceProfile CRRA, ConstraintSet, LocalKnowledge, Zones, Hierarchy | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Build personalization domain models, zone conservation invariants, and coupling registry |
 | `W1-B` | WAVE_1 | SPACING: C1-C14 taxonomy, CropSpacingProfile, planting points in polygon, CC0, Holliday/Duncan | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Implement spacing taxonomy, profile library, point generator, and yield-density fitters |

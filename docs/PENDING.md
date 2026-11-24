@@ -1,7 +1,7 @@
 # Farm Digital Twin — Pending Tasks Ledger
 
 > Generated automatically by `tools/gen_status.py` from `tasks.yaml`.
-> Total Pending Tasks: 25 / 28
+> Total Pending Tasks: 24 / 28
 
 ## Wave: WAVE_0
 
@@ -9,11 +9,6 @@
 - **Tier**: T1 | **Status**: BLOCKED
 - **Key Files**: `migrations/env.py`, `migrations/versions/0001_initial_schema.py`, `tests/test_migrations.py`
 - **Exact Next Step**: BLOCKED: Requires running PostGIS daemon. Unblock command: docker compose up -d postgis && FARM_TWIN_DB__URL=postgresql+psycopg://farm_twin:farm_twin@localhost:5432/farm_twin pytest tests/test_migrations.py
-
-### [W0-3] BASELINE REPAIR: Fix doc drift, crop validated API status, TEST_INDEX, CI check
-- **Tier**: T1 | **Status**: TODO
-- **Key Files**: `docs/architecture_decisions/ADR_002_react_frontend.md`, `farm_twin/models/crop/crop_library.py`, `tests/TEST_INDEX.md`
-- **Exact Next Step**: Add ADR for React frontend, serve crop validated status from python library
 
 ### [W0-4] BASELINE REPAIR: Reproduction scripts under experiments/ (E1-E4, HALO PoC inputs)
 - **Tier**: T1 | **Status**: TODO

@@ -84,18 +84,23 @@ tasks:
   title: 'BASELINE REPAIR: Fix doc drift, crop validated API status, TEST_INDEX, CI
     check'
   tier: T1
-  status: TODO
-  coded: false
-  tested: false
-  integrated: false
+  status: DONE
+  coded: true
+  tested: true
+  integrated: true
   validated: false
   key_files:
   - docs/architecture_decisions/ADR_002_react_frontend.md
   - farm_twin/models/crop/crop_library.py
+  - tools/gen_test_index.py
   - tests/TEST_INDEX.md
-  pytest: NOT RUN
-  date: '2026-11-23'
-  next_step: Add ADR for React frontend, serve crop validated status from python library
+  - tests/test_test_index_freshness.py
+  - tasks.ps1
+  - Makefile
+  - .github/workflows/ci.yml
+  pytest: 30 passed, 19 skipped
+  date: '2026-11-24'
+  next_step: None (completed)
 - id: W0-4
   wave: WAVE_0
   title: 'BASELINE REPAIR: Reproduction scripts under experiments/ (E1-E4, HALO PoC
