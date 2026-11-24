@@ -6,9 +6,9 @@
 ## Wave: WAVE_0
 
 ### [W0-2] BASELINE REPAIR: Alembic up/down against real PostGIS & ORM-schema divergence test
-- **Tier**: T1 | **Status**: TODO
-- **Key Files**: `migrations/env.py`, `tests/test_migrations.py`
-- **Exact Next Step**: Requires postgis container running (docker compose up -d postgis). Execute alembic upgrade/downgrade against real PostGIS 16 and verify ORM-schema divergence test.
+- **Tier**: T1 | **Status**: BLOCKED
+- **Key Files**: `migrations/env.py`, `migrations/versions/0001_initial_schema.py`, `tests/test_migrations.py`
+- **Exact Next Step**: BLOCKED: Requires running PostGIS daemon. Unblock command: docker compose up -d postgis && FARM_TWIN_DB__URL=postgresql+psycopg://farm_twin:farm_twin@localhost:5432/farm_twin pytest tests/test_migrations.py
 
 ### [W0-3] BASELINE REPAIR: Fix doc drift, crop validated API status, TEST_INDEX, CI check
 - **Tier**: T1 | **Status**: TODO

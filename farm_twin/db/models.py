@@ -40,7 +40,7 @@ class PropertyORM(Base):
     ref_point: Mapped[Any] = mapped_column(Geometry("POINT", srid=4326), nullable=False)
     local_epsg: Mapped[int] = mapped_column(Integer, nullable=False)
     currency: Mapped[str] = mapped_column(String(3), nullable=False, server_default="INR")
-    land_unit_factors: Mapped[dict] = mapped_column(JSONB, nullable=False, server_default=text("'{}'::jsonb"))
+    land_unit_factors: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False, server_default=text("'{}'::jsonb"))
     created_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), server_default=text("now()"))
 
 
@@ -155,7 +155,7 @@ class EstimateORM(Base):
     unit: Mapped[str] = mapped_column(Text, nullable=False)
     method: Mapped[str] = mapped_column(Text, nullable=False)
     uncertainty_sd: Mapped[float] = mapped_column(Float, nullable=False)
-    parent_ids: Mapped[list] = mapped_column(ARRAY(PGUUID(as_uuid=True)), nullable=False)
+    parent_ids: Mapped[list[UUID]] = mapped_column(ARRAY(PGUUID(as_uuid=True)), nullable=False)
 
 
 class PredictionORM(Base):
@@ -183,8 +183,8 @@ class ParameterSetORM(Base):
     level: Mapped[str] = mapped_column(Text, nullable=False)
     scope_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
     parent_set_id: Mapped[UUID | None] = mapped_column(ForeignKey("parameter_set.id"))
-    params: Mapped[dict] = mapped_column(JSONB, nullable=False)
-    posterior: Mapped[dict | None] = mapped_column(JSONB)
+    params: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    posterior: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     status: Mapped[str] = mapped_column(Text, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=text("now()"))
     promoted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
@@ -290,7 +290,7 @@ class AuditLogORM(Base):
     after: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
 
 
-def make_engine(database_url: str, **kwargs: Any):
+def make_engine(database_url: str, **kwargs: Any) -> Any:
     from sqlalchemy import create_engine
 
     return create_engine(database_url, pool_pre_ping=True, **kwargs)

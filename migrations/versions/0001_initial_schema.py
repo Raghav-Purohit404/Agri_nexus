@@ -14,9 +14,9 @@ depends_on = None
 def upgrade() -> None:
     sql_path = Path(__file__).resolve().parents[2] / "farm_twin" / "db" / "schema.sql"
     sql = sql_path.read_text(encoding="utf-8")
-    # The schema is a static, reviewed migration input. Execute via driver to preserve
-    # PostgreSQL DDL (PostGIS extension, indexes, triggers and views).
-    op.get_bind().exec_driver_sql(sql)
+    # The schema is a static, reviewed migration input. op.execute supports both
+    # online execution and offline SQL script generation.
+    op.execute(sql)
 
 
 def downgrade() -> None:

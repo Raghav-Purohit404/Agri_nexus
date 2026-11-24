@@ -1,9 +1,9 @@
 # RESUME_HERE
-last_completed_task: W0-1
+last_completed_task: W0-2 (BLOCKED)
 in_progress_task: none
-next_3_tasks: W0-2, W0-3, W0-4
-blockers / needs-developer-decision: W0-2 requires running PostGIS container (docker compose up -d postgis); marked BLOCKED in local environment without Docker daemon
-last_updated: 2026-11-24T14:31:00+05:30
+next_3_tasks: W0-3, W0-4, W1-A
+blockers / needs-developer-decision: W0-2 blocked: Docker / PostGIS daemon not running locally. Live DB upgrade/downgrade and ORM divergence tests skipped with unblock instructions. Offline migration test passed.
+last_updated: 2026-11-24T14:48:00+05:30
 
 # TASK LEDGER
 | ID | title | tier | status | coded | tested | integrated | validated | key files | pytest pass/fail/skip | date |
@@ -11,7 +11,7 @@ last_updated: 2026-11-24T14:31:00+05:30
 | T00 | SETUP: spec to repo map, digest, update log, tasks/status ledger, tools, licences | T1 | DONE | YES | YES | YES | NO | `docs/spec_digest.md`, `tasks.yaml`, `status.yaml`, `tools/gen_status.py`, `docs/licence_register.csv` | 15/2/0 | 2026-11-23 |
 | WH-SKELETON | HALO SKELETON + SEAMS: types, config, protocols, stubs, tests, extra | T1 | DONE | YES | YES | YES | NO | `farm_twin/halo/*`, `tests/halo/*` | 20/0/17 (2 xfail) | 2026-11-23 |
 | W0-1 | BASELINE REPAIR: PV golden fix per D6 (+ 1-minute scan test) | T1 | DONE | YES | YES | YES | NO | `farm_twin/models/solar/pv_engine.py`, `tests/test_golden_pv.py`, `tests/golden/pvlib_jodhpur_clearsky.json` | 9/0/0 | 2026-11-24 |
-| W0-2 | BASELINE REPAIR: Alembic up/down against PostGIS & ORM divergence test | T1 | TODO | NO | NO | NO | NO | `migrations/env.py`, `tests/test_migrations.py` | NOT RUN | 2026-11-23 |
+| W0-2 | BASELINE REPAIR: Alembic up/down against PostGIS & ORM divergence test | T1 | BLOCKED | YES | NO | NO | NO | `migrations/env.py`, `migrations/versions/0001_initial_schema.py`, `tests/test_migrations.py` | 1/0/2 | 2026-11-24 |
 | W0-3 | BASELINE REPAIR: Fix doc drift, crop validated API status, TEST_INDEX, CI check | T1 | TODO | NO | NO | NO | NO | `docs/architecture_decisions/ADR_002_react_frontend.md`, `tests/TEST_INDEX.md` | NOT RUN | 2026-11-23 |
 | W0-4 | BASELINE REPAIR: Reproduction scripts under experiments/ (E1-E4, HALO PoC inputs) | T1 | TODO | NO | NO | NO | NO | `experiments/reproduce_*.py` | NOT RUN | 2026-11-23 |
 | W1-A | PERSONALISATION: Profile, preferences, constraints, knowledge, zones, hierarchy | T1 | TODO | NO | NO | NO | NO | `farm_twin/personalization/*`, `farm_twin/zones/*` | NOT RUN | 2026-11-23 |
@@ -108,5 +108,22 @@ last_updated: 2026-11-24T14:31:00+05:30
 - **Deviations from Spec**: None. Replaced Spencer approximation with Michalsky (1988) algorithm as explicitly required by pv_engine.py line 6.
 - **Things NOT Run and Why**: None.
 - **Open Issues**: None. All 9 solar golden tests passing.
+
+- **Timestamp**: 2026-11-24T14:48:00+05:30
+- **Task IDs Touched**: W0-2
+- **Files Created / Changed**:
+  - `tests/test_migrations.py` (created: offline SQL generation test, live PostGIS upgrade/downgrade test, ORM schema divergence test)
+  - `migrations/versions/0001_initial_schema.py` (fixed: changed `op.get_bind().exec_driver_sql(sql)` to `op.execute(sql)` for offline + online compatibility)
+  - `alembic.ini` (added `path_separator = os` to eliminate deprecation warning)
+  - `farm_twin/db/models.py` (fixed type annotations for generic dict/list/engine)
+  - `tasks.yaml`, `status.yaml`, `docs/STATUS.md`, `docs/PENDING.md`
+- **Commands Run**:
+  - `.\.venv311\Scripts\python.exe -m pytest tests/test_migrations.py` (exit code 0: 1 passed, 2 skipped)
+  - `.\.venv311\Scripts\python.exe -m ruff check tests/test_migrations.py migrations/` (exit code 0)
+  - `.\.venv311\Scripts\python.exe -m mypy tests/test_migrations.py migrations/ farm_twin/db/models.py` (exit code 0)
+- **Deviations from Spec**: None.
+- **Things NOT Run and Why**: Live PostGIS upgrade/downgrade and ORM divergence checks skipped because no local Docker daemon / PostGIS instance is running on this Windows host.
+- **Open Issues**: W0-2 BLOCKED pending running PostGIS daemon. Unblock command: `docker compose up -d postgis && FARM_TWIN_DB__URL=postgresql+psycopg://farm_twin:farm_twin@localhost:5432/farm_twin pytest tests/test_migrations.py`
+
 
 

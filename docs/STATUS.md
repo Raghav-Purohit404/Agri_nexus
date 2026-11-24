@@ -5,8 +5,9 @@
 ## 1. High-Level Progress Summary
 
 - **Total Tasks**: 28
+- **BLOCKED**: 1 (3.6%)
 - **DONE**: 3 (10.7%)
-- **TODO**: 25 (89.3%)
+- **TODO**: 24 (85.7%)
 
 ## 2. Module Four-Level Status (`status.yaml`)
 
@@ -20,6 +21,8 @@
 | `farm_twin.core.ids` | ✅ | ✅ | ✅ | ❌ | - | Deterministic ID helpers implemented and tested |
 | `farm_twin.core.provenance` | ✅ | ✅ | ✅ | ❌ | - | Implemented 5-way provenance with tests in test_scientific_kernels.py |
 | `farm_twin.core.units` | ✅ | ✅ | ✅ | ❌ | - | Pint-based conversions tested in test_scientific_kernels.py |
+| `farm_twin.db.models` | ✅ | ❌ | ❌ | ❌ | - | SQLAlchemy PostGIS models coded; offline migration verified, live PostGIS test blocked until daemon runs |
+| `farm_twin.db.repositories` | ✅ | ❌ | ❌ | ❌ | - | Repositories coded; live DB integration pending PostGIS daemon |
 | `farm_twin.domain.farm_state` | ✅ | ✅ | ✅ | ❌ | - | Unified state snapshots and deltas tested in test_p09_p16_contracts.py |
 | `farm_twin.domain.property_plot` | ✅ | ✅ | ✅ | ❌ | - | Property and Plot schemas defined and validated in contract tests |
 | `farm_twin.emulator` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 3 (W3-EMU) |
@@ -75,7 +78,7 @@
 | `T00` | SETUP | SETUP: repo layout map, spec digest, update log, task ledger, status tools, licence register | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 15 passed, 2 failed | None (completed) |
 | `WH-SKELETON` | WAVE_H | HALO SKELETON + SEAMS: types, config, protocols, stubs, B1-B8/A1-A8 tests, pyproject halo extra | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 20 passed, 17 skipped, 2 xfailed | None (completed) |
 | `W0-1` | WAVE_0 | BASELINE REPAIR: PV golden fix per D6 (+ 1-minute scan test) | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 9 passed (full suite 28 passed, 17 skipped) | None (completed) |
-| `W0-2` | WAVE_0 | BASELINE REPAIR: Alembic up/down against real PostGIS & ORM-schema divergence test | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Requires postgis container running (docker compose up -d postgis). Execute alembic upgrade/downgrade against real PostGIS 16 and verify ORM-schema divergence test. |
+| `W0-2` | WAVE_0 | BASELINE REPAIR: Alembic up/down against real PostGIS & ORM-schema divergence test | T1 | BLOCKED | ✅ | ❌ | ❌ | ❌ | 1 passed, 2 skipped (PostGIS offline) | BLOCKED: Requires running PostGIS daemon. Unblock command: docker compose up -d postgis && FARM_TWIN_DB__URL=postgresql+psycopg://farm_twin:farm_twin@localhost:5432/farm_twin pytest tests/test_migrations.py |
 | `W0-3` | WAVE_0 | BASELINE REPAIR: Fix doc drift, crop validated API status, TEST_INDEX, CI check | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Add ADR for React frontend, serve crop validated status from python library |
 | `W0-4` | WAVE_0 | BASELINE REPAIR: Reproduction scripts under experiments/ (E1-E4, HALO PoC inputs) | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Implement reproducible scripts for E1-E4 and record data/simulator hashes |
 | `W1-A` | WAVE_1 | PERSONALISATION: FarmerProfile, PreferenceProfile CRRA, ConstraintSet, LocalKnowledge, Zones, Hierarchy | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Build personalization domain models, zone conservation invariants, and coupling registry |
