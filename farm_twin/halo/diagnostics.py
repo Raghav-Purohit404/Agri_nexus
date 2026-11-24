@@ -61,6 +61,14 @@ def compute_sbc_ranks(
         HALO Section 5.7, Eq. E5.15; Benchmark B1.
     TEST:
         tests/halo/test_benchmarks.py::test_sbc_rank_computation
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        CONFIG:
+            HaloConfig
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
     """
     # TODO(you): compute indicator sum of draws < truth
     raise NotImplementedError("HALO:diagnostics.compute_sbc_ranks: see docstring")
@@ -90,6 +98,14 @@ def compute_tarp_coverage(
         HALO Section 5.7; Benchmark B1.
     TEST:
         tests/halo/test_benchmarks.py::test_tarp_coverage_metric
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        CONFIG:
+            HaloConfig
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
     """
     # TODO(you): evaluate distance-based TARP coverage curve
     raise NotImplementedError("HALO:diagnostics.compute_tarp_coverage: see docstring")
@@ -114,6 +130,16 @@ def compute_c2st(
         HALO Section 5.7; Benchmark B2.
     TEST:
         tests/halo/test_benchmarks.py::test_c2st_metric
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: compute_c2st formulation.
+        CONFIG:
+            HaloConfig
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
     """
     # TODO(you): train binary classifier and evaluate test accuracy
     raise NotImplementedError("HALO:diagnostics.compute_c2st: see docstring")
@@ -129,6 +155,24 @@ def compute_amortisation_gap(
         mcmc_log_prob: average log density under long MCMC run.
     RETURNS:
         gap: non-negative difference in nats.
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: compute_amortisation_gap formulation.
+        STEPS:
+            1 Validate inputs.
+            2 Execute forward transformation.
+            3 Return result.
+        CONFIG:
+            HaloConfig
+        SPEC:
+            HALO Technical Model Specification.
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
     """
     # TODO(you): return max(0.0, mcmc_log_prob - flow_log_prob)
     raise NotImplementedError("HALO:diagnostics.compute_amortisation_gap: see docstring")
@@ -144,6 +188,24 @@ def evaluate_diagnostics_suite(
         config: HaloConfig instance.
     RETURNS:
         report: dictionary of metrics and boolean pass/fail flags per Section 5.7.
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: evaluate_diagnostics_suite formulation.
+        STEPS:
+            1 Validate inputs.
+            2 Execute forward transformation.
+            3 Return result.
+        CONFIG:
+            HaloConfig
+        SPEC:
+            HALO Technical Model Specification.
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
     """
     # TODO(you): check KS p > 0.01
     # TODO(you): check TARP error <= 0.05

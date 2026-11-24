@@ -45,6 +45,18 @@ def gaussian_psf_kernel(
         HALO Section 5.6, Eq. E5.13.
     TEST:
         tests/halo/test_benchmarks.py::test_psf_kernel_properties
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        STEPS:
+            1 Validate inputs.
+            2 Execute forward transformation.
+            3 Return result.
+        CONFIG:
+            HaloConfig
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
     """
     # TODO(you): compute 2D grid coordinates
     # TODO(you): evaluate Gaussian function
@@ -66,6 +78,22 @@ def rasterize_plot_mask(
         mask: 2D binary float array (1.0 = inside plot, 0.0 = background).
     SPEC:
         HALO Section 5.6.
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: rasterize_plot_mask formulation.
+        STEPS:
+            1 Validate inputs.
+            2 Execute forward transformation.
+            3 Return result.
+        CONFIG:
+            HaloConfig
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
     """
     # TODO(you): create high-resolution meshgrid over pixel bounds
     # TODO(you): test point-in-polygon containment
@@ -99,6 +127,14 @@ def compute_pixel_overlap_weights(
         HALO Section 5.6, Eq. E5.13.
     TEST:
         tests/halo/test_benchmarks.py::test_overlap_weights_geometry
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        CONFIG:
+            HaloConfig
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
     """
     # TODO(you): apply jitter translation
     # TODO(you): compute intersection polygon with each 10-m pixel

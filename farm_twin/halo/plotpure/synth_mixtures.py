@@ -40,6 +40,22 @@ def sample_random_plot_geometry(
         Shapely Polygon object positioned with random sub-pixel centroid offset.
     SPEC:
         HALO Section 5.6.
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: sample_random_plot_geometry formulation.
+        STEPS:
+            1 Validate inputs.
+            2 Execute forward transformation.
+            3 Return result.
+        CONFIG:
+            HaloConfig
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
     """
     # TODO(you): sample target area in [55, 125] m2
     # TODO(you): sample aspect ratio (e.g. 1.5 to 3.0)
@@ -68,6 +84,18 @@ def mix_spectral_pixels(
         HALO Section 5.6.
     TEST:
         tests/halo/test_benchmarks.py::test_spectral_mixing
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        STEPS:
+            1 Validate inputs.
+            2 Execute forward transformation.
+            3 Return result.
+        CONFIG:
+            HaloConfig
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
     """
     # TODO(you): compute linear combination a_ij * rho_crop + (1 - a_ij) * rho_bg
     # TODO(you): add Gaussian radiometric noise

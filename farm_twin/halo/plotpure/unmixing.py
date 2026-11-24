@@ -48,6 +48,24 @@ class PlotPureUnmixingNetwork:
             a_ij_weights: (B, N_pixels) spatial overlap fractions.
         RETURNS:
             tuple of (rho_crop: (B, Bands), rho_bg: (B, Bands), sigma_unmix: (B, Bands)).
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: forward formulation.
+        STEPS:
+            1 Validate inputs.
+            2 Execute forward transformation.
+            3 Return result.
+        CONFIG:
+            HaloConfig
+        SPEC:
+            HALO Technical Model Specification.
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
         """
         # TODO(you): forward pass predicting crop and background endmembers
         raise NotImplementedError("HALO:plotpure.unmixing.PlotPureUnmixingNetwork.forward: see docstring")
@@ -83,6 +101,14 @@ def compute_unmixing_loss(
         HALO Section 5.6, Eq. E5.14; Benchmark B7.
     TEST:
         tests/halo/test_benchmarks.py::test_unmixing_loss_computation
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        CONFIG:
+            HaloConfig
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
     """
     # TODO(you): compute reconstruction error
     # TODO(you): compute physical red-edge penalty

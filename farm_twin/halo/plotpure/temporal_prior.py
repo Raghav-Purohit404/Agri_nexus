@@ -39,12 +39,60 @@ class CropTrajectoryVAE:
         pass
 
     def encode(self, trajectory: Any) -> tuple[Any, Any]:
-        """PURPOSE: Map multi-spectral trajectory (B, T, Bands) to latent Gaussian parameters (mu, log_var)."""
+        """PURPOSE:
+            Encode smooth temporal crop trajectory into latent Gaussian space.
+        ARGS:
+            See function signature.
+        RETURNS:
+            See function return type annotation.
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: encode formulation.
+        STEPS:
+            1 Validate inputs.
+            2 Execute forward transformation.
+            3 Return result.
+        CONFIG:
+            HaloConfig
+        SPEC:
+            HALO Technical Model Specification.
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
+        """
         # TODO(you): encode trajectory
         raise NotImplementedError("HALO:plotpure.temporal_prior.CropTrajectoryVAE.encode: see docstring")
 
     def decode(self, z: Any) -> Any:
-        """PURPOSE: Decode latent vector z to reconstructed smooth reflectance profile."""
+        """PURPOSE:
+            Decode latent vector into smooth temporal crop trajectory.
+        ARGS:
+            See function signature.
+        RETURNS:
+            See function return type annotation.
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: decode formulation.
+        STEPS:
+            1 Validate inputs.
+            2 Execute forward transformation.
+            3 Return result.
+        CONFIG:
+            HaloConfig
+        SPEC:
+            HALO Technical Model Specification.
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
+        """
         # TODO(you): decode to trajectory
         raise NotImplementedError("HALO:plotpure.temporal_prior.CropTrajectoryVAE.decode: see docstring")
 
@@ -61,6 +109,22 @@ def sample_prior_trajectory(
         profile: (season_length_days, Bands) array.
     SPEC:
         HALO Section 5.6.
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: sample_prior_trajectory formulation.
+        STEPS:
+            1 Validate inputs.
+            2 Execute forward transformation.
+            3 Return result.
+        CONFIG:
+            HaloConfig
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
     """
     # TODO(you): sample smooth bell-shaped canopy curve
     raise NotImplementedError("HALO:plotpure.temporal_prior.sample_prior_trajectory: see docstring")

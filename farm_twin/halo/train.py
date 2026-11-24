@@ -99,6 +99,10 @@ def train_phase(
         HALO Appendix B, Algorithm 1.
     TEST:
         tests/halo/test_benchmarks.py::test_training_step
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
     """
     # TODO(you): step 1: loop batches
     # TODO(you): step 2: sample observation dropout rho ~ Beta(2, 2)
@@ -128,6 +132,16 @@ def evaluate_sbc_early_stopping(
         4 Return True if p_min > threshold_p.
     SPEC:
         HALO Section 5.7, Eq. E5.15; Benchmark B1.
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        CONFIG:
+            HaloConfig
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
     """
     # TODO(you): compute posterior draws on validation set
     # TODO(you): compute ranks r_j
@@ -155,6 +169,18 @@ def run_training_pipeline(
         7 Compute SHA-256 weight hash and write model card JSON.
     SPEC:
         HALO Section 5.3, Section 5.8.
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: run_training_pipeline formulation.
+        CONFIG:
+            HaloConfig
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
     """
     # TODO(you): run phases P0 through P5
     # TODO(you): verify early stopping with SBC

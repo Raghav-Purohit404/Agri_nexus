@@ -62,6 +62,12 @@ def compute_eig_bound(
         HALO Section 5.5, Eq. E5.9; Benchmark B6.
     TEST:
         tests/halo/test_benchmarks.py::test_eig_computation
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
     """
     # TODO(you): sample future observations under posterior
     # TODO(you): evaluate amortized flow log-density
@@ -95,6 +101,14 @@ def compute_evsi(
         HALO Section 5.5, Eq. E5.11; Farm Brain Flagship 1.
     TEST:
         tests/halo/test_benchmarks.py::test_evsi_computation
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        CONFIG:
+            HaloConfig
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
     """
     # TODO(you): compute baseline optimal decision utility
     # TODO(you): sample preposterior observations
@@ -133,6 +147,14 @@ def rank_measurements_greedy(
         HALO Section 5.5, Appendix B (Algorithm 3); Benchmark B6.
     TEST:
         tests/halo/test_benchmarks.py::test_greedy_ranking_algorithm
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        CONFIG:
+            HaloConfig
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
     """
     # TODO(you): step 1: compute EIG
     # TODO(you): step 2: compute EVSI
@@ -165,6 +187,14 @@ def detect_identifiability_alerts(
         HALO Section 5.5; Master Ref Section 15.3.
     TEST:
         tests/halo/test_benchmarks.py::test_identifiability_alert_detection
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        CONFIG:
+            HaloConfig
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
     """
     # TODO(you): evaluate standard deviation ratio sigma_post / sigma_prior
     # TODO(you): flag parameters with < 20% contraction

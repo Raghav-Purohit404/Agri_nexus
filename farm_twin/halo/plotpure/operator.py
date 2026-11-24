@@ -43,6 +43,20 @@ def compute_vegetation_indices(
         HALO Section 5.6; Master Ref Section 4.3.
     TEST:
         tests/halo/test_benchmarks.py::test_vegetation_indices
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: compute_vegetation_indices formulation.
+        STEPS:
+            1 Validate inputs.
+            2 Execute forward transformation.
+            3 Return result.
+        CONFIG:
+            HaloConfig
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
     """
     # TODO(you): extract red (B4) and nir (B8)
     # TODO(you): compute NDVI and EVI
@@ -70,6 +84,18 @@ def estimate_pure_plot_cover(
         5 Return (pure_fcover, sigma).
     SPEC:
         HALO Section 5.6; Master Ref Section 4.3.
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: estimate_pure_plot_cover formulation.
+        CONFIG:
+            HaloConfig
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
     """
     # TODO(you): step 1: compute overlap weights a_ij
     # TODO(you): step 2: run unmixing_model

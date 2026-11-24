@@ -104,6 +104,16 @@ def apply_discrepancy(
         HaloConfig: discrepancy settings.
     SPEC:
         HALO Section 5.4.
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: apply_discrepancy formulation.
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
     """
     # TODO(you): apply structural distortions to clean trajectory
     raise NotImplementedError("HALO:discrepancy.apply_discrepancy: see docstring")
@@ -127,6 +137,26 @@ class TypicalityGate:
         """PURPOSE: Fit background typicality density on training simulations.
         ARGS:
             training_summary_stats: (N_train, d_stat) array of trajectory summary statistics.
+        RETURNS:
+            See function return type annotation.
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: fit formulation.
+        STEPS:
+            1 Validate inputs.
+            2 Execute forward transformation.
+            3 Return result.
+        CONFIG:
+            HaloConfig
+        SPEC:
+            HALO Technical Model Specification.
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
         """
         # TODO(you): fit kernel density or GMM on training stats
         # TODO(you): determine empirical cutoff at percentile_threshold
@@ -139,6 +169,24 @@ class TypicalityGate:
         RETURNS:
             is_typical: bool (True = within 99% typicality, False = atypical/OOD).
             typicality_score: float density or negative energy.
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: evaluate formulation.
+        STEPS:
+            1 Validate inputs.
+            2 Execute forward transformation.
+            3 Return result.
+        CONFIG:
+            HaloConfig
+        SPEC:
+            HALO Technical Model Specification.
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
         """
         # TODO(you): evaluate density
         # TODO(you): compare against threshold
@@ -170,6 +218,24 @@ class ConformalWrapper:
             season_ids: (N_eval,) season grouping labels (NEVER random splits).
         RETURNS:
             q_hat: scalar conformal expansion factor.
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: calibrate formulation.
+        STEPS:
+            1 Validate inputs.
+            2 Execute forward transformation.
+            3 Return result.
+        CONFIG:
+            HaloConfig
+        SPEC:
+            HALO Technical Model Specification.
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
         """
         # TODO(you): compute per-season calibration residuals
         # TODO(you): evaluate (1 - alpha) empirical quantile
@@ -186,6 +252,24 @@ class ConformalWrapper:
             q_hat: conformal score from calibrate.
         RETURNS:
             conformal_intervals: tuple of (q_low - q_hat, q_high + q_hat).
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: predict_intervals formulation.
+        STEPS:
+            1 Validate inputs.
+            2 Execute forward transformation.
+            3 Return result.
+        CONFIG:
+            HaloConfig
+        SPEC:
+            HALO Technical Model Specification.
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
         """
         # TODO(you): expand intervals by q_hat
         raise NotImplementedError("HALO:discrepancy.ConformalWrapper.predict_intervals: see docstring")
@@ -212,6 +296,22 @@ class CrossSimulatorAudit:
             audit_report: dictionary of yield differences, canopy RMSE, and coverage flags.
         SPEC:
             HALO Section 5.4 (Cross-simulator audit).
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: audit formulation.
+        STEPS:
+            1 Validate inputs.
+            2 Execute forward transformation.
+            3 Return result.
+        CONFIG:
+            HaloConfig
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
         """
         # TODO(you): call external audit runner via subprocess
         # TODO(you): parse outputs and check yield divergence <= 25%

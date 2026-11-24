@@ -61,6 +61,16 @@ def run_aquacrop_season(
         HALO Section 6.1; Master Ref Section 7.
     TEST:
         tests/halo/test_benchmarks.py::test_aquacrop_wrapper_execution
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: run_aquacrop_season formulation.
+        CONFIG:
+            HaloConfig
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
     """
     # TODO(you): initialize AquaCrop model
     # TODO(you): apply theta parameter overrides
@@ -90,6 +100,18 @@ def run_aquacrop_batch(
         4 Return list of trajectories.
     SPEC:
         HALO Section 6.1.
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: run_aquacrop_batch formulation.
+        CONFIG:
+            HaloConfig
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
     """
     # TODO(you): distribute jobs over worker pool
     # TODO(you): gather results and return

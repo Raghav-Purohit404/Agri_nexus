@@ -54,6 +54,14 @@ def run_poc_baseline(
         HALO Section 6.1, 6.2; Milestone M1.
     TEST:
         tests/halo/test_benchmarks.py::test_poc_baseline_run
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        CONFIG:
+            HaloConfig
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
     """
     # TODO(you): load data
     # TODO(you): split chronologically
@@ -83,6 +91,14 @@ def evaluate_observation_sets(
         HALO Section 6.2, Appendix F.
     TEST:
         tests/halo/test_benchmarks.py::test_information_metric
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        CONFIG:
+            HaloConfig
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
     """
     # TODO(you): compute R^2 per parameter
     # TODO(you): sum -0.5 * ln(1 - R^2)
@@ -103,6 +119,22 @@ def calibrate_cqr_poc(
         q_hat: scalar adjustment factor.
     SPEC:
         HALO Section 6.2; Appendix F.
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: calibrate_cqr_poc formulation.
+        STEPS:
+            1 Validate inputs.
+            2 Execute forward transformation.
+            3 Return result.
+        CONFIG:
+            HaloConfig
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
     """
     # TODO(you): compute (1 - alpha) quantile of calibration non-conformity scores
     raise NotImplementedError("HALO:poc_baseline.calibrate_cqr_poc: see docstring")

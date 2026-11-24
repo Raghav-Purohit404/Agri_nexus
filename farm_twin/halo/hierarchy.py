@@ -55,6 +55,24 @@ class GlobalHead:
             e_farm: (B, e_farm_dim) pooled farm embedding tensor.
         RETURNS:
             (B,) log likelihood.
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: log_prob formulation.
+        STEPS:
+            1 Validate inputs.
+            2 Execute forward transformation.
+            3 Return result.
+        CONFIG:
+            HaloConfig
+        SPEC:
+            HALO Technical Model Specification.
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
         """
         # TODO(you): evaluate conditional density of eta given e_farm
         raise NotImplementedError("HALO:hierarchy.GlobalHead.log_prob: see docstring")
@@ -66,6 +84,24 @@ class GlobalHead:
             n_samples: number of draws.
         RETURNS:
             (B, n_samples, d_eta) sampled hyper-parameters.
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: sample formulation.
+        STEPS:
+            1 Validate inputs.
+            2 Execute forward transformation.
+            3 Return result.
+        CONFIG:
+            HaloConfig
+        SPEC:
+            HALO Technical Model Specification.
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
         """
         # TODO(you): sample from hyperposterior
         raise NotImplementedError("HALO:hierarchy.GlobalHead.sample: see docstring")
@@ -138,6 +174,8 @@ def compute_multilevel_loss(
         Prevents overfitting when individual zones have very sparse data (K <= 3).
     TEST:
         tests/halo/test_benchmarks.py::test_multilevel_loss_computation
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
     """
     # TODO(you): compute combined objective per E5.7
     raise NotImplementedError("HALO:hierarchy.compute_multilevel_loss: see docstring")
@@ -173,6 +211,8 @@ def compute_partial_pooling_shrinkage(
         Benchmark B3 requires >= 20% lower error at n <= 5 seasons due to pooling.
     TEST:
         tests/halo/test_benchmarks.py::test_shrinkage_diagnostics
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
     """
     # TODO(you): compute empirical shrinkage factor S(n)
     raise NotImplementedError("HALO:hierarchy.compute_partial_pooling_shrinkage: see docstring")

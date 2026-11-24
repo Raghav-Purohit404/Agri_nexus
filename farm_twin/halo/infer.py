@@ -115,6 +115,18 @@ def assemble_posterior_result(
         3 Instantiate PosteriorResult(status='CANDIDATE').
     SPEC:
         HALO Section 5.8.
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: assemble_posterior_result formulation.
+        CONFIG:
+            HaloConfig
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
     """
     # TODO(you): compute marginal statistics (mean, std, q05, q95)
     # TODO(you): instantiate PosteriorResult

@@ -52,6 +52,14 @@ def run_wofost_subprocess(
         HALO Section 5.4; Rule R7 (Licences).
     TEST:
         tests/halo/test_benchmarks.py::test_external_wofost_boundary
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: run_wofost_subprocess formulation.
+        CONFIG:
+            HaloConfig
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
     """
     # TODO(you): step 1: write config to temp file
     # TODO(you): step 2: execute subprocess CLI
@@ -76,6 +84,18 @@ def run_dssat_container(
         4 Return trajectory dict.
     SPEC:
         HALO Section 5.4; Master Ref Section 7.
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: run_dssat_container formulation.
+        CONFIG:
+            HaloConfig
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
     """
     # TODO(you): step 1: prepare DSSAT input files
     # TODO(you): step 2: run containerized DSSAT executable
@@ -93,6 +113,24 @@ def parse_external_simulation_output(
         format_type: "wofost" or "dssat".
     RETURNS:
         standardized dict with 'canopy_cover', 'biomass', 'dry_yield'.
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: parse_external_simulation_output formulation.
+        STEPS:
+            1 Validate inputs.
+            2 Execute forward transformation.
+            3 Return result.
+        CONFIG:
+            HaloConfig
+        SPEC:
+            HALO Technical Model Specification.
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
     """
     # TODO(you): parse tabular simulation output
     raise NotImplementedError("HALO:sim.external_audit.parse_external_simulation_output: see docstring")

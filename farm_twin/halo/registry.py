@@ -56,6 +56,16 @@ def package_halo_artifact(
         HALO Section 5.8; Master Ref Section 2.6.
     TEST:
         tests/halo/test_types.py::test_model_packaging
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: package_halo_artifact formulation.
+        CONFIG:
+            HaloConfig
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
     """
     # TODO(you): compute weights SHA-256
     # TODO(you): build model card manifest
@@ -75,6 +85,22 @@ def handoff_to_promotion_gate(
         gate_decision: result of promotion gate evaluation.
     SPEC:
         HALO Section 5.8; Rule D1 (Ladder evaluation).
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: handoff_to_promotion_gate formulation.
+        STEPS:
+            1 Validate inputs.
+            2 Execute forward transformation.
+            3 Return result.
+        CONFIG:
+            HaloConfig
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
     """
     # TODO(you): invoke gate_service.evaluate(candidate_id, baseline_ladder)
     raise NotImplementedError("HALO:registry.handoff_to_promotion_gate: see docstring")

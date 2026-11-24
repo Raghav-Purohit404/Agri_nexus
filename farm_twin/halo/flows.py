@@ -102,6 +102,18 @@ class SplineFlowHead:
             4 Return log p_0(z) + sum(log_det).
         CONFIG:
             HaloConfig.spline_coupling_layers=8, HaloConfig.spline_bins=8, HaloConfig.spline_tail_bound=5.0
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: log_prob formulation.
+        SPEC:
+            HALO Technical Model Specification.
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
         """
         # TODO(you): forward flow transformation
         # TODO(you): evaluate base Gaussian density
@@ -121,6 +133,18 @@ class SplineFlowHead:
             3 Return sampled parameters.
         CONFIG:
             HaloConfig.n_posterior_draws=256
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: sample formulation.
+        SPEC:
+            HALO Technical Model Specification.
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
         """
         # TODO(you): sample base Gaussian noise z
         # TODO(you): invert flow layers with e_z conditioning
@@ -135,6 +159,22 @@ class SplineFlowHead:
             scalar NLL loss.
         EQUATIONS:
             L_NLL = -mean(log q_phi(theta | e_z))
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        STEPS:
+            1 Validate inputs.
+            2 Execute forward transformation.
+            3 Return result.
+        CONFIG:
+            HaloConfig
+        SPEC:
+            HALO Technical Model Specification.
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
         """
         # TODO(you): return -mean(log_prob(theta, e_z))
         raise NotImplementedError("HALO:flows.SplineFlowHead.loss: see docstring")
@@ -171,6 +211,16 @@ class FlowMatchingHead:
             3 Return base density minus integrated divergence.
         CONFIG:
             HaloConfig.fm_ode_steps=50
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        SPEC:
+            HALO Technical Model Specification.
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
         """
         # TODO(you): integrate ODE backwards from t=1 to t=0
         # TODO(you): integrate trace of Jacobian
@@ -190,6 +240,18 @@ class FlowMatchingHead:
             3 Return terminal states x_1.
         CONFIG:
             HaloConfig.fm_ode_steps=50, HaloConfig.n_posterior_draws=256
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: sample formulation.
+        SPEC:
+            HALO Technical Model Specification.
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
         """
         # TODO(you): sample base Gaussian noise
         # TODO(you): integrate ODE forward from t=0 to t=1 with Euler/RK4
@@ -204,6 +266,22 @@ class FlowMatchingHead:
             scalar mean squared error loss.
         EQUATIONS:
             L_FM = mean || v_t(x_t, t, e_z) - (x_1 - (1 - sigma_min)*x_0) ||^2
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        STEPS:
+            1 Validate inputs.
+            2 Execute forward transformation.
+            3 Return result.
+        CONFIG:
+            HaloConfig
+        SPEC:
+            HALO Technical Model Specification.
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
         """
         # TODO(you): sample t ~ Uniform(0, 1) and x_0 ~ Normal(0, I)
         # TODO(you): compute interpolation x_t = (1 - (1 - sigma_min)*t)*x_0 + t*x_1

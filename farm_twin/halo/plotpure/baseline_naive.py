@@ -42,6 +42,18 @@ def compute_naive_fcover(
         HALO Section 1 (Figure 1); Section 8 (Ablation A8).
     TEST:
         tests/halo/test_benchmarks.py::test_naive_baseline_figure_1
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        STEPS:
+            1 Validate inputs.
+            2 Execute forward transformation.
+            3 Return result.
+        CONFIG:
+            HaloConfig
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
     """
     # TODO(you): compute raw NDVI
     # TODO(you): convert to naive fCover
@@ -58,6 +70,22 @@ def verify_figure_1_check(
         dict with 'true_crop_fcover': 1.0, 'plot_fill': 0.74, 'naive_apparent_fcover': 0.53.
     SPEC:
         HALO Section 1 (Figure 1); Ablation A8.
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: verify_figure_1_check formulation.
+        STEPS:
+            1 Validate inputs.
+            2 Execute forward transformation.
+            3 Return result.
+        CONFIG:
+            HaloConfig
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
     """
     # TODO(you): mix pure green crop (fCover=1.0) with bare soil background at 74% fill
     # TODO(you): compute naive fCover

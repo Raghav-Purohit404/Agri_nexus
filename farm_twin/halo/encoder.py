@@ -60,6 +60,24 @@ class MultiheadAttentionBlock:
             mask: optional boolean attention mask.
         RETURNS:
             (B, N, d_model) attended tensor.
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: forward formulation.
+        STEPS:
+            1 Validate inputs.
+            2 Execute forward transformation.
+            3 Return result.
+        CONFIG:
+            HaloConfig
+        SPEC:
+            HALO Technical Model Specification.
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
         """
         # TODO(you): step 1: project Q, K, V
         # TODO(you): step 2: scaled dot-product attention with mask
@@ -89,6 +107,24 @@ class InducedSetAttentionBlock:
             pad_mask: (B, K) bool mask.
         RETURNS:
             (B, K, d_model) transformed token representations.
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: forward formulation.
+        STEPS:
+            1 Validate inputs.
+            2 Execute forward transformation.
+            3 Return result.
+        CONFIG:
+            HaloConfig
+        SPEC:
+            HALO Technical Model Specification.
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
         """
         # TODO(you): step 1: H = mab1(I, x, mask)
         # TODO(you): step 2: out = mab2(x, H)
@@ -116,6 +152,24 @@ class PoolingByMultiheadAttention:
             pad_mask: (B, K) bool valid mask.
         RETURNS:
             (B, n_seeds * d_model) flattened pooled representation.
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: forward formulation.
+        STEPS:
+            1 Validate inputs.
+            2 Execute forward transformation.
+            3 Return result.
+        CONFIG:
+            HaloConfig
+        SPEC:
+            HALO Technical Model Specification.
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
         """
         # TODO(you): step 1: attend seeds S over tokens x
         # TODO(you): step 2: flatten seeds dimension
@@ -142,6 +196,24 @@ class ContextEncoderFiLM:
             c_z: (B, context_dim) normalized context vectors.
         RETURNS:
             tuple of (gamma: (B, d_model), beta: (B, d_model)).
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: forward formulation.
+        STEPS:
+            1 Validate inputs.
+            2 Execute forward transformation.
+            3 Return result.
+        CONFIG:
+            HaloConfig
+        SPEC:
+            HALO Technical Model Specification.
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
         """
         # TODO(you): step 1: pass c_z through MLP
         # TODO(you): step 2: split output into gamma and beta
@@ -168,6 +240,24 @@ class WeatherEncoderPerceiver:
             weather_seq: (B, T_season, 6) daily weather forcing.
         RETURNS:
             (B, n_latents * d_model) flattened weather embedding.
+        VARS:
+            theta: parameter vector; y: observations; x: state features.
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: forward formulation.
+        STEPS:
+            1 Validate inputs.
+            2 Execute forward transformation.
+            3 Return result.
+        CONFIG:
+            HaloConfig
+        SPEC:
+            HALO Technical Model Specification.
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
+        NOTES:
+            Stub implementation; requires neural model weights.
+        TEST:
+            tests/halo/test_benchmarks.py
         """
         # TODO(you): step 1: attend latents over weather time series
         # TODO(you): step 2: return flattened weather representation
@@ -228,6 +318,10 @@ class SetEncoder:
             Permutation invariance is mathematically guaranteed by ISAB and PMA symmetric pooling.
         TEST:
             tests/halo/test_encoder.py::test_permutation_invariance_and_masking
+        EQUATIONS:
+            NEEDS_SPEC_LOOKUP: forward formulation.
+        READS:
+            farm_twin.halo.types, farm_twin.halo.config
         """
         # TODO(you): step 1: project tokens to d_model
         # TODO(you): step 2: pass through 4 ISAB layers
