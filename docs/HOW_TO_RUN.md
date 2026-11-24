@@ -129,7 +129,7 @@ Added in **W0-4** (`experiments/reproduce_*.py`).
 
 | Module / Component | Task ID | Status | Expected Execution Command |
 |---|---|:---:|---|
-| **Personalization Domain & Zones** | W1-A | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_personalization.py` |
+| **Personalization Domain & Zones** | W1-A | WORKING | `.\.venv311\Scripts\python.exe -m pytest tests/test_personalization.py` |
 | **Plant Spacing Engine** | W1-B | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_spacing.py` |
 | **Composed Simulation Engine** | W2-A | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_composed_engine.py` |
 | **Crop Library & DSSAT Runner** | W2-B | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_crop_library.py` |

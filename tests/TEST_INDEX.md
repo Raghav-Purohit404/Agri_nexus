@@ -12,11 +12,12 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_golden_pv.py`](tests/test_golden_pv.py) | 3 | Solar-position regression checks against the retained Jodhpur reference fixture. |
 | [`tests/test_migrations.py`](tests/test_migrations.py) | 3 | tests/test_migrations.py |
 | [`tests/test_p09_p16_contracts.py`](tests/test_p09_p16_contracts.py) | 8 | P09-P16 pure contract tests; runtime execution requires the project's Python 3.11 extras. |
+| [`tests/test_personalization.py`](tests/test_personalization.py) | 10 | tests/test_personalization.py |
 | [`tests/test_scientific_kernels.py`](tests/test_scientific_kernels.py) | 6 | Hand-checkable scientific and domain contract tests for P01–P08. |
 | [`tests/test_test_index_freshness.py`](tests/test_test_index_freshness.py) | 1 | tests/test_test_index_freshness.py |
 
-**Total test files**: 9  
-**Total test functions**: 43  
+**Total test files**: 10  
+**Total test functions**: 53  
 
 ## Detailed File Index
 
@@ -83,6 +84,20 @@ A CI test verifies that this file is kept up to date.
 - **`test_lower_cvar_uses_worst_tail`**: No description
 - **`test_risk_neutral_enumerated_allocation`**: No description
 - **`test_unlagged_coupling_cycle_rejected`**: No description
+
+### [`tests/test_personalization.py`](tests/test_personalization.py)
+*tests/test_personalization.py*
+
+- **`test_constraint_set_validation`**: ConstraintSet enforces non-negative resources and power window <= 24 hrs.
+- **`test_coupling_edges_contain_required_wave1_connections`**: DEFAULT_EDGES contains the required connections for shading, aggregation, and spacing.
+- **`test_crra_utility_evaluation`**: CRRA utility U(w) = w^(1-gamma)/(1-gamma) for gamma!=1, ln(w) for gamma=1.
+- **`test_farmer_profile_defaults_and_validation`**: FarmerProfile stores language, literacy mode, units and consent.
+- **`test_hierarchy_merge_precedence`**: Hierarchy merges parameters with Zone > Plot > Farm > Regional > Generic precedence.
+- **`test_hierarchy_single_value_resolution`**: resolve_hierarchy_value finds the most specific parameter.
+- **`test_local_knowledge_entry`**: LocalKnowledgeEntry records farmer practices with confidence.
+- **`test_obstacles_in_zone_layout`**: Obstacles are validated and attached to ZoneLayout.
+- **`test_single_zone_equivalence`**: Single zone covering 100% of plot area is mathematically equivalent to plot.
+- **`test_zone_area_conservation_rule_r14`**: Zone areas must sum to plot area within 0.05 sq ft (0.0046 m²); R14.
 
 ### [`tests/test_scientific_kernels.py`](tests/test_scientific_kernels.py)
 *Hand-checkable scientific and domain contract tests for P01–P08.*

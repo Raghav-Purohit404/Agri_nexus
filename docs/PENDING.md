@@ -1,14 +1,9 @@
 # Farm Digital Twin — Pending Tasks Ledger
 
 > Generated automatically by `tools/gen_status.py` from `tasks.yaml`.
-> Total Pending Tasks: 22 / 28
+> Total Pending Tasks: 21 / 28
 
 ## Wave: WAVE_1
-
-### [W1-A] PERSONALISATION: FarmerProfile, PreferenceProfile CRRA, ConstraintSet, LocalKnowledge, Zones, Hierarchy
-- **Tier**: T1 | **Status**: TODO
-- **Key Files**: `farm_twin/personalization/profile.py`, `farm_twin/personalization/constraints.py`, `farm_twin/personalization/knowledge.py`, `farm_twin/zones/layout.py`, `farm_twin/state/hierarchy.py`, `farm_twin/state/coupling.py`
-- **Exact Next Step**: Build personalization domain models, zone conservation invariants, and coupling registry
 
 ### [W1-B] SPACING: C1-C14 taxonomy, CropSpacingProfile, planting points in polygon, CC0, Holliday/Duncan
 - **Tier**: T1 | **Status**: TODO

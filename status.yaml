@@ -48,6 +48,24 @@ modules:
     integrated: true
     validated: false
     evidence: SQLAlchemy PostGIS models coded; upgrade/downgrade migration and ORM schema divergence verified on live PostGIS 16-3.4 (tests/test_migrations.py)
+  farm_twin.personalization:
+    coded: true
+    tested: true
+    integrated: true
+    validated: false
+    evidence: FarmerProfile, PreferenceProfile CRRA, ConstraintSet, and LocalKnowledgeEntry tested in tests/test_personalization.py
+  farm_twin.zones:
+    coded: true
+    tested: true
+    integrated: true
+    validated: false
+    evidence: Zone, ZoneLayout, Obstacle, and R14 area conservation error tested in tests/test_personalization.py
+  farm_twin.state.hierarchy:
+    coded: true
+    tested: true
+    integrated: true
+    validated: false
+    evidence: 5-level hierarchy resolution and dictionary merging tested in tests/test_personalization.py
   farm_twin.db.repositories:
     coded: true
     tested: false

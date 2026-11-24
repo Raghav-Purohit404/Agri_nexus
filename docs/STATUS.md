@@ -5,8 +5,8 @@
 ## 1. High-Level Progress Summary
 
 - **Total Tasks**: 28
-- **DONE**: 6 (21.4%)
-- **TODO**: 22 (78.6%)
+- **DONE**: 7 (25.0%)
+- **TODO**: 21 (75.0%)
 
 ## 2. Module Four-Level Status (`status.yaml`)
 
@@ -66,6 +66,7 @@
 | `farm_twin.optimization.milp_cvar` | ✅ | ✅ | ❌ | ❌ | - | Pyomo formulation implemented; solver benchmark pending Wave 4 |
 | `farm_twin.personalization` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 1 (W1-A) |
 | `farm_twin.spacing` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 1 (W1-B) |
+| `farm_twin.state.hierarchy` | ✅ | ✅ | ✅ | ❌ | - | 5-level hierarchy resolution and dictionary merging tested in tests/test_personalization.py |
 | `farm_twin.uncertainty.sensitivity` | ✅ | ✅ | ❌ | ❌ | - | Sobol sensitivity coded; Ishigami recovery test pending Wave 4 |
 | `farm_twin.voi.value_of_information` | ✅ | ✅ | ❌ | ❌ | - | EVPI / EVSI calculation implemented; MeasurementRanker seam pending Wave 4 |
 | `farm_twin.zones` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 1 (W1-A) |
@@ -80,7 +81,7 @@
 | `W0-2` | WAVE_0 | BASELINE REPAIR: Alembic up/down against real PostGIS & ORM-schema divergence test | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 3 passed (upgrade/downgrade cycle & ORM divergence verified on PostGIS 16-3.4) | None (completed) |
 | `W0-3` | WAVE_0 | BASELINE REPAIR: Fix doc drift, crop validated API status, TEST_INDEX, CI check | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 30 passed, 19 skipped | None (completed) |
 | `W0-4` | WAVE_0 | BASELINE REPAIR: Reproduction scripts under experiments/ (E1-E4, HALO PoC inputs) | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 5/5 reproduction scripts executed successfully | None (completed) |
-| `W1-A` | WAVE_1 | PERSONALISATION: FarmerProfile, PreferenceProfile CRRA, ConstraintSet, LocalKnowledge, Zones, Hierarchy | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Build personalization domain models, zone conservation invariants, and coupling registry |
+| `W1-A` | WAVE_1 | PERSONALISATION: FarmerProfile, PreferenceProfile CRRA, ConstraintSet, LocalKnowledge, Zones, Hierarchy | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 10 passed (full suite 42 passed, 17 skipped) | None (completed) |
 | `W1-B` | WAVE_1 | SPACING: C1-C14 taxonomy, CropSpacingProfile, planting points in polygon, CC0, Holliday/Duncan | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Implement spacing taxonomy, profile library, point generator, and yield-density fitters |
 | `W2-A` | WAVE_2 | ENGINE: Composed engine (ET0, layered water balance, AquaCrop, salinity, nutrients, RothC, Tunis golden) | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Assemble composite daily simulation engine with R14 mass-balance enforcement |
 | `W2-B` | WAVE_2 | CROP LIBRARY: Crop library with parameter provenance, analog placeholders, out-of-process DSSAT adapter | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Add parameter-level provenance to crop definitions and implement DSSAT runner |

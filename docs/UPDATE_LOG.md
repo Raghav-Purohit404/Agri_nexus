@@ -1,9 +1,9 @@
 # RESUME_HERE
-last_completed_task: W0-2
+last_completed_task: W1-A
 in_progress_task: none
-next_3_tasks: W1-A, W1-B, W2-A
-blockers / needs-developer-decision: None. Docker running; PostGIS healthy; all Wave 0 baseline repair tasks complete.
-last_updated: 2026-11-24T19:25:00+05:30
+next_3_tasks: W1-B, W2-A, W2-B
+blockers / needs-developer-decision: None.
+last_updated: 2026-11-24T19:46:00+05:30
 
 # TASK LEDGER
 | ID | title | tier | status | coded | tested | integrated | validated | key files | pytest pass/fail/skip | date |
@@ -14,7 +14,7 @@ last_updated: 2026-11-24T19:25:00+05:30
 | W0-2 | BASELINE REPAIR: Alembic up/down against PostGIS & ORM divergence test | T1 | DONE | YES | YES | YES | NO | `migrations/env.py`, `migrations/versions/0001_initial_schema.py`, `tests/test_migrations.py`, `farm_twin/db/models.py` | 3/0/0 | 2026-11-24 |
 | W0-3 | BASELINE REPAIR: Fix doc drift, crop validated API status, TEST_INDEX, CI check | T1 | DONE | YES | YES | YES | NO | `docs/architecture_decisions/ADR_002_react_frontend.md`, `tests/TEST_INDEX.md`, `tasks.ps1`, `Makefile`, `.github/workflows/ci.yml` | 30/0/19 | 2026-11-24 |
 | W0-4 | BASELINE REPAIR: Reproduction scripts under experiments/ (E1-E4, HALO PoC inputs) | T1 | DONE | YES | YES | YES | NO | `experiments/reproduce_*.py`, `docs/RUNBOOK_RESUME.md`, `docs/DEVELOPER_TODO.md`, `RESULT_W0.md` | 5/5 scripts | 2026-11-24 |
-| W1-A | PERSONALISATION: Profile, preferences, constraints, knowledge, zones, hierarchy | T1 | TODO | NO | NO | NO | NO | `farm_twin/personalization/*`, `farm_twin/zones/*` | NOT RUN | 2026-11-23 |
+| W1-A | PERSONALISATION: Profile, preferences, constraints, knowledge, zones, hierarchy | T1 | DONE | YES | YES | YES | NO | `farm_twin/personalization/*`, `farm_twin/zones/*`, `farm_twin/state/hierarchy.py` | 10/0/0 | 2026-11-24 |
 | W1-B | SPACING: C1-C14 taxonomy, CropSpacingProfile, points in polygon, CC0, Holliday | T1 | TODO | NO | NO | NO | NO | `farm_twin/spacing/*` | NOT RUN | 2026-11-23 |
 | W2-A | ENGINE: Composed engine (ET0, water balance, AquaCrop, salinity, nutrients, RothC) | T1 | TODO | NO | NO | NO | NO | `farm_twin/state/engine.py`, `farm_twin/models/*` | NOT RUN | 2026-11-23 |
 | W2-B | CROP LIBRARY: Provenance, analog placeholders, out-of-process DSSAT adapter | T1 | TODO | NO | NO | NO | NO | `farm_twin/models/crop/crop_library.py` | NOT RUN | 2026-11-23 |
@@ -185,6 +185,26 @@ last_updated: 2026-11-24T19:25:00+05:30
 - **Deviations from Spec**: None.
 - **Things NOT Run and Why**: None.
 - **Open Issues**: None. W0-2 fully unblocked and passing against live PostGIS 16-3.4.
+
+- **Timestamp**: 2026-11-24T19:46:00+05:30
+- **Task IDs Touched**: W1-A
+- **Files Created / Changed**:
+  - `farm_twin/personalization/__init__.py`, `farm_twin/personalization/profile.py`, `farm_twin/personalization/constraints.py`, `farm_twin/personalization/knowledge.py`, `farm_twin/personalization/README.md`
+  - `farm_twin/zones/__init__.py`, `farm_twin/zones/layout.py`, `farm_twin/zones/README.md`
+  - `farm_twin/state/hierarchy.py`
+  - `farm_twin/state/coupling.py` (extended DEFAULT_EDGES with shading, zone_runner, preferences, constraints, spacing)
+  - `tests/test_personalization.py`
+  - `docs/HOW_TO_RUN.md` (updated W1-A status to WORKING)
+  - `tasks.yaml`, `status.yaml`, `docs/STATUS.md`, `docs/PENDING.md`, `tests/TEST_INDEX.md`
+- **Commands Run**:
+  - `.\.venv311\Scripts\python.exe -m pytest tests/test_personalization.py -v` (exit code 0: 10 passed in 0.49s)
+  - `.\.venv311\Scripts\python.exe -m pytest` (exit code 0: 42 passed, 17 skipped in 9.83s)
+  - `.\.venv311\Scripts\python.exe -m ruff check farm_twin/personalization/ farm_twin/zones/ farm_twin/state/hierarchy.py farm_twin/state/coupling.py tests/test_personalization.py` (exit code 0)
+  - `.\.venv311\Scripts\python.exe tools/gen_test_index.py --check` (exit code 0)
+- **Deviations from Spec**: None.
+- **Things NOT Run and Why**: None.
+- **Open Issues**: None. All 10 personalization and zone conservation tests passing.
+
 
 
 

@@ -129,10 +129,10 @@ tasks:
   title: 'PERSONALISATION: FarmerProfile, PreferenceProfile CRRA, ConstraintSet, LocalKnowledge,
     Zones, Hierarchy'
   tier: T1
-  status: TODO
-  coded: false
-  tested: false
-  integrated: false
+  status: DONE
+  coded: true
+  tested: true
+  integrated: true
   validated: false
   key_files:
   - farm_twin/personalization/profile.py
@@ -141,10 +141,9 @@ tasks:
   - farm_twin/zones/layout.py
   - farm_twin/state/hierarchy.py
   - farm_twin/state/coupling.py
-  pytest: NOT RUN
-  date: '2026-11-23'
-  next_step: Build personalization domain models, zone conservation invariants, and
-    coupling registry
+  pytest: 10 passed (full suite 42 passed, 17 skipped)
+  date: '2026-11-24'
+  next_step: None (completed)
 - id: W1-B
   wave: WAVE_1
   title: 'SPACING: C1-C14 taxonomy, CropSpacingProfile, planting points in polygon,

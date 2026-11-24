@@ -39,13 +39,19 @@ class Edge:
 DEFAULT_EDGES = (
     Edge("weather", "daily", "reference_et", "weather"),
     Edge("reference_et", "et0", "crop", "et0"),
+    Edge("shading", "reduction_factor", "reference_et", "shade_factor"),
+    Edge("shading", "reduction_factor", "crop", "shade_factor"),
+    Edge("spacing", "density", "crop_population", "target_density"),
     Edge("soil_water", "fluxes", "salinity", "fluxes"),
     Edge("soil_water", "fluxes", "nutrients", "fluxes"),
     Edge("salinity", "root_ece", "crop", "salinity", lag_days=1),
     Edge("nutrients", "stress", "crop", "nutrient_stress", lag_days=1),
     Edge("crop", "residue_c", "rothc", "carbon_input"),
+    Edge("zone_runner", "zone_states", "plot_aggregation", "zone_states"),
     Edge("solar", "energy", "finance", "energy"),
     Edge("crop", "yield", "finance", "revenue"),
+    Edge("preferences", "profile", "optimizer", "risk_profile"),
+    Edge("constraints", "constraint_set", "optimizer", "constraints"),
 )
 
 
