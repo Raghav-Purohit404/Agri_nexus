@@ -1,7 +1,7 @@
 # Farm Digital Twin — Pending Tasks Ledger
 
 > Generated automatically by `tools/gen_status.py` from `tasks.yaml`.
-> Total Pending Tasks: 24 / 28
+> Total Pending Tasks: 23 / 28
 
 ## Wave: WAVE_0
 
@@ -9,11 +9,6 @@
 - **Tier**: T1 | **Status**: BLOCKED
 - **Key Files**: `migrations/env.py`, `migrations/versions/0001_initial_schema.py`, `tests/test_migrations.py`
 - **Exact Next Step**: BLOCKED: Requires running PostGIS daemon. Unblock command: docker compose up -d postgis && FARM_TWIN_DB__URL=postgresql+psycopg://farm_twin:farm_twin@localhost:5432/farm_twin pytest tests/test_migrations.py
-
-### [W0-4] BASELINE REPAIR: Reproduction scripts under experiments/ (E1-E4, HALO PoC inputs)
-- **Tier**: T1 | **Status**: TODO
-- **Key Files**: `experiments/reproduce_e1_emulator.py`, `experiments/reproduce_e2_multiplier.py`, `experiments/reproduce_e3_residual_ml.py`, `experiments/reproduce_e4_cvar_planner.py`, `experiments/reproduce_halo_poc_inputs.py`
-- **Exact Next Step**: Implement reproducible scripts for E1-E4 and record data/simulator hashes
 
 ## Wave: WAVE_1
 

@@ -1,9 +1,9 @@
 # RESUME_HERE
-last_completed_task: W0-3
+last_completed_task: W0-4
 in_progress_task: none
-next_3_tasks: W0-4, W1-A, W1-B
-blockers / needs-developer-decision: W0-2 blocked: Docker / PostGIS daemon not running locally (unblock with docker compose up -d postgis).
-last_updated: 2026-11-24T14:58:00+05:30
+next_3_tasks: W1-A, W1-B, W2-A
+blockers / needs-developer-decision: W0-2 blocked: Docker / PostGIS daemon not running locally (unblock with docker compose up -d postgis). Wave 0 complete.
+last_updated: 2026-11-24T15:08:00+05:30
 
 # TASK LEDGER
 | ID | title | tier | status | coded | tested | integrated | validated | key files | pytest pass/fail/skip | date |
@@ -13,7 +13,7 @@ last_updated: 2026-11-24T14:58:00+05:30
 | W0-1 | BASELINE REPAIR: PV golden fix per D6 (+ 1-minute scan test) | T1 | DONE | YES | YES | YES | NO | `farm_twin/models/solar/pv_engine.py`, `tests/test_golden_pv.py`, `tests/golden/pvlib_jodhpur_clearsky.json` | 9/0/0 | 2026-11-24 |
 | W0-2 | BASELINE REPAIR: Alembic up/down against PostGIS & ORM divergence test | T1 | BLOCKED | YES | NO | NO | NO | `migrations/env.py`, `migrations/versions/0001_initial_schema.py`, `tests/test_migrations.py` | 1/0/2 | 2026-11-24 |
 | W0-3 | BASELINE REPAIR: Fix doc drift, crop validated API status, TEST_INDEX, CI check | T1 | DONE | YES | YES | YES | NO | `docs/architecture_decisions/ADR_002_react_frontend.md`, `tests/TEST_INDEX.md`, `tasks.ps1`, `Makefile`, `.github/workflows/ci.yml` | 30/0/19 | 2026-11-24 |
-| W0-4 | BASELINE REPAIR: Reproduction scripts under experiments/ (E1-E4, HALO PoC inputs) | T1 | TODO | NO | NO | NO | NO | `experiments/reproduce_*.py` | NOT RUN | 2026-11-23 |
+| W0-4 | BASELINE REPAIR: Reproduction scripts under experiments/ (E1-E4, HALO PoC inputs) | T1 | DONE | YES | YES | YES | NO | `experiments/reproduce_*.py`, `docs/RUNBOOK_RESUME.md`, `docs/DEVELOPER_TODO.md`, `RESULT_W0.md` | 5/5 scripts | 2026-11-24 |
 | W1-A | PERSONALISATION: Profile, preferences, constraints, knowledge, zones, hierarchy | T1 | TODO | NO | NO | NO | NO | `farm_twin/personalization/*`, `farm_twin/zones/*` | NOT RUN | 2026-11-23 |
 | W1-B | SPACING: C1-C14 taxonomy, CropSpacingProfile, points in polygon, CC0, Holliday | T1 | TODO | NO | NO | NO | NO | `farm_twin/spacing/*` | NOT RUN | 2026-11-23 |
 | W2-A | ENGINE: Composed engine (ET0, water balance, AquaCrop, salinity, nutrients, RothC) | T1 | TODO | NO | NO | NO | NO | `farm_twin/state/engine.py`, `farm_twin/models/*` | NOT RUN | 2026-11-23 |
@@ -143,6 +143,31 @@ last_updated: 2026-11-24T14:58:00+05:30
 - **Deviations from Spec**: None.
 - **Things NOT Run and Why**: None.
 - **Open Issues**: None.
+
+- **Timestamp**: 2026-11-24T15:08:00+05:30
+- **Task IDs Touched**: W0-4
+- **Files Created / Changed**:
+  - `experiments/reproduce_e1_emulator.py` (E1 FastTwin reproduction with Sobol grid and hash manifest)
+  - `experiments/reproduce_e2_assimilation.py` (E2 EnKF state filtering with inflation/localization)
+  - `experiments/reproduce_e3_hybrid_calibration.py` (E3 hybrid calibration gate with skill score calculation)
+  - `experiments/reproduce_e4_voi_sampling.py` (E4 active sensing / EVSI calculation)
+  - `experiments/reproduce_halo_poc_inputs.py` (HALO Section 6 PoC observation sets D1-D8 generator)
+  - `docs/RUNBOOK_RESUME.md` (10-line developer resume protocol)
+  - `docs/DEVELOPER_TODO.md` (consolidated developer requirements and HALO implementation sequence)
+  - `RESULT_W0.md` (Wave 0 acceptance documentation)
+  - `tasks.yaml`, `docs/STATUS.md`, `docs/PENDING.md`
+- **Commands Run**:
+  - `.\.venv311\Scripts\python.exe experiments/reproduce_e1_emulator.py` (exit code 0)
+  - `.\.venv311\Scripts\python.exe experiments/reproduce_e2_assimilation.py` (exit code 0)
+  - `.\.venv311\Scripts\python.exe experiments/reproduce_e3_hybrid_calibration.py` (exit code 0)
+  - `.\.venv311\Scripts\python.exe experiments/reproduce_e4_voi_sampling.py` (exit code 0)
+  - `.\.venv311\Scripts\python.exe experiments/reproduce_halo_poc_inputs.py` (exit code 0)
+  - `.\.venv311\Scripts\python.exe -m ruff check experiments/` (exit code 0)
+  - `.\.venv311\Scripts\python.exe -m mypy experiments/` (exit code 0)
+- **Deviations from Spec**: None.
+- **Things NOT Run and Why**: None.
+- **Open Issues**: None. Wave 0 complete; advancing to Wave 1.
+
 
 
 
