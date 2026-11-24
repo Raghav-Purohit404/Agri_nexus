@@ -1,14 +1,9 @@
 # Farm Digital Twin — Pending Tasks Ledger
 
 > Generated automatically by `tools/gen_status.py` from `tasks.yaml`.
-> Total Pending Tasks: 26 / 28
+> Total Pending Tasks: 25 / 28
 
 ## Wave: WAVE_0
-
-### [W0-1] BASELINE REPAIR: PV golden fix per D6 (+ 1-minute scan test)
-- **Tier**: T1 | **Status**: TODO
-- **Key Files**: `farm_twin/models/solar/pv_engine.py`, `tests/test_golden_pv.py`
-- **Exact Next Step**: Fix Jodhpur solar noon fixtures and add 1-minute grid scan test
 
 ### [W0-2] BASELINE REPAIR: Alembic up/down against real PostGIS & ORM-schema divergence test
 - **Tier**: T1 | **Status**: TODO

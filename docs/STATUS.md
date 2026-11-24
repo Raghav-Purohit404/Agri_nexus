@@ -5,8 +5,8 @@
 ## 1. High-Level Progress Summary
 
 - **Total Tasks**: 28
-- **DONE**: 2 (7.1%)
-- **TODO**: 26 (92.9%)
+- **DONE**: 3 (10.7%)
+- **TODO**: 25 (89.3%)
 
 ## 2. Module Four-Level Status (`status.yaml`)
 
@@ -59,7 +59,7 @@
 | `farm_twin.models.soil.salinity` | ✅ | ✅ | ❌ | ❌ | - | Maas-Hoffman and S0 formulas implemented; marked unvalidated locally |
 | `farm_twin.models.soil.water_balance` | ✅ | ✅ | ❌ | ❌ | - | Basic bucket tested; full 10-step layered order pending in Wave 2 |
 | `farm_twin.models.solar.agrivoltaics` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 3 (W3-SHD) |
-| `farm_twin.models.solar.pv_engine` | ✅ | ✅ | ❌ | ❌ | - | Solar position and PV generation coded; Jodhpur solar noon fix pending W0-1 |
+| `farm_twin.models.solar.pv_engine` | ✅ | ✅ | ✅ | ❌ | - | Solar position implemented with Michalsky (1988) algorithm and verified against Jodhpur D6 golden fixture (9 tests pass) |
 | `farm_twin.models.solar.shading` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 3 (W3-SHD) |
 | `farm_twin.optimization.milp_cvar` | ✅ | ✅ | ❌ | ❌ | - | Pyomo formulation implemented; solver benchmark pending Wave 4 |
 | `farm_twin.personalization` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 1 (W1-A) |
@@ -74,7 +74,7 @@
 |---|---|---|:---:|:---:|:---:|:---:|:---:|:---:|---|---|
 | `T00` | SETUP | SETUP: repo layout map, spec digest, update log, task ledger, status tools, licence register | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 15 passed, 2 failed | None (completed) |
 | `WH-SKELETON` | WAVE_H | HALO SKELETON + SEAMS: types, config, protocols, stubs, B1-B8/A1-A8 tests, pyproject halo extra | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 20 passed, 17 skipped, 2 xfailed | None (completed) |
-| `W0-1` | WAVE_0 | BASELINE REPAIR: PV golden fix per D6 (+ 1-minute scan test) | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Fix Jodhpur solar noon fixtures and add 1-minute grid scan test |
+| `W0-1` | WAVE_0 | BASELINE REPAIR: PV golden fix per D6 (+ 1-minute scan test) | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 9 passed (full suite 28 passed, 17 skipped) | None (completed) |
 | `W0-2` | WAVE_0 | BASELINE REPAIR: Alembic up/down against real PostGIS & ORM-schema divergence test | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Requires postgis container running (docker compose up -d postgis). Execute alembic upgrade/downgrade against real PostGIS 16 and verify ORM-schema divergence test. |
 | `W0-3` | WAVE_0 | BASELINE REPAIR: Fix doc drift, crop validated API status, TEST_INDEX, CI check | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Add ADR for React frontend, serve crop validated status from python library |
 | `W0-4` | WAVE_0 | BASELINE REPAIR: Reproduction scripts under experiments/ (E1-E4, HALO PoC inputs) | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Implement reproducible scripts for E1-E4 and record data/simulator hashes |

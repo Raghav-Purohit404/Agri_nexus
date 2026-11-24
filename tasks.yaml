@@ -50,17 +50,18 @@ tasks:
   wave: WAVE_0
   title: 'BASELINE REPAIR: PV golden fix per D6 (+ 1-minute scan test)'
   tier: T1
-  status: TODO
-  coded: false
-  tested: false
-  integrated: false
+  status: DONE
+  coded: true
+  tested: true
+  integrated: true
   validated: false
   key_files:
   - farm_twin/models/solar/pv_engine.py
   - tests/test_golden_pv.py
-  pytest: NOT RUN
-  date: '2026-11-23'
-  next_step: Fix Jodhpur solar noon fixtures and add 1-minute grid scan test
+  - tests/golden/pvlib_jodhpur_clearsky.json
+  pytest: 9 passed (full suite 28 passed, 17 skipped)
+  date: '2026-11-24'
+  next_step: None (completed)
 - id: W0-2
   wave: WAVE_0
   title: 'BASELINE REPAIR: Alembic up/down against real PostGIS & ORM-schema divergence

@@ -96,10 +96,9 @@ modules:
   farm_twin.models.solar.pv_engine:
     coded: true
     tested: true
-    integrated: false
+    integrated: true
     validated: false
-    evidence: Solar position and PV generation coded; Jodhpur solar noon fix pending
-      W0-1
+    evidence: Solar position implemented with Michalsky (1988) algorithm and verified against Jodhpur D6 golden fixture (9 tests pass)
   farm_twin.optimization.milp_cvar:
     coded: true
     tested: true

@@ -43,58 +43,100 @@ PEREZ = {
 def solar_position(times: pd.DatetimeIndex, latitude_deg: float, longitude_deg: float) -> pd.DataFrame:
     if times.tz is None:
         raise ValueError("solar position requires timezone-aware timestamps")
-    local = times
-    doy = local.dayofyear.to_numpy(dtype=float)
-    hour = (local.hour + local.minute / 60 + local.second / 3600).to_numpy(dtype=float)
-    gamma = 2 * np.pi / 365 * (doy - 1 + (hour - 12) / 24)
-    eqtime = 229.18 * (
-        0.000075
-        + 0.001868 * np.cos(gamma)
-        - 0.032077 * np.sin(gamma)
-        - 0.014615 * np.cos(2 * gamma)
-        - 0.040849 * np.sin(2 * gamma)
+    time_utc = times.tz_convert("UTC")
+
+    lat_r = np.radians(latitude_deg)
+    lon_west = -longitude_deg
+    abber = 20.0 / 3600.0
+
+    day_of_year = time_utc.dayofyear.to_numpy(dtype=float)
+    dec_hours = (
+        time_utc.hour + time_utc.minute / 60.0 + time_utc.second / 3600.0 + time_utc.microsecond / 3600.0e6
+    ).to_numpy(dtype=float)
+
+    yr = time_utc.year.to_numpy(dtype=float) - 1900
+    yr_begin = 365.0 * yr + np.floor((yr - 1.0) / 4.0) - 0.5
+    ezero = yr_begin + day_of_year
+    t = ezero / 36525.0
+
+    gmst0 = 6.0 / 24.0 + 38.0 / 1440.0 + (45.836 + 8640184.542 * t + 0.0929 * t**2) / 86400.0
+    gmst0 = 360.0 * (gmst0 - np.floor(gmst0))
+    gmsti = np.mod(gmst0 + 360.0 * (1.0027379093 * dec_hours / 24.0), 360.0)
+
+    loc_ast = np.mod(360.0 + gmsti - lon_west, 360.0)
+    epoch_date = ezero + dec_hours / 24.0
+    t1 = epoch_date / 36525.0
+
+    obliquity_r = np.radians(23.452294 - 0.0130125 * t1 - 1.64e-06 * t1**2 + 5.03e-07 * t1**3)
+    ml_perigee = 281.22083 + 4.70684e-05 * epoch_date + 0.000453 * t1**2 + 3e-06 * t1**3
+    mean_anom = np.mod(358.47583 + 0.985600267 * epoch_date - 0.00015 * t1**2 - 3e-06 * t1**3, 360.0)
+    eccen = 0.01675104 - 4.18e-05 * t1 - 1.26e-07 * t1**2
+    eccen_anom = mean_anom.copy()
+    e = np.zeros_like(eccen_anom)
+
+    while np.max(np.abs(eccen_anom - e)) > 0.0001:
+        e = eccen_anom
+        eccen_anom = mean_anom + np.degrees(eccen) * np.sin(np.radians(e))
+
+    true_anom = 2.0 * np.mod(
+        np.degrees(np.arctan2(((1.0 + eccen) / (1.0 - eccen)) ** 0.5 * np.tan(np.radians(eccen_anom) / 2.0), 1.0)),
+        360.0,
     )
-    decl = (
-        0.006918
-        - 0.399912 * np.cos(gamma)
-        + 0.070257 * np.sin(gamma)
-        - 0.006758 * np.cos(2 * gamma)
-        + 0.000907 * np.sin(2 * gamma)
-        - 0.002697 * np.cos(3 * gamma)
-        + 0.00148 * np.sin(3 * gamma)
+    ec_lon = np.mod(ml_perigee + true_anom, 360.0) - abber
+    ec_lon_r = np.radians(ec_lon)
+    dec_r = np.arcsin(np.sin(obliquity_r) * np.sin(ec_lon_r))
+    rt_ascen = np.degrees(np.arctan2(np.cos(obliquity_r) * np.sin(ec_lon_r), np.cos(ec_lon_r)))
+
+    hr_angle = loc_ast - rt_ascen
+    hr_angle = hr_angle - (360.0 * (np.abs(hr_angle) > 180.0))
+    hr_angle_r = np.radians(hr_angle)
+
+    sun_az = np.degrees(
+        np.arctan2(-np.sin(hr_angle_r), np.cos(lat_r) * np.tan(dec_r) - np.sin(lat_r) * np.cos(hr_angle_r))
     )
-    offset_min = np.array([x.utcoffset().total_seconds() / 60 for x in local.to_pydatetime()])
-    time_offset = eqtime + 4 * longitude_deg - offset_min
-    tst = hour * 60 + time_offset
-    ha = np.deg2rad(tst / 4 - 180)
-    lat = np.deg2rad(latitude_deg)
-    cosz = np.sin(lat) * np.sin(decl) + np.cos(lat) * np.cos(decl) * np.cos(ha)
-    zenith = np.rad2deg(np.arccos(np.clip(cosz, -1, 1)))
-    azimuth = (np.rad2deg(np.arctan2(np.sin(ha), np.cos(ha) * np.sin(lat) - np.tan(decl) * np.cos(lat))) + 180) % 360
-    elevation = 90 - zenith
-    # NOAA refraction correction for apparent elevation.
+    sun_az = np.where(sun_az < 0, sun_az + 360.0, sun_az)
+
+    sun_el = np.degrees(
+        np.arcsin(np.cos(lat_r) * np.cos(dec_r) * np.cos(hr_angle_r) + np.sin(lat_r) * np.sin(dec_r))
+    )
+
+    zenith = 90.0 - sun_el
+    elevation = sun_el
+
+    # Atmospheric refraction correction for apparent elevation
     refr = np.where(
         elevation > 85,
-        0,
+        0.0,
         np.where(
             elevation > 5,
             (
-                58.1 / np.tan(np.deg2rad(elevation))
-                - 0.07 / np.tan(np.deg2rad(elevation)) ** 3
-                + 0.000086 / np.tan(np.deg2rad(elevation)) ** 5
+                58.1 / np.tan(np.radians(elevation))
+                - 0.07 / (np.tan(np.radians(elevation)) ** 3)
+                + 8.6e-05 / (np.tan(np.radians(elevation)) ** 5)
             )
-            / 3600,
+            / 3600.0,
             np.where(
                 elevation > -0.575,
-                (1735 + elevation * (-518.2 + elevation * (103.4 + elevation * (-12.79 + elevation * 0.711)))) / 3600,
-                (-20.772 / np.tan(np.deg2rad(elevation))) / 3600,
+                (
+                    elevation
+                    * (-518.2 + elevation * (103.4 + elevation * (-12.79 + elevation * 0.711)))
+                    + 1735.0
+                )
+                / 3600.0,
+                (-20.774 / np.tan(np.radians(np.maximum(elevation, -0.999)))) / 3600.0,
             ),
         ),
     )
+
+    solar_time_hr = (180.0 + hr_angle) / 15.0
+    local_clock_hr = (times.hour + times.minute / 60.0 + times.second / 3600.0).to_numpy(dtype=float)
+    utc_offset_hr = np.array([x.utcoffset().total_seconds() / 3600.0 for x in times.to_pydatetime()])
+    eqtime = (solar_time_hr - local_clock_hr) * 60.0 - (longitude_deg - utc_offset_hr * 15.0) * 4.0
+
     return pd.DataFrame(
         {
             "zenith_deg": zenith,
-            "azimuth_deg": azimuth,
+            "azimuth_deg": sun_az,
             "elevation_deg": elevation + refr,
             "equation_of_time_min": eqtime,
         },
@@ -173,12 +215,12 @@ def pvwatts_hourly(
         * np.maximum(0, np.cos(np.deg2rad(pos.zenith_deg)))
         * np.exp(-0.059 / np.maximum(0.01, np.cos(np.deg2rad(pos.zenith_deg))))
     )
-    dni, dhi = [], []
+    dni_list, dhi_list = [], []
     for g, z, doy in zip(ghi, pos.zenith_deg, weather.index.dayofyear):
         a, b = erbs_diffuse(float(g), float(z), int(doy))
-        dni.append(a)
-        dhi.append(b)
-    dni, dhi = np.asarray(dni), np.asarray(dhi)
+        dni_list.append(a)
+        dhi_list.append(b)
+    dni, dhi = np.asarray(dni_list), np.asarray(dhi_list)
     zen = np.deg2rad(pos.zenith_deg.to_numpy())
     tilt = math.radians(tilt_deg)
     azdiff = np.deg2rad(pos.azimuth_deg.to_numpy() - azimuth_deg)

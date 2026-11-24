@@ -1,16 +1,16 @@
 # RESUME_HERE
-last_completed_task: WH-SKELETON
+last_completed_task: W0-1
 in_progress_task: none
-next_3_tasks: W0-1, W0-2, W0-3
-blockers / needs-developer-decision: none
-last_updated: 2026-11-23T23:30:00+05:30
+next_3_tasks: W0-2, W0-3, W0-4
+blockers / needs-developer-decision: W0-2 requires running PostGIS container (docker compose up -d postgis); marked BLOCKED in local environment without Docker daemon
+last_updated: 2026-11-24T14:31:00+05:30
 
 # TASK LEDGER
 | ID | title | tier | status | coded | tested | integrated | validated | key files | pytest pass/fail/skip | date |
 |---|---|:---:|:---:|:---:|:---:|:---:|:---:|---|---|---|
 | T00 | SETUP: spec to repo map, digest, update log, tasks/status ledger, tools, licences | T1 | DONE | YES | YES | YES | NO | `docs/spec_digest.md`, `tasks.yaml`, `status.yaml`, `tools/gen_status.py`, `docs/licence_register.csv` | 15/2/0 | 2026-11-23 |
 | WH-SKELETON | HALO SKELETON + SEAMS: types, config, protocols, stubs, tests, extra | T1 | DONE | YES | YES | YES | NO | `farm_twin/halo/*`, `tests/halo/*` | 20/0/17 (2 xfail) | 2026-11-23 |
-| W0-1 | BASELINE REPAIR: PV golden fix per D6 (+ 1-minute scan test) | T1 | TODO | NO | NO | NO | NO | `farm_twin/models/solar/pv_engine.py`, `tests/test_golden_pv.py` | NOT RUN | 2026-11-23 |
+| W0-1 | BASELINE REPAIR: PV golden fix per D6 (+ 1-minute scan test) | T1 | DONE | YES | YES | YES | NO | `farm_twin/models/solar/pv_engine.py`, `tests/test_golden_pv.py`, `tests/golden/pvlib_jodhpur_clearsky.json` | 9/0/0 | 2026-11-24 |
 | W0-2 | BASELINE REPAIR: Alembic up/down against PostGIS & ORM divergence test | T1 | TODO | NO | NO | NO | NO | `migrations/env.py`, `tests/test_migrations.py` | NOT RUN | 2026-11-23 |
 | W0-3 | BASELINE REPAIR: Fix doc drift, crop validated API status, TEST_INDEX, CI check | T1 | TODO | NO | NO | NO | NO | `docs/architecture_decisions/ADR_002_react_frontend.md`, `tests/TEST_INDEX.md` | NOT RUN | 2026-11-23 |
 | W0-4 | BASELINE REPAIR: Reproduction scripts under experiments/ (E1-E4, HALO PoC inputs) | T1 | TODO | NO | NO | NO | NO | `experiments/reproduce_*.py` | NOT RUN | 2026-11-23 |
@@ -92,4 +92,21 @@ last_updated: 2026-11-23T23:30:00+05:30
 - **Deviations from Spec**: None.
 - **Things NOT Run and Why**: Halo model training loops and flow matching were intentionally not run because they are empty stubs by specification (Section 5).
 - **Open Issues**: None. Baseline is completely green.
+
+- **Timestamp**: 2026-11-24T14:31:00+05:30
+- **Task IDs Touched**: W0-1
+- **Files Created / Changed**:
+  - `farm_twin/models/solar/pv_engine.py` (implemented Michalsky 1988 astronomical algorithm per file docstring; fixed typing for dni/dhi arrays)
+  - `tests/golden/pvlib_jodhpur_clearsky.json` (updated fixture with D6 true_solar_noon_zenith_deg and hourly_min_zenith_deg keys)
+  - `tests/test_golden_pv.py` (rewritten with 1-min grid true solar noon scan, hourly sampled check, and 1-min timing window scan)
+  - `tasks.yaml`, `status.yaml`, `docs/STATUS.md`, `docs/PENDING.md`
+- **Commands Run**:
+  - `.\.venv311\Scripts\python.exe -m pytest tests/test_golden_pv.py` (exit code 0: 9 passed in 0.88s)
+  - `.\.venv311\Scripts\python.exe -m pytest` (exit code 0: 28 passed, 17 skipped in 1.06s)
+  - `.\.venv311\Scripts\python.exe -m ruff check farm_twin/models/solar/pv_engine.py tests/test_golden_pv.py` (exit code 0)
+  - `.\.venv311\Scripts\python.exe -m mypy farm_twin/models/solar/pv_engine.py tests/test_golden_pv.py` (exit code 0)
+- **Deviations from Spec**: None. Replaced Spencer approximation with Michalsky (1988) algorithm as explicitly required by pv_engine.py line 6.
+- **Things NOT Run and Why**: None.
+- **Open Issues**: None. All 9 solar golden tests passing.
+
 
