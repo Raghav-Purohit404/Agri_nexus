@@ -20,5 +20,35 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    op.execute("DROP SCHEMA public CASCADE")
-    op.execute("CREATE SCHEMA public")
+    tables = [
+        "sat_scene",
+        "weather_daily",
+        "price_observation",
+        "audit_log",
+        "tool_call",
+        "agent_run",
+        "calibration_run",
+        "event_outbox",
+        "outcome",
+        "approval",
+        "recommendation",
+        "intervention",
+        "state_delta",
+        "prediction",
+        "sim_run",
+        "parameter_set",
+        "estimate",
+        "observation",
+        "async_job",
+        "api_idempotency",
+        "scenario",
+        "dataset",
+        "variable_def",
+        "plot",
+        "property",
+    ]
+    for table in tables:
+        op.execute(f"DROP TABLE IF EXISTS {table} CASCADE")
+    op.execute("DROP VIEW IF EXISTS v_prediction_vs_outcome CASCADE")
+    op.execute("DROP VIEW IF EXISTS v_latest_soil_by_plot CASCADE")
+    op.execute("DROP FUNCTION IF EXISTS enforce_observation_append_only() CASCADE")

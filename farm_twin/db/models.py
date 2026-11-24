@@ -9,13 +9,14 @@ from uuid import UUID
 from geoalchemy2 import Geometry
 from sqlalchemy import (
     ARRAY,
+    BigInteger,
+    CHAR,
+    Date,
     DateTime,
     Float,
     ForeignKey,
+    Index,
     Integer,
-    Date,
-    BigInteger,
-    String,
     Text,
     UniqueConstraint,
     text,
@@ -34,12 +35,12 @@ class PropertyORM(Base):
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True)
     name: Mapped[str] = mapped_column(Text, nullable=False)
     owner_id: Mapped[str | None] = mapped_column(Text)
-    country_iso: Mapped[str] = mapped_column(String(2), nullable=False)
+    country_iso: Mapped[str] = mapped_column(CHAR(2), nullable=False)
     region_code: Mapped[str | None] = mapped_column(Text)
     tz: Mapped[str] = mapped_column(Text, nullable=False, server_default="Asia/Kolkata")
-    ref_point: Mapped[Any] = mapped_column(Geometry("POINT", srid=4326), nullable=False)
+    ref_point: Mapped[Any] = mapped_column(Geometry("POINT", srid=4326, spatial_index=False), nullable=False)
     local_epsg: Mapped[int] = mapped_column(Integer, nullable=False)
-    currency: Mapped[str] = mapped_column(String(3), nullable=False, server_default="INR")
+    currency: Mapped[str] = mapped_column(CHAR(3), nullable=False, server_default="INR")
     land_unit_factors: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False, server_default=text("'{}'::jsonb"))
     created_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), server_default=text("now()"))
 
@@ -47,13 +48,19 @@ class PropertyORM(Base):
 class PlotORM(Base):
     __tablename__ = "plot"
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True)
-    property_id: Mapped[UUID] = mapped_column(ForeignKey("property.id", ondelete="CASCADE"), nullable=False)
+    property_id: Mapped[UUID | None] = mapped_column(ForeignKey("property.id", ondelete="CASCADE"))
     name: Mapped[str] = mapped_column(Text, nullable=False)
-    geom: Mapped[Any] = mapped_column(Geometry("POLYGON", srid=4326), nullable=False)
+    geom: Mapped[Any] = mapped_column(Geometry("POLYGON", srid=4326, spatial_index=False), nullable=False)
     area_m2: Mapped[float] = mapped_column(Float, nullable=False)
     eligible_uses: Mapped[list[str]] = mapped_column(ARRAY(Text), nullable=False)
     land_use: Mapped[str] = mapped_column(Text, nullable=False)
-    __table_args__ = (UniqueConstraint("property_id", "name"),)
+    elevation_m: Mapped[float | None] = mapped_column(Float)
+    slope_deg: Mapped[float | None] = mapped_column(Float)
+    aspect_deg: Mapped[float | None] = mapped_column(Float)
+    __table_args__ = (
+        UniqueConstraint("property_id", "name"),
+        Index("plot_geom_gix", "geom", postgresql_using="gist"),
+    )
 
 
 class VariableDefORM(Base):
@@ -75,7 +82,7 @@ class DatasetORM(Base):
     content_sha256: Mapped[str | None] = mapped_column(Text)
     license: Mapped[str | None] = mapped_column(Text)
     retrieved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
-    spatial_extent: Mapped[Any | None] = mapped_column(Geometry("POLYGON", srid=4326))
+    spatial_extent: Mapped[Any | None] = mapped_column(Geometry("POLYGON", srid=4326, spatial_index=False))
     time_start: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     time_end: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     meta: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
@@ -90,6 +97,7 @@ class ScenarioORM(Base):
     config: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=text("now()"))
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=text("now()"))
+    __table_args__ = (Index("scenario_property_owner_idx", "property_id", "owner_id"),)
 
 
 class ApiIdempotencyORM(Base):
@@ -118,7 +126,10 @@ class AsyncJobORM(Base):
     request_hash: Mapped[str] = mapped_column(Text, nullable=False)
     result: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     error: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
-    __table_args__ = (UniqueConstraint("tenant_id", "kind", "idempotency_key"),)
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "kind", "idempotency_key"),
+        Index("async_job_queue_idx", "created_at", "id", postgresql_where=text("status='QUEUED'")),
+    )
 
 
 class ObservationORM(Base):
@@ -126,20 +137,21 @@ class ObservationORM(Base):
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True)
     plot_id: Mapped[UUID | None] = mapped_column(ForeignKey("plot.id"))
     property_id: Mapped[UUID | None] = mapped_column(ForeignKey("property.id"))
-    variable: Mapped[str] = mapped_column(ForeignKey("variable_def.code"), nullable=False)
+    variable: Mapped[str | None] = mapped_column(ForeignKey("variable_def.code"))
     depth_top_m: Mapped[float | None] = mapped_column(Float)
     depth_bottom_m: Mapped[float | None] = mapped_column(Float)
     observed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     value: Mapped[float] = mapped_column(Float, nullable=False)
     unit: Mapped[str] = mapped_column(Text, nullable=False)
-    source: Mapped[str] = mapped_column(Text, nullable=False)
+    source: Mapped[str | None] = mapped_column(Text)
     method: Mapped[str | None] = mapped_column(Text)
-    dataset_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    dataset_id: Mapped[UUID | None] = mapped_column(ForeignKey("dataset.id"))
     uncertainty_sd: Mapped[float | None] = mapped_column(Float)
-    quality_flags: Mapped[list[str]] = mapped_column(ARRAY(Text), nullable=False, server_default=text("'{}'"))
+    quality_flags: Mapped[list[str] | None] = mapped_column(ARRAY(Text), server_default=text("'{}'"))
     superseded_by: Mapped[UUID | None] = mapped_column(ForeignKey("observation.id"))
     __table_args__ = (
         UniqueConstraint("plot_id", "variable", "depth_top_m", "depth_bottom_m", "observed_at", "dataset_id"),
+        Index("obs_plot_var_t", "plot_id", "variable", "observed_at"),
     )
 
 
@@ -147,10 +159,10 @@ class EstimateORM(Base):
     __tablename__ = "estimate"
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True)
     plot_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
-    variable: Mapped[str] = mapped_column(Text, nullable=False)
+    variable: Mapped[str | None] = mapped_column(Text)
     depth_top_m: Mapped[float | None] = mapped_column(Float)
     depth_bottom_m: Mapped[float | None] = mapped_column(Float)
-    valid_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    valid_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     value: Mapped[float] = mapped_column(Float, nullable=False)
     unit: Mapped[str] = mapped_column(Text, nullable=False)
     method: Mapped[str] = mapped_column(Text, nullable=False)
@@ -161,18 +173,18 @@ class EstimateORM(Base):
 class PredictionORM(Base):
     __tablename__ = "prediction"
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True)
-    sim_run_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    sim_run_id: Mapped[UUID | None] = mapped_column(ForeignKey("sim_run.id"))
     plot_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
-    variable: Mapped[str] = mapped_column(Text, nullable=False)
-    valid_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    variable: Mapped[str | None] = mapped_column(Text)
+    valid_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     depth_top_m: Mapped[float | None] = mapped_column(Float)
     depth_bottom_m: Mapped[float | None] = mapped_column(Float)
-    mean: Mapped[float] = mapped_column(Float, nullable=False)
+    mean: Mapped[float | None] = mapped_column(Float)
     sd: Mapped[float | None] = mapped_column(Float)
     q05: Mapped[float | None] = mapped_column(Float)
     q50: Mapped[float | None] = mapped_column(Float)
     q95: Mapped[float | None] = mapped_column(Float)
-    unit: Mapped[str] = mapped_column(Text, nullable=False)
+    unit: Mapped[str | None] = mapped_column(Text)
 
 
 class ParameterSetORM(Base):
@@ -180,13 +192,13 @@ class ParameterSetORM(Base):
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True)
     model: Mapped[str] = mapped_column(Text, nullable=False)
     model_version: Mapped[str] = mapped_column(Text, nullable=False)
-    level: Mapped[str] = mapped_column(Text, nullable=False)
+    level: Mapped[str | None] = mapped_column(Text)
     scope_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
     parent_set_id: Mapped[UUID | None] = mapped_column(ForeignKey("parameter_set.id"))
     params: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
     posterior: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
-    status: Mapped[str] = mapped_column(Text, nullable=False)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=text("now()"))
+    status: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), server_default=text("now()"))
     promoted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     validation_report_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
 
@@ -211,7 +223,7 @@ class SimRunORM(Base):
 class StateDeltaORM(Base):
     __tablename__ = "state_delta"
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True)
-    sim_run_id: Mapped[UUID | None] = mapped_column(ForeignKey("sim_run.id"))
+    sim_run_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
     state_date: Mapped[date | None] = mapped_column(Date)
     parent_state_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
     delta: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
@@ -221,13 +233,13 @@ class StateDeltaORM(Base):
 class InterventionORM(Base):
     __tablename__ = "intervention"
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True)
-    plot_id: Mapped[UUID | None] = mapped_column(ForeignKey("plot.id"))
+    plot_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
     kind: Mapped[str] = mapped_column(Text, nullable=False)
     payload: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
     proposed_by: Mapped[str] = mapped_column(Text, nullable=False)
     status: Mapped[str] = mapped_column(Text, nullable=False)
-    recommendation_id: Mapped[UUID | None] = mapped_column(ForeignKey("recommendation.id"))
-    approval_id: Mapped[UUID | None] = mapped_column(ForeignKey("approval.id"))
+    recommendation_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    approval_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
     planned_date: Mapped[date | None] = mapped_column(Date)
     executed_date: Mapped[date | None] = mapped_column(Date)
     actual_payload: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
@@ -248,7 +260,7 @@ class CalibrationRunORM(Base):
     metrics_after: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     decision: Mapped[str | None] = mapped_column(Text)
     reason: Mapped[str | None] = mapped_column(Text)
-    candidate_set_id: Mapped[UUID | None] = mapped_column(ForeignKey("parameter_set.id"))
+    candidate_set_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
     created_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), server_default=text("now()"))
 
 
@@ -265,7 +277,7 @@ class AgentRunORM(Base):
 class ToolCallORM(Base):
     __tablename__ = "tool_call"
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True)
-    agent_run_id: Mapped[UUID | None] = mapped_column(ForeignKey("agent_run.id"))
+    agent_run_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
     agent: Mapped[str | None] = mapped_column(Text)
     tool: Mapped[str | None] = mapped_column(Text)
     args: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
@@ -275,7 +287,7 @@ class ToolCallORM(Base):
     error: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     duration_ms: Mapped[int | None] = mapped_column(Integer)
-    approval_id: Mapped[UUID | None] = mapped_column(ForeignKey("approval.id"))
+    approval_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
 
 
 class AuditLogORM(Base):
@@ -306,29 +318,32 @@ class OutboxORM(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=text("now()"))
     attempts: Mapped[int] = mapped_column(Integer, nullable=False, server_default=text("0"))
     delivered_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    __table_args__ = (
+        Index("event_outbox_pending_idx", "created_at", postgresql_where=text("delivered_at IS NULL")),
+    )
 
 
 class RecommendationORM(Base):
     __tablename__ = "recommendation"
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=text("now()"))
+    created_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), server_default=text("now()"))
     scenario_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
     sim_run_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
-    summary: Mapped[str] = mapped_column(Text, nullable=False)
+    summary: Mapped[str | None] = mapped_column(Text)
     expected: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
     evidence_refs: Mapped[list[Any]] = mapped_column(JSONB, nullable=False)
     assumptions: Mapped[list[Any]] = mapped_column(JSONB, nullable=False)
-    status: Mapped[str] = mapped_column(Text, nullable=False)
+    status: Mapped[str | None] = mapped_column(Text)
 
 
 class ApprovalORM(Base):
     __tablename__ = "approval"
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True)
-    recommendation_id: Mapped[UUID] = mapped_column(ForeignKey("recommendation.id"), nullable=False)
+    recommendation_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
     decided_by: Mapped[str] = mapped_column(Text, nullable=False)
-    decision: Mapped[str] = mapped_column(Text, nullable=False)
+    decision: Mapped[str | None] = mapped_column(Text)
     note: Mapped[str | None] = mapped_column(Text)
-    decided_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=text("now()"))
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), server_default=text("now()"))
     token_hash: Mapped[str | None] = mapped_column(Text)
 
 
@@ -336,9 +351,55 @@ class OutcomeORM(Base):
     __tablename__ = "outcome"
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True)
     intervention_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
-    variable: Mapped[str] = mapped_column(Text, nullable=False)
-    observed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
-    value: Mapped[float] = mapped_column(Float, nullable=False)
-    unit: Mapped[str] = mapped_column(Text, nullable=False)
-    prediction_id: Mapped[UUID | None] = mapped_column(ForeignKey("prediction.id"))
+    variable: Mapped[str | None] = mapped_column(Text)
+    observed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    value: Mapped[float | None] = mapped_column(Float)
+    unit: Mapped[str | None] = mapped_column(Text)
+    prediction_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
     error: Mapped[float | None] = mapped_column(Float)
+
+
+class PriceObservationORM(Base):
+    __tablename__ = "price_observation"
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True)
+    commodity: Mapped[str | None] = mapped_column(Text)
+    market: Mapped[str | None] = mapped_column(Text)
+    observed_on: Mapped[date | None] = mapped_column(Date)
+    modal_price_inr_per_quintal: Mapped[float | None] = mapped_column(Float)
+    min_price: Mapped[float | None] = mapped_column(Float)
+    max_price: Mapped[float | None] = mapped_column(Float)
+    arrivals_t: Mapped[float | None] = mapped_column(Float)
+    dataset_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+
+
+class WeatherDailyORM(Base):
+    __tablename__ = "weather_daily"
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    location_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    date: Mapped[date | None] = mapped_column(Date)
+    tmax: Mapped[float | None] = mapped_column(Float)
+    tmin: Mapped[float | None] = mapped_column(Float)
+    rain_mm: Mapped[float | None] = mapped_column(Float)
+    rs_mj_m2: Mapped[float | None] = mapped_column(Float)
+    rh_mean: Mapped[float | None] = mapped_column(Float)
+    u2_ms: Mapped[float | None] = mapped_column(Float)
+    et0_mm: Mapped[float | None] = mapped_column(Float)
+    provider: Mapped[str | None] = mapped_column(Text)
+    is_forecast: Mapped[bool | None] = mapped_column()
+    retrieved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    __table_args__ = (UniqueConstraint("location_id", "date", "provider", "is_forecast"),)
+
+
+class SatSceneORM(Base):
+    __tablename__ = "sat_scene"
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True)
+    plot_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    scene_id: Mapped[str | None] = mapped_column(Text)
+    acquired_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    cloud_pct: Mapped[float | None] = mapped_column(Float)
+    ndvi_mean: Mapped[float | None] = mapped_column(Float)
+    ndvi_sd: Mapped[float | None] = mapped_column(Float)
+    evi_mean: Mapped[float | None] = mapped_column(Float)
+    n_valid_pixels: Mapped[int | None] = mapped_column(Integer)
+    valid_frac: Mapped[float | None] = mapped_column(Float)
+    dataset_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))

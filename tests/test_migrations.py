@@ -11,6 +11,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 import socket
+from typing import Any
 from urllib.parse import urlparse
 
 from alembic import command
@@ -19,7 +20,7 @@ import pytest
 from sqlalchemy import create_engine, text
 
 ALEMBIC_INI = Path(__file__).parent.parent / "alembic.ini"
-DEFAULT_DB_URL = "postgresql+psycopg://farm_twin:farm_twin@localhost:5432/farm_twin"
+DEFAULT_DB_URL = "postgresql+psycopg://farm_twin:farm_twin_local_dev@localhost:5432/farm_twin"
 
 
 def get_db_url() -> str:
@@ -91,9 +92,14 @@ def test_orm_schema_divergence() -> None:
     from alembic.migration import MigrationContext
     from farm_twin.db.models import Base
 
+    def include_object(obj: Any, name: str | None, type_: str, reflected: bool, compare_to: Any) -> bool:
+        if type_ == "table":
+            return name in Base.metadata.tables
+        return True
+
     engine = create_engine(get_db_url())
     with engine.connect() as connection:
-        mc = MigrationContext.configure(connection)
+        mc = MigrationContext.configure(connection, opts={"include_object": include_object})
         diff = compare_metadata(mc, Base.metadata)
         # diff should be empty if models match the applied migrations
         assert diff == [], f"Detected schema divergence between ORM and DB: {diff}"

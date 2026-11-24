@@ -1,0 +1,153 @@
+# How To Run
+
+Comprehensive guide to prerequisites, environment setup, database management, testing, services, and reproduction workflows for the Farm Digital Twin and HALO skeleton.
+
+---
+
+## 1. Prerequisites
+
+- **Host OS**: Windows 10/11 (or Linux / macOS)
+- **Primary Runtime**: Python 3.11 (`.venv311`)
+- **Optional Runtime (HALO Extra)**: Python 3.12 (`.venv312` for optional `torch`, `sbi`, `bayesflow`)
+- **Container Engine**: Docker Desktop (with WSL2 backend on Windows)
+- **Node.js**: Node 20+ (for `frontend/`)
+- **Git**: Git 2.40+
+
+---
+
+## 2. One-Time Setup
+
+### 2.1 Python Virtual Environment
+```powershell
+# Create Python 3.11 virtual environment
+py -3.11 -m venv .venv311
+
+# Install repository in editable mode with development dependencies
+.\.venv311\Scripts\python.exe -m pip install --upgrade pip
+.\.venv311\Scripts\python.exe -m pip install -e ".[dev]"
+```
+
+### 2.2 Environment Configuration
+```powershell
+# Copy environment template
+Copy-Item .env.example .env
+```
+
+---
+
+## 3. Database Services (PostGIS 16)
+
+Added in **W0-2** (`tests/test_migrations.py`, `docker-compose.yml`).
+**Status**: WORKING (Verified on live container).
+
+```powershell
+# Start PostGIS container in background
+docker compose up -d postgis
+
+# Check container status and health
+docker compose ps
+
+# View PostGIS logs
+docker compose logs -f postgis
+
+# Stop PostGIS container
+docker compose down
+```
+
+---
+
+## 4. Database Migrations
+
+Added in **W0-2** (`migrations/versions/0001_initial_schema.py`).
+**Status**: WORKING.
+
+```powershell
+# Run migrations forward to latest revision
+.\.venv311\Scripts\python.exe -m alembic upgrade head
+
+# Downgrade to base schema
+.\.venv311\Scripts\python.exe -m alembic downgrade base
+
+# Run migration tests (offline SQL, live cycle, ORM divergence check)
+.\.venv311\Scripts\python.exe -m pytest tests/test_migrations.py -v
+```
+
+---
+
+## 5. Verification & Testing
+
+Added in **T00, WH-SKELETON, W0-1, W0-3**.
+**Status**: WORKING.
+
+```powershell
+# Run full pytest test suite
+.\.venv311\Scripts\python.exe -m pytest
+
+# Run linting with Ruff
+.\.venv311\Scripts\python.exe -m ruff check .
+
+# Run test index freshness check
+.\.venv311\Scripts\python.exe tools/gen_test_index.py --check
+
+# Regenerate TEST_INDEX.md
+.\.venv311\Scripts\python.exe tools/gen_test_index.py
+
+# Verify HALO stub docstrings (all 11 required sections)
+.\.venv311\Scripts\python.exe tools/check_halo_docstrings.py
+
+# Regenerate STATUS.md and PENDING.md
+.\.venv311\Scripts\python.exe tools/gen_status.py
+```
+
+---
+
+## 6. Reproduction Benchmarks (E1–E4)
+
+Added in **W0-4** (`experiments/reproduce_*.py`).
+**Status**: WORKING.
+
+```powershell
+# E1: FastTwin Emulator Benchmark
+.\.venv311\Scripts\python.exe experiments/reproduce_e1_emulator.py
+
+# E2: Data Assimilation EnKF Benchmark
+.\.venv311\Scripts\python.exe experiments/reproduce_e2_assimilation.py
+
+# E3: Hybrid Calibration Gate Benchmark
+.\.venv311\Scripts\python.exe experiments/reproduce_e3_hybrid_calibration.py
+
+# E4: Value of Information (VOI) Sampling Benchmark
+.\.venv311\Scripts\python.exe experiments/reproduce_e4_voi_sampling.py
+
+# HALO Section 6 PoC Input Sets
+.\.venv311\Scripts\python.exe experiments/reproduce_halo_poc_inputs.py
+```
+
+---
+
+## 7. Upcoming Wave Modules
+
+| Module / Component | Task ID | Status | Expected Execution Command |
+|---|---|:---:|---|
+| **Personalization Domain & Zones** | W1-A | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_personalization.py` |
+| **Plant Spacing Engine** | W1-B | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_spacing.py` |
+| **Composed Simulation Engine** | W2-A | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_composed_engine.py` |
+| **Crop Library & DSSAT Runner** | W2-B | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_crop_library.py` |
+| **Data Ingestion & Sentinel-2** | W2-C | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_ingestion.py` |
+| **Hydraulic Network Simulator** | W3-HYD | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_hydraulics.py` |
+| **Shading & Agrivoltaic Models** | W3-SHD | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_shading.py` |
+| **EnKF Assimilation Engine** | W3-ASM | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_assimilation.py` |
+| **Calibration Seams & Backends** | W3-CAL | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_calibration_backends.py` |
+| **Promotion Gate** | W3-GATE | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_promotion_gate.py` |
+| **Spatial Soil GP / Kriging** | W3-GP | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_soil_kriging.py` |
+| **FastTwin Conformal Emulator** | W3-EMU | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_emulator.py` |
+| **CVaR MILP Optimizer & VOI** | W4-A | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_optimization.py` |
+| **FastAPI REST Runtime & Worker** | W4-B | NOT STARTED | `uvicorn farm_twin.api.runtime:app --reload` |
+| **React Production Frontend** | W5-A | NOT STARTED | `cd frontend && npm install && npm run dev` |
+| **Farm Coach Vernacular Workflow** | W5-B | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_coach.py` |
+| **LangGraph Agent Supervisor** | W5-C | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_agents.py` |
+| **MLOps Registry & Leakage Tests** | W6-A | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_mlops.py` |
+| **Vision Stand Counter** | W6-B | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_vision.py` |
+| **Pilot Pre-registration Protocol** | W6-C | NOT STARTED | `.\.venv311\Scripts\python.exe experiments/pilot_protocol.py` |
+| **Hardening & Security Audits** | W6-D | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_hardening.py` |
+| **FINAL HALO Verification** | FINAL-HALO | NOT STARTED | `.\.venv311\Scripts\python.exe tools/verify_halo_integration.py` |

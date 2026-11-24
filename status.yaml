@@ -44,10 +44,10 @@ modules:
     evidence: Unified state snapshots and deltas tested in test_p09_p16_contracts.py
   farm_twin.db.models:
     coded: true
-    tested: false
-    integrated: false
+    tested: true
+    integrated: true
     validated: false
-    evidence: SQLAlchemy PostGIS models coded; offline migration verified, live PostGIS test blocked until daemon runs
+    evidence: SQLAlchemy PostGIS models coded; upgrade/downgrade migration and ORM schema divergence verified on live PostGIS 16-3.4 (tests/test_migrations.py)
   farm_twin.db.repositories:
     coded: true
     tested: false

@@ -67,18 +67,19 @@ tasks:
   title: 'BASELINE REPAIR: Alembic up/down against real PostGIS & ORM-schema divergence
     test'
   tier: T1
-  status: BLOCKED
+  status: DONE
   coded: true
-  tested: false
-  integrated: false
+  tested: true
+  integrated: true
   validated: false
   key_files:
   - migrations/env.py
   - migrations/versions/0001_initial_schema.py
   - tests/test_migrations.py
-  pytest: 1 passed, 2 skipped (PostGIS offline)
+  - farm_twin/db/models.py
+  pytest: 3 passed (upgrade/downgrade cycle & ORM divergence verified on PostGIS 16-3.4)
   date: '2026-11-24'
-  next_step: 'BLOCKED: Requires running PostGIS daemon. Unblock command: docker compose up -d postgis && FARM_TWIN_DB__URL=postgresql+psycopg://farm_twin:farm_twin@localhost:5432/farm_twin pytest tests/test_migrations.py'
+  next_step: None (completed)
 - id: W0-3
   wave: WAVE_0
   title: 'BASELINE REPAIR: Fix doc drift, crop validated API status, TEST_INDEX, CI
