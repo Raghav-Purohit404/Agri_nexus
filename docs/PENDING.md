@@ -1,14 +1,7 @@
 # Farm Digital Twin — Pending Tasks Ledger
 
 > Generated automatically by `tools/gen_status.py` from `tasks.yaml`.
-> Total Pending Tasks: 21 / 28
-
-## Wave: WAVE_1
-
-### [W1-B] SPACING: C1-C14 taxonomy, CropSpacingProfile, planting points in polygon, CC0, Holliday/Duncan
-- **Tier**: T1 | **Status**: TODO
-- **Key Files**: `farm_twin/spacing/taxonomy.py`, `farm_twin/spacing/profile.py`, `farm_twin/spacing/engine.py`, `farm_twin/spacing/density.py`, `farm_twin/spacing/stakeout.py`
-- **Exact Next Step**: Implement spacing taxonomy, profile library, point generator, and yield-density fitters
+> Total Pending Tasks: 20 / 28
 
 ## Wave: WAVE_2
 

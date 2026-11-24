@@ -14,10 +14,11 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_p09_p16_contracts.py`](tests/test_p09_p16_contracts.py) | 8 | P09-P16 pure contract tests; runtime execution requires the project's Python 3.11 extras. |
 | [`tests/test_personalization.py`](tests/test_personalization.py) | 10 | tests/test_personalization.py |
 | [`tests/test_scientific_kernels.py`](tests/test_scientific_kernels.py) | 6 | Hand-checkable scientific and domain contract tests for P01–P08. |
+| [`tests/test_spacing.py`](tests/test_spacing.py) | 7 | tests/test_spacing.py |
 | [`tests/test_test_index_freshness.py`](tests/test_test_index_freshness.py) | 1 | tests/test_test_index_freshness.py |
 
-**Total test files**: 10  
-**Total test functions**: 53  
+**Total test files**: 11  
+**Total test functions**: 60  
 
 ## Detailed File Index
 
@@ -108,6 +109,17 @@ A CI test verifies that this file is kept up to date.
 - **`test_measured_observation_cannot_be_upgraded_or_replaced`**: No description
 - **`test_rothc_pool_decay_is_mass_conserving`**: No description
 - **`test_salt_mass_unit_conversion`**: No description
+
+### [`tests/test_spacing.py`](tests/test_spacing.py)
+*tests/test_spacing.py*
+
+- **`test_border_fraction_unit_check`**: Border fraction matches Spec Digest §3.7 worked unit check (23.3%).
+- **`test_crop_geometry_taxonomy_c1_c14`**: Taxonomy covers all 14 crop geometry categories C1 to C14.
+- **`test_crop_spacing_profile_densities_and_cc0`**: Theoretical densities and CC0 match Spec Digest §3.7 values.
+- **`test_duncan_yield_evaluation`**: Duncan parabolic yield response Y = rho * exp(a - b * rho).
+- **`test_holliday_yield_and_economic_optimum`**: Holliday yield response and rho* match Spec Digest §3.7 unit check.
+- **`test_planting_grid_engine_points_and_feasibility`**: PlantingGridEngine generates coordinates and enforces feasibility rule (<2 rows or <4/row).
+- **`test_stakeout_sheet_generation`**: generate_stakeout_sheet produces farmer-friendly instructions in local units.
 
 ### [`tests/test_test_index_freshness.py`](tests/test_test_index_freshness.py)
 *tests/test_test_index_freshness.py*

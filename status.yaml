@@ -66,6 +66,12 @@ modules:
     integrated: true
     validated: false
     evidence: 5-level hierarchy resolution and dictionary merging tested in tests/test_personalization.py
+  farm_twin.spacing:
+    coded: true
+    tested: true
+    integrated: true
+    validated: false
+    evidence: C1-C14 taxonomy, CropSpacingProfile, PlantingGridEngine, and Holliday/Duncan models tested in tests/test_spacing.py
   farm_twin.db.repositories:
     coded: true
     tested: false

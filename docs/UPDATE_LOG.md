@@ -1,9 +1,9 @@
 # RESUME_HERE
-last_completed_task: W1-A
+last_completed_task: W1-B
 in_progress_task: none
-next_3_tasks: W1-B, W2-A, W2-B
-blockers / needs-developer-decision: None.
-last_updated: 2026-11-24T19:46:00+05:30
+next_3_tasks: W2-A, W2-B, W2-C
+blockers / needs-developer-decision: None. Wave 1 complete.
+last_updated: 2026-11-24T19:57:00+05:30
 
 # TASK LEDGER
 | ID | title | tier | status | coded | tested | integrated | validated | key files | pytest pass/fail/skip | date |
@@ -15,7 +15,7 @@ last_updated: 2026-11-24T19:46:00+05:30
 | W0-3 | BASELINE REPAIR: Fix doc drift, crop validated API status, TEST_INDEX, CI check | T1 | DONE | YES | YES | YES | NO | `docs/architecture_decisions/ADR_002_react_frontend.md`, `tests/TEST_INDEX.md`, `tasks.ps1`, `Makefile`, `.github/workflows/ci.yml` | 30/0/19 | 2026-11-24 |
 | W0-4 | BASELINE REPAIR: Reproduction scripts under experiments/ (E1-E4, HALO PoC inputs) | T1 | DONE | YES | YES | YES | NO | `experiments/reproduce_*.py`, `docs/RUNBOOK_RESUME.md`, `docs/DEVELOPER_TODO.md`, `RESULT_W0.md` | 5/5 scripts | 2026-11-24 |
 | W1-A | PERSONALISATION: Profile, preferences, constraints, knowledge, zones, hierarchy | T1 | DONE | YES | YES | YES | NO | `farm_twin/personalization/*`, `farm_twin/zones/*`, `farm_twin/state/hierarchy.py` | 10/0/0 | 2026-11-24 |
-| W1-B | SPACING: C1-C14 taxonomy, CropSpacingProfile, points in polygon, CC0, Holliday | T1 | TODO | NO | NO | NO | NO | `farm_twin/spacing/*` | NOT RUN | 2026-11-23 |
+| W1-B | SPACING: C1-C14 taxonomy, CropSpacingProfile, points in polygon, CC0, Holliday | T1 | DONE | YES | YES | YES | NO | `farm_twin/spacing/*` | 7/0/0 | 2026-11-24 |
 | W2-A | ENGINE: Composed engine (ET0, water balance, AquaCrop, salinity, nutrients, RothC) | T1 | TODO | NO | NO | NO | NO | `farm_twin/state/engine.py`, `farm_twin/models/*` | NOT RUN | 2026-11-23 |
 | W2-B | CROP LIBRARY: Provenance, analog placeholders, out-of-process DSSAT adapter | T1 | TODO | NO | NO | NO | NO | `farm_twin/models/crop/crop_library.py` | NOT RUN | 2026-11-23 |
 | W2-C | INGESTION: Provider live verification, report ingestion, Sentinel-2 mixed pixel | T1 | TODO | NO | NO | NO | NO | `farm_twin/data/*`, `farm_twin/gis/sentinel.py` | NOT RUN | 2026-11-23 |
@@ -204,6 +204,24 @@ last_updated: 2026-11-24T19:46:00+05:30
 - **Deviations from Spec**: None.
 - **Things NOT Run and Why**: None.
 - **Open Issues**: None. All 10 personalization and zone conservation tests passing.
+
+- **Timestamp**: 2026-11-24T19:57:00+05:30
+- **Task IDs Touched**: W1-B
+- **Files Created / Changed**:
+  - `farm_twin/spacing/__init__.py`, `farm_twin/spacing/taxonomy.py`, `farm_twin/spacing/profile.py`, `farm_twin/spacing/engine.py`, `farm_twin/spacing/density.py`, `farm_twin/spacing/stakeout.py`, `farm_twin/spacing/README.md`
+  - `tests/test_spacing.py`
+  - `docs/HOW_TO_RUN.md` (updated W1-B status to WORKING)
+  - `RESULT_W1.md` (created Wave 1 acceptance report)
+  - `tasks.yaml`, `status.yaml`, `docs/STATUS.md`, `docs/PENDING.md`, `tests/TEST_INDEX.md`
+- **Commands Run**:
+  - `.\.venv311\Scripts\python.exe -m pytest tests/test_spacing.py -v` (exit code 0: 7 passed in 0.58s)
+  - `.\.venv311\Scripts\python.exe -m pytest` (exit code 0: 49 passed, 17 skipped in 11.50s)
+  - `.\.venv311\Scripts\python.exe -m ruff check farm_twin/spacing/ tests/test_spacing.py` (exit code 0)
+  - `.\.venv311\Scripts\python.exe tools/gen_test_index.py --check` (exit code 0)
+- **Deviations from Spec**: None.
+- **Things NOT Run and Why**: None.
+- **Open Issues**: None. Wave 1 complete; advancing to Wave 2.
+
 
 
 
