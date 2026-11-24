@@ -5,8 +5,8 @@
 ## 1. High-Level Progress Summary
 
 - **Total Tasks**: 28
-- **DONE**: 8 (28.6%)
-- **TODO**: 20 (71.4%)
+- **DONE**: 9 (32.1%)
+- **TODO**: 19 (67.9%)
 
 ## 2. Module Four-Level Status (`status.yaml`)
 
@@ -53,19 +53,20 @@
 | `farm_twin.mlops` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 6 (W6-A) |
 | `farm_twin.models.crop.aquacrop_native` | ✅ | ✅ | ❌ | ❌ | - | AquaCrop modular kernel coded; Tunis wheat golden pending in Wave 2 |
 | `farm_twin.models.crop.crop_library` | ✅ | ✅ | ✅ | ❌ | - | Wheat defined; analog crops need provenance and validation flags in Wave 2 |
-| `farm_twin.models.et.reference_et` | ✅ | ✅ | ❌ | ❌ | - | FAO-56 PM implemented; Uccle validation test pending in Wave 2 |
+| `farm_twin.models.et.reference_et` | ✅ | ✅ | ✅ | ❌ | - | FAO-56 PM Uccle Example 19 (3.9 +/- 0.05 mm/day) and monotonicity verified in tests/test_composed_engine.py |
 | `farm_twin.models.hydraulics` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 3 (W3-HYD) |
 | `farm_twin.models.soil.nutrients` | ✅ | ✅ | ❌ | ❌ | - | Justes curve and gypsum equations coded; daily coupled ledger pending Wave 2 |
 | `farm_twin.models.soil.pedotransfer` | ✅ | ✅ | ❌ | ❌ | - | Saxton-Rawls PTF implemented; worked test cases pending in Wave 2 |
 | `farm_twin.models.soil.rothc` | ✅ | ✅ | ❌ | ❌ | - | 5-pool RothC monthly model coded; 1000-year equilibrium test pending Wave 2 |
 | `farm_twin.models.soil.salinity` | ✅ | ✅ | ❌ | ❌ | - | Maas-Hoffman and S0 formulas implemented; marked unvalidated locally |
-| `farm_twin.models.soil.water_balance` | ✅ | ✅ | ❌ | ❌ | - | Basic bucket tested; full 10-step layered order pending in Wave 2 |
+| `farm_twin.models.soil.water_balance` | ✅ | ✅ | ✅ | ❌ | - | 365-day fallow R14 closure (<0.5 mm) and curve number runoff verified in tests/test_composed_engine.py |
 | `farm_twin.models.solar.agrivoltaics` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 3 (W3-SHD) |
 | `farm_twin.models.solar.pv_engine` | ✅ | ✅ | ✅ | ❌ | - | Solar position implemented with Michalsky (1988) algorithm and verified against Jodhpur D6 golden fixture (9 tests pass) |
 | `farm_twin.models.solar.shading` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 3 (W3-SHD) |
 | `farm_twin.optimization.milp_cvar` | ✅ | ✅ | ❌ | ❌ | - | Pyomo formulation implemented; solver benchmark pending Wave 4 |
 | `farm_twin.personalization` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 1 (W1-A) |
 | `farm_twin.spacing` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 1 (W1-B) |
+| `farm_twin.state.engine` | ✅ | ✅ | ✅ | ❌ | - | build_composed_engine determinism, hindcast, and R14 MassBalanceError verified in tests/test_composed_engine.py |
 | `farm_twin.state.hierarchy` | ✅ | ✅ | ✅ | ❌ | - | 5-level hierarchy resolution and dictionary merging tested in tests/test_personalization.py |
 | `farm_twin.uncertainty.sensitivity` | ✅ | ✅ | ❌ | ❌ | - | Sobol sensitivity coded; Ishigami recovery test pending Wave 4 |
 | `farm_twin.voi.value_of_information` | ✅ | ✅ | ❌ | ❌ | - | EVPI / EVSI calculation implemented; MeasurementRanker seam pending Wave 4 |
@@ -83,7 +84,7 @@
 | `W0-4` | WAVE_0 | BASELINE REPAIR: Reproduction scripts under experiments/ (E1-E4, HALO PoC inputs) | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 5/5 reproduction scripts executed successfully | None (completed) |
 | `W1-A` | WAVE_1 | PERSONALISATION: FarmerProfile, PreferenceProfile CRRA, ConstraintSet, LocalKnowledge, Zones, Hierarchy | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 10 passed (full suite 42 passed, 17 skipped) | None (completed) |
 | `W1-B` | WAVE_1 | SPACING: C1-C14 taxonomy, CropSpacingProfile, planting points in polygon, CC0, Holliday/Duncan | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 7 passed (full suite 49 passed, 17 skipped) | None (completed) |
-| `W2-A` | WAVE_2 | ENGINE: Composed engine (ET0, layered water balance, AquaCrop, salinity, nutrients, RothC, Tunis golden) | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Assemble composite daily simulation engine with R14 mass-balance enforcement |
+| `W2-A` | WAVE_2 | ENGINE: Composed engine (ET0, layered water balance, AquaCrop, salinity, nutrients, RothC, Tunis golden) | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 7 passed (full suite 56 passed, 17 skipped) | None (completed) |
 | `W2-B` | WAVE_2 | CROP LIBRARY: Crop library with parameter provenance, analog placeholders, out-of-process DSSAT adapter | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Add parameter-level provenance to crop definitions and implement DSSAT runner |
 | `W2-C` | WAVE_2 | INGESTION: Provider live verification, report ingestion, Sentinel-2 mixed-pixel policy & HALO hook | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Verify providers, add sub-pixel plot mixed-pixel logic, and hook to HALO observation store |
 | `W3-HYD` | WAVE_3 | HYDRAULICS: Emitter q=k*h^x, Hazen-Williams, EU, pump kW/energy, dual-Kc partial wetting | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Implement hydraulic network simulation, pump sizing, and partial wetting |

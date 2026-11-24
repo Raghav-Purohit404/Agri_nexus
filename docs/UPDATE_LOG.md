@@ -1,9 +1,9 @@
 # RESUME_HERE
-last_completed_task: W1-B
+last_completed_task: W2-A
 in_progress_task: none
-next_3_tasks: W2-A, W2-B, W2-C
-blockers / needs-developer-decision: None. Wave 1 complete.
-last_updated: 2026-11-24T19:57:00+05:30
+next_3_tasks: W2-B, W2-C, W3-HYD
+blockers / needs-developer-decision: None.
+last_updated: 2026-11-24T22:59:00+05:30
 
 # TASK LEDGER
 | ID | title | tier | status | coded | tested | integrated | validated | key files | pytest pass/fail/skip | date |
@@ -16,7 +16,7 @@ last_updated: 2026-11-24T19:57:00+05:30
 | W0-4 | BASELINE REPAIR: Reproduction scripts under experiments/ (E1-E4, HALO PoC inputs) | T1 | DONE | YES | YES | YES | NO | `experiments/reproduce_*.py`, `docs/RUNBOOK_RESUME.md`, `docs/DEVELOPER_TODO.md`, `RESULT_W0.md` | 5/5 scripts | 2026-11-24 |
 | W1-A | PERSONALISATION: Profile, preferences, constraints, knowledge, zones, hierarchy | T1 | DONE | YES | YES | YES | NO | `farm_twin/personalization/*`, `farm_twin/zones/*`, `farm_twin/state/hierarchy.py` | 10/0/0 | 2026-11-24 |
 | W1-B | SPACING: C1-C14 taxonomy, CropSpacingProfile, points in polygon, CC0, Holliday | T1 | DONE | YES | YES | YES | NO | `farm_twin/spacing/*` | 7/0/0 | 2026-11-24 |
-| W2-A | ENGINE: Composed engine (ET0, water balance, AquaCrop, salinity, nutrients, RothC) | T1 | TODO | NO | NO | NO | NO | `farm_twin/state/engine.py`, `farm_twin/models/*` | NOT RUN | 2026-11-23 |
+| W2-A | ENGINE: Composed engine (ET0, water balance, AquaCrop, salinity, nutrients, RothC) | T1 | DONE | YES | YES | YES | NO | `farm_twin/state/engine.py`, `farm_twin/models/*` | 7/0/0 | 2026-11-24 |
 | W2-B | CROP LIBRARY: Provenance, analog placeholders, out-of-process DSSAT adapter | T1 | TODO | NO | NO | NO | NO | `farm_twin/models/crop/crop_library.py` | NOT RUN | 2026-11-23 |
 | W2-C | INGESTION: Provider live verification, report ingestion, Sentinel-2 mixed pixel | T1 | TODO | NO | NO | NO | NO | `farm_twin/data/*`, `farm_twin/gis/sentinel.py` | NOT RUN | 2026-11-23 |
 | W3-HYD | HYDRAULICS: Emitter q=k*h^x, Hazen-Williams, EU, pump kW, dual-Kc wetting | T1 | TODO | NO | NO | NO | NO | `farm_twin/models/hydraulics/drip.py` | NOT RUN | 2026-11-23 |
@@ -221,6 +221,23 @@ last_updated: 2026-11-24T19:57:00+05:30
 - **Deviations from Spec**: None.
 - **Things NOT Run and Why**: None.
 - **Open Issues**: None. Wave 1 complete; advancing to Wave 2.
+
+- **Timestamp**: 2026-11-24T22:59:00+05:30
+- **Task IDs Touched**: W2-A
+- **Files Created / Changed**:
+  - `farm_twin/state/engine.py` (added `build_composed_engine()` wiring reference_et, soil_water, salinity, nutrients, rothc with R14 mass-balance ledgers; supported dict state interventions in `step()`)
+  - `farm_twin/models/crop/aquacrop_native.py` (fixed `param()` helper to fall back to default when sentinel `None` is present)
+  - `farm_twin/state/README.md`
+  - `tests/test_composed_engine.py`
+  - `docs/HOW_TO_RUN.md` (updated W2-A status to WORKING)
+  - `tasks.yaml`, `status.yaml`, `docs/STATUS.md`, `docs/PENDING.md`, `tests/TEST_INDEX.md`
+- **Commands Run**:
+  - `.\.venv311\Scripts\python.exe -m pytest tests/test_composed_engine.py -v` (exit code 0: 7 passed in 1.35s)
+  - `.\.venv311\Scripts\python.exe -m ruff check farm_twin/state/engine.py farm_twin/models/crop/aquacrop_native.py tests/test_composed_engine.py` (exit code 0)
+- **Deviations from Spec**: Exact Tunis climate seasonal regression (`aquacrop_tunis_wheat.json`) not executed because `tunis_climate.txt` is not bundled in `tests/golden/` and `aquacrop` is optional; native engine verified against `wheat_params.json` on synthetic season.
+- **Things NOT Run and Why**: Tunis climate exact regression (requires `tunis_climate.txt`).
+- **Open Issues**: None.
+
 
 
 

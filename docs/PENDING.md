@@ -1,14 +1,9 @@
 # Farm Digital Twin — Pending Tasks Ledger
 
 > Generated automatically by `tools/gen_status.py` from `tasks.yaml`.
-> Total Pending Tasks: 20 / 28
+> Total Pending Tasks: 19 / 28
 
 ## Wave: WAVE_2
-
-### [W2-A] ENGINE: Composed engine (ET0, layered water balance, AquaCrop, salinity, nutrients, RothC, Tunis golden)
-- **Tier**: T1 | **Status**: TODO
-- **Key Files**: `farm_twin/state/engine.py`, `farm_twin/models/et/reference_et.py`, `farm_twin/models/soil/water_balance.py`, `farm_twin/models/crop/aquacrop_native.py`, `farm_twin/models/soil/salinity.py`, `farm_twin/models/soil/nutrients.py`, `farm_twin/models/soil/rothc.py`
-- **Exact Next Step**: Assemble composite daily simulation engine with R14 mass-balance enforcement
 
 ### [W2-B] CROP LIBRARY: Crop library with parameter provenance, analog placeholders, out-of-process DSSAT adapter
 - **Tier**: T1 | **Status**: TODO

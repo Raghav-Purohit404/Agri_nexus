@@ -9,6 +9,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/halo/test_encoder.py`](tests/halo/test_encoder.py) | 1 | tests/halo/test_encoder.py |
 | [`tests/halo/test_no_torch_import_in_core.py`](tests/halo/test_no_torch_import_in_core.py) | 1 | tests/halo/test_no_torch_import_in_core.py |
 | [`tests/halo/test_types.py`](tests/halo/test_types.py) | 4 | tests/halo/test_types.py |
+| [`tests/test_composed_engine.py`](tests/test_composed_engine.py) | 7 | tests/test_composed_engine.py |
 | [`tests/test_golden_pv.py`](tests/test_golden_pv.py) | 3 | Solar-position regression checks against the retained Jodhpur reference fixture. |
 | [`tests/test_migrations.py`](tests/test_migrations.py) | 3 | tests/test_migrations.py |
 | [`tests/test_p09_p16_contracts.py`](tests/test_p09_p16_contracts.py) | 8 | P09-P16 pure contract tests; runtime execution requires the project's Python 3.11 extras. |
@@ -17,8 +18,8 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_spacing.py`](tests/test_spacing.py) | 7 | tests/test_spacing.py |
 | [`tests/test_test_index_freshness.py`](tests/test_test_index_freshness.py) | 1 | tests/test_test_index_freshness.py |
 
-**Total test files**: 11  
-**Total test functions**: 60  
+**Total test files**: 12  
+**Total test functions**: 67  
 
 ## Detailed File Index
 
@@ -59,6 +60,17 @@ A CI test verifies that this file is kept up to date.
 - **`test_modality_enum_values`**: No description
 - **`test_observation_tuple_and_set`**: No description
 - **`test_posterior_result_instantiation`**: No description
+
+### [`tests/test_composed_engine.py`](tests/test_composed_engine.py)
+*tests/test_composed_engine.py*
+
+- **`test_composed_engine_determinism_hindcast_and_mass_balance_guard`**: build_composed_engine runs deterministically, supports what_if/hindcast, and enforces R14.
+- **`test_curve_number_runoff_and_fallow_water_balance_r14`**: Curve number runoff and 365-day fallow water balance close within 0.5 mm (R14).
+- **`test_fao56_et0_uccle_and_monotonicity`**: FAO-56 Example 19 (Uccle, 6 July) ET0 ~ 3.9 mm/day +/- 0.05 and monotonic.
+- **`test_gdd_methods_and_aquacrop_native_wheat`**: GDD methods 1 & 2/3 match Spec Digest §3.4 and AquaCrop native runs wheat_params.json.
+- **`test_rothc_modifiers_and_carbon_balance_r14`**: RothC temperature factors, 1-pool decay, and carbon balance < 1e-9.
+- **`test_salinity_and_nutrients_r14`**: Salinity and nitrogen transport conserve mass within R14 tolerances.
+- **`test_saxton_rawls_pedotransfer_textures`**: Saxton-Rawls produces physical theta_wp < theta_fc < theta_sat across textures.
 
 ### [`tests/test_golden_pv.py`](tests/test_golden_pv.py)
 *Solar-position regression checks against the retained Jodhpur reference fixture.*

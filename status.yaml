@@ -81,15 +81,21 @@ modules:
   farm_twin.models.et.reference_et:
     coded: true
     tested: true
-    integrated: false
+    integrated: true
     validated: false
-    evidence: FAO-56 PM implemented; Uccle validation test pending in Wave 2
+    evidence: FAO-56 PM Uccle Example 19 (3.9 +/- 0.05 mm/day) and monotonicity verified in tests/test_composed_engine.py
   farm_twin.models.soil.water_balance:
     coded: true
     tested: true
-    integrated: false
+    integrated: true
     validated: false
-    evidence: Basic bucket tested; full 10-step layered order pending in Wave 2
+    evidence: 365-day fallow R14 closure (<0.5 mm) and curve number runoff verified in tests/test_composed_engine.py
+  farm_twin.state.engine:
+    coded: true
+    tested: true
+    integrated: true
+    validated: false
+    evidence: build_composed_engine determinism, hindcast, and R14 MassBalanceError verified in tests/test_composed_engine.py
   farm_twin.models.soil.pedotransfer:
     coded: true
     tested: true

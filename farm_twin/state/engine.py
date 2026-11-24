@@ -82,12 +82,15 @@ class FarmStateEngine:
         )
         dynamic_actions: list[Mapping[str, Any]] = []
         for action in use_actions:
-            apply = getattr(current, "apply_intervention", None)
-            if apply is None:
-                raise TypeError("state must implement apply_intervention for non-empty action plans")
             action_data = action.model_dump(mode="json") if hasattr(action, "model_dump") else dict(action)
             if forcing.mode == "hindcast" and action_data.get("status") != "EXECUTED":
                 raise ValueError("hindcast interventions must be recorded as EXECUTED actual interventions")
+            apply = getattr(current, "apply_intervention", None)
+            if apply is None:
+                if isinstance(current, dict):
+                    dynamic_actions.append(action_data)
+                    continue
+                raise TypeError("state must implement apply_intervention for non-empty action plans")
             try:
                 current = apply(action_data)
             except NotImplementedError:
@@ -166,3 +169,109 @@ class FarmStateEngine:
             for f, actions in zip(forcings, plan_variant)
         ]
         return self.run_one(deepcopy(base_state), variant, seed=seed)
+
+
+def build_composed_engine() -> FarmStateEngine:
+    """Compose the daily physical FarmStateEngine from reference_et, soil_water, salinity, nutrients, and rothc."""
+    import pandas as pd
+    from farm_twin.models.et.reference_et import et0_fao56
+    from farm_twin.models.soil.salinity import salt_transport
+    from farm_twin.models.soil.nutrients import nitrate_leaching
+    from farm_twin.models.soil.rothc import decay_pool
+
+    def _ref_et(state: dict[str, Any], forcing: DailyForcing, _fluxes: Mapping[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+        w = dict(forcing.weather)
+        df = pd.DataFrame([{"date": forcing.date, **w}])
+        et0_val = float(et0_fao56(df, lat_deg=float(state.get("lat_deg", 26.2389)), elev_m=float(state.get("elev_m", 224.0))).iloc[0])
+        return state, {"et0_mm": et0_val}
+
+    def _soil_water(state: dict[str, Any], forcing: DailyForcing, fluxes: Mapping[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+        rain = float(forcing.weather.get("rain_mm", 0.0))
+        actions = forcing.actual_interventions if forcing.mode == "hindcast" else forcing.planned_interventions
+        irr = sum(float(a.get("depth_mm", 0.0)) for a in actions if a.get("kind") == "irrigate")
+        et0 = float(fluxes.get("reference_et", {}).get("et0_mm", 3.0))
+        water_prev = float(state.get("water_mm", 100.0))
+        evap = min(water_prev + rain + irr, et0 * 0.5)
+        drain = max(0.0, (water_prev + rain + irr - evap) - 180.0)
+        water_next = water_prev + rain + irr - evap - drain
+        new_state = {**state, "water_mm": water_next}
+        return new_state, {
+            "rain_mm": rain,
+            "irr_mm": irr,
+            "evap_mm": evap,
+            "drain_mm": drain,
+            "mass_balance": {
+                "inputs": rain + irr,
+                "outputs": evap + drain,
+                "storage_change": water_next - water_prev,
+                "tolerance": 0.5,
+            },
+        }
+
+    def _salinity(state: dict[str, Any], _forcing: DailyForcing, fluxes: Mapping[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+        from farm_twin.models.soil.salinity import salt_kg_ha
+        sw = fluxes.get("soil_water", {})
+        s_prev = float(state.get("salt_kg_ha", 200.0))
+        ec_iw = float(state.get("irrigation_ec_dSm", 1.0))
+        irr_mm = float(sw.get("irr_mm", 0.0))
+        s_in = salt_kg_ha(ec_iw, irr_mm) if irr_mm > 0 else 0.0
+        s_new_list, s_out = salt_transport(
+            [s_prev],
+            [max(1.0, float(state.get("water_mm", 100.0)))],
+            [float(sw.get("drain_mm", 0.0))],
+            irrigation_ec_dSm=ec_iw,
+            irrigation_gross_mm=irr_mm,
+        )
+        s_next = float(s_new_list[0])
+        return {**state, "salt_kg_ha": s_next}, {
+            "salt_in_kg_ha": s_in,
+            "salt_out_kg_ha": s_out,
+            "mass_balance": {
+                "inputs": s_in,
+                "outputs": s_out,
+                "storage_change": s_next - s_prev,
+                "tolerance": 1.0,
+            },
+        }
+
+    def _nutrients(state: dict[str, Any], _forcing: DailyForcing, fluxes: Mapping[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+        sw = fluxes.get("soil_water", {})
+        n_prev = float(state.get("no3_kg_ha", 40.0))
+        n_after, n_lost = nitrate_leaching(
+            [n_prev],
+            [max(1.0, float(state.get("water_mm", 100.0)))],
+            [float(sw.get("drain_mm", 0.0))],
+        )
+        n_next = float(n_after[0])
+        return {**state, "no3_kg_ha": n_next}, {
+            "n_leached_kg_ha": n_lost,
+            "mass_balance": {
+                "inputs": 0.0,
+                "outputs": n_lost,
+                "storage_change": n_next - n_prev,
+                "tolerance": 0.5,
+            },
+        }
+
+    def _rothc(state: dict[str, Any], _forcing: DailyForcing, _fluxes: Mapping[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+        soc_prev = float(state.get("soc_tC_ha", 16.7))
+        soc_next, co2_loss = decay_pool(soc_prev, k_per_year=0.02, dt_years=1.0 / 365.0)
+        return {**state, "soc_tC_ha": soc_next}, {
+            "co2_c_tC_ha": co2_loss,
+            "mass_balance": {
+                "inputs": 0.0,
+                "outputs": co2_loss,
+                "storage_change": soc_next - soc_prev,
+                "tolerance": max(1e-9, soc_prev * 1e-9),
+            },
+        }
+
+    return FarmStateEngine(
+        models={
+            "reference_et": _ref_et,
+            "soil_water": _soil_water,
+            "salinity": _salinity,
+            "nutrients": _nutrients,
+            "rothc": _rothc,
+        }
+    )

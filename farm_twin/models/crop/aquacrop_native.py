@@ -101,7 +101,8 @@ def run_season(
         raise ValueError("weather has no records on or after planting")
 
     def param(key, default=None):
-        return p.get(key, default)
+        val = p.get(key)
+        return default if val is None else val
 
     ccx = float(param("CCx", 0.96))
     cc0 = float(param("cc0", float(param("PlantPop", 0)) * float(param("SeedSize", 0)) * 1e-8))

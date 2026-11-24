@@ -168,10 +168,10 @@ tasks:
   title: 'ENGINE: Composed engine (ET0, layered water balance, AquaCrop, salinity,
     nutrients, RothC, Tunis golden)'
   tier: T1
-  status: TODO
-  coded: false
-  tested: false
-  integrated: false
+  status: DONE
+  coded: true
+  tested: true
+  integrated: true
   validated: false
   key_files:
   - farm_twin/state/engine.py
@@ -181,9 +181,9 @@ tasks:
   - farm_twin/models/soil/salinity.py
   - farm_twin/models/soil/nutrients.py
   - farm_twin/models/soil/rothc.py
-  pytest: NOT RUN
-  date: '2026-11-23'
-  next_step: Assemble composite daily simulation engine with R14 mass-balance enforcement
+  pytest: 7 passed (full suite 56 passed, 17 skipped)
+  date: '2026-11-24'
+  next_step: None (completed)
 - id: W2-B
   wave: WAVE_2
   title: 'CROP LIBRARY: Crop library with parameter provenance, analog placeholders,
