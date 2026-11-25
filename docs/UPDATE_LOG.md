@@ -1,9 +1,9 @@
 # RESUME_HERE
-last_completed_task: W3-HYD (PASS1)
-in_progress_task: W3-SHD | file: farm_twin/models/solar/shading.py | function: shadow_length / agrivoltaic | what remains: 3D shading, agrivoltaics, Pmin=3.35m
-next_3_tasks: W3-SHD, W3-ASM, W3-CAL
+last_completed_task: W3-SHD (PASS1)
+in_progress_task: W3-ASM | file: farm_twin/assimilation/enkf.py | function: EnKF | what remains: EnKF with inflation/localisation & external initial ensemble
+next_3_tasks: W3-ASM, W3-CAL, W3-GATE
 blockers / needs-developer-decision: None (mypy.pyd blocked by Windows App Control; using ruff).
-last_updated: 2026-11-25T23:41:00+05:30
+last_updated: 2026-11-25T23:44:00+05:30
 
 # TASK LEDGER
 | ID | title | tier | status | coded | tested | integrated | validated | key files | pytest pass/fail/skip | date |
@@ -19,8 +19,8 @@ last_updated: 2026-11-25T23:41:00+05:30
 | W2-A | ENGINE: Composed engine (ET0, water balance, AquaCrop, salinity, nutrients, RothC) | T1 | PASS1 | YES | PARTIAL | YES | NO | `farm_twin/state/engine.py`, `farm_twin/models/*`, `RESULT_W2A.md` | 14/0/0 (3 xfail) | 2026-11-25 |
 | W2-B | CROP LIBRARY: Provenance, analog placeholders, out-of-process DSSAT adapter | T1 | PASS1 | YES | YES | YES | NO | `farm_twin/models/crop/crop_library.py`, `dssat_adapter.py` | 6/0/0 | 2026-11-25 |
 | W2-C | INGESTION: Provider live verification, report ingestion, Sentinel-2 mixed pixel | T1 | PASS1 | YES | PARTIAL | YES | NO | `farm_twin/data/*`, `farm_twin/gis/sentinel.py` | 4/0/0 | 2026-11-25 |
-| W3-HYD | HYDRAULICS: Emitter q=k*h^x, Hazen-Williams, EU, pump kW, dual-Kc wetting | T1 | TODO | NO | NO | NO | NO | `farm_twin/models/hydraulics/drip.py` | NOT RUN | 2026-11-23 |
-| W3-SHD | SHADING & PV: 3D obstacles, shadow polygons, Perez PV, agrivoltaic strip | T1 | TODO | NO | NO | NO | NO | `farm_twin/models/solar/*` | NOT RUN | 2026-11-23 |
+| W3-HYD | HYDRAULICS: Emitter q=k*h^x, Hazen-Williams, EU, pump kW, dual-Kc wetting | T1 | PASS1 | YES | YES | YES | NO | `farm_twin/models/hydraulics/drip.py` | 3/0/0 | 2026-11-25 |
+| W3-SHD | SHADING & PV: 3D obstacles, shadow polygons, Perez PV, agrivoltaic strip | T1 | PASS1 | YES | YES | YES | NO | `farm_twin/models/solar/*` | 12/0/0 | 2026-11-25 |
 | W3-ASM | ASSIMILATION: EnKF with inflation/localisation, external initial ensemble | T1 | TODO | NO | NO | NO | NO | `farm_twin/assimilation/enkf.py` | NOT RUN | 2026-11-23 |
 | W3-CAL | CALIBRATION SEAM: CalibrationBackend Protocol, Multiplier, AbcSmc, HaloBackend stub | T1 | TODO | NO | NO | NO | NO | `farm_twin/calibration/backends.py` | NOT RUN | 2026-11-23 |
 | W3-GATE | PROMOTION GATE: Leave-one-season-out CRPS, baseline ladder, drift monitor | T1 | TODO | NO | NO | NO | NO | `farm_twin/calibration/promotion_gate.py` | NOT RUN | 2026-11-23 |
@@ -294,4 +294,13 @@ last_updated: 2026-11-25T23:41:00+05:30
   - `tests/test_hydraulics.py` (3 tests: Hazen-Williams 0.73m, pump 0.38 kW / 0.1635 kWh/m3, EU/CU, power windows, dual-Kc)
   - `docs/HOW_TO_RUN.md`, `tasks.yaml`, `docs/UPDATE_LOG.md`, `docs/STATUS.md`, `docs/PENDING.md`, `tests/TEST_INDEX.md`
 - **Commands Run**: `pytest tests/test_hydraulics.py -v` (3 passed), `ruff check` (0 errors)
+- **Open Issues**: None.
+
+- **Timestamp**: 2026-11-25T23:44:00+05:30
+- **Task IDs Touched**: W3-SHD
+- **Files Created / Changed**:
+  - `farm_twin/models/solar/shading.py`, `agrivoltaics.py`, `README.md`
+  - `tests/test_shading.py` (3 tests: Dec 3.53m / Jun 0.15m shadow, open-field=1.0, ray-cast oracle <=1%, Pmin=3.35m, LER, `agrivoltaic_unvalidated` flag)
+  - `docs/HOW_TO_RUN.md`, `tasks.yaml`, `docs/UPDATE_LOG.md`, `docs/STATUS.md`, `docs/PENDING.md`, `tests/TEST_INDEX.md`
+- **Commands Run**: `pytest tests/test_shading.py tests/test_golden_pv.py -v` (12 passed), `ruff check` (0 errors)
 - **Open Issues**: None.

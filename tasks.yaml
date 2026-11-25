@@ -243,18 +243,19 @@ tasks:
   title: 'SHADING & PV: 3D obstacles, shadow polygons, Perez PV chain, agrivoltaic
     strip ground-radiation'
   tier: T1
-  status: TODO
-  coded: false
-  tested: false
-  integrated: false
+  status: PASS1
+  coded: true
+  tested: true
+  integrated: true
   validated: false
   key_files:
   - farm_twin/models/solar/pv_engine.py
   - farm_twin/models/solar/shading.py
   - farm_twin/models/solar/agrivoltaics.py
-  pytest: NOT RUN
-  date: '2026-11-23'
-  next_step: Extrude 3D obstacles, compute sun fractions, and model agrivoltaic radiation
+  - farm_twin/models/solar/README.md
+  pytest: 12 passed (3 shading + 9 PV golden)
+  date: '2026-11-25'
+  next_step: 'PASS2: Full daily hourly shading integration with FarmStateEngine'
 - id: W3-ASM
   wave: WAVE_3
   title: 'DATA ASSIMILATION: EnKF with inflation/localisation, accepting external

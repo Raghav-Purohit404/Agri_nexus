@@ -28,9 +28,9 @@
 - **Exact Next Step**: PASS2: Multi-manifold network tree solver & spatial EU
 
 ### [W3-SHD] SHADING & PV: 3D obstacles, shadow polygons, Perez PV chain, agrivoltaic strip ground-radiation
-- **Tier**: T1 | **Status**: TODO
-- **Key Files**: `farm_twin/models/solar/pv_engine.py`, `farm_twin/models/solar/shading.py`, `farm_twin/models/solar/agrivoltaics.py`
-- **Exact Next Step**: Extrude 3D obstacles, compute sun fractions, and model agrivoltaic radiation
+- **Tier**: T1 | **Status**: PASS1
+- **Key Files**: `farm_twin/models/solar/pv_engine.py`, `farm_twin/models/solar/shading.py`, `farm_twin/models/solar/agrivoltaics.py`, `farm_twin/models/solar/README.md`
+- **Exact Next Step**: PASS2: Full daily hourly shading integration with FarmStateEngine
 
 ### [W3-ASM] DATA ASSIMILATION: EnKF with inflation/localisation, accepting external initial ensemble
 - **Tier**: T1 | **Status**: TODO

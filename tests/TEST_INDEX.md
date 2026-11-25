@@ -18,13 +18,14 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_p09_p16_contracts.py`](tests/test_p09_p16_contracts.py) | 8 | P09-P16 pure contract tests; runtime execution requires the project's Python 3.11 extras. |
 | [`tests/test_personalization.py`](tests/test_personalization.py) | 10 | tests/test_personalization.py |
 | [`tests/test_scientific_kernels.py`](tests/test_scientific_kernels.py) | 6 | Hand-checkable scientific and domain contract tests for P01–P08. |
+| [`tests/test_shading.py`](tests/test_shading.py) | 3 | tests/test_shading.py |
 | [`tests/test_spacing.py`](tests/test_spacing.py) | 7 | tests/test_spacing.py |
 | [`tests/test_test_index_freshness.py`](tests/test_test_index_freshness.py) | 1 | tests/test_test_index_freshness.py |
 | [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 17  
-**Total test functions**: 90  
+**Total test files**: 18  
+**Total test functions**: 93  
 
 ## Detailed File Index
 
@@ -151,6 +152,13 @@ A CI test verifies that this file is kept up to date.
 - **`test_measured_observation_cannot_be_upgraded_or_replaced`**: No description
 - **`test_rothc_pool_decay_is_mass_conserving`**: No description
 - **`test_salt_mass_unit_conversion`**: No description
+
+### [`tests/test_shading.py`](tests/test_shading.py)
+*tests/test_shading.py*
+
+- **`test_agrivoltaics_pmin_ler_and_unvalidated_flag`**: Spec Digest 3.1 & 3.9: Pmin=3.35 m, tau_beam, RY=f^beta, LER, agrivoltaic_unvalidated.
+- **`test_no_obstacles_open_field_and_ray_cast_oracle`**: No obstacles = 1.0 exactly; analytic polygon sunlit fraction matches ray-cast oracle within 1%.
+- **`test_noon_shadow_lengths_jodhpur_and_monotonicity`**: Spec Digest 3.9: 3m obstacle casts ~3.5m in Dec and ~0.15m in Jun; monotone in height.
 
 ### [`tests/test_spacing.py`](tests/test_spacing.py)
 *tests/test_spacing.py*
