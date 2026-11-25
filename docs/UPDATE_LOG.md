@@ -1,9 +1,9 @@
 # RESUME_HERE
-last_completed_task: W2-A
-in_progress_task: none
+last_completed_task: W2-A (PASS1)
+in_progress_task: W2-B | file: farm_twin/models/crop/crop_library.py | function: _load_wheat / get_crop | what remains: analog_crop, placeholder_params, DSSAT adapter
 next_3_tasks: W2-B, W2-C, W3-HYD
-blockers / needs-developer-decision: None.
-last_updated: 2026-11-24T22:59:00+05:30
+blockers / needs-developer-decision: None (mypy.pyd blocked by Windows App Control; using ruff).
+last_updated: 2026-11-25T23:33:00+05:30
 
 # TASK LEDGER
 | ID | title | tier | status | coded | tested | integrated | validated | key files | pytest pass/fail/skip | date |
@@ -16,7 +16,7 @@ last_updated: 2026-11-24T22:59:00+05:30
 | W0-4 | BASELINE REPAIR: Reproduction scripts under experiments/ (E1-E4, HALO PoC inputs) | T1 | DONE | YES | YES | YES | NO | `experiments/reproduce_*.py`, `docs/RUNBOOK_RESUME.md`, `docs/DEVELOPER_TODO.md`, `RESULT_W0.md` | 5/5 scripts | 2026-11-24 |
 | W1-A | PERSONALISATION: Profile, preferences, constraints, knowledge, zones, hierarchy | T1 | DONE | YES | YES | YES | NO | `farm_twin/personalization/*`, `farm_twin/zones/*`, `farm_twin/state/hierarchy.py` | 10/0/0 | 2026-11-24 |
 | W1-B | SPACING: C1-C14 taxonomy, CropSpacingProfile, points in polygon, CC0, Holliday | T1 | DONE | YES | YES | YES | NO | `farm_twin/spacing/*` | 7/0/0 | 2026-11-24 |
-| W2-A | ENGINE: Composed engine (ET0, water balance, AquaCrop, salinity, nutrients, RothC) | T1 | DONE | YES | YES | YES | NO | `farm_twin/state/engine.py`, `farm_twin/models/*` | 7/0/0 | 2026-11-24 |
+| W2-A | ENGINE: Composed engine (ET0, water balance, AquaCrop, salinity, nutrients, RothC) | T1 | PASS1 | YES | PARTIAL | YES | NO | `farm_twin/state/engine.py`, `farm_twin/models/*`, `RESULT_W2A.md` | 14/0/0 (3 xfail) | 2026-11-25 |
 | W2-B | CROP LIBRARY: Provenance, analog placeholders, out-of-process DSSAT adapter | T1 | TODO | NO | NO | NO | NO | `farm_twin/models/crop/crop_library.py` | NOT RUN | 2026-11-23 |
 | W2-C | INGESTION: Provider live verification, report ingestion, Sentinel-2 mixed pixel | T1 | TODO | NO | NO | NO | NO | `farm_twin/data/*`, `farm_twin/gis/sentinel.py` | NOT RUN | 2026-11-23 |
 | W3-HYD | HYDRAULICS: Emitter q=k*h^x, Hazen-Williams, EU, pump kW, dual-Kc wetting | T1 | TODO | NO | NO | NO | NO | `farm_twin/models/hydraulics/drip.py` | NOT RUN | 2026-11-23 |
@@ -246,3 +246,18 @@ last_updated: 2026-11-24T22:59:00+05:30
 
 
 
+
+- **Timestamp**: 2026-11-25T23:33:00+05:30
+- **Task IDs Touched**: W2-A
+- **Files Created / Changed**:
+  - `tests/golden/tunis_climate.csv`, `tests/golden/aquacrop_tunis_wheat_full.json` (extracted from `aquacrop==3.1.2` in throwaway venv)
+  - `tests/test_tunis_wheat_golden.py` (added Tunis rainfed, SMT70, daily CC golden tests; marked strict xfail after 2 real diagnosis attempts)
+  - `tests/test_w2a_goldens.py` (added named unit/golden tests for PTF, CN=75/P=50, GDD 26 vs 22, salinity, Justes N, gypsum, RothC, 4x R14 ledgers)
+  - `RESULT_W2A.md` (created PASS1 verification matrix)
+  - `tasks.yaml`, `docs/UPDATE_LOG.md`, `docs/STATUS.md`, `docs/PENDING.md`, `tests/TEST_INDEX.md`
+- **Commands Run**:
+  - `.\.venv311\Scripts\python.exe -m pytest tests/test_w2a_goldens.py tests/test_tunis_wheat_golden.py -v` (7 passed, 3 xfailed)
+  - `.\.venv311\Scripts\python.exe -m ruff check tests/test_w2a_goldens.py tests/test_tunis_wheat_golden.py` (exit code 0)
+- **Deviations from Spec**: `aquacrop_native` diverges from `aquacrop==3.1.2` on Tunis wheat (11.20 vs 8.93 t/ha, 84.1 vs 36.0 mm); marked `xfail(strict=True)` and deferred to PASS2. `mypy` blocked by Windows Application Control policy.
+- **Things NOT Run and Why**: 100-scenario vectorised performance (< 1 s) deferred to PASS2 per Two-Pass Strategy.
+- **Open Issues**: `aquacrop_native` Tunis wheat golden divergence (PASS2).

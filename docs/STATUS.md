@@ -5,7 +5,8 @@
 ## 1. High-Level Progress Summary
 
 - **Total Tasks**: 28
-- **DONE**: 9 (32.1%)
+- **DONE**: 8 (28.6%)
+- **PASS1**: 1 (3.6%)
 - **TODO**: 19 (67.9%)
 
 ## 2. Module Four-Level Status (`status.yaml`)
@@ -84,7 +85,7 @@
 | `W0-4` | WAVE_0 | BASELINE REPAIR: Reproduction scripts under experiments/ (E1-E4, HALO PoC inputs) | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 5/5 reproduction scripts executed successfully | None (completed) |
 | `W1-A` | WAVE_1 | PERSONALISATION: FarmerProfile, PreferenceProfile CRRA, ConstraintSet, LocalKnowledge, Zones, Hierarchy | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 10 passed (full suite 42 passed, 17 skipped) | None (completed) |
 | `W1-B` | WAVE_1 | SPACING: C1-C14 taxonomy, CropSpacingProfile, planting points in polygon, CC0, Holliday/Duncan | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 7 passed (full suite 49 passed, 17 skipped) | None (completed) |
-| `W2-A` | WAVE_2 | ENGINE: Composed engine (ET0, layered water balance, AquaCrop, salinity, nutrients, RothC, Tunis golden) | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 7 passed (full suite 56 passed, 17 skipped) | None (completed) |
+| `W2-A` | WAVE_2 | ENGINE: Composed engine (ET0, layered water balance, AquaCrop, salinity, nutrients, RothC, Tunis golden) | T1 | PASS1 | ✅ | ✅ | ✅ | ❌ | 14 passed, 3 xfailed (Tunis AquaCrop-OSPy 3.1.2 golden xfail -> PASS2) | PASS2: Fix aquacrop_native Tunis wheat yield/irrigation/CC divergence and 100-scenario perf |
 | `W2-B` | WAVE_2 | CROP LIBRARY: Crop library with parameter provenance, analog placeholders, out-of-process DSSAT adapter | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Add parameter-level provenance to crop definitions and implement DSSAT runner |
 | `W2-C` | WAVE_2 | INGESTION: Provider live verification, report ingestion, Sentinel-2 mixed-pixel policy & HALO hook | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Verify providers, add sub-pixel plot mixed-pixel logic, and hook to HALO observation store |
 | `W3-HYD` | WAVE_3 | HYDRAULICS: Emitter q=k*h^x, Hazen-Williams, EU, pump kW/energy, dual-Kc partial wetting | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Implement hydraulic network simulation, pump sizing, and partial wetting |

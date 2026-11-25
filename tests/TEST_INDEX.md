@@ -10,6 +10,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/halo/test_no_torch_import_in_core.py`](tests/halo/test_no_torch_import_in_core.py) | 1 | tests/halo/test_no_torch_import_in_core.py |
 | [`tests/halo/test_types.py`](tests/halo/test_types.py) | 4 | tests/halo/test_types.py |
 | [`tests/test_composed_engine.py`](tests/test_composed_engine.py) | 7 | tests/test_composed_engine.py |
+| [`tests/test_crop_library.py`](tests/test_crop_library.py) | 6 | tests/test_crop_library.py |
 | [`tests/test_golden_pv.py`](tests/test_golden_pv.py) | 3 | Solar-position regression checks against the retained Jodhpur reference fixture. |
 | [`tests/test_migrations.py`](tests/test_migrations.py) | 3 | tests/test_migrations.py |
 | [`tests/test_p09_p16_contracts.py`](tests/test_p09_p16_contracts.py) | 8 | P09-P16 pure contract tests; runtime execution requires the project's Python 3.11 extras. |
@@ -17,9 +18,11 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_scientific_kernels.py`](tests/test_scientific_kernels.py) | 6 | Hand-checkable scientific and domain contract tests for P01–P08. |
 | [`tests/test_spacing.py`](tests/test_spacing.py) | 7 | tests/test_spacing.py |
 | [`tests/test_test_index_freshness.py`](tests/test_test_index_freshness.py) | 1 | tests/test_test_index_freshness.py |
+| [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
+| [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 12  
-**Total test functions**: 67  
+**Total test files**: 15  
+**Total test functions**: 83  
 
 ## Detailed File Index
 
@@ -71,6 +74,16 @@ A CI test verifies that this file is kept up to date.
 - **`test_rothc_modifiers_and_carbon_balance_r14`**: RothC temperature factors, 1-pool decay, and carbon balance < 1e-9.
 - **`test_salinity_and_nutrients_r14`**: Salinity and nitrogen transport conserve mass within R14 tolerances.
 - **`test_saxton_rawls_pedotransfer_textures`**: Saxton-Rawls produces physical theta_wp < theta_fc < theta_sat across textures.
+
+### [`tests/test_crop_library.py`](tests/test_crop_library.py)
+*tests/test_crop_library.py*
+
+- **`test_dssat_adapter_availability_and_no_exec_guard`**: DSSAT adapter cleanly reports unavailability when DSSAT_EXE is unset.
+- **`test_hierarchy_merge_precedence_and_diff`**: PLOT > FARM > REGIONAL > GENERIC override precedence and diff() output.
+- **`test_list_crops_filters_by_status`**: list_crops returns all crops or filters by status.
+- **`test_placeholder_crop_refused_unless_allowed_and_carries_analog`**: Indian pilot placeholder crops are refused by default and carry analog_crop + wide uncertainty.
+- **`test_validate_catches_invalid_crop_params`**: validate() flags out-of-range CCx and inverted p_up >= p_lo.
+- **`test_wheat_reference_params_load_and_sentinel_handling`**: Wheat loads from wheat_params.json with -9 sentinels converted to None and validated=False.
 
 ### [`tests/test_golden_pv.py`](tests/test_golden_pv.py)
 *Solar-position regression checks against the retained Jodhpur reference fixture.*
@@ -137,3 +150,21 @@ A CI test verifies that this file is kept up to date.
 *tests/test_test_index_freshness.py*
 
 - **`test_test_index_is_fresh`**: No description
+
+### [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py)
+*tests/test_tunis_wheat_golden.py*
+
+- **`test_tunis_wheat_daily_cc`**: Daily canopy cover matches AquaCrop-OSPy 3.1.2 within +/-0.01.
+- **`test_tunis_wheat_rainfed_yields`**: Rainfed dry yields match AquaCrop-OSPy 3.1.2 within +/-3%.
+- **`test_tunis_wheat_smt70_irrigation`**: SMT 70% seasonal irrigation matches AquaCrop-OSPy 3.1.2 within +/-5 mm.
+
+### [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py)
+*tests/test_w2a_goldens.py*
+
+- **`test_cn75_p50_runoff`**: Spec Digest 3.3: CN=75, P=50 mm -> Q=16.06 mm.
+- **`test_four_mass_balance_ledgers_r14`**: Spec Digest 2: Water <=0.5 mm, Salt <=1.0 kg/ha, Nitrogen <=0.5 kg/ha, Carbon <=1e-9.
+- **`test_gdd_26_vs_22`**: Spec Digest 3.4: Tmax=34, Tmin=18, Tbase=0, Tupper=26 -> Method 1=26, Methods 2&3=22.
+- **`test_nitrogen_demand_131_and_gypsum_1808`**: Spec Digest 3.5: Justes N demand 131 kg/ha at W=5 t/ha; Gypsum 1808 kg/ha.
+- **`test_ptf_worked_values`**: Spec Digest 3.3: Saxton-Rawls worked values for sand-rich, loam, and clay loam.
+- **`test_rothc_worked_values_and_equilibrium`**: Spec Digest 3.6: x=3.644, fractions, rate factors, TSMDmax=-42, C balance 1e-9, 1-pool, 1000-yr eq.
+- **`test_salinity_worked_values_and_steady_state`**: Spec Digest 3.5: S0, Maas-Hoffman, SAR 6.32/ESP 7.5, LR 0.111, LF 0.2 -> 7.5 dS/m.

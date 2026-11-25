@@ -168,9 +168,9 @@ tasks:
   title: 'ENGINE: Composed engine (ET0, layered water balance, AquaCrop, salinity,
     nutrients, RothC, Tunis golden)'
   tier: T1
-  status: DONE
+  status: PASS1
   coded: true
-  tested: true
+  tested: PARTIAL
   integrated: true
   validated: false
   key_files:
@@ -181,9 +181,10 @@ tasks:
   - farm_twin/models/soil/salinity.py
   - farm_twin/models/soil/nutrients.py
   - farm_twin/models/soil/rothc.py
-  pytest: 7 passed (full suite 56 passed, 17 skipped)
-  date: '2026-11-24'
-  next_step: None (completed)
+  - RESULT_W2A.md
+  pytest: 14 passed, 3 xfailed (Tunis AquaCrop-OSPy 3.1.2 golden xfail -> PASS2)
+  date: '2026-11-25'
+  next_step: 'PASS2: Fix aquacrop_native Tunis wheat yield/irrigation/CC divergence and 100-scenario perf'
 - id: W2-B
   wave: WAVE_2
   title: 'CROP LIBRARY: Crop library with parameter provenance, analog placeholders,
