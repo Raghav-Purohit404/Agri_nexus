@@ -1,9 +1,9 @@
 # RESUME_HERE
-last_completed_task: W3-GATE (PASS1)
-in_progress_task: W3-GP | file: farm_twin/gis/soil_kriging.py | function: SoilKriging | what remains: GP/kriging soil property mapping with LOO CV
-next_3_tasks: W3-GP, W3-EMU, W4-A
+last_completed_task: W3-GP (PASS1)
+in_progress_task: W3-EMU | file: farm_twin/emulator/fast_twin.py | function: FastTwinEmulator | what remains: LHS/Sobol, GBDT, split-conformal, in_range(), fallback, predict(batch), hash
+next_3_tasks: W3-EMU, W4-A, W4-B
 blockers / needs-developer-decision: None (mypy.pyd blocked by Windows App Control; using ruff).
-last_updated: 2026-11-25T23:50:00+05:30
+last_updated: 2026-11-25T23:51:00+05:30
 
 # TASK LEDGER
 | ID | title | tier | status | coded | tested | integrated | validated | key files | pytest pass/fail/skip | date |
@@ -24,7 +24,7 @@ last_updated: 2026-11-25T23:50:00+05:30
 | W3-ASM | ASSIMILATION: EnKF with inflation/localisation, external initial ensemble | T1 | PASS1 | YES | YES | YES | NO | `farm_twin/assimilation/enkf.py` | 2/0/0 | 2026-11-25 |
 | W3-CAL | CALIBRATION SEAM: CalibrationBackend Protocol, Multiplier, AbcSmc, HaloBackend stub | T1 | PASS1 | YES | YES | YES | NO | `farm_twin/calibration/backends.py` | 2/0/0 | 2026-11-25 |
 | W3-GATE | PROMOTION GATE: Leave-one-season-out CRPS, baseline ladder, drift monitor | T1 | PASS1 | YES | YES | YES | NO | `farm_twin/calibration/promotion_gate.py` | 2/0/0 | 2026-11-25 |
-| W3-GP | SPATIAL SOIL GP: Kriging / GP soil property mapping with LOO CV | T2 | TODO | NO | NO | NO | NO | `farm_twin/gis/soil_kriging.py` | NOT RUN | 2026-11-23 |
+| W3-GP | SPATIAL SOIL GP: Kriging / GP soil property mapping with LOO CV | T2 | PASS1 | YES | YES | YES | NO | `farm_twin/gis/soil_kriging.py` | 1/0/0 | 2026-11-25 |
 | W3-EMU | FASTTWIN EMULATOR: LHS/Sobol, GBDT/NN, split-conformal, input-range guard | T1 | TODO | NO | NO | NO | NO | `farm_twin/emulator/fast_twin.py` | NOT RUN | 2026-11-23 |
 | W4-A | DECISION & FINANCE: Payoff tables, CVaR MILP, finance, MeasurementRanker | T2 | TODO | NO | NO | NO | NO | `farm_twin/optimization/*`, `farm_twin/voi/*` | NOT RUN | 2026-11-23 |
 | W4-B | API & OPERATIONS: 501 operations, RBAC, leased job queue, TS types, compose | T2 | TODO | NO | NO | NO | NO | `farm_twin/api/*` | NOT RUN | 2026-11-23 |
@@ -330,4 +330,13 @@ last_updated: 2026-11-25T23:50:00+05:30
   - `tests/test_promotion_gate.py` (2 tests: LOSO, CRPS<=0.95*parent, RMSE+10%, coverage 0.80-0.97, D1 ladder, DriftMonitor rollback, agent block)
   - `docs/HOW_TO_RUN.md`, `tasks.yaml`, `docs/UPDATE_LOG.md`, `docs/STATUS.md`, `docs/PENDING.md`, `tests/TEST_INDEX.md`
 - **Commands Run**: `pytest tests/test_promotion_gate.py -v` (2 passed), `ruff check` (0 errors)
+- **Open Issues**: None.
+
+- **Timestamp**: 2026-11-25T23:51:00+05:30
+- **Task IDs Touched**: W3-GP
+- **Files Created / Changed**:
+  - `farm_twin/gis/soil_kriging.py`, `farm_twin/gis/README.md`
+  - `tests/test_soil_kriging.py` (1 test: GP interpolation, uncertainty growth, closed-form LOO-CV)
+  - `docs/HOW_TO_RUN.md`, `tasks.yaml`, `docs/UPDATE_LOG.md`, `docs/STATUS.md`, `docs/PENDING.md`, `tests/TEST_INDEX.md`
+- **Commands Run**: `pytest tests/test_soil_kriging.py -v` (1 passed), `ruff check` (0 errors)
 - **Open Issues**: None.

@@ -22,13 +22,14 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_promotion_gate.py`](tests/test_promotion_gate.py) | 2 | tests/test_promotion_gate.py |
 | [`tests/test_scientific_kernels.py`](tests/test_scientific_kernels.py) | 6 | Hand-checkable scientific and domain contract tests for P01–P08. |
 | [`tests/test_shading.py`](tests/test_shading.py) | 3 | tests/test_shading.py |
+| [`tests/test_soil_kriging.py`](tests/test_soil_kriging.py) | 1 | tests/test_soil_kriging.py |
 | [`tests/test_spacing.py`](tests/test_spacing.py) | 7 | tests/test_spacing.py |
 | [`tests/test_test_index_freshness.py`](tests/test_test_index_freshness.py) | 1 | tests/test_test_index_freshness.py |
 | [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 21  
-**Total test functions**: 99  
+**Total test files**: 22  
+**Total test functions**: 100  
 
 ## Detailed File Index
 
@@ -180,6 +181,11 @@ A CI test verifies that this file is kept up to date.
 - **`test_agrivoltaics_pmin_ler_and_unvalidated_flag`**: Spec Digest 3.1 & 3.9: Pmin=3.35 m, tau_beam, RY=f^beta, LER, agrivoltaic_unvalidated.
 - **`test_no_obstacles_open_field_and_ray_cast_oracle`**: No obstacles = 1.0 exactly; analytic polygon sunlit fraction matches ray-cast oracle within 1%.
 - **`test_noon_shadow_lengths_jodhpur_and_monotonicity`**: Spec Digest 3.9: 3m obstacle casts ~3.5m in Dec and ~0.15m in Jun; monotone in height.
+
+### [`tests/test_soil_kriging.py`](tests/test_soil_kriging.py)
+*tests/test_soil_kriging.py*
+
+- **`test_soil_kriging_gp_fit_predict_and_loo_cv`**: SoilKrigingGP interpolates smooth soil field, increases uncertainty away from points, and runs LOO CV.
 
 ### [`tests/test_spacing.py`](tests/test_spacing.py)
 *tests/test_spacing.py*

@@ -9,10 +9,11 @@ Geospatial utilities and Sentinel-2 L2A mixed-pixel vegetation extraction (`sent
 - `plot_stats(values, pixel_geometries, polygon)` — enforces `sub_pixel_plot` flag when `n_pure_pixels == 0`
 - `mixed_pixel_observation_hook(stats, base_sigma=0.05)` — HALO PlotPure uncertainty inflation hook
 - `fcover_from_ndvi(ndvi)`
+- `SoilKrigingGP(length_scale=50.0, ...)` — spatial soil GP/kriging with LOO CV
 
 ## Running Tests
 ```powershell
-.\.venv311\Scripts\python.exe -m pytest tests/test_ingestion.py -v
+.\.venv311\Scripts\python.exe -m pytest tests/test_ingestion.py tests/test_soil_kriging.py -v
 ```
 
 ## Limitations & Warnings

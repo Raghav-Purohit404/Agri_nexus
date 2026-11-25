@@ -309,16 +309,16 @@ tasks:
   title: 'SPATIAL SOIL GP: Kriging / Gaussian Process soil property mapping with LOO
     CV'
   tier: T2
-  status: TODO
-  coded: false
-  tested: false
-  integrated: false
+  status: PASS1
+  coded: true
+  tested: true
+  integrated: true
   validated: false
   key_files:
   - farm_twin/gis/soil_kriging.py
-  pytest: NOT RUN
-  date: '2026-11-23'
-  next_step: Implement spatial interpolation with leave-one-out cross validation
+  pytest: 1 passed
+  date: '2026-11-25'
+  next_step: 'PASS2: Anisotropic Matern 5/2 & multi-depth GP kriging'
 - id: W3-EMU
   wave: WAVE_3
   title: 'FASTTWIN EMULATOR: Latin hypercube/Sobol, GBDT/NN, split-conformal intervals,

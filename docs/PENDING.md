@@ -48,9 +48,9 @@
 - **Exact Next Step**: PASS2: DB-backed CalibrationRepo persistence & PIT histogram test
 
 ### [W3-GP] SPATIAL SOIL GP: Kriging / Gaussian Process soil property mapping with LOO CV
-- **Tier**: T2 | **Status**: TODO
+- **Tier**: T2 | **Status**: PASS1
 - **Key Files**: `farm_twin/gis/soil_kriging.py`
-- **Exact Next Step**: Implement spatial interpolation with leave-one-out cross validation
+- **Exact Next Step**: PASS2: Anisotropic Matern 5/2 & multi-depth GP kriging
 
 ### [W3-EMU] FASTTWIN EMULATOR: Latin hypercube/Sobol, GBDT/NN, split-conformal intervals, input-range guard
 - **Tier**: T1 | **Status**: TODO

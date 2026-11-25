@@ -6,8 +6,8 @@
 
 - **Total Tasks**: 28
 - **DONE**: 8 (28.6%)
-- **PASS1**: 8 (28.6%)
-- **TODO**: 12 (42.9%)
+- **PASS1**: 9 (32.1%)
+- **TODO**: 11 (39.3%)
 
 ## 2. Module Four-Level Status (`status.yaml`)
 
@@ -93,7 +93,7 @@
 | `W3-ASM` | WAVE_3 | DATA ASSIMILATION: EnKF with inflation/localisation, accepting external initial ensemble | T1 | PASS1 | ✅ | ✅ | ✅ | ❌ | 2 passed | PASS2: Daily FarmStateEngine coupled state-assimilation loop |
 | `W3-CAL` | WAVE_3 | CALIBRATION SEAM: CalibrationBackend Protocol, MultiplierBackend, AbcSmcBackend, HaloBackend stub | T1 | PASS1 | ✅ | ✅ | ✅ | ❌ | 2 passed | PASS2: Full hierarchical MCMC/ABC-SMC over all crop parameters |
 | `W3-GATE` | WAVE_3 | PROMOTION GATE: Persisted promotion gate, leave-one-season-out CRPS, baseline ladder, drift monitor | T1 | PASS1 | ✅ | ✅ | ✅ | ❌ | 2 passed | PASS2: DB-backed CalibrationRepo persistence & PIT histogram test |
-| `W3-GP` | WAVE_3 | SPATIAL SOIL GP: Kriging / Gaussian Process soil property mapping with LOO CV | T2 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Implement spatial interpolation with leave-one-out cross validation |
+| `W3-GP` | WAVE_3 | SPATIAL SOIL GP: Kriging / Gaussian Process soil property mapping with LOO CV | T2 | PASS1 | ✅ | ✅ | ✅ | ❌ | 1 passed | PASS2: Anisotropic Matern 5/2 & multi-depth GP kriging |
 | `W3-EMU` | WAVE_3 | FASTTWIN EMULATOR: Latin hypercube/Sobol, GBDT/NN, split-conformal intervals, input-range guard | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Build FastTwin surrogate model with mandatory range guard and conformal calibration |
 | `W4-A` | WAVE_4 | DECISION & FINANCE: Payoff tables, CVaR MILP, Pyomo + HiGHS, financial metrics, MeasurementRanker | T2 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Implement zone payoff generator, exact CVaR MILP formulation, and VOI ranker |
 | `W4-B` | WAVE_4 | API & OPERATIONS: 501 operations, RBAC, leased job queue, TS typegen, contract tests, compose | T2 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Complete API endpoints, RBAC policies, and leased background worker |
