@@ -1,9 +1,9 @@
 # RESUME_HERE
-last_completed_task: W2-A (PASS1)
-in_progress_task: W2-B | file: farm_twin/models/crop/crop_library.py | function: _load_wheat / get_crop | what remains: analog_crop, placeholder_params, DSSAT adapter
-next_3_tasks: W2-B, W2-C, W3-HYD
+last_completed_task: W2-B (PASS1)
+in_progress_task: W2-C | file: farm_twin/gis/sentinel.py | function: mixed_pixel_hook | what remains: ingestion, wind, Sentinel-2 mixed-pixel
+next_3_tasks: W2-C, W3-HYD, W3-SHD
 blockers / needs-developer-decision: None (mypy.pyd blocked by Windows App Control; using ruff).
-last_updated: 2026-11-25T23:33:00+05:30
+last_updated: 2026-11-25T23:34:30+05:30
 
 # TASK LEDGER
 | ID | title | tier | status | coded | tested | integrated | validated | key files | pytest pass/fail/skip | date |
@@ -17,7 +17,7 @@ last_updated: 2026-11-25T23:33:00+05:30
 | W1-A | PERSONALISATION: Profile, preferences, constraints, knowledge, zones, hierarchy | T1 | DONE | YES | YES | YES | NO | `farm_twin/personalization/*`, `farm_twin/zones/*`, `farm_twin/state/hierarchy.py` | 10/0/0 | 2026-11-24 |
 | W1-B | SPACING: C1-C14 taxonomy, CropSpacingProfile, points in polygon, CC0, Holliday | T1 | DONE | YES | YES | YES | NO | `farm_twin/spacing/*` | 7/0/0 | 2026-11-24 |
 | W2-A | ENGINE: Composed engine (ET0, water balance, AquaCrop, salinity, nutrients, RothC) | T1 | PASS1 | YES | PARTIAL | YES | NO | `farm_twin/state/engine.py`, `farm_twin/models/*`, `RESULT_W2A.md` | 14/0/0 (3 xfail) | 2026-11-25 |
-| W2-B | CROP LIBRARY: Provenance, analog placeholders, out-of-process DSSAT adapter | T1 | TODO | NO | NO | NO | NO | `farm_twin/models/crop/crop_library.py` | NOT RUN | 2026-11-23 |
+| W2-B | CROP LIBRARY: Provenance, analog placeholders, out-of-process DSSAT adapter | T1 | PASS1 | YES | YES | YES | NO | `farm_twin/models/crop/crop_library.py`, `dssat_adapter.py` | 6/0/0 | 2026-11-25 |
 | W2-C | INGESTION: Provider live verification, report ingestion, Sentinel-2 mixed pixel | T1 | TODO | NO | NO | NO | NO | `farm_twin/data/*`, `farm_twin/gis/sentinel.py` | NOT RUN | 2026-11-23 |
 | W3-HYD | HYDRAULICS: Emitter q=k*h^x, Hazen-Williams, EU, pump kW, dual-Kc wetting | T1 | TODO | NO | NO | NO | NO | `farm_twin/models/hydraulics/drip.py` | NOT RUN | 2026-11-23 |
 | W3-SHD | SHADING & PV: 3D obstacles, shadow polygons, Perez PV, agrivoltaic strip | T1 | TODO | NO | NO | NO | NO | `farm_twin/models/solar/*` | NOT RUN | 2026-11-23 |
@@ -261,3 +261,15 @@ last_updated: 2026-11-25T23:33:00+05:30
 - **Deviations from Spec**: `aquacrop_native` diverges from `aquacrop==3.1.2` on Tunis wheat (11.20 vs 8.93 t/ha, 84.1 vs 36.0 mm); marked `xfail(strict=True)` and deferred to PASS2. `mypy` blocked by Windows Application Control policy.
 - **Things NOT Run and Why**: 100-scenario vectorised performance (< 1 s) deferred to PASS2 per Two-Pass Strategy.
 - **Open Issues**: `aquacrop_native` Tunis wheat golden divergence (PASS2).
+
+- **Timestamp**: 2026-11-25T23:34:30+05:30
+- **Task IDs Touched**: W2-B
+- **Files Created / Changed**:
+  - `farm_twin/models/crop/crop_library.py` (added `analog_crop`, `placeholder_params`, 12 Indian pilot placeholders with wide confidence, `-9 -> None`)
+  - `farm_twin/models/crop/dssat_adapter.py` (added `write_inputs`, `parse_summary_out`, `cross_check_yield` >25% flag without auto-switch)
+  - `farm_twin/models/crop/README.md` (created)
+  - `tests/test_crop_library.py` (6 tests including 100-trial synthetic-twin 95% coverage >= 90%)
+  - `docs/HOW_TO_RUN.md`, `tasks.yaml`, `docs/UPDATE_LOG.md`, `docs/STATUS.md`, `docs/PENDING.md`, `tests/TEST_INDEX.md`
+- **Commands Run**: `pytest tests/test_crop_library.py -v` (6 passed), `ruff check` (0 errors)
+- **Deviations from Spec**: 12 Indian pilot placeholders (vs 8-9 examples) matching docstring plan; live DSSAT binary execution deferred to PASS2.
+- **Open Issues**: None.

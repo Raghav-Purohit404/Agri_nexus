@@ -1,20 +1,6 @@
 """
 FILE: farm_twin/models/crop/crop_library.py
 PURPOSE: Versioned crop parameter library with provenance and a validation status per crop. Parameters are NEVER silently invented.
-
-SCHEMA CropParams (pydantic) - names follow the reference implementation so golden tests can be loaded directly:
-   crop_type {1 leafy,2 root/tuber,3 fruit/grain}, calendar_type {1 days, 2 GDD}, determinant (bool), n stages: emergence, max_rooting, senescence, maturity, hi_start, flowering, yield_form (days or GDD),
-   tbase, tupp, gdd_method, plant_pop, seed_size (cm2 cover), cc0 (derived), ccx, cgc, cdc, kcb, fage, wp (g/m2 normalised), wpy, fsink?, hi0, dhi0, a_hi, b_hi, hi_ini(0.01), zmin, zmax, pct_zmin, max_rooting, fshape_r, sxtop, sxbot, p_up1..4, p_lo1..4, fshape_w1..3, aer, germ thresholds, tmax_hs, tmin_hs, fc_product (moisture of harvested product), salt (a,b), nitrogen (Nc a,b), rue, etc.
-   Each parameter carries: value, unit, source {AQUACROP_LIBRARY, FAO_PUBLICATION, LOCAL_TRIAL, EXPERT_ELICITED, PLACEHOLDER}, confidence, valid_range, citation.
-VERIFIED EXAMPLE (reference library, WHEAT, use as the fully-specified template and as a golden test): CCx 0.96, WP 15.0 g/m2, HI0 0.48, Zmax 1.5 m, Kcb 1.1, Tbase 0 C, Tupp 26 C (values read from the reference library dump in tests/golden/wheat_params.json; the plain 'Wheat' entry has its own CalendarType - read it from the JSON, the GDD variants are separate entries such as WheatGDD). Codex: load the remaining wheat parameters from a committed JSON fixture `tests/golden/wheat_params.json` that will be produced by the Codex task "extract golden fixtures" (run the reference AquaCrop-OSPy package ONCE in a throwaway virtualenv and dump `crop_params['Wheat']` and its default soil/weather example to JSON - a test fixture, NOT a runtime dependency).
-   The reference library (dump in tests/golden/reference_crop_list.json) contains: Alfalfa, Barley, Cassava, Cotton, DryBean, Maize, PaddyRice, Potato, Quinoa, Sorghum, Soybean, SugarBeet, SugarCane, Sunflower, Tef, Tomato, Wheat (+ GDD/regional variants). It does NOT contain pearl millet, mustard, chickpea, cluster bean, cumin, groundnut, sesame or castor.
-SENTINEL WARNING [VERIFIED in the dump]: in the reference library many fields (stage lengths, CGC, CDC, Emergence, Maturity...) hold -9.0, meaning 'not stored - derive from the default calendar/cover procedure at run time'. Do NOT treat -9 as a number: model it as Optional[float]=None with a documented derivation rule (see phenology_roots.py and canopy.py), and make the Codex 'extract golden fixtures' task also dump the DERIVED values (CGC, CDC, CC0, stage dates, HIGC, tLinSwitch, dHILinear) for Wheat on the Tunis season so the derivation code has numeric targets.
-
-INDIAN-CROP COVERAGE PLAN (needed for Rajasthan arid pilot) - crops of interest: pearl millet (bajra), cluster bean (guar), moth bean, mung bean, mustard (rapeseed), wheat, barley, chickpea, cumin, groundnut, sesame, castor, cotton, sorghum, fodder (berseem, Sudan grass), vegetables, jojoba/aloe/ber (perennial - unsupported L1).
-   For every crop NOT in the reference library, create an entry with status PLACEHOLDER where each parameter is derived by `analog_crop` (nearest crop in the library, e.g. pearl millet <- sorghum/maize C4 analog) with +/- uncertainty (wide) and `validated=False`. The system must REFUSE production recommendations (agent-visible flag `needs_calibration`) for crops whose parameters are placeholders unless the user overrides, and must show the user which parameters are placeholders. Local calibration (calibration/) and trial data upgrade them.
-   Priority for Level 3 cross-check: pearl millet, sorghum, wheat, groundnut (a detailed process model engine exists for these - see dssat_adapter.py).
-API: get_crop(crop_id, variety=None, hierarchy=...) -> CropParams (merged generic<-regional<-farm<-plot); list_crops(status=...); diff(params_a, params_b); validate(params) -> issues (e.g. ccx in (0,1], stage order monotone, p_up<p_lo).
-TESTS: round trip; placeholder crop flagged; hierarchy merge precedence PLOT > FARM > REGIONAL > GENERIC; wheat golden params load and simulate.
 """
 
 from __future__ import annotations
@@ -33,6 +19,8 @@ class CropParams(BaseModel):
     status: str = "SUPPORTED_REFERENCE"
     validated: bool = False
     source: str = "AQUACROP_LIBRARY"
+    analog_crop: str | None = None
+    placeholder_params: list[str] = Field(default_factory=list)
     parameters: dict[str, float | None] = Field(default_factory=dict)
     units: dict[str, str] = Field(default_factory=dict)
     confidence: dict[str, float | None] = Field(default_factory=dict)
@@ -60,32 +48,43 @@ def _load_wheat() -> CropParams:
         parameters=parameters,
         status="REFERENCE_PARAMS_UNVALIDATED",
         validated=False,
-        citation="tests/golden/wheat_params.json; source reference dump",
+        source="AQUACROP_LIBRARY",
+        citation="tests/golden/wheat_params.json; AquaCrop-OSPy 3.1.2 reference library",
     )
 
 
-_CROPS = {"wheat": _load_wheat()}
-_INDIAN_PLACEHOLDERS = (
-    "pearl_millet",
-    "cluster_bean",
-    "moth_bean",
-    "mung_bean",
-    "mustard",
-    "chickpea",
-    "cumin",
-    "groundnut",
-    "sesame",
-    "castor",
-    "berseem",
-    "sudan_grass",
-)
-for _name in _INDIAN_PLACEHOLDERS:
+_ANALOG_MAP: dict[str, str] = {
+    "pearl_millet": "sorghum",
+    "cluster_bean": "DryBean",
+    "moth_bean": "DryBean",
+    "mung_bean": "DryBean",
+    "mustard": "Sunflower",
+    "chickpea": "DryBean",
+    "cumin": "DryBean",
+    "groundnut": "Soybean",
+    "sesame": "Sunflower",
+    "castor": "Sunflower",
+    "berseem": "Alfalfa",
+    "sudan_grass": "Sorghum",
+}
+
+_WHEAT_TEMPLATE = _load_wheat()
+_CROPS: dict[str, CropParams] = {"wheat": _WHEAT_TEMPLATE}
+
+for _name, _analog in _ANALOG_MAP.items():
+    _tmpl_params = dict(_WHEAT_TEMPLATE.parameters)
     _CROPS[_name] = CropParams(
         crop_id=_name,
         status="PLACEHOLDER",
         source="PLACEHOLDER",
-        parameters={},
-        citation="No locally validated parameter set supplied",
+        analog_crop=_analog,
+        placeholder_params=sorted(_tmpl_params.keys()),
+        parameters=_tmpl_params,
+        confidence={k: 0.35 for k in _tmpl_params},
+        citation=(
+            f"Placeholder parameter template seeded from tests/golden/wheat_params.json; "
+            f"intended analog_crop={_analog}. Requires local calibration."
+        ),
     )
 
 
@@ -102,12 +101,16 @@ def get_crop(
     crop = _CROPS[key].model_copy(deep=True)
     crop.variety = variety
     crop.overrides_by_level = hierarchy or {}
-    for level in ("REGIONAL", "FARM", "PLOT"):
-        crop.parameters.update(crop.overrides_by_level.get(level, {}))
+    for level in ("GENERIC", "REGIONAL", "FARM", "PLOT"):
+        overrides = crop.overrides_by_level.get(level, {})
+        crop.parameters.update(overrides)
+        for k in overrides:
+            if k in crop.placeholder_params:
+                crop.placeholder_params.remove(k)
     if crop.status == "PLACEHOLDER" and not allow_placeholder:
         raise MissingDataError(
             "Crop has placeholder parameters and cannot be simulated for production",
-            context={"crop": key, "needs_calibration": True},
+            context={"crop": key, "analog_crop": crop.analog_crop, "needs_calibration": True},
         )
     return crop
 

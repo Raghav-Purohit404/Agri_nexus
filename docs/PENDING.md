@@ -11,9 +11,9 @@
 - **Exact Next Step**: PASS2: Fix aquacrop_native Tunis wheat yield/irrigation/CC divergence and 100-scenario perf
 
 ### [W2-B] CROP LIBRARY: Crop library with parameter provenance, analog placeholders, out-of-process DSSAT adapter
-- **Tier**: T1 | **Status**: TODO
-- **Key Files**: `farm_twin/models/crop/crop_library.py`, `farm_twin/models/crop/dssat_adapter.py`
-- **Exact Next Step**: Add parameter-level provenance to crop definitions and implement DSSAT runner
+- **Tier**: T1 | **Status**: PASS1
+- **Key Files**: `farm_twin/models/crop/crop_library.py`, `farm_twin/models/crop/dssat_adapter.py`, `farm_twin/models/crop/README.md`
+- **Exact Next Step**: PASS2: Live DSSAT container run (docker/dssat.Dockerfile) & full cultivar catalog
 
 ### [W2-C] INGESTION: Provider live verification, report ingestion, Sentinel-2 mixed-pixel policy & HALO hook
 - **Tier**: T1 | **Status**: TODO

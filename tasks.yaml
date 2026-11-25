@@ -190,18 +190,18 @@ tasks:
   title: 'CROP LIBRARY: Crop library with parameter provenance, analog placeholders,
     out-of-process DSSAT adapter'
   tier: T1
-  status: TODO
-  coded: false
-  tested: false
-  integrated: false
+  status: PASS1
+  coded: true
+  tested: true
+  integrated: true
   validated: false
   key_files:
   - farm_twin/models/crop/crop_library.py
   - farm_twin/models/crop/dssat_adapter.py
-  pytest: NOT RUN
-  date: '2026-11-23'
-  next_step: Add parameter-level provenance to crop definitions and implement DSSAT
-    runner
+  - farm_twin/models/crop/README.md
+  pytest: 6 passed
+  date: '2026-11-25'
+  next_step: 'PASS2: Live DSSAT container run (docker/dssat.Dockerfile) & full cultivar catalog'
 - id: W2-C
   wave: WAVE_2
   title: 'INGESTION: Provider live verification, report ingestion, Sentinel-2 mixed-pixel

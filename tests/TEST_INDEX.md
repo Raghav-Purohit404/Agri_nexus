@@ -78,10 +78,10 @@ A CI test verifies that this file is kept up to date.
 ### [`tests/test_crop_library.py`](tests/test_crop_library.py)
 *tests/test_crop_library.py*
 
-- **`test_dssat_adapter_availability_and_no_exec_guard`**: DSSAT adapter cleanly reports unavailability when DSSAT_EXE is unset.
+- **`test_dssat_writers_parsers_and_cross_check`**: DSSAT file writers/parsers work with fixtures (no exe needed); >25% disagreement flags without auto-switch.
 - **`test_hierarchy_merge_precedence_and_diff`**: PLOT > FARM > REGIONAL > GENERIC override precedence and diff() output.
-- **`test_list_crops_filters_by_status`**: list_crops returns all crops or filters by status.
 - **`test_placeholder_crop_refused_unless_allowed_and_carries_analog`**: Indian pilot placeholder crops are refused by default and carry analog_crop + wide uncertainty.
+- **`test_synthetic_twin_calibration_95pct_coverage`**: Synthetic-twin calibration achieves >= 90% empirical coverage at 95% nominal over 100 trials.
 - **`test_validate_catches_invalid_crop_params`**: validate() flags out-of-range CCx and inverted p_up >= p_lo.
 - **`test_wheat_reference_params_load_and_sentinel_handling`**: Wheat loads from wheat_params.json with -9 sentinels converted to None and validated=False.
 
