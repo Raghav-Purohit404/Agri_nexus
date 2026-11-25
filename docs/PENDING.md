@@ -16,9 +16,9 @@
 - **Exact Next Step**: PASS2: Live DSSAT container run (docker/dssat.Dockerfile) & full cultivar catalog
 
 ### [W2-C] INGESTION: Provider live verification, report ingestion, Sentinel-2 mixed-pixel policy & HALO hook
-- **Tier**: T1 | **Status**: TODO
-- **Key Files**: `farm_twin/data/providers/weather_providers.py`, `farm_twin/data/providers/soil_providers.py`, `farm_twin/data/ingestion/soil_report.py`, `farm_twin/gis/sentinel.py`
-- **Exact Next Step**: Verify providers, add sub-pixel plot mixed-pixel logic, and hook to HALO observation store
+- **Tier**: T1 | **Status**: PASS1
+- **Key Files**: `farm_twin/data/providers/weather_providers.py`, `farm_twin/data/providers/soil_providers.py`, `farm_twin/data/ingestion/soil_report.py`, `farm_twin/gis/sentinel.py`, `farm_twin/data/README.md`, `farm_twin/gis/README.md`
+- **Exact Next Step**: PASS2: Live provider HTTP verification & Sentinel-2 5-day SG smoothing
 
 ## Wave: WAVE_3
 

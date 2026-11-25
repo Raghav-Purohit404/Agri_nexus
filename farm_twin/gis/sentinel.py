@@ -84,3 +84,17 @@ def search_scenes(provider: Any, polygon: Any, t0: Any, t1: Any, max_cloud: floa
     if provider is None:
         raise RuntimeError("Sentinel provider is unavailable; no scenes were fabricated")
     return provider.search(polygon, t0, t1, max_cloud=max_cloud)
+
+
+def mixed_pixel_observation_hook(stats: dict[str, Any], base_sigma: float = 0.05) -> dict[str, Any]:
+    """HALO PlotPure hook: inflate observation uncertainty when n_pure_pixels == 0."""
+    n_pure = int(stats.get("n_pure_pixels", 0))
+    sigma = base_sigma * (2.5 if n_pure == 0 else 1.0)
+    return {
+        "mean": stats["mean"],
+        "sigma": sigma,
+        "n_pure_pixels": n_pure,
+        "sub_pixel_plot": n_pure == 0,
+        "quality_flag": stats.get("quality_flag", "sub_pixel_plot" if n_pure == 0 else "ok"),
+        "pixel_weights": stats.get("pixel_weights", []),
+    }

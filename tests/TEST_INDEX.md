@@ -12,6 +12,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_composed_engine.py`](tests/test_composed_engine.py) | 7 | tests/test_composed_engine.py |
 | [`tests/test_crop_library.py`](tests/test_crop_library.py) | 6 | tests/test_crop_library.py |
 | [`tests/test_golden_pv.py`](tests/test_golden_pv.py) | 3 | Solar-position regression checks against the retained Jodhpur reference fixture. |
+| [`tests/test_ingestion.py`](tests/test_ingestion.py) | 4 | tests/test_ingestion.py |
 | [`tests/test_migrations.py`](tests/test_migrations.py) | 3 | tests/test_migrations.py |
 | [`tests/test_p09_p16_contracts.py`](tests/test_p09_p16_contracts.py) | 8 | P09-P16 pure contract tests; runtime execution requires the project's Python 3.11 extras. |
 | [`tests/test_personalization.py`](tests/test_personalization.py) | 10 | tests/test_personalization.py |
@@ -21,8 +22,8 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 15  
-**Total test functions**: 83  
+**Total test files**: 16  
+**Total test functions**: 87  
 
 ## Detailed File Index
 
@@ -91,6 +92,14 @@ A CI test verifies that this file is kept up to date.
 - **`test_jodhpur_hourly_zenith_matches_reference`**: Tests hourly-sampled minimum zenith against reference values (26.20, 5.39, 50.00).
 - **`test_jodhpur_solar_noon_timing_1minute_grid_scan`**: 1-minute grid scan verifying true solar noon occurs between 12:35 and 12:50 IST.
 - **`test_jodhpur_solar_noon_zenith_matches_reference`**: Tests 1-minute grid true solar noon minimum zenith against reference values.
+
+### [`tests/test_ingestion.py`](tests/test_ingestion.py)
+*tests/test_ingestion.py*
+
+- **`test_nasa_power_minus999_to_missing`**: NASA POWER -999 sentinel maps to MISSING provenance (not 0).
+- **`test_sentinel_scl_boa_indices_and_subpixel_74m2`**: SCL keeps {4,5,6}, BOA offset applied from metadata, 74 m^2 plot flagged sub-pixel.
+- **`test_soil_report_csv_clarification_and_texture`**: Soil report CSV ingestion extracts MEASURED observations, flags missing units, classifies texture.
+- **`test_wind_10m_to_2m_conversion`**: FAO-56 10 m -> 2 m wind conversion: 3.0 m/s -> 2.24 m/s.
 
 ### [`tests/test_migrations.py`](tests/test_migrations.py)
 *tests/test_migrations.py*

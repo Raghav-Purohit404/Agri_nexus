@@ -22,6 +22,7 @@ TESTS: recorded-fixture tests; -999 -> MISSING; blender picks station over gridd
 
 from __future__ import annotations
 
+import math
 from datetime import date
 from typing import Any
 
@@ -29,6 +30,11 @@ import httpx
 
 from farm_twin.core.provenance import imported, missing
 from farm_twin.data.providers.base import ProviderKind, ProviderMeta, WeatherFrame
+
+
+def wind_10m_to_2m(u10_ms: float) -> float:
+    """Convert 10 m wind speed to 2 m height using FAO-56 Eq. 47 logarithmic profile."""
+    return u10_ms * 4.87 / math.log(67.8 * 10.0 - 5.42)
 
 
 class OpenMeteoProvider:

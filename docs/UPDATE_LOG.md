@@ -1,9 +1,9 @@
 # RESUME_HERE
-last_completed_task: W2-B (PASS1)
-in_progress_task: W2-C | file: farm_twin/gis/sentinel.py | function: mixed_pixel_hook | what remains: ingestion, wind, Sentinel-2 mixed-pixel
-next_3_tasks: W2-C, W3-HYD, W3-SHD
+last_completed_task: W2-C (PASS1)
+in_progress_task: W3-HYD | file: farm_twin/models/hydraulics/drip.py | function: hydraulics_suite | what remains: Hazen-Williams, pump kW, EU/CU, dual-Kc
+next_3_tasks: W3-HYD, W3-SHD, W3-ASM
 blockers / needs-developer-decision: None (mypy.pyd blocked by Windows App Control; using ruff).
-last_updated: 2026-11-25T23:34:30+05:30
+last_updated: 2026-11-25T23:39:00+05:30
 
 # TASK LEDGER
 | ID | title | tier | status | coded | tested | integrated | validated | key files | pytest pass/fail/skip | date |
@@ -18,7 +18,7 @@ last_updated: 2026-11-25T23:34:30+05:30
 | W1-B | SPACING: C1-C14 taxonomy, CropSpacingProfile, points in polygon, CC0, Holliday | T1 | DONE | YES | YES | YES | NO | `farm_twin/spacing/*` | 7/0/0 | 2026-11-24 |
 | W2-A | ENGINE: Composed engine (ET0, water balance, AquaCrop, salinity, nutrients, RothC) | T1 | PASS1 | YES | PARTIAL | YES | NO | `farm_twin/state/engine.py`, `farm_twin/models/*`, `RESULT_W2A.md` | 14/0/0 (3 xfail) | 2026-11-25 |
 | W2-B | CROP LIBRARY: Provenance, analog placeholders, out-of-process DSSAT adapter | T1 | PASS1 | YES | YES | YES | NO | `farm_twin/models/crop/crop_library.py`, `dssat_adapter.py` | 6/0/0 | 2026-11-25 |
-| W2-C | INGESTION: Provider live verification, report ingestion, Sentinel-2 mixed pixel | T1 | TODO | NO | NO | NO | NO | `farm_twin/data/*`, `farm_twin/gis/sentinel.py` | NOT RUN | 2026-11-23 |
+| W2-C | INGESTION: Provider live verification, report ingestion, Sentinel-2 mixed pixel | T1 | PASS1 | YES | PARTIAL | YES | NO | `farm_twin/data/*`, `farm_twin/gis/sentinel.py` | 4/0/0 | 2026-11-25 |
 | W3-HYD | HYDRAULICS: Emitter q=k*h^x, Hazen-Williams, EU, pump kW, dual-Kc wetting | T1 | TODO | NO | NO | NO | NO | `farm_twin/models/hydraulics/drip.py` | NOT RUN | 2026-11-23 |
 | W3-SHD | SHADING & PV: 3D obstacles, shadow polygons, Perez PV, agrivoltaic strip | T1 | TODO | NO | NO | NO | NO | `farm_twin/models/solar/*` | NOT RUN | 2026-11-23 |
 | W3-ASM | ASSIMILATION: EnKF with inflation/localisation, external initial ensemble | T1 | TODO | NO | NO | NO | NO | `farm_twin/assimilation/enkf.py` | NOT RUN | 2026-11-23 |
@@ -272,4 +272,17 @@ last_updated: 2026-11-25T23:34:30+05:30
   - `docs/HOW_TO_RUN.md`, `tasks.yaml`, `docs/UPDATE_LOG.md`, `docs/STATUS.md`, `docs/PENDING.md`, `tests/TEST_INDEX.md`
 - **Commands Run**: `pytest tests/test_crop_library.py -v` (6 passed), `ruff check` (0 errors)
 - **Deviations from Spec**: 12 Indian pilot placeholders (vs 8-9 examples) matching docstring plan; live DSSAT binary execution deferred to PASS2.
+- **Open Issues**: None.
+
+- **Timestamp**: 2026-11-25T23:39:00+05:30
+- **Task IDs Touched**: W2-C
+- **Files Created / Changed**:
+  - `farm_twin/data/providers/weather_providers.py` (`wind_10m_to_2m` 3.0 -> 2.24 m/s)
+  - `farm_twin/data/ingestion/soil_report.py` (`usda_texture_class`)
+  - `farm_twin/gis/sentinel.py` (`mixed_pixel_observation_hook`)
+  - `farm_twin/data/README.md`, `farm_twin/gis/README.md`
+  - `tests/test_ingestion.py` (4 tests: wind, NASA -999->MISSING, SCL/BOA/74m2 sub-pixel, CSV/texture)
+  - `docs/HOW_TO_RUN.md`, `tasks.yaml`, `docs/UPDATE_LOG.md`, `docs/STATUS.md`, `docs/PENDING.md`, `tests/TEST_INDEX.md`
+- **Commands Run**: `pytest tests/test_ingestion.py -v` (4 passed), `ruff check` (0 errors)
+- **Things NOT Run and Why**: Live HTTP provider verification deferred to PASS2 (`python -c "from farm_twin.data.providers.weather_providers import OpenMeteoProvider; ..."`).
 - **Open Issues**: None.

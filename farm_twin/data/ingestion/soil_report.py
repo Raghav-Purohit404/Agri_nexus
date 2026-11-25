@@ -158,3 +158,31 @@ def extract_text_tables(content: bytes, file_format: str) -> str:
             raise NotImplementedError("scanned-PDF rasterization requires a configured Tesseract/Poppler pipeline")
         return pytesseract.image_to_string(image)
     raise ValueError(f"unsupported parser format {file_format}")
+
+
+def usda_texture_class(sand_pct: float, clay_pct: float) -> str:
+    """Classify soil texture into USDA classes from sand (%) and clay (%)."""
+    silt_pct = 100.0 - sand_pct - clay_pct
+    if sand_pct < 0 or clay_pct < 0 or silt_pct < -1e-6:
+        raise ValueError("sand + clay must be in [0, 100]")
+    if clay_pct >= 40.0:
+        if silt_pct >= 40.0:
+            return "silty_clay"
+        if sand_pct >= 45.0:
+            return "sandy_clay"
+        return "clay"
+    if clay_pct >= 27.0:
+        if sand_pct >= 45.0:
+            return "sandy_clay_loam"
+        if sand_pct < 20.0:
+            return "silty_clay_loam"
+        return "clay_loam"
+    if silt_pct >= 50.0 and clay_pct < 27.0:
+        return "silt" if (silt_pct >= 80.0 and clay_pct < 12.0) else "silt_loam"
+    if sand_pct >= 85.0 and silt_pct + 1.5 * clay_pct < 15.0:
+        return "sand"
+    if sand_pct >= 70.0 and silt_pct + 2.0 * clay_pct < 30.0:
+        return "loamy_sand"
+    if (clay_pct >= 7.0 and clay_pct < 27.0 and silt_pct >= 28.0 and sand_pct <= 52.0):
+        return "loam"
+    return "sandy_loam"

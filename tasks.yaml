@@ -207,20 +207,21 @@ tasks:
   title: 'INGESTION: Provider live verification, report ingestion, Sentinel-2 mixed-pixel
     policy & HALO hook'
   tier: T1
-  status: TODO
-  coded: false
-  tested: false
-  integrated: false
+  status: PASS1
+  coded: true
+  tested: PARTIAL
+  integrated: true
   validated: false
   key_files:
   - farm_twin/data/providers/weather_providers.py
   - farm_twin/data/providers/soil_providers.py
   - farm_twin/data/ingestion/soil_report.py
   - farm_twin/gis/sentinel.py
-  pytest: NOT RUN
-  date: '2026-11-23'
-  next_step: Verify providers, add sub-pixel plot mixed-pixel logic, and hook to HALO
-    observation store
+  - farm_twin/data/README.md
+  - farm_twin/gis/README.md
+  pytest: 4 passed (live HTTP provider checks NOT RUN -> PASS2)
+  date: '2026-11-25'
+  next_step: 'PASS2: Live provider HTTP verification & Sentinel-2 5-day SG smoothing'
 - id: W3-HYD
   wave: WAVE_3
   title: 'HYDRAULICS: Emitter q=k*h^x, Hazen-Williams, EU, pump kW/energy, dual-Kc

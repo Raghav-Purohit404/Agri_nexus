@@ -133,7 +133,7 @@ Added in **W0-4** (`experiments/reproduce_*.py`).
 | **Plant Spacing Engine** | W1-B | WORKING | `.\.venv311\Scripts\python.exe -m pytest tests/test_spacing.py` |
 | **Composed Simulation Engine** | W2-A | PARTIAL (PASS1) | `.\.venv311\Scripts\python.exe -m pytest tests/test_composed_engine.py tests/test_w2a_goldens.py` |
 | **Crop Library & DSSAT Runner** | W2-B | WORKING (PASS1) | `.\.venv311\Scripts\python.exe -m pytest tests/test_crop_library.py` |
-| **Data Ingestion & Sentinel-2** | W2-C | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_ingestion.py` |
+| **Data Ingestion & Sentinel-2** | W2-C | WORKING (PASS1) | `.\.venv311\Scripts\python.exe -m pytest tests/test_ingestion.py` |
 | **Hydraulic Network Simulator** | W3-HYD | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_hydraulics.py` |
 | **Shading & Agrivoltaic Models** | W3-SHD | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_shading.py` |
 | **EnKF Assimilation Engine** | W3-ASM | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_assimilation.py` |
