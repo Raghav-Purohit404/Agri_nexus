@@ -227,16 +227,17 @@ tasks:
   title: 'HYDRAULICS: Emitter q=k*h^x, Hazen-Williams, EU, pump kW/energy, dual-Kc
     partial wetting'
   tier: T1
-  status: TODO
-  coded: false
-  tested: false
-  integrated: false
+  status: PASS1
+  coded: true
+  tested: true
+  integrated: true
   validated: false
   key_files:
   - farm_twin/models/hydraulics/drip.py
-  pytest: NOT RUN
-  date: '2026-11-23'
-  next_step: Implement hydraulic network simulation, pump sizing, and partial wetting
+  - farm_twin/models/hydraulics/README.md
+  pytest: 3 passed
+  date: '2026-11-25'
+  next_step: 'PASS2: Multi-manifold network tree solver & spatial EU'
 - id: W3-SHD
   wave: WAVE_3
   title: 'SHADING & PV: 3D obstacles, shadow polygons, Perez PV chain, agrivoltaic

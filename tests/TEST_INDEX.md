@@ -12,6 +12,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_composed_engine.py`](tests/test_composed_engine.py) | 7 | tests/test_composed_engine.py |
 | [`tests/test_crop_library.py`](tests/test_crop_library.py) | 6 | tests/test_crop_library.py |
 | [`tests/test_golden_pv.py`](tests/test_golden_pv.py) | 3 | Solar-position regression checks against the retained Jodhpur reference fixture. |
+| [`tests/test_hydraulics.py`](tests/test_hydraulics.py) | 3 | tests/test_hydraulics.py |
 | [`tests/test_ingestion.py`](tests/test_ingestion.py) | 4 | tests/test_ingestion.py |
 | [`tests/test_migrations.py`](tests/test_migrations.py) | 3 | tests/test_migrations.py |
 | [`tests/test_p09_p16_contracts.py`](tests/test_p09_p16_contracts.py) | 8 | P09-P16 pure contract tests; runtime execution requires the project's Python 3.11 extras. |
@@ -22,8 +23,8 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 16  
-**Total test functions**: 87  
+**Total test files**: 17  
+**Total test functions**: 90  
 
 ## Detailed File Index
 
@@ -92,6 +93,13 @@ A CI test verifies that this file is kept up to date.
 - **`test_jodhpur_hourly_zenith_matches_reference`**: Tests hourly-sampled minimum zenith against reference values (26.20, 5.39, 50.00).
 - **`test_jodhpur_solar_noon_timing_1minute_grid_scan`**: 1-minute grid scan verifying true solar noon occurs between 12:35 and 12:50 IST.
 - **`test_jodhpur_solar_noon_zenith_matches_reference`**: Tests 1-minute grid true solar noon minimum zenith against reference values.
+
+### [`tests/test_hydraulics.py`](tests/test_hydraulics.py)
+*tests/test_hydraulics.py*
+
+- **`test_emitter_and_hazen_williams_golden`**: Spec Digest 3.8: Hazen-Williams L=50m, D=32mm, C=150, Q=1.8 m3/h -> 0.73 m.
+- **`test_pump_power_and_specific_energy_golden`**: Spec Digest 3.8: 0.38 kW and 0.1635 kWh/m3.
+- **`test_uniformity_and_power_windows_and_partial_wetting`**: EU, CU, power-window scheduling, and dual-Kc partial wetting.
 
 ### [`tests/test_ingestion.py`](tests/test_ingestion.py)
 *tests/test_ingestion.py*

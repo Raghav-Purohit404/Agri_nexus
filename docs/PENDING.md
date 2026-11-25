@@ -23,9 +23,9 @@
 ## Wave: WAVE_3
 
 ### [W3-HYD] HYDRAULICS: Emitter q=k*h^x, Hazen-Williams, EU, pump kW/energy, dual-Kc partial wetting
-- **Tier**: T1 | **Status**: TODO
-- **Key Files**: `farm_twin/models/hydraulics/drip.py`
-- **Exact Next Step**: Implement hydraulic network simulation, pump sizing, and partial wetting
+- **Tier**: T1 | **Status**: PASS1
+- **Key Files**: `farm_twin/models/hydraulics/drip.py`, `farm_twin/models/hydraulics/README.md`
+- **Exact Next Step**: PASS2: Multi-manifold network tree solver & spatial EU
 
 ### [W3-SHD] SHADING & PV: 3D obstacles, shadow polygons, Perez PV chain, agrivoltaic strip ground-radiation
 - **Tier**: T1 | **Status**: TODO

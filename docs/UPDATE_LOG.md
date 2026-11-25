@@ -1,9 +1,9 @@
 # RESUME_HERE
-last_completed_task: W2-C (PASS1)
-in_progress_task: W3-HYD | file: farm_twin/models/hydraulics/drip.py | function: hydraulics_suite | what remains: Hazen-Williams, pump kW, EU/CU, dual-Kc
-next_3_tasks: W3-HYD, W3-SHD, W3-ASM
+last_completed_task: W3-HYD (PASS1)
+in_progress_task: W3-SHD | file: farm_twin/models/solar/shading.py | function: shadow_length / agrivoltaic | what remains: 3D shading, agrivoltaics, Pmin=3.35m
+next_3_tasks: W3-SHD, W3-ASM, W3-CAL
 blockers / needs-developer-decision: None (mypy.pyd blocked by Windows App Control; using ruff).
-last_updated: 2026-11-25T23:39:00+05:30
+last_updated: 2026-11-25T23:41:00+05:30
 
 # TASK LEDGER
 | ID | title | tier | status | coded | tested | integrated | validated | key files | pytest pass/fail/skip | date |
@@ -285,4 +285,13 @@ last_updated: 2026-11-25T23:39:00+05:30
   - `docs/HOW_TO_RUN.md`, `tasks.yaml`, `docs/UPDATE_LOG.md`, `docs/STATUS.md`, `docs/PENDING.md`, `tests/TEST_INDEX.md`
 - **Commands Run**: `pytest tests/test_ingestion.py -v` (4 passed), `ruff check` (0 errors)
 - **Things NOT Run and Why**: Live HTTP provider verification deferred to PASS2 (`python -c "from farm_twin.data.providers.weather_providers import OpenMeteoProvider; ..."`).
+- **Open Issues**: None.
+
+- **Timestamp**: 2026-11-25T23:41:00+05:30
+- **Task IDs Touched**: W3-HYD
+- **Files Created / Changed**:
+  - `farm_twin/models/hydraulics/__init__.py`, `drip.py`, `README.md`
+  - `tests/test_hydraulics.py` (3 tests: Hazen-Williams 0.73m, pump 0.38 kW / 0.1635 kWh/m3, EU/CU, power windows, dual-Kc)
+  - `docs/HOW_TO_RUN.md`, `tasks.yaml`, `docs/UPDATE_LOG.md`, `docs/STATUS.md`, `docs/PENDING.md`, `tests/TEST_INDEX.md`
+- **Commands Run**: `pytest tests/test_hydraulics.py -v` (3 passed), `ruff check` (0 errors)
 - **Open Issues**: None.
