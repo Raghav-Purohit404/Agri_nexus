@@ -1,9 +1,9 @@
 # RESUME_HERE
-last_completed_task: W3-ASM (PASS1)
-in_progress_task: W3-CAL | file: farm_twin/calibration/backends.py | function: CalibrationBackend | what remains: MultiplierBackend, AbcSmcBackend, HaloBackend stub
-next_3_tasks: W3-CAL, W3-GATE, W3-GP
+last_completed_task: W3-CAL (PASS1)
+in_progress_task: W3-GATE | file: farm_twin/calibration/promotion_gate.py | function: evaluate_promotion | what remains: LOSO CV, CRPS<=0.95*parent, RMSE+10%, coverage 0.80-0.97, drift
+next_3_tasks: W3-GATE, W3-GP, W3-EMU
 blockers / needs-developer-decision: None (mypy.pyd blocked by Windows App Control; using ruff).
-last_updated: 2026-11-25T23:46:00+05:30
+last_updated: 2026-11-25T23:48:00+05:30
 
 # TASK LEDGER
 | ID | title | tier | status | coded | tested | integrated | validated | key files | pytest pass/fail/skip | date |
@@ -22,7 +22,7 @@ last_updated: 2026-11-25T23:46:00+05:30
 | W3-HYD | HYDRAULICS: Emitter q=k*h^x, Hazen-Williams, EU, pump kW, dual-Kc wetting | T1 | PASS1 | YES | YES | YES | NO | `farm_twin/models/hydraulics/drip.py` | 3/0/0 | 2026-11-25 |
 | W3-SHD | SHADING & PV: 3D obstacles, shadow polygons, Perez PV, agrivoltaic strip | T1 | PASS1 | YES | YES | YES | NO | `farm_twin/models/solar/*` | 12/0/0 | 2026-11-25 |
 | W3-ASM | ASSIMILATION: EnKF with inflation/localisation, external initial ensemble | T1 | PASS1 | YES | YES | YES | NO | `farm_twin/assimilation/enkf.py` | 2/0/0 | 2026-11-25 |
-| W3-CAL | CALIBRATION SEAM: CalibrationBackend Protocol, Multiplier, AbcSmc, HaloBackend stub | T1 | TODO | NO | NO | NO | NO | `farm_twin/calibration/backends.py` | NOT RUN | 2026-11-23 |
+| W3-CAL | CALIBRATION SEAM: CalibrationBackend Protocol, Multiplier, AbcSmc, HaloBackend stub | T1 | PASS1 | YES | YES | YES | NO | `farm_twin/calibration/backends.py` | 2/0/0 | 2026-11-25 |
 | W3-GATE | PROMOTION GATE: Leave-one-season-out CRPS, baseline ladder, drift monitor | T1 | TODO | NO | NO | NO | NO | `farm_twin/calibration/promotion_gate.py` | NOT RUN | 2026-11-23 |
 | W3-GP | SPATIAL SOIL GP: Kriging / GP soil property mapping with LOO CV | T2 | TODO | NO | NO | NO | NO | `farm_twin/gis/soil_kriging.py` | NOT RUN | 2026-11-23 |
 | W3-EMU | FASTTWIN EMULATOR: LHS/Sobol, GBDT/NN, split-conformal, input-range guard | T1 | TODO | NO | NO | NO | NO | `farm_twin/emulator/fast_twin.py` | NOT RUN | 2026-11-23 |
@@ -312,4 +312,13 @@ last_updated: 2026-11-25T23:46:00+05:30
   - `tests/test_assimilation.py` (2 tests: external initial ensemble, Gaspari-Cohn localisation, inflation)
   - `docs/HOW_TO_RUN.md`, `tasks.yaml`, `docs/UPDATE_LOG.md`, `docs/STATUS.md`, `docs/PENDING.md`, `tests/TEST_INDEX.md`
 - **Commands Run**: `pytest tests/test_assimilation.py -v` (2 passed), `ruff check` (0 errors)
+- **Open Issues**: None.
+
+- **Timestamp**: 2026-11-25T23:48:00+05:30
+- **Task IDs Touched**: W3-CAL
+- **Files Created / Changed**:
+  - `farm_twin/calibration/backends.py`, `README.md`
+  - `tests/test_calibration_backends.py` (2 tests: Protocol conformance, Multiplier/AbcSmc/HaloBackend fallback, identifiability rules)
+  - `docs/HOW_TO_RUN.md`, `tasks.yaml`, `docs/UPDATE_LOG.md`, `docs/STATUS.md`, `docs/PENDING.md`, `tests/TEST_INDEX.md`
+- **Commands Run**: `pytest tests/test_calibration_backends.py -v` (2 passed), `ruff check` (0 errors)
 - **Open Issues**: None.

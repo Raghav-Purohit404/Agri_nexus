@@ -38,9 +38,9 @@
 - **Exact Next Step**: PASS2: Daily FarmStateEngine coupled state-assimilation loop
 
 ### [W3-CAL] CALIBRATION SEAM: CalibrationBackend Protocol, MultiplierBackend, AbcSmcBackend, HaloBackend stub
-- **Tier**: T1 | **Status**: TODO
-- **Key Files**: `farm_twin/calibration/backends.py`, `farm_twin/calibration/hierarchy.py`
-- **Exact Next Step**: Define CalibrationBackend protocol and implement Multiplier and ABC-SMC backends
+- **Tier**: T1 | **Status**: PASS1
+- **Key Files**: `farm_twin/calibration/backends.py`, `farm_twin/calibration/hierarchy.py`, `farm_twin/calibration/README.md`
+- **Exact Next Step**: PASS2: Full hierarchical MCMC/ABC-SMC over all crop parameters
 
 ### [W3-GATE] PROMOTION GATE: Persisted promotion gate, leave-one-season-out CRPS, baseline ladder, drift monitor
 - **Tier**: T1 | **Status**: TODO

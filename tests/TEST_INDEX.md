@@ -10,6 +10,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/halo/test_no_torch_import_in_core.py`](tests/halo/test_no_torch_import_in_core.py) | 1 | tests/halo/test_no_torch_import_in_core.py |
 | [`tests/halo/test_types.py`](tests/halo/test_types.py) | 4 | tests/halo/test_types.py |
 | [`tests/test_assimilation.py`](tests/test_assimilation.py) | 2 | tests/test_assimilation.py |
+| [`tests/test_calibration_backends.py`](tests/test_calibration_backends.py) | 2 | tests/test_calibration_backends.py |
 | [`tests/test_composed_engine.py`](tests/test_composed_engine.py) | 7 | tests/test_composed_engine.py |
 | [`tests/test_crop_library.py`](tests/test_crop_library.py) | 6 | tests/test_crop_library.py |
 | [`tests/test_golden_pv.py`](tests/test_golden_pv.py) | 3 | Solar-position regression checks against the retained Jodhpur reference fixture. |
@@ -25,8 +26,8 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 19  
-**Total test functions**: 95  
+**Total test files**: 20  
+**Total test functions**: 97  
 
 ## Detailed File Index
 
@@ -73,6 +74,12 @@ A CI test verifies that this file is kept up to date.
 
 - **`test_enkf_external_initial_ensemble_and_update`**: EnKF accepts external initial ensemble, assimilates obs, and reduces RMSE/spread.
 - **`test_gaspari_cohn_and_inflation`**: Gaspari-Cohn is 1.0 at r=0, 0.0 at r>=2c, and inflation scales anomalies.
+
+### [`tests/test_calibration_backends.py`](tests/test_calibration_backends.py)
+*tests/test_calibration_backends.py*
+
+- **`test_calibration_backends_protocol_and_fit`**: MultiplierBackend, AbcSmcBackend, and HaloBackend conform to CalibrationBackend Protocol.
+- **`test_identifiability_rules`**: Identifiability flags under-determined parameters or missing yield modality.
 
 ### [`tests/test_composed_engine.py`](tests/test_composed_engine.py)
 *tests/test_composed_engine.py*

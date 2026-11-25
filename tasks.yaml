@@ -277,18 +277,18 @@ tasks:
   title: 'CALIBRATION SEAM: CalibrationBackend Protocol, MultiplierBackend, AbcSmcBackend,
     HaloBackend stub'
   tier: T1
-  status: TODO
-  coded: false
-  tested: false
-  integrated: false
+  status: PASS1
+  coded: true
+  tested: true
+  integrated: true
   validated: false
   key_files:
   - farm_twin/calibration/backends.py
   - farm_twin/calibration/hierarchy.py
-  pytest: NOT RUN
-  date: '2026-11-23'
-  next_step: Define CalibrationBackend protocol and implement Multiplier and ABC-SMC
-    backends
+  - farm_twin/calibration/README.md
+  pytest: 2 passed
+  date: '2026-11-25'
+  next_step: 'PASS2: Full hierarchical MCMC/ABC-SMC over all crop parameters'
 - id: W3-GATE
   wave: WAVE_3
   title: 'PROMOTION GATE: Persisted promotion gate, leave-one-season-out CRPS, baseline

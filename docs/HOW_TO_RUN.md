@@ -137,7 +137,7 @@ Added in **W0-4** (`experiments/reproduce_*.py`).
 | **Hydraulic Network Simulator** | W3-HYD | WORKING (PASS1) | `.\.venv311\Scripts\python.exe -m pytest tests/test_hydraulics.py` |
 | **Shading & Agrivoltaic Models** | W3-SHD | WORKING (PASS1) | `.\.venv311\Scripts\python.exe -m pytest tests/test_shading.py tests/test_golden_pv.py` |
 | **EnKF Assimilation Engine** | W3-ASM | WORKING (PASS1) | `.\.venv311\Scripts\python.exe -m pytest tests/test_assimilation.py` |
-| **Calibration Seams & Backends** | W3-CAL | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_calibration_backends.py` |
+| **Calibration Seams & Backends** | W3-CAL | WORKING (PASS1) | `.\.venv311\Scripts\python.exe -m pytest tests/test_calibration_backends.py` |
 | **Promotion Gate** | W3-GATE | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_promotion_gate.py` |
 | **Spatial Soil GP / Kriging** | W3-GP | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_soil_kriging.py` |
 | **FastTwin Conformal Emulator** | W3-EMU | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_emulator.py` |
