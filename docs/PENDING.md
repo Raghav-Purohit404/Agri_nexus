@@ -43,9 +43,9 @@
 - **Exact Next Step**: PASS2: Full hierarchical MCMC/ABC-SMC over all crop parameters
 
 ### [W3-GATE] PROMOTION GATE: Persisted promotion gate, leave-one-season-out CRPS, baseline ladder, drift monitor
-- **Tier**: T1 | **Status**: TODO
+- **Tier**: T1 | **Status**: PASS1
 - **Key Files**: `farm_twin/calibration/promotion_gate.py`
-- **Exact Next Step**: Implement promotion gate comparing candidates against baseline ladder with PIT checks
+- **Exact Next Step**: PASS2: DB-backed CalibrationRepo persistence & PIT histogram test
 
 ### [W3-GP] SPATIAL SOIL GP: Kriging / Gaussian Process soil property mapping with LOO CV
 - **Tier**: T2 | **Status**: TODO

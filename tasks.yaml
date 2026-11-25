@@ -294,17 +294,16 @@ tasks:
   title: 'PROMOTION GATE: Persisted promotion gate, leave-one-season-out CRPS, baseline
     ladder, drift monitor'
   tier: T1
-  status: TODO
-  coded: false
-  tested: false
-  integrated: false
+  status: PASS1
+  coded: true
+  tested: true
+  integrated: true
   validated: false
   key_files:
   - farm_twin/calibration/promotion_gate.py
-  pytest: NOT RUN
-  date: '2026-11-23'
-  next_step: Implement promotion gate comparing candidates against baseline ladder
-    with PIT checks
+  pytest: 2 passed
+  date: '2026-11-25'
+  next_step: 'PASS2: DB-backed CalibrationRepo persistence & PIT histogram test'
 - id: W3-GP
   wave: WAVE_3
   title: 'SPATIAL SOIL GP: Kriging / Gaussian Process soil property mapping with LOO

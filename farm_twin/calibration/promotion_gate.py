@@ -110,3 +110,49 @@ class ParameterSetLifecycle:
         self.active_by_scope[scope] = previous
         self.history.append({"scope": scope, "candidate": active, "decision": "ROLLBACK", "reason": reason})
         return previous
+
+
+BASELINE_LADDER: tuple[str, ...] = ("GENERIC", "MULTIPLIER", "CALIBRATED_PHYSICAL", "HYBRID_ML")
+
+
+def skill_score(candidate_rmse: float, baseline_rmse: float) -> float:
+    """D1 ladder skill score: SS = 1 - RMSE_candidate / RMSE_baseline."""
+    if baseline_rmse <= 0:
+        raise ValueError("baseline_rmse must be positive")
+    return 1.0 - candidate_rmse / baseline_rmse
+
+
+def enforce_agent_cannot_promote(actor_role: str) -> None:
+    """Human/gate-only promotion rule: agents cannot promote parameter sets."""
+    if actor_role.lower() in {"agent", "llm", "assistant"}:
+        raise PermissionError("agents cannot promote parameter sets; requires PromotionGate or human ApprovalToken")
+
+
+def leave_one_season_out_eval(
+    seasons_data: dict[str, tuple[np.ndarray, np.ndarray, np.ndarray]],
+) -> dict[str, float]:
+    """Compute pooled leave-one-season-out RMSE, CRPS-proxy (MAE/Gaussian), and 90% coverage.
+
+    seasons_data maps season_id -> (y_true, pred_mean, pred_std) arrays.
+    """
+    if len(seasons_data) < 2:
+        raise ValueError("leave-one-season-out requires >= 2 seasons")
+    all_true, all_mean, all_std = [], [], []
+    for _, (yt, ym, ys) in seasons_data.items():
+        all_true.append(np.asarray(yt, dtype=float))
+        all_mean.append(np.asarray(ym, dtype=float))
+        all_std.append(np.asarray(ys, dtype=float))
+    y_t = np.concatenate(all_true)
+    y_m = np.concatenate(all_mean)
+    y_s = np.maximum(1e-6, np.concatenate(all_std))
+    rmse = float(np.sqrt(np.mean((y_t - y_m) ** 2)))
+    # Closed-form Gaussian CRPS approximation
+    z = (y_t - y_m) / y_s
+    # Standard normal PDF & CDF via erf
+    import math
+
+    phi = np.exp(-0.5 * z**2) / math.sqrt(2.0 * math.pi)
+    Phi = 0.5 * (1.0 + np.vectorize(math.erf)(z / math.sqrt(2.0)))
+    crps = float(np.mean(y_s * (z * (2.0 * Phi - 1.0) + 2.0 * phi - 1.0 / math.sqrt(math.pi))))
+    cov90 = float(np.mean(np.abs(y_t - y_m) <= 1.645 * y_s))
+    return {"rmse": rmse, "crps": crps, "coverage90": cov90, "n_seasons": float(len(seasons_data)), "n_points": float(len(y_t))}

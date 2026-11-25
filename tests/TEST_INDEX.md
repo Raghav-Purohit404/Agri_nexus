@@ -19,6 +19,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_migrations.py`](tests/test_migrations.py) | 3 | tests/test_migrations.py |
 | [`tests/test_p09_p16_contracts.py`](tests/test_p09_p16_contracts.py) | 8 | P09-P16 pure contract tests; runtime execution requires the project's Python 3.11 extras. |
 | [`tests/test_personalization.py`](tests/test_personalization.py) | 10 | tests/test_personalization.py |
+| [`tests/test_promotion_gate.py`](tests/test_promotion_gate.py) | 2 | tests/test_promotion_gate.py |
 | [`tests/test_scientific_kernels.py`](tests/test_scientific_kernels.py) | 6 | Hand-checkable scientific and domain contract tests for P01–P08. |
 | [`tests/test_shading.py`](tests/test_shading.py) | 3 | tests/test_shading.py |
 | [`tests/test_spacing.py`](tests/test_spacing.py) | 7 | tests/test_spacing.py |
@@ -26,8 +27,8 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 20  
-**Total test functions**: 97  
+**Total test files**: 21  
+**Total test functions**: 99  
 
 ## Detailed File Index
 
@@ -156,6 +157,12 @@ A CI test verifies that this file is kept up to date.
 - **`test_obstacles_in_zone_layout`**: Obstacles are validated and attached to ZoneLayout.
 - **`test_single_zone_equivalence`**: Single zone covering 100% of plot area is mathematically equivalent to plot.
 - **`test_zone_area_conservation_rule_r14`**: Zone areas must sum to plot area within 0.05 sq ft (0.0046 m²); R14.
+
+### [`tests/test_promotion_gate.py`](tests/test_promotion_gate.py)
+*tests/test_promotion_gate.py*
+
+- **`test_ladder_drift_rollback_and_agent_block`**: D1 baseline ladder skill score, DriftMonitor rollback, and agent promotion guard.
+- **`test_promotion_gate_criteria_and_loso`**: Candidate must achieve CRPS <= 0.95*parent, no RMSE > +10%, coverage in [0.80, 0.97].
 
 ### [`tests/test_scientific_kernels.py`](tests/test_scientific_kernels.py)
 *Hand-checkable scientific and domain contract tests for P01–P08.*

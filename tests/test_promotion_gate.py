@@ -1,0 +1,88 @@
+"""tests/test_promotion_gate.py
+
+Tests for Wave 3 Promotion Gate:
+- Leave-one-season-out evaluation
+- CRPS <= 0.95 * parent, RMSE +10% rule, coverage 0.80-0.97
+- Baseline ladder (D1) skill score
+- DriftMonitor rollback & agents cannot promote
+"""
+
+from __future__ import annotations
+
+import numpy as np
+import pytest
+
+from farm_twin.calibration.promotion_gate import (
+    BASELINE_LADDER,
+    DriftMonitor,
+    ParameterSetLifecycle,
+    enforce_agent_cannot_promote,
+    evaluate_candidate,
+    leave_one_season_out_eval,
+    skill_score,
+)
+
+
+def test_promotion_gate_criteria_and_loso() -> None:
+    """Candidate must achieve CRPS <= 0.95*parent, no RMSE > +10%, coverage in [0.80, 0.97]."""
+    seasons = {
+        "2023": (np.array([4.0, 4.2, 3.8, 4.1]), np.array([4.02, 4.18, 3.85, 4.05]), np.array([0.2, 0.2, 0.2, 0.2])),
+        "2024": (np.array([3.5, 3.9, 4.3, 4.0]), np.array([3.55, 3.88, 4.25, 4.02]), np.array([0.2, 0.2, 0.2, 0.2])),
+    }
+    loso = leave_one_season_out_eval(seasons)
+    assert 0.80 <= loso["coverage90"] <= 1.0
+    assert loso["rmse"] < 0.1
+
+    # Passing candidate
+    dec_ok = evaluate_candidate(
+        parent_crps={"yield": 0.50},
+        candidate_crps={"yield": 0.45},
+        parent_rmse={"yield": 0.60, "sm": 0.03},
+        candidate_rmse={"yield": 0.55, "sm": 0.031},
+        coverage90=0.90,
+        n_seasons=3,
+        n_points=12,
+        physical_sanity=True,
+        parameter_sd_change=1.2,
+    )
+    assert dec_ok.promote is True
+
+    # Failing candidate (RMSE worsens > 10% on sm)
+    dec_bad = evaluate_candidate(
+        parent_crps={"yield": 0.50},
+        candidate_crps={"yield": 0.45},
+        parent_rmse={"yield": 0.60, "sm": 0.03},
+        candidate_rmse={"yield": 0.55, "sm": 0.035},
+        coverage90=0.90,
+        n_seasons=3,
+        n_points=12,
+        physical_sanity=True,
+        parameter_sd_change=1.2,
+    )
+    assert dec_bad.promote is False
+    assert any("RMSE worsened >10%" in r for r in dec_bad.reasons)
+
+
+def test_ladder_drift_rollback_and_agent_block() -> None:
+    """D1 baseline ladder skill score, DriftMonitor rollback, and agent promotion guard."""
+    assert BASELINE_LADDER == ("GENERIC", "MULTIPLIER", "CALIBRATED_PHYSICAL", "HYBRID_ML")
+    assert skill_score(candidate_rmse=0.45, baseline_rmse=0.60) == pytest.approx(0.25)
+
+    with pytest.raises(PermissionError):
+        enforce_agent_cannot_promote("agent")
+
+    lc = ParameterSetLifecycle()
+    lc.register_candidate("p_v1")
+    ok = evaluate_candidate({"y": 1.0}, {"y": 0.9}, {"y": 1.0}, {"y": 0.9}, 0.90, 2, 8, True, 0.5)
+    assert lc.apply_gate("farm:1", "p_v1", ok) == "PROMOTED"
+
+    lc.register_candidate("p_v2")
+    assert lc.apply_gate("farm:1", "p_v2", ok) == "PROMOTED"
+
+    dm = DriftMonitor(threshold=2.0, consecutive=3)
+    assert dm.add(2.5) is False
+    assert dm.add(2.4) is False
+    assert dm.add(2.6) is True
+    rolled = lc.rollback("farm:1", "drift_detected")
+    assert rolled == "p_v1"
+    assert lc.active_by_scope["farm:1"] == "p_v1"
