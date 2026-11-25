@@ -1,9 +1,9 @@
 # RESUME_HERE
-last_completed_task: W3-SHD (PASS1)
-in_progress_task: W3-ASM | file: farm_twin/assimilation/enkf.py | function: EnKF | what remains: EnKF with inflation/localisation & external initial ensemble
-next_3_tasks: W3-ASM, W3-CAL, W3-GATE
+last_completed_task: W3-ASM (PASS1)
+in_progress_task: W3-CAL | file: farm_twin/calibration/backends.py | function: CalibrationBackend | what remains: MultiplierBackend, AbcSmcBackend, HaloBackend stub
+next_3_tasks: W3-CAL, W3-GATE, W3-GP
 blockers / needs-developer-decision: None (mypy.pyd blocked by Windows App Control; using ruff).
-last_updated: 2026-11-25T23:44:00+05:30
+last_updated: 2026-11-25T23:46:00+05:30
 
 # TASK LEDGER
 | ID | title | tier | status | coded | tested | integrated | validated | key files | pytest pass/fail/skip | date |
@@ -21,7 +21,7 @@ last_updated: 2026-11-25T23:44:00+05:30
 | W2-C | INGESTION: Provider live verification, report ingestion, Sentinel-2 mixed pixel | T1 | PASS1 | YES | PARTIAL | YES | NO | `farm_twin/data/*`, `farm_twin/gis/sentinel.py` | 4/0/0 | 2026-11-25 |
 | W3-HYD | HYDRAULICS: Emitter q=k*h^x, Hazen-Williams, EU, pump kW, dual-Kc wetting | T1 | PASS1 | YES | YES | YES | NO | `farm_twin/models/hydraulics/drip.py` | 3/0/0 | 2026-11-25 |
 | W3-SHD | SHADING & PV: 3D obstacles, shadow polygons, Perez PV, agrivoltaic strip | T1 | PASS1 | YES | YES | YES | NO | `farm_twin/models/solar/*` | 12/0/0 | 2026-11-25 |
-| W3-ASM | ASSIMILATION: EnKF with inflation/localisation, external initial ensemble | T1 | TODO | NO | NO | NO | NO | `farm_twin/assimilation/enkf.py` | NOT RUN | 2026-11-23 |
+| W3-ASM | ASSIMILATION: EnKF with inflation/localisation, external initial ensemble | T1 | PASS1 | YES | YES | YES | NO | `farm_twin/assimilation/enkf.py` | 2/0/0 | 2026-11-25 |
 | W3-CAL | CALIBRATION SEAM: CalibrationBackend Protocol, Multiplier, AbcSmc, HaloBackend stub | T1 | TODO | NO | NO | NO | NO | `farm_twin/calibration/backends.py` | NOT RUN | 2026-11-23 |
 | W3-GATE | PROMOTION GATE: Leave-one-season-out CRPS, baseline ladder, drift monitor | T1 | TODO | NO | NO | NO | NO | `farm_twin/calibration/promotion_gate.py` | NOT RUN | 2026-11-23 |
 | W3-GP | SPATIAL SOIL GP: Kriging / GP soil property mapping with LOO CV | T2 | TODO | NO | NO | NO | NO | `farm_twin/gis/soil_kriging.py` | NOT RUN | 2026-11-23 |
@@ -303,4 +303,13 @@ last_updated: 2026-11-25T23:44:00+05:30
   - `tests/test_shading.py` (3 tests: Dec 3.53m / Jun 0.15m shadow, open-field=1.0, ray-cast oracle <=1%, Pmin=3.35m, LER, `agrivoltaic_unvalidated` flag)
   - `docs/HOW_TO_RUN.md`, `tasks.yaml`, `docs/UPDATE_LOG.md`, `docs/STATUS.md`, `docs/PENDING.md`, `tests/TEST_INDEX.md`
 - **Commands Run**: `pytest tests/test_shading.py tests/test_golden_pv.py -v` (12 passed), `ruff check` (0 errors)
+- **Open Issues**: None.
+
+- **Timestamp**: 2026-11-25T23:46:00+05:30
+- **Task IDs Touched**: W3-ASM
+- **Files Created / Changed**:
+  - `farm_twin/assimilation/__init__.py`, `enkf.py`, `README.md`
+  - `tests/test_assimilation.py` (2 tests: external initial ensemble, Gaspari-Cohn localisation, inflation)
+  - `docs/HOW_TO_RUN.md`, `tasks.yaml`, `docs/UPDATE_LOG.md`, `docs/STATUS.md`, `docs/PENDING.md`, `tests/TEST_INDEX.md`
+- **Commands Run**: `pytest tests/test_assimilation.py -v` (2 passed), `ruff check` (0 errors)
 - **Open Issues**: None.

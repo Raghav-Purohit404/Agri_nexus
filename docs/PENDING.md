@@ -33,9 +33,9 @@
 - **Exact Next Step**: PASS2: Full daily hourly shading integration with FarmStateEngine
 
 ### [W3-ASM] DATA ASSIMILATION: EnKF with inflation/localisation, accepting external initial ensemble
-- **Tier**: T1 | **Status**: TODO
-- **Key Files**: `farm_twin/assimilation/enkf.py`
-- **Exact Next Step**: Implement EnKF update step with support for HALO posterior initial ensembles
+- **Tier**: T1 | **Status**: PASS1
+- **Key Files**: `farm_twin/assimilation/enkf.py`, `farm_twin/assimilation/README.md`
+- **Exact Next Step**: PASS2: Daily FarmStateEngine coupled state-assimilation loop
 
 ### [W3-CAL] CALIBRATION SEAM: CalibrationBackend Protocol, MultiplierBackend, AbcSmcBackend, HaloBackend stub
 - **Tier**: T1 | **Status**: TODO

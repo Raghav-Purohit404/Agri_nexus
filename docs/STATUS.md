@@ -6,8 +6,8 @@
 
 - **Total Tasks**: 28
 - **DONE**: 8 (28.6%)
-- **PASS1**: 5 (17.9%)
-- **TODO**: 15 (53.6%)
+- **PASS1**: 6 (21.4%)
+- **TODO**: 14 (50.0%)
 
 ## 2. Module Four-Level Status (`status.yaml`)
 
@@ -90,7 +90,7 @@
 | `W2-C` | WAVE_2 | INGESTION: Provider live verification, report ingestion, Sentinel-2 mixed-pixel policy & HALO hook | T1 | PASS1 | ✅ | ✅ | ✅ | ❌ | 4 passed (live HTTP provider checks NOT RUN -> PASS2) | PASS2: Live provider HTTP verification & Sentinel-2 5-day SG smoothing |
 | `W3-HYD` | WAVE_3 | HYDRAULICS: Emitter q=k*h^x, Hazen-Williams, EU, pump kW/energy, dual-Kc partial wetting | T1 | PASS1 | ✅ | ✅ | ✅ | ❌ | 3 passed | PASS2: Multi-manifold network tree solver & spatial EU |
 | `W3-SHD` | WAVE_3 | SHADING & PV: 3D obstacles, shadow polygons, Perez PV chain, agrivoltaic strip ground-radiation | T1 | PASS1 | ✅ | ✅ | ✅ | ❌ | 12 passed (3 shading + 9 PV golden) | PASS2: Full daily hourly shading integration with FarmStateEngine |
-| `W3-ASM` | WAVE_3 | DATA ASSIMILATION: EnKF with inflation/localisation, accepting external initial ensemble | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Implement EnKF update step with support for HALO posterior initial ensembles |
+| `W3-ASM` | WAVE_3 | DATA ASSIMILATION: EnKF with inflation/localisation, accepting external initial ensemble | T1 | PASS1 | ✅ | ✅ | ✅ | ❌ | 2 passed | PASS2: Daily FarmStateEngine coupled state-assimilation loop |
 | `W3-CAL` | WAVE_3 | CALIBRATION SEAM: CalibrationBackend Protocol, MultiplierBackend, AbcSmcBackend, HaloBackend stub | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Define CalibrationBackend protocol and implement Multiplier and ABC-SMC backends |
 | `W3-GATE` | WAVE_3 | PROMOTION GATE: Persisted promotion gate, leave-one-season-out CRPS, baseline ladder, drift monitor | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Implement promotion gate comparing candidates against baseline ladder with PIT checks |
 | `W3-GP` | WAVE_3 | SPATIAL SOIL GP: Kriging / Gaussian Process soil property mapping with LOO CV | T2 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Implement spatial interpolation with leave-one-out cross validation |
