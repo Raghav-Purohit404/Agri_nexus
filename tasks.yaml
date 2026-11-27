@@ -358,18 +358,20 @@ tasks:
   title: 'API & OPERATIONS: 501 operations, RBAC, leased job queue, TS typegen, contract
     tests, compose'
   tier: T2
-  status: TODO
-  coded: false
-  tested: false
-  integrated: false
+  status: PASS1
+  coded: true
+  tested: true
+  integrated: true
   validated: false
   key_files:
   - farm_twin/api/routers.py
   - farm_twin/api/jobs.py
   - farm_twin/api/service.py
-  pytest: NOT RUN
-  date: '2026-11-23'
-  next_step: Complete API endpoints, RBAC policies, and leased background worker
+  - farm_twin/api/README.md
+  - farm_twin/db/repositories.py
+  pytest: 3 passed (verified on real PostGIS 16-3.4)
+  date: '2026-11-27'
+  next_step: 'PASS2: Full 501/TS typegen & SSE streaming load tests'
 - id: W5-A
   wave: WAVE_5
   title: 'FRONTEND: React production UI, demo mode banner, split tool, plant spacing

@@ -29,8 +29,8 @@ T = TypeVar("T")
 class Repository(Generic[T]):
     """Small typed base; domain mapping stays at the repository boundary."""
 
-    def __init__(self, session: Session, model: type[T]) -> None:
-        self.session, self.model = session, model
+    def __init__(self, session: Session, model: type[T] | None = None) -> None:
+        self.session, self.model = session, model  # type: ignore[assignment]
 
     def get(self, identifier: Any) -> T | None:
         row = self.session.get(self.model, identifier)

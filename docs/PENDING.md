@@ -65,9 +65,9 @@
 - **Exact Next Step**: PASS2: Multi-year stochastic solver & Pyomo/HiGHS (when highspy allowlisted)
 
 ### [W4-B] API & OPERATIONS: 501 operations, RBAC, leased job queue, TS typegen, contract tests, compose
-- **Tier**: T2 | **Status**: TODO
-- **Key Files**: `farm_twin/api/routers.py`, `farm_twin/api/jobs.py`, `farm_twin/api/service.py`
-- **Exact Next Step**: Complete API endpoints, RBAC policies, and leased background worker
+- **Tier**: T2 | **Status**: PASS1
+- **Key Files**: `farm_twin/api/routers.py`, `farm_twin/api/jobs.py`, `farm_twin/api/service.py`, `farm_twin/api/README.md`, `farm_twin/db/repositories.py`
+- **Exact Next Step**: PASS2: Full 501/TS typegen & SSE streaming load tests
 
 ## Wave: WAVE_5
 

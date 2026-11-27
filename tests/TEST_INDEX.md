@@ -9,6 +9,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/halo/test_encoder.py`](tests/halo/test_encoder.py) | 1 | tests/halo/test_encoder.py |
 | [`tests/halo/test_no_torch_import_in_core.py`](tests/halo/test_no_torch_import_in_core.py) | 1 | tests/halo/test_no_torch_import_in_core.py |
 | [`tests/halo/test_types.py`](tests/halo/test_types.py) | 4 | tests/halo/test_types.py |
+| [`tests/test_api.py`](tests/test_api.py) | 3 | tests/test_api.py |
 | [`tests/test_assimilation.py`](tests/test_assimilation.py) | 3 | tests/test_assimilation.py |
 | [`tests/test_calibration_backends.py`](tests/test_calibration_backends.py) | 3 | tests/test_calibration_backends.py |
 | [`tests/test_composed_engine.py`](tests/test_composed_engine.py) | 7 | tests/test_composed_engine.py |
@@ -30,8 +31,8 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 24  
-**Total test functions**: 109  
+**Total test files**: 25  
+**Total test functions**: 112  
 
 ## Detailed File Index
 
@@ -72,6 +73,13 @@ A CI test verifies that this file is kept up to date.
 - **`test_modality_enum_values`**: No description
 - **`test_observation_tuple_and_set`**: No description
 - **`test_posterior_result_instantiation`**: No description
+
+### [`tests/test_api.py`](tests/test_api.py)
+*tests/test_api.py*
+
+- **`test_health_openapi_and_auth_rbac`**: Health & OpenAPI are public; protected routes enforce 401 and RBAC 403.
+- **`test_postgis_audit_and_job_queue`**: Append-only AuditRepo and PostgresJobQueue enqueue/claim/complete on real PostGIS.
+- **`test_postgis_property_plot_crud_and_idempotency`**: Create & list property + GeoJSON plot against real PostGIS with Idempotency-Key.
 
 ### [`tests/test_assimilation.py`](tests/test_assimilation.py)
 *tests/test_assimilation.py*

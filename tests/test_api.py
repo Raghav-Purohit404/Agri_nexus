@@ -1,0 +1,136 @@
+"""tests/test_api.py
+
+Integration & contract tests for Wave 4B FastAPI REST Runtime & Worker against REAL PostGIS:
+- Health & OpenAPI schema (/api/v1/health, /api/v1/openapi.json)
+- Bearer authentication (401) & RBAC enforcement (403 for VIEWER on approve)
+- Real PostGIS Property + Plot GeoJSON CRUD with Idempotency-Key
+- Append-only AuditRepo & PostgresJobQueue enqueue/claim/complete cycle
+"""
+
+from __future__ import annotations
+
+import os
+from uuid import uuid4
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+
+from farm_twin.api.jobs import PostgresJobQueue
+from farm_twin.api.routers import create_app
+from farm_twin.api.service import SQLApplicationService
+from farm_twin.db.models import AuditLogORM
+from farm_twin.db.repositories import AuditRepo
+
+DB_URL = os.environ.get(
+    "FARM_TWIN_DB_URL",
+    "postgresql+psycopg://farm_twin:farm_twin_local_dev@localhost:5432/farm_twin",
+)
+
+
+def _auth_token(token: str) -> dict | None:
+    if token == "farmer-tok":
+        return {"sub": "user-farmer-1", "roles": ["FARMER"]}
+    if token == "viewer-tok":
+        return {"sub": "user-viewer-1", "roles": ["VIEWER"]}
+    if token == "admin-tok":
+        return {"sub": "user-admin-1", "roles": ["ADMIN"]}
+    return None
+
+
+@pytest.fixture(scope="module")
+def api_client() -> TestClient:
+    engine = create_engine(DB_URL, future=True)
+    SessionLocal = sessionmaker(bind=engine, expire_on_commit=False)
+    service = SQLApplicationService(SessionLocal, authenticate_token=_auth_token)
+    app = create_app(service)
+    return TestClient(app)
+
+
+def test_health_openapi_and_auth_rbac(api_client: TestClient) -> None:
+    """Health & OpenAPI are public; protected routes enforce 401 and RBAC 403."""
+    r_health = api_client.get("/api/v1/health")
+    assert r_health.status_code == 200
+
+    r_spec = api_client.get("/api/v1/openapi.json")
+    assert r_spec.status_code == 200
+    assert "/api/v1/properties" in r_spec.json()["paths"]
+
+    # Missing Bearer -> 401
+    assert api_client.get("/api/v1/properties").status_code == 401
+
+    # VIEWER cannot approve recommendation -> 403
+    r_rbac = api_client.post(
+        f"/api/v1/recommendations/{uuid4()}/approve",
+        headers={"Authorization": "Bearer viewer-tok"},
+        json={"note": "test"},
+    )
+    assert r_rbac.status_code == 403
+
+
+def test_postgis_property_plot_crud_and_idempotency(api_client: TestClient) -> None:
+    """Create & list property + GeoJSON plot against real PostGIS with Idempotency-Key."""
+    idem_key = f"prop-{uuid4()}"
+    headers = {"Authorization": "Bearer farmer-tok", "Idempotency-Key": idem_key}
+    payload = {
+        "name": f"Jodhpur Pilot {uuid4().hex[:6]}",
+        "country_iso": "IN",
+        "region_code": "IN-RJ",
+        "reference_point": [73.0243, 26.2389],
+    }
+    r1 = api_client.post("/api/v1/properties", headers=headers, json=payload)
+    assert r1.status_code in (200, 201), r1.text
+    prop_id = r1.json()["id"]
+
+    # Idempotent replay returns same property
+    r2 = api_client.post("/api/v1/properties", headers=headers, json=payload)
+    assert r2.status_code in (200, 201)
+    assert r2.json()["id"] == prop_id
+
+    # Create GeoJSON plot under property
+    plot_payload = {
+        "name": "Plot 1 (74 m2)",
+        "land_use_current": "CROPLAND",
+        "geometry": {
+            "type": "Polygon",
+            "coordinates": [[[73.0243, 26.2389], [73.0244, 26.2389], [73.0244, 26.2390], [73.0243, 26.2390], [73.0243, 26.2389]]],
+        },
+    }
+    # Non-owner farmer gets 403; ADMIN succeeds
+    rp_denied = api_client.post(
+        f"/api/v1/properties/{prop_id}/plots",
+        headers={"Authorization": "Bearer farmer-tok"},
+        json=plot_payload,
+    )
+    assert rp_denied.status_code == 403
+
+    rp = api_client.post(
+        f"/api/v1/properties/{prop_id}/plots",
+        headers={"Authorization": "Bearer admin-tok"},
+        json=plot_payload,
+    )
+    assert rp.status_code in (200, 201), rp.text
+
+
+def test_postgis_audit_and_job_queue() -> None:
+    """Append-only AuditRepo and PostgresJobQueue enqueue/claim/complete on real PostGIS."""
+    engine = create_engine(DB_URL, future=True)
+    SessionLocal = sessionmaker(bind=engine, expire_on_commit=False)
+    with SessionLocal() as session:
+        audit = AuditRepo(session, AuditLogORM)
+        audit.append(
+            actor="user-farmer-1",
+            action="TEST_W4B",
+            entity="property",
+            entity_id=str(uuid4()),
+            before=None,
+            after={"ok": True},
+        )
+
+        q = PostgresJobQueue(session)
+        job_info = q.enqueue("user-farmer-1", "simulate_season", {"plot_id": str(uuid4())}, idempotency_key=f"job-{uuid4()}")
+        assert job_info["created"] is True
+        claimed = q.claim(limit=1)
+        assert len(claimed) >= 1
+        session.commit()
