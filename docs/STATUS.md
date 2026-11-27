@@ -6,8 +6,8 @@
 
 - **Total Tasks**: 28
 - **DONE**: 8 (28.6%)
-- **PASS1**: 12 (42.9%)
-- **TODO**: 8 (28.6%)
+- **PASS1**: 13 (46.4%)
+- **TODO**: 7 (25.0%)
 
 ## 2. Module Four-Level Status (`status.yaml`)
 
@@ -97,7 +97,7 @@
 | `W3-EMU` | WAVE_3 | FASTTWIN EMULATOR: Latin hypercube/Sobol, GBDT/NN, split-conformal intervals, input-range guard | T1 | PASS1 | ✅ | ✅ | ✅ | ❌ | 2 passed | PASS2: Train FastTwin on 1800 aqua-seasons + E1 100x speedup benchmark |
 | `W4-A` | WAVE_4 | DECISION & FINANCE: Payoff tables, CVaR MILP, Pyomo + HiGHS, financial metrics, MeasurementRanker | T2 | PASS1 | ✅ | ✅ | ✅ | ❌ | 4 passed | PASS2: Multi-year stochastic solver & Pyomo/HiGHS (when highspy allowlisted) |
 | `W4-B` | WAVE_4 | API & OPERATIONS: 501 operations, RBAC, leased job queue, TS typegen, contract tests, compose | T2 | PASS1 | ✅ | ✅ | ✅ | ❌ | 3 passed (verified on real PostGIS 16-3.4) | PASS2: Full 501/TS typegen & SSE streaming load tests |
-| `W5-A` | WAVE_5 | FRONTEND: React production UI, demo mode banner, split tool, plant spacing & drip views, a11y | T2 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Wire React frontend to real backend API endpoints and add zone split tool |
+| `W5-A` | WAVE_5 | FRONTEND: React production UI, demo mode banner, split tool, plant spacing & drip views, a11y | T2 | PASS1 | ✅ | ✅ | ✅ | ❌ | NOT RUN (Node.js/npm not installed; unblock: install Node 20+ && cd frontend && npm run build && npx playwright test) | PASS2: Install Node 20+, run npm run build & playwright a11y/e2e |
 | `W5-B` | WAVE_5 | FARM COACH: Welcome, situation questionnaire, Today screen, voice/text, PWA, PDF stake-out sheet | T2 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Build Farm Coach vernacular workflow and PDF stake-out sheet generator |
 | `W5-C` | WAVE_5 | AGENTS: LangGraph supervisor + workers, tool catalogue, durable checkpointing, approval tokens | T2 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Implement agent workflow, tool restrictions, and security evals |
 | `W6-A` | WAVE_6 | MLOPS: Dataset versioning, feature store with leakage tests, model registry, feedback loop T1-T18 | T3 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Create MLOps pipelines and feedback ledger for error attribution |

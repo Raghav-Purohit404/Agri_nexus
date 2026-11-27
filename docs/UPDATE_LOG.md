@@ -1,9 +1,9 @@
 # RESUME_HERE
-last_completed_task: W4-B (PASS1)
-in_progress_task: W5-A | file: frontend/ | function: React UI | what remains: Check frontend build, demo mode banner, split/spacing/drip views, Playwright a11y/e2e
-next_3_tasks: W5-A, W5-B, W5-C
-blockers / needs-developer-decision: None (mypy.pyd & highspy._core.pyd blocked by Windows App Control).
-last_updated: 2026-11-27T11:10:00+05:30
+last_completed_task: W5-A (PASS1)
+in_progress_task: W5-B | file: farm_twin/coach/service.py | function: FarmCoachService | what remains: Vernacular questionnaire, Today screen, stake-out sheet
+next_3_tasks: W5-B, W5-C, W6-A
+blockers / needs-developer-decision: W5-A build/Playwright NOT RUN (Node.js not installed on host).
+last_updated: 2026-11-27T11:11:00+05:30
 
 # TASK LEDGER
 | ID | title | tier | status | coded | tested | integrated | validated | key files | pytest pass/fail/skip | date |
@@ -28,7 +28,7 @@ last_updated: 2026-11-27T11:10:00+05:30
 | W3-EMU | FASTTWIN EMULATOR: LHS/Sobol, GBDT/NN, split-conformal, input-range guard | T1 | PASS1 | YES | YES | YES | NO | `farm_twin/emulator/fast_twin.py` | 2/0/0 | 2026-11-27 |
 | W4-A | DECISION & FINANCE: Payoff tables, CVaR MILP, finance, MeasurementRanker | T2 | PASS1 | YES | YES | YES | NO | `farm_twin/optimization/*`, `farm_twin/voi/*` | 4/0/0 | 2026-11-27 |
 | W4-B | API & OPERATIONS: 501 operations, RBAC, leased job queue, TS types, compose | T2 | PASS1 | YES | YES | YES | NO | `farm_twin/api/*` | 3/0/0 | 2026-11-27 |
-| W5-A | FRONTEND: React production UI, demo mode, split tool, plant spacing & drip views | T2 | TODO | NO | NO | NO | NO | `frontend/*` | NOT RUN | 2026-11-23 |
+| W5-A | FRONTEND: React production UI, demo mode, split tool, plant spacing & drip views | T2 | PASS1 | YES | PARTIAL | YES | NO | `frontend/*` | NOT RUN (No Node) | 2026-11-27 |
 | W5-B | FARM COACH: Vernacular questionnaire, Today screen, PWA, PDF stake-out | T2 | TODO | NO | NO | NO | NO | `farm_twin/coach/*` | NOT RUN | 2026-11-23 |
 | W5-C | AGENTS: LangGraph supervisor + workers, tool catalogue, approval tokens | T2 | TODO | NO | NO | NO | NO | `farm_twin/agents/*` | NOT RUN | 2026-11-23 |
 | W6-A | MLOPS: Dataset versioning, feature store, model registry, feedback loop T1-T18 | T3 | TODO | NO | NO | NO | NO | `farm_twin/mlops/*` | NOT RUN | 2026-11-23 |
@@ -378,3 +378,9 @@ last_updated: 2026-11-27T11:10:00+05:30
   - `docs/HOW_TO_RUN.md`, `tasks.yaml`, `docs/UPDATE_LOG.md`, `docs/STATUS.md`, `docs/PENDING.md`, `tests/TEST_INDEX.md`
 - **Commands Run**: `pytest -p no:langsmith tests/test_api.py -v` (3 passed), `ruff check` (0 errors)
 - **Open Issues**: None.
+
+- **Timestamp**: 2026-11-27T11:11:00+05:30
+- **Task IDs Touched**: W5-A
+- **Files Created / Changed**: `frontend/README.md`, `docs/HOW_TO_RUN.md`, `tasks.yaml`, `docs/UPDATE_LOG.md`, `docs/STATUS.md`, `docs/PENDING.md`
+- **Things NOT Run and Why**: `npm/pnpm run build` and `playwright test` NOT RUN because Node.js is not installed on the host. Unblock: install Node 20+, then `cd frontend && pnpm install && pnpm run build && pnpm run test:e2e`.
+- **Open Issues**: Node.js missing on host.

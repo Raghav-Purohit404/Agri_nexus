@@ -143,7 +143,7 @@ Added in **W0-4** (`experiments/reproduce_*.py`).
 | **FastTwin Conformal Emulator** | W3-EMU | WORKING (PASS1) | `.\.venv311\Scripts\python.exe -m pytest -p no:langsmith tests/test_emulator.py` |
 | **CVaR MILP Optimizer & VOI** | W4-A | WORKING (PASS1) | `.\.venv311\Scripts\python.exe -m pytest -p no:langsmith tests/test_optimization.py` |
 | **FastAPI REST Runtime & Worker** | W4-B | WORKING (PASS1) | `.\.venv311\Scripts\python.exe -m pytest -p no:langsmith tests/test_api.py` |
-| **React Production Frontend** | W5-A | NOT STARTED | `cd frontend && npm install && npm run dev` |
+| **React Production Frontend** | W5-A | BLOCKED (No Node.js) | `cd frontend && pnpm install && pnpm run build && pnpm run test:e2e` |
 | **Farm Coach Vernacular Workflow** | W5-B | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_coach.py` |
 | **LangGraph Agent Supervisor** | W5-C | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_agents.py` |
 | **MLOps Registry & Leakage Tests** | W6-A | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_mlops.py` |

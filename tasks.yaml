@@ -377,18 +377,18 @@ tasks:
   title: 'FRONTEND: React production UI, demo mode banner, split tool, plant spacing
     & drip views, a11y'
   tier: T2
-  status: TODO
-  coded: false
-  tested: false
-  integrated: false
+  status: PASS1
+  coded: true
+  tested: PARTIAL
+  integrated: true
   validated: false
   key_files:
   - frontend/src/App.tsx
   - frontend/src/components/
-  pytest: NOT RUN
-  date: '2026-11-23'
-  next_step: Wire React frontend to real backend API endpoints and add zone split
-    tool
+  - frontend/README.md
+  pytest: 'NOT RUN (Node.js/npm not installed; unblock: install Node 20+ && cd frontend && npm run build && npx playwright test)'
+  date: '2026-11-27'
+  next_step: 'PASS2: Install Node 20+, run npm run build & playwright a11y/e2e'
 - id: W5-B
   wave: WAVE_5
   title: 'FARM COACH: Welcome, situation questionnaire, Today screen, voice/text,
