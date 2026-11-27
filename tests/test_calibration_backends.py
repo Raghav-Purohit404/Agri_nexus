@@ -9,6 +9,7 @@ Tests for Wave 3 Calibration Seam:
 from __future__ import annotations
 
 import numpy as np
+import pytest
 
 from farm_twin.calibration.backends import (
     AbcSmcBackend,
@@ -79,3 +80,17 @@ def test_identifiability_rules() -> None:
     report_ok = check_identifiability(_sample_obs_sets(), ["multiplier"])
     assert report_ok.identifiable is True
     assert report_ok.warnings == []
+
+
+def test_multiplier_conjugate_exact_formula() -> None:
+    """MultiplierBackend posterior mean matches exact Normal-Normal conjugate f_hat formula."""
+    obs = _sample_obs_sets()  # yields 3.8, 4.2 with sigma=0.3, baseline=4.0 -> ratios 0.95, 1.05
+    mu0, sd0 = 1.0, 0.25
+    sig_ratio = 0.3 / 4.0
+    prec0 = 1.0 / (sd0**2)
+    prec_lik = 2.0 / (sig_ratio**2)
+    expected_mean = (prec0 * mu0 + (0.95 + 1.05) / (sig_ratio**2)) / (prec0 + prec_lik)
+
+    backend = MultiplierBackend(n_draws=2000, baseline_yield_t_ha=4.0, seed=7)
+    res = backend.fit(obs, {"multiplier": (mu0, sd0)}, {"level": "FARM"})
+    assert res.marginal_summaries["multiplier"]["mean"] == pytest.approx(expected_mean, abs=0.005)

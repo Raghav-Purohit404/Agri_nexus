@@ -340,3 +340,12 @@ last_updated: 2026-11-25T23:51:00+05:30
   - `docs/HOW_TO_RUN.md`, `tasks.yaml`, `docs/UPDATE_LOG.md`, `docs/STATUS.md`, `docs/PENDING.md`, `tests/TEST_INDEX.md`
 - **Commands Run**: `pytest tests/test_soil_kriging.py -v` (1 passed), `ruff check` (0 errors)
 - **Open Issues**: None.
+
+- **Timestamp**: 2026-11-27T11:03:00+05:30
+- **Task IDs Touched**: STEP0 (W2-A, W3-ASM, W3-CAL, W3-GATE)
+- **Files Created / Changed**:
+  - `farm_twin/models/crop/aquacrop_native.py` (fixed pre-emergence `cc = 0.0` for `time_adj < emergence`; remaining divergence at DAP 13 / 1979-10-27 `cc` & `biomass`)
+  - `tests/test_assimilation.py`, `tests/test_calibration_backends.py`, `tests/test_promotion_gate.py` (added closed-form Kalman, Multiplier `f_hat`, Gaussian CRPS tests)
+  - `RESULT_W3.md` (created W3 verification matrix)
+- **Commands Run**: `pytest tests/test_tunis_wheat_golden.py tests/test_assimilation.py tests/test_calibration_backends.py tests/test_promotion_gate.py` (7 passed, 3 xfailed), `ruff check` (0 errors), `mypy` NOT RUN (Windows App Control blocks `.pyd`; no WSL/Docker python image)
+- **Open Issues**: `aquacrop_native` Tunis wheat divergence from DAP 13 (`cc`, `biomass`, `yield`) -> PASS2.

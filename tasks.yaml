@@ -184,7 +184,7 @@ tasks:
   - RESULT_W2A.md
   pytest: 14 passed, 3 xfailed (Tunis AquaCrop-OSPy 3.1.2 golden xfail -> PASS2)
   date: '2026-11-25'
-  next_step: 'PASS2: Fix aquacrop_native Tunis wheat yield/irrigation/CC divergence and 100-scenario perf'
+  next_step: 'PASS2: First divergence DAP 13 (1979-10-27) cc/biomass/yield (11.12 vs 8.93 t/ha) from -9 sentinel derivation & HI/stress coupling'
 - id: W2-B
   wave: WAVE_2
   title: 'CROP LIBRARY: Crop library with parameter provenance, analog placeholders,

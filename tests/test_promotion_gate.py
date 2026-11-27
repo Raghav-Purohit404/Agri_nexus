@@ -86,3 +86,15 @@ def test_ladder_drift_rollback_and_agent_block() -> None:
     rolled = lc.rollback("farm:1", "drift_detected")
     assert rolled == "p_v1"
     assert lc.active_by_scope["farm:1"] == "p_v1"
+
+
+def test_crps_closed_form_zero_error() -> None:
+    """Closed-form Gaussian CRPS at y == mu equals sigma * (2/sqrt(2*pi) - 1/sqrt(pi)) ~ 0.2337*sigma."""
+    import math
+
+    sigma = 0.5
+    y = np.full(10, 4.0)
+    seasons = {"s1": (y, y, np.full(10, sigma)), "s2": (y, y, np.full(10, sigma))}
+    res = leave_one_season_out_eval(seasons)
+    expected_crps = sigma * (2.0 / math.sqrt(2.0 * math.pi) - 1.0 / math.sqrt(math.pi))
+    assert res["crps"] == pytest.approx(expected_crps, rel=1e-5)

@@ -54,3 +54,18 @@ def test_gaspari_cohn_and_inflation() -> None:
     enkf = EnsembleKalmanFilter(state_dim=1, inflation=1.2, initial_ensemble=ens)
     inflated = enkf.inflate(ens)
     assert float(np.std(inflated)) == pytest.approx(1.2 * float(np.std(ens)))
+
+
+def test_enkf_matches_closed_form_kalman_large_n() -> None:
+    """Large-ensemble EnKF posterior mean & variance match closed-form scalar Kalman equations."""
+    rng = np.random.default_rng(123)
+    p0 = 4.0
+    r_var = 1.0
+    x0_ens = rng.normal(10.0, np.sqrt(p0), size=(2000, 1))
+    enkf = EnsembleKalmanFilter(state_dim=1, initial_ensemble=x0_ens)
+    res = enkf.assimilate(y=np.array([15.0]), H=np.array([[1.0]]), R=np.array([[r_var]]), rng=rng)
+    k_exact = p0 / (p0 + r_var)
+    mean_exact = 10.0 + k_exact * (15.0 - 10.0)
+    var_exact = (1.0 - k_exact) * p0
+    assert float(res.posterior_mean[0]) == pytest.approx(mean_exact, abs=0.15)
+    assert float(np.var(res.posterior[:, 0])) == pytest.approx(var_exact, abs=0.15)

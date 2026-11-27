@@ -9,8 +9,8 @@ A CI test verifies that this file is kept up to date.
 | [`tests/halo/test_encoder.py`](tests/halo/test_encoder.py) | 1 | tests/halo/test_encoder.py |
 | [`tests/halo/test_no_torch_import_in_core.py`](tests/halo/test_no_torch_import_in_core.py) | 1 | tests/halo/test_no_torch_import_in_core.py |
 | [`tests/halo/test_types.py`](tests/halo/test_types.py) | 4 | tests/halo/test_types.py |
-| [`tests/test_assimilation.py`](tests/test_assimilation.py) | 2 | tests/test_assimilation.py |
-| [`tests/test_calibration_backends.py`](tests/test_calibration_backends.py) | 2 | tests/test_calibration_backends.py |
+| [`tests/test_assimilation.py`](tests/test_assimilation.py) | 3 | tests/test_assimilation.py |
+| [`tests/test_calibration_backends.py`](tests/test_calibration_backends.py) | 3 | tests/test_calibration_backends.py |
 | [`tests/test_composed_engine.py`](tests/test_composed_engine.py) | 7 | tests/test_composed_engine.py |
 | [`tests/test_crop_library.py`](tests/test_crop_library.py) | 6 | tests/test_crop_library.py |
 | [`tests/test_golden_pv.py`](tests/test_golden_pv.py) | 3 | Solar-position regression checks against the retained Jodhpur reference fixture. |
@@ -19,7 +19,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_migrations.py`](tests/test_migrations.py) | 3 | tests/test_migrations.py |
 | [`tests/test_p09_p16_contracts.py`](tests/test_p09_p16_contracts.py) | 8 | P09-P16 pure contract tests; runtime execution requires the project's Python 3.11 extras. |
 | [`tests/test_personalization.py`](tests/test_personalization.py) | 10 | tests/test_personalization.py |
-| [`tests/test_promotion_gate.py`](tests/test_promotion_gate.py) | 2 | tests/test_promotion_gate.py |
+| [`tests/test_promotion_gate.py`](tests/test_promotion_gate.py) | 3 | tests/test_promotion_gate.py |
 | [`tests/test_scientific_kernels.py`](tests/test_scientific_kernels.py) | 6 | Hand-checkable scientific and domain contract tests for P01–P08. |
 | [`tests/test_shading.py`](tests/test_shading.py) | 3 | tests/test_shading.py |
 | [`tests/test_soil_kriging.py`](tests/test_soil_kriging.py) | 1 | tests/test_soil_kriging.py |
@@ -29,7 +29,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
 **Total test files**: 22  
-**Total test functions**: 100  
+**Total test functions**: 103  
 
 ## Detailed File Index
 
@@ -75,6 +75,7 @@ A CI test verifies that this file is kept up to date.
 *tests/test_assimilation.py*
 
 - **`test_enkf_external_initial_ensemble_and_update`**: EnKF accepts external initial ensemble, assimilates obs, and reduces RMSE/spread.
+- **`test_enkf_matches_closed_form_kalman_large_n`**: Large-ensemble EnKF posterior mean & variance match closed-form scalar Kalman equations.
 - **`test_gaspari_cohn_and_inflation`**: Gaspari-Cohn is 1.0 at r=0, 0.0 at r>=2c, and inflation scales anomalies.
 
 ### [`tests/test_calibration_backends.py`](tests/test_calibration_backends.py)
@@ -82,6 +83,7 @@ A CI test verifies that this file is kept up to date.
 
 - **`test_calibration_backends_protocol_and_fit`**: MultiplierBackend, AbcSmcBackend, and HaloBackend conform to CalibrationBackend Protocol.
 - **`test_identifiability_rules`**: Identifiability flags under-determined parameters or missing yield modality.
+- **`test_multiplier_conjugate_exact_formula`**: MultiplierBackend posterior mean matches exact Normal-Normal conjugate f_hat formula.
 
 ### [`tests/test_composed_engine.py`](tests/test_composed_engine.py)
 *tests/test_composed_engine.py*
@@ -162,6 +164,7 @@ A CI test verifies that this file is kept up to date.
 ### [`tests/test_promotion_gate.py`](tests/test_promotion_gate.py)
 *tests/test_promotion_gate.py*
 
+- **`test_crps_closed_form_zero_error`**: Closed-form Gaussian CRPS at y == mu equals sigma * (2/sqrt(2*pi) - 1/sqrt(pi)) ~ 0.2337*sigma.
 - **`test_ladder_drift_rollback_and_agent_block`**: D1 baseline ladder skill score, DriftMonitor rollback, and agent promotion guard.
 - **`test_promotion_gate_criteria_and_loso`**: Candidate must achieve CRPS <= 0.95*parent, no RMSE > +10%, coverage in [0.80, 0.97].
 

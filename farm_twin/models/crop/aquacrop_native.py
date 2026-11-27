@@ -165,7 +165,9 @@ def run_season(
             dr_frac, float(param("p_up2", 0.65)), float(param("p_lo2", 1)), float(param("fshape_w2", 2.5))
         )
         prev_cc = cc
-        if time_adj < senescence:
+        if time_adj < emergence:
+            cc = 0.0
+        elif time_adj < senescence:
             cc = cc_growth(time_adj - emergence, cc0, ccx, cgc, cc, ks_exp)
         else:
             cc = cc_curve(time_adj, cc0, ccx, cgc, senescence, cdc, ccx)
