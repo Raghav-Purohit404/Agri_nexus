@@ -53,9 +53,9 @@
 - **Exact Next Step**: PASS2: Anisotropic Matern 5/2 & multi-depth GP kriging
 
 ### [W3-EMU] FASTTWIN EMULATOR: Latin hypercube/Sobol, GBDT/NN, split-conformal intervals, input-range guard
-- **Tier**: T1 | **Status**: TODO
-- **Key Files**: `farm_twin/emulator/fast_twin.py`
-- **Exact Next Step**: Build FastTwin surrogate model with mandatory range guard and conformal calibration
+- **Tier**: T1 | **Status**: PASS1
+- **Key Files**: `farm_twin/emulator/fast_twin.py`, `farm_twin/emulator/README.md`
+- **Exact Next Step**: PASS2: Train FastTwin on 1800 aqua-seasons + E1 100x speedup benchmark
 
 ## Wave: WAVE_4
 

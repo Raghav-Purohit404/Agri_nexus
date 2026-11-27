@@ -1,9 +1,9 @@
 # RESUME_HERE
-last_completed_task: W3-GP (PASS1)
-in_progress_task: W3-EMU | file: farm_twin/emulator/fast_twin.py | function: FastTwinEmulator | what remains: LHS/Sobol, GBDT, split-conformal, in_range(), fallback, predict(batch), hash
-next_3_tasks: W3-EMU, W4-A, W4-B
-blockers / needs-developer-decision: None (mypy.pyd blocked by Windows App Control; using ruff).
-last_updated: 2026-11-25T23:51:00+05:30
+last_completed_task: W3-EMU (PASS1)
+in_progress_task: W4-A | file: farm_twin/optimization/cvar_milp.py | function: solve_cvar_milp | what remains: CVaR MILP (2.98/5.379/0.581), NPV/IRR/EMI, EVSI<=EVPI, Ishigami, MeasurementRanker
+next_3_tasks: W4-A, W4-B, W5-A
+blockers / needs-developer-decision: None (mypy.pyd blocked by Windows App Control; using ruff; pytest -p no:langsmith).
+last_updated: 2026-11-27T11:05:00+05:30
 
 # TASK LEDGER
 | ID | title | tier | status | coded | tested | integrated | validated | key files | pytest pass/fail/skip | date |
@@ -25,7 +25,7 @@ last_updated: 2026-11-25T23:51:00+05:30
 | W3-CAL | CALIBRATION SEAM: CalibrationBackend Protocol, Multiplier, AbcSmc, HaloBackend stub | T1 | PASS1 | YES | YES | YES | NO | `farm_twin/calibration/backends.py` | 2/0/0 | 2026-11-25 |
 | W3-GATE | PROMOTION GATE: Leave-one-season-out CRPS, baseline ladder, drift monitor | T1 | PASS1 | YES | YES | YES | NO | `farm_twin/calibration/promotion_gate.py` | 2/0/0 | 2026-11-25 |
 | W3-GP | SPATIAL SOIL GP: Kriging / GP soil property mapping with LOO CV | T2 | PASS1 | YES | YES | YES | NO | `farm_twin/gis/soil_kriging.py` | 1/0/0 | 2026-11-25 |
-| W3-EMU | FASTTWIN EMULATOR: LHS/Sobol, GBDT/NN, split-conformal, input-range guard | T1 | TODO | NO | NO | NO | NO | `farm_twin/emulator/fast_twin.py` | NOT RUN | 2026-11-23 |
+| W3-EMU | FASTTWIN EMULATOR: LHS/Sobol, GBDT/NN, split-conformal, input-range guard | T1 | PASS1 | YES | YES | YES | NO | `farm_twin/emulator/fast_twin.py` | 2/0/0 | 2026-11-27 |
 | W4-A | DECISION & FINANCE: Payoff tables, CVaR MILP, finance, MeasurementRanker | T2 | TODO | NO | NO | NO | NO | `farm_twin/optimization/*`, `farm_twin/voi/*` | NOT RUN | 2026-11-23 |
 | W4-B | API & OPERATIONS: 501 operations, RBAC, leased job queue, TS types, compose | T2 | TODO | NO | NO | NO | NO | `farm_twin/api/*` | NOT RUN | 2026-11-23 |
 | W5-A | FRONTEND: React production UI, demo mode, split tool, plant spacing & drip views | T2 | TODO | NO | NO | NO | NO | `frontend/*` | NOT RUN | 2026-11-23 |
@@ -349,3 +349,12 @@ last_updated: 2026-11-25T23:51:00+05:30
   - `RESULT_W3.md` (created W3 verification matrix)
 - **Commands Run**: `pytest tests/test_tunis_wheat_golden.py tests/test_assimilation.py tests/test_calibration_backends.py tests/test_promotion_gate.py` (7 passed, 3 xfailed), `ruff check` (0 errors), `mypy` NOT RUN (Windows App Control blocks `.pyd`; no WSL/Docker python image)
 - **Open Issues**: `aquacrop_native` Tunis wheat divergence from DAP 13 (`cc`, `biomass`, `yield`) -> PASS2.
+
+- **Timestamp**: 2026-11-27T11:05:00+05:30
+- **Task IDs Touched**: W3-EMU
+- **Files Created / Changed**:
+  - `farm_twin/emulator/__init__.py`, `fast_twin.py`, `README.md`
+  - `tests/test_emulator.py` (2 tests: LHS, GBDT season-blocked split-conformal, `in_range()` + fallback, `predict(batch)`, `version_hash`)
+  - `docs/HOW_TO_RUN.md`, `tasks.yaml`, `docs/UPDATE_LOG.md`, `docs/STATUS.md`, `docs/PENDING.md`, `tests/TEST_INDEX.md`
+- **Commands Run**: `pytest -p no:langsmith tests/test_emulator.py -v` (2 passed), `ruff check` (0 errors)
+- **Open Issues**: None.

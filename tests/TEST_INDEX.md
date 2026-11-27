@@ -13,6 +13,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_calibration_backends.py`](tests/test_calibration_backends.py) | 3 | tests/test_calibration_backends.py |
 | [`tests/test_composed_engine.py`](tests/test_composed_engine.py) | 7 | tests/test_composed_engine.py |
 | [`tests/test_crop_library.py`](tests/test_crop_library.py) | 6 | tests/test_crop_library.py |
+| [`tests/test_emulator.py`](tests/test_emulator.py) | 2 | tests/test_emulator.py |
 | [`tests/test_golden_pv.py`](tests/test_golden_pv.py) | 3 | Solar-position regression checks against the retained Jodhpur reference fixture. |
 | [`tests/test_hydraulics.py`](tests/test_hydraulics.py) | 3 | tests/test_hydraulics.py |
 | [`tests/test_ingestion.py`](tests/test_ingestion.py) | 4 | tests/test_ingestion.py |
@@ -28,8 +29,8 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 22  
-**Total test functions**: 103  
+**Total test files**: 23  
+**Total test functions**: 105  
 
 ## Detailed File Index
 
@@ -105,6 +106,12 @@ A CI test verifies that this file is kept up to date.
 - **`test_synthetic_twin_calibration_95pct_coverage`**: Synthetic-twin calibration achieves >= 90% empirical coverage at 95% nominal over 100 trials.
 - **`test_validate_catches_invalid_crop_params`**: validate() flags out-of-range CCx and inverted p_up >= p_lo.
 - **`test_wheat_reference_params_load_and_sentinel_handling`**: Wheat loads from wheat_params.json with -9 sentinels converted to None and validated=False.
+
+### [`tests/test_emulator.py`](tests/test_emulator.py)
+*tests/test_emulator.py*
+
+- **`test_fast_twin_conformal_in_range_fallback_and_hash`**: FastTwinEmulator conforms to EmulatorProtocol, calibrates season-blocked conformal, and guards OOD.
+- **`test_lhs_sampling_within_bounds`**: LHS produces stratified samples strictly inside bounds.
 
 ### [`tests/test_golden_pv.py`](tests/test_golden_pv.py)
 *Solar-position regression checks against the retained Jodhpur reference fixture.*

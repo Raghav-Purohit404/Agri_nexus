@@ -324,17 +324,17 @@ tasks:
   title: 'FASTTWIN EMULATOR: Latin hypercube/Sobol, GBDT/NN, split-conformal intervals,
     input-range guard'
   tier: T1
-  status: TODO
-  coded: false
-  tested: false
-  integrated: false
+  status: PASS1
+  coded: true
+  tested: true
+  integrated: true
   validated: false
   key_files:
   - farm_twin/emulator/fast_twin.py
-  pytest: NOT RUN
-  date: '2026-11-23'
-  next_step: Build FastTwin surrogate model with mandatory range guard and conformal
-    calibration
+  - farm_twin/emulator/README.md
+  pytest: 2 passed
+  date: '2026-11-27'
+  next_step: 'PASS2: Train FastTwin on 1800 aqua-seasons + E1 100x speedup benchmark'
 - id: W4-A
   wave: WAVE_4
   title: 'DECISION & FINANCE: Payoff tables, CVaR MILP, Pyomo + HiGHS, financial metrics,
