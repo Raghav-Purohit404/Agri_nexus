@@ -18,6 +18,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_hydraulics.py`](tests/test_hydraulics.py) | 3 | tests/test_hydraulics.py |
 | [`tests/test_ingestion.py`](tests/test_ingestion.py) | 4 | tests/test_ingestion.py |
 | [`tests/test_migrations.py`](tests/test_migrations.py) | 3 | tests/test_migrations.py |
+| [`tests/test_optimization.py`](tests/test_optimization.py) | 4 | tests/test_optimization.py |
 | [`tests/test_p09_p16_contracts.py`](tests/test_p09_p16_contracts.py) | 8 | P09-P16 pure contract tests; runtime execution requires the project's Python 3.11 extras. |
 | [`tests/test_personalization.py`](tests/test_personalization.py) | 10 | tests/test_personalization.py |
 | [`tests/test_promotion_gate.py`](tests/test_promotion_gate.py) | 3 | tests/test_promotion_gate.py |
@@ -29,8 +30,8 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 23  
-**Total test functions**: 105  
+**Total test files**: 24  
+**Total test functions**: 109  
 
 ## Detailed File Index
 
@@ -141,6 +142,14 @@ A CI test verifies that this file is kept up to date.
 - **`test_alembic_offline_sql_generation`**: Verifies that Alembic can generate offline SQL migration script from base to head.
 - **`test_alembic_upgrade_downgrade_postgis`**: Tests full upgrade -> downgrade -> upgrade migration cycle against real PostGIS.
 - **`test_orm_schema_divergence`**: Checks for schema divergence between SQLAlchemy ORM models and live PostGIS DB.
+
+### [`tests/test_optimization.py`](tests/test_optimization.py)
+*tests/test_optimization.py*
+
+- **`test_cvar_milp_prototype_and_lambda_zero`**: Spec Digest 3.11: 3x3x50 prototype gives obj~2.98, mean~5.379, cvar~0.581; lambda=0 == EV.
+- **`test_finance_npv_irr_emi_goldens`**: Spec Digest 3.11: NPV=137.24, IRR=15.24%, EMI=8885.
+- **`test_ishigami_sobol_within_003`**: Spec Digest 3.10: Ishigami S1=(0.314, 0.442, 0.000), ST=(0.558, 0.442, 0.244) within +/-0.03.
+- **`test_voi_and_measurement_ranker`**: EVSI <= EVPI, EVPI=0 for dominant decision, SobolMeasurementRanker implements Protocol.
 
 ### [`tests/test_p09_p16_contracts.py`](tests/test_p09_p16_contracts.py)
 *P09-P16 pure contract tests; runtime execution requires the project's Python 3.11 extras.*

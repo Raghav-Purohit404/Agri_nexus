@@ -141,7 +141,7 @@ Added in **W0-4** (`experiments/reproduce_*.py`).
 | **Promotion Gate** | W3-GATE | WORKING (PASS1) | `.\.venv311\Scripts\python.exe -m pytest tests/test_promotion_gate.py` |
 | **Spatial Soil GP / Kriging** | W3-GP | WORKING (PASS1) | `.\.venv311\Scripts\python.exe -m pytest tests/test_soil_kriging.py` |
 | **FastTwin Conformal Emulator** | W3-EMU | WORKING (PASS1) | `.\.venv311\Scripts\python.exe -m pytest -p no:langsmith tests/test_emulator.py` |
-| **CVaR MILP Optimizer & VOI** | W4-A | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_optimization.py` |
+| **CVaR MILP Optimizer & VOI** | W4-A | WORKING (PASS1) | `.\.venv311\Scripts\python.exe -m pytest -p no:langsmith tests/test_optimization.py` |
 | **FastAPI REST Runtime & Worker** | W4-B | NOT STARTED | `uvicorn farm_twin.api.runtime:app --reload` |
 | **React Production Frontend** | W5-A | NOT STARTED | `cd frontend && npm install && npm run dev` |
 | **Farm Coach Vernacular Workflow** | W5-B | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_coach.py` |

@@ -60,9 +60,9 @@
 ## Wave: WAVE_4
 
 ### [W4-A] DECISION & FINANCE: Payoff tables, CVaR MILP, Pyomo + HiGHS, financial metrics, MeasurementRanker
-- **Tier**: T2 | **Status**: TODO
-- **Key Files**: `farm_twin/optimization/milp_cvar.py`, `farm_twin/models/finance/cashflow.py`, `farm_twin/voi/value_of_information.py`
-- **Exact Next Step**: Implement zone payoff generator, exact CVaR MILP formulation, and VOI ranker
+- **Tier**: T2 | **Status**: PASS1
+- **Key Files**: `farm_twin/optimization/milp_cvar.py`, `farm_twin/models/finance/cashflow.py`, `farm_twin/voi/value_of_information.py`, `farm_twin/optimization/README.md`
+- **Exact Next Step**: PASS2: Multi-year stochastic solver & Pyomo/HiGHS (when highspy allowlisted)
 
 ### [W4-B] API & OPERATIONS: 501 operations, RBAC, leased job queue, TS typegen, contract tests, compose
 - **Tier**: T2 | **Status**: TODO

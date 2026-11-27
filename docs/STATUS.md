@@ -6,8 +6,8 @@
 
 - **Total Tasks**: 28
 - **DONE**: 8 (28.6%)
-- **PASS1**: 10 (35.7%)
-- **TODO**: 10 (35.7%)
+- **PASS1**: 11 (39.3%)
+- **TODO**: 9 (32.1%)
 
 ## 2. Module Four-Level Status (`status.yaml`)
 
@@ -95,7 +95,7 @@
 | `W3-GATE` | WAVE_3 | PROMOTION GATE: Persisted promotion gate, leave-one-season-out CRPS, baseline ladder, drift monitor | T1 | PASS1 | ✅ | ✅ | ✅ | ❌ | 2 passed | PASS2: DB-backed CalibrationRepo persistence & PIT histogram test |
 | `W3-GP` | WAVE_3 | SPATIAL SOIL GP: Kriging / Gaussian Process soil property mapping with LOO CV | T2 | PASS1 | ✅ | ✅ | ✅ | ❌ | 1 passed | PASS2: Anisotropic Matern 5/2 & multi-depth GP kriging |
 | `W3-EMU` | WAVE_3 | FASTTWIN EMULATOR: Latin hypercube/Sobol, GBDT/NN, split-conformal intervals, input-range guard | T1 | PASS1 | ✅ | ✅ | ✅ | ❌ | 2 passed | PASS2: Train FastTwin on 1800 aqua-seasons + E1 100x speedup benchmark |
-| `W4-A` | WAVE_4 | DECISION & FINANCE: Payoff tables, CVaR MILP, Pyomo + HiGHS, financial metrics, MeasurementRanker | T2 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Implement zone payoff generator, exact CVaR MILP formulation, and VOI ranker |
+| `W4-A` | WAVE_4 | DECISION & FINANCE: Payoff tables, CVaR MILP, Pyomo + HiGHS, financial metrics, MeasurementRanker | T2 | PASS1 | ✅ | ✅ | ✅ | ❌ | 4 passed | PASS2: Multi-year stochastic solver & Pyomo/HiGHS (when highspy allowlisted) |
 | `W4-B` | WAVE_4 | API & OPERATIONS: 501 operations, RBAC, leased job queue, TS typegen, contract tests, compose | T2 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Complete API endpoints, RBAC policies, and leased background worker |
 | `W5-A` | WAVE_5 | FRONTEND: React production UI, demo mode banner, split tool, plant spacing & drip views, a11y | T2 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Wire React frontend to real backend API endpoints and add zone split tool |
 | `W5-B` | WAVE_5 | FARM COACH: Welcome, situation questionnaire, Today screen, voice/text, PWA, PDF stake-out sheet | T2 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Build Farm Coach vernacular workflow and PDF stake-out sheet generator |

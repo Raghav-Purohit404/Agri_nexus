@@ -15,6 +15,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 import numpy as np
 
+from farm_twin.halo.types import MeasurementCandidate, PosteriorResult, RankedMeasurement
+
 
 @dataclass(frozen=True)
 class VOIResult:
@@ -79,3 +81,37 @@ def value_of_information(
     partial = min(perfect, max(0.0, evsi(utilities, measurement_by_draw, noise_sd, rng, probabilities, replicates)))
     net = partial - cost
     return VOIResult(perfect, partial, cost, net, partial / cost if cost > 0 else float("inf"))
+
+
+class SobolMeasurementRanker:
+    """Sobol / variance-reduction fallback implementing HALO MeasurementRanker Protocol."""
+
+    def __init__(self, sensitivities: dict[str, float] | None = None, evpi_scale: float = 5000.0) -> None:
+        self.sensitivities = sensitivities or {}
+        self.evpi_scale = float(evpi_scale)
+
+    def rank(
+        self,
+        candidates: list[MeasurementCandidate],
+        posterior: PosteriorResult,
+    ) -> list[RankedMeasurement]:
+        draws = np.asarray(posterior.draws, dtype=float)
+        spread = float(np.mean(np.std(draws, axis=0))) if draws.size else 0.25
+        ranked: list[RankedMeasurement] = []
+        for c in candidates:
+            sens = float(self.sensitivities.get(c.type.value, 0.35))
+            eig = max(0.0, sens * spread)
+            evsi_val = max(0.0, self.evpi_scale * sens * min(1.0, spread))
+            net_val = evsi_val - float(c.cost)
+            ranked.append(
+                RankedMeasurement(
+                    candidate=c,
+                    eig=eig,
+                    evsi=evsi_val,
+                    net_value=net_val,
+                    reason=f"Sobol fallback ranker (sensitivity={sens:.2f}, spread={spread:.3f})",
+                    not_identified_flags=[],
+                )
+            )
+        ranked.sort(key=lambda r: r.net_value, reverse=True)
+        return ranked

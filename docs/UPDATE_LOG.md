@@ -1,9 +1,9 @@
 # RESUME_HERE
-last_completed_task: W3-EMU (PASS1)
-in_progress_task: W4-A | file: farm_twin/optimization/cvar_milp.py | function: solve_cvar_milp | what remains: CVaR MILP (2.98/5.379/0.581), NPV/IRR/EMI, EVSI<=EVPI, Ishigami, MeasurementRanker
-next_3_tasks: W4-A, W4-B, W5-A
-blockers / needs-developer-decision: None (mypy.pyd blocked by Windows App Control; using ruff; pytest -p no:langsmith).
-last_updated: 2026-11-27T11:05:00+05:30
+last_completed_task: W4-A (PASS1)
+in_progress_task: W4-B | file: farm_twin/api/runtime.py | function: FastAPI app | what remains: V2-10 operations, RBAC, append-only audit, leased job queue on real PostGIS
+next_3_tasks: W4-B, W5-A, W5-B
+blockers / needs-developer-decision: None (mypy.pyd & highspy._core.pyd blocked by Windows App Control).
+last_updated: 2026-11-27T11:07:00+05:30
 
 # TASK LEDGER
 | ID | title | tier | status | coded | tested | integrated | validated | key files | pytest pass/fail/skip | date |
@@ -26,7 +26,7 @@ last_updated: 2026-11-27T11:05:00+05:30
 | W3-GATE | PROMOTION GATE: Leave-one-season-out CRPS, baseline ladder, drift monitor | T1 | PASS1 | YES | YES | YES | NO | `farm_twin/calibration/promotion_gate.py` | 2/0/0 | 2026-11-25 |
 | W3-GP | SPATIAL SOIL GP: Kriging / GP soil property mapping with LOO CV | T2 | PASS1 | YES | YES | YES | NO | `farm_twin/gis/soil_kriging.py` | 1/0/0 | 2026-11-25 |
 | W3-EMU | FASTTWIN EMULATOR: LHS/Sobol, GBDT/NN, split-conformal, input-range guard | T1 | PASS1 | YES | YES | YES | NO | `farm_twin/emulator/fast_twin.py` | 2/0/0 | 2026-11-27 |
-| W4-A | DECISION & FINANCE: Payoff tables, CVaR MILP, finance, MeasurementRanker | T2 | TODO | NO | NO | NO | NO | `farm_twin/optimization/*`, `farm_twin/voi/*` | NOT RUN | 2026-11-23 |
+| W4-A | DECISION & FINANCE: Payoff tables, CVaR MILP, finance, MeasurementRanker | T2 | PASS1 | YES | YES | YES | NO | `farm_twin/optimization/*`, `farm_twin/voi/*` | 4/0/0 | 2026-11-27 |
 | W4-B | API & OPERATIONS: 501 operations, RBAC, leased job queue, TS types, compose | T2 | TODO | NO | NO | NO | NO | `farm_twin/api/*` | NOT RUN | 2026-11-23 |
 | W5-A | FRONTEND: React production UI, demo mode, split tool, plant spacing & drip views | T2 | TODO | NO | NO | NO | NO | `frontend/*` | NOT RUN | 2026-11-23 |
 | W5-B | FARM COACH: Vernacular questionnaire, Today screen, PWA, PDF stake-out | T2 | TODO | NO | NO | NO | NO | `farm_twin/coach/*` | NOT RUN | 2026-11-23 |
@@ -357,4 +357,14 @@ last_updated: 2026-11-27T11:05:00+05:30
   - `tests/test_emulator.py` (2 tests: LHS, GBDT season-blocked split-conformal, `in_range()` + fallback, `predict(batch)`, `version_hash`)
   - `docs/HOW_TO_RUN.md`, `tasks.yaml`, `docs/UPDATE_LOG.md`, `docs/STATUS.md`, `docs/PENDING.md`, `tests/TEST_INDEX.md`
 - **Commands Run**: `pytest -p no:langsmith tests/test_emulator.py -v` (2 passed), `ruff check` (0 errors)
+- **Open Issues**: None.
+
+- **Timestamp**: 2026-11-27T11:07:00+05:30
+- **Task IDs Touched**: W4-A
+- **Files Created / Changed**:
+  - `farm_twin/voi/value_of_information.py` (added `SobolMeasurementRanker` implementing `MeasurementRanker`)
+  - `farm_twin/optimization/README.md`, `farm_twin/voi/README.md`, `farm_twin/models/finance/README.md`
+  - `tests/test_optimization.py` (4 tests: CVaR 2.98/5.379/0.581, lambda=0=EV, NPV 137.24/IRR 15.24%/EMI 8885, EVSI<=EVPI, Ishigami +/-0.03)
+  - `docs/HOW_TO_RUN.md`, `tasks.yaml`, `docs/UPDATE_LOG.md`, `docs/STATUS.md`, `docs/PENDING.md`, `tests/TEST_INDEX.md`
+- **Commands Run**: `pytest -p no:langsmith tests/test_optimization.py -v` (4 passed), `ruff check` (0 errors)
 - **Open Issues**: None.

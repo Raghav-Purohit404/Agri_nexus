@@ -340,19 +340,19 @@ tasks:
   title: 'DECISION & FINANCE: Payoff tables, CVaR MILP, Pyomo + HiGHS, financial metrics,
     MeasurementRanker'
   tier: T2
-  status: TODO
-  coded: false
-  tested: false
-  integrated: false
+  status: PASS1
+  coded: true
+  tested: true
+  integrated: true
   validated: false
   key_files:
   - farm_twin/optimization/milp_cvar.py
   - farm_twin/models/finance/cashflow.py
   - farm_twin/voi/value_of_information.py
-  pytest: NOT RUN
-  date: '2026-11-23'
-  next_step: Implement zone payoff generator, exact CVaR MILP formulation, and VOI
-    ranker
+  - farm_twin/optimization/README.md
+  pytest: 4 passed
+  date: '2026-11-27'
+  next_step: 'PASS2: Multi-year stochastic solver & Pyomo/HiGHS (when highspy allowlisted)'
 - id: W4-B
   wave: WAVE_4
   title: 'API & OPERATIONS: 501 operations, RBAC, leased job queue, TS typegen, contract
