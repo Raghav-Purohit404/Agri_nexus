@@ -1,99 +1,113 @@
-"""farm_twin.coach.today
-
-Utilities for creating the *Today* screen displayed to the farmer.
-The function does *not* perform scientific calculations – it expects a ready‑made
-``farm_state`` dictionary (e.g. from the engine) and simply packages the values
-with units, uncertainties and provenance.
-"""
+"""Presentation-only Today screen models; all numeric values come from services."""
 
 from __future__ import annotations
 
-import json
-from dataclasses import dataclass
 from datetime import date
-from typing import Any, Dict, List
+from typing import Any
 
-from pydantic import BaseModel, Field, validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from .i18n import t
 from .questionnaire import Provenance
 
-# -----------------------------------------------------------------------------
-# Helper models – every numeric field is wrapped together with its provenance.
-# -----------------------------------------------------------------------------
 
 class ValueWithProv(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
     value: float
     unit: str
     uncertainty: float | None = None
     provenance: Provenance
 
-    @validator("uncertainty")
-    def _uncertainty_non_negative(cls, v):  # pragma: no cover – simple guard
-        if v is not None and v < 0:
-            raise ValueError("uncertainty must be non‑negative")
-        return v
+    @field_validator("uncertainty")
+    @classmethod
+    def uncertainty_is_nonnegative(cls, value: float | None) -> float | None:
+        if value is not None and value < 0:
+            raise ValueError("uncertainty must be non-negative")
+        return value
+
 
 class TodayCard(BaseModel):
     title: str
     summary: str
-    urgency: str
+    urgency: str = "NORMAL"
     demo_mode: bool = False
     banner: str = ""
 
+
 class TodayScreen(BaseModel):
     date: str = Field(default_factory=lambda: date.today().isoformat())
-    cards: List[TodayCard]
+    cards: list[TodayCard]
     water: ValueWithProv | None = None
+    water_by_zone: dict[str, ValueWithProv] = Field(default_factory=dict)
     money: ValueWithProv | None = None
-    # Additional fields can be added by callers.
 
-# -----------------------------------------------------------------------------
-# Core builder – thin wrapper around the supplied ``farm_state`` dict.
-# -----------------------------------------------------------------------------
 
-def build_today(farm_state: Dict[str, Any], plan: Dict[str, Any] | None = None, forecast: Dict[str, Any] | None = None, *, demo: bool = False) -> TodayScreen:
-    """Construct a :class:`TodayScreen` from raw state.
+def _value(
+    raw: Any,
+    *,
+    default_unit: str,
+    field_name: str,
+    demo: bool,
+    uncertainty: float | None = None,
+) -> ValueWithProv | None:
+    if raw is None:
+        return None
+    if isinstance(raw, dict) and {"value", "unit", "provenance"} <= raw.keys():
+        return ValueWithProv.model_validate({**raw, "uncertainty": raw.get("uncertainty", uncertainty)})
+    if isinstance(raw, (int, float)) and demo:
+        return ValueWithProv(
+            value=float(raw),
+            unit=default_unit,
+            uncertainty=uncertainty,
+            provenance=Provenance(source="MODEL_PREDICTED demo fixture", details={"field": field_name, "warning": "DEMO"}),
+        )
+    raise ValueError(f"{field_name} must be a value with unit and provenance")
 
-    The caller must provide ``farm_state`` containing at least the keys
-    ``"next_irrigation_mm"`` and ``"dr_fraction"`` (root‑zone depletion) and a
-    ``"cash_available"`` amount.  All numbers are wrapped in :class:`ValueWithProv`
-    with appropriate units and provenance describing the source of the data.
-    """
-    # Guard against missing data – production mode forbids silent fallback.
-    required_keys = {"next_irrigation_mm", "dr_fraction", "cash_available"}
-    missing = required_keys - farm_state.keys()
-    if missing and not demo:
-        raise ValueError(f"production Today screen requires keys {missing}; silent fallback is forbidden")
 
-    # Use demo defaults if needed.
-    state = farm_state.copy()
-    if demo:
-        state.setdefault("next_irrigation_mm", 15.0)
-        state.setdefault("dr_fraction", 0.40)
-        state.setdefault("cash_available", 50000.0)
-        banner = t("demo_banner", "hi")
-    else:
-        banner = ""
+def build_today(
+    farm_state: dict[str, Any],
+    plan: dict[str, Any] | None = None,
+    forecast: dict[str, Any] | None = None,
+    *,
+    demo: bool = False,
+) -> TodayScreen:
+    """Package a supplied plan/state/forecast; this function performs no science."""
+    state = dict(farm_state)
+    forecast = forecast or {}
+    plan = plan or {}
+    if "next_irrigation_mm" not in state:
+        if not demo:
+            raise ValueError("production Today screen requires supplied irrigation data")
+        state["next_irrigation_mm"] = 15.0
+    if "cash_available" not in state and demo:
+        state["cash_available"] = 50_000.0
 
-    # Build cards – a single generic card suffices for MVP.
-    title = t("today_title", "en")
-    summary = (
-        f"Apply {state['next_irrigation_mm']:.1f} mm irrigation today "
-        f"(root‑zone depletion {state['dr_fraction'] * 100:.0f}%)."
+    uncertainty_map = forecast.get("uncertainty", {})
+    water = _value(
+        state.get("next_irrigation_mm"),
+        default_unit="mm",
+        field_name="next_irrigation_mm",
+        demo=demo,
+        uncertainty=uncertainty_map.get("water_mm"),
     )
-    urgency = "HIGH" if state["next_irrigation_mm"] > 12.0 else "NORMAL"
-    card = TodayCard(title=title, summary=summary, urgency=urgency, demo_mode=demo, banner=banner)
-
-    # Wrap numeric fields with provenance.
-    prov_src = "farm_state service"
-    water = ValueWithProv(
-        value=state["next_irrigation_mm"], unit="mm", uncertainty=None,
-        provenance=Provenance(source=prov_src, details={"field": "next_irrigation_mm"}),
+    money = _value(
+        state.get("cash_available"),
+        default_unit="INR",
+        field_name="cash_available",
+        demo=demo,
+        uncertainty=uncertainty_map.get("money_INR"),
     )
-    money = ValueWithProv(
-        value=state["cash_available"], unit="INR", uncertainty=None,
-        provenance=Provenance(source=prov_src, details={"field": "cash_available"}),
-    )
+    by_zone: dict[str, ValueWithProv] = {}
+    for zone, raw in state.get("water_by_zone_litres", {}).items():
+        value = _value(raw, default_unit="L", field_name=f"water_by_zone_litres.{zone}", demo=demo)
+        if value is not None:
+            by_zone[zone] = value
 
-    return TodayScreen(cards=[card], water=water, money=money)
+    actions = plan.get("actions", [])
+    card_text = "; ".join(str(action.get("label", action.get("instruction", ""))) for action in actions if isinstance(action, dict))
+    if not card_text:
+        card_text = t("today_default_action", "en")
+    banner = t("demo_banner", "en") if demo else ""
+    card = TodayCard(title=t("today_title", "en"), summary=card_text, demo_mode=demo, banner=banner)
+    return TodayScreen(cards=[card], water=water, water_by_zone=by_zone, money=money)

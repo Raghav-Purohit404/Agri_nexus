@@ -143,11 +143,26 @@ Added in **W0-4** (`experiments/reproduce_*.py`).
 | **FastTwin Conformal Emulator** | W3-EMU | WORKING (PASS1) | `.\.venv311\Scripts\python.exe -m pytest -p no:langsmith tests/test_emulator.py` |
 | **CVaR MILP Optimizer & VOI** | W4-A | WORKING (PASS1) | `.\.venv311\Scripts\python.exe -m pytest -p no:langsmith tests/test_optimization.py` |
 | **FastAPI REST Runtime & Worker** | W4-B | WORKING (PASS1) | `.\.venv311\Scripts\python.exe -m pytest -p no:langsmith tests/test_api.py` |
-| **React Production Frontend** | W5-A | BLOCKED (No Node.js) | `cd frontend && pnpm install && pnpm run build && pnpm run test:e2e` |
-| **Farm Coach Vernacular Workflow** | W5-B | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_coach.py` |
+| **React Production Frontend** | W5-A | PASS1 (build, unit, desktop/mobile E2E and axe passed 2026-11-29) | `cd frontend && pnpm install --frozen-lockfile && pnpm run build && pnpm test && pnpm exec playwright test` |
+| **Farm Coach Vernacular Workflow** | W5-B | PARTIAL (service layer and focused tests pass; production persistence/calibration incomplete) | `.\.venv311\Scripts\python.exe -m pytest tests/test_coach.py tests/test_coach_deep.py -q` |
 | **LangGraph Agent Supervisor** | W5-C | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_agents.py` |
 | **MLOps Registry & Leakage Tests** | W6-A | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_mlops.py` |
 | **Vision Stand Counter** | W6-B | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_vision.py` |
 | **Pilot Pre-registration Protocol** | W6-C | NOT STARTED | `.\.venv311\Scripts\python.exe experiments/pilot_protocol.py` |
 | **Hardening & Security Audits** | W6-D | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_hardening.py` |
 | **FINAL HALO Verification** | FINAL-HALO | NOT STARTED | `.\.venv311\Scripts\python.exe tools/verify_halo_integration.py` |
+
+## Farm Coach checks (W5-B)
+
+**Status: PARTIAL.** The package formats service-provided values, tracks
+provenance, shows demo disclosures, and includes questionnaire, evidence-only
+explanations, confidence flags, PDF output, consent/export/delete and offline
+queue interfaces. Consent and queue implementations are in-memory adapters; the
+CVaR calibration table is intentionally empty because no source was verified.
+
+```powershell
+.\.venv311\Scripts\python.exe -m pytest tests/test_coach.py tests/test_coach_deep.py -q
+.\.venv311\Scripts\python.exe -m ruff check farm_twin/coach/ tests/test_coach.py tests/test_coach_deep.py
+```
+
+Both commands were run successfully on 2026-11-29.

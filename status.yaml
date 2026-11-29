@@ -381,8 +381,9 @@ modules:
     tested: true
     integrated: false
     validated: false
-    evidence: Coach MVP tests pass in full suite; missing PDF/consent/queue/contracts/confidence/explain
-      modules per docs/PENDING.md
+    evidence: 11 focused tests pass; core questionnaire, Today, PDF, consent/queue,
+      contracts, confidence and explain exist; consent/queue are in-memory and CVaR
+      mapping is an explicit placeholder
   farm_twin.mlops:
     coded: true
     tested: false

@@ -14,6 +14,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_assimilation.py`](tests/test_assimilation.py) | 3 | tests/test_assimilation.py |
 | [`tests/test_calibration_backends.py`](tests/test_calibration_backends.py) | 3 | tests/test_calibration_backends.py |
 | [`tests/test_coach.py`](tests/test_coach.py) | 2 | Tests for the W5-B Coach MVP components. |
+| [`tests/test_coach_deep.py`](tests/test_coach_deep.py) | 9 | No description |
 | [`tests/test_composed_engine.py`](tests/test_composed_engine.py) | 7 | tests/test_composed_engine.py |
 | [`tests/test_crop_library.py`](tests/test_crop_library.py) | 6 | tests/test_crop_library.py |
 | [`tests/test_dummy_agents.py`](tests/test_dummy_agents.py) | 1 | tests/test_dummy_agents.py |
@@ -35,8 +36,8 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 29  
-**Total test functions**: 117  
+**Total test files**: 30  
+**Total test functions**: 126  
 
 ## Detailed File Index
 
@@ -108,6 +109,19 @@ A CI test verifies that this file is kept up to date.
 
 - **`test_coach_stakeout_summary`**: generate_stakeout_summary formats stake-out dimensions in feet/metres.
 - **`test_coach_today_screen_vernacular_and_demo_guard`**: FarmCoachService renders EN/HI Today screen, banners demo mode, and refuses silent fallback.
+
+### [`tests/test_coach_deep.py`](tests/test_coach_deep.py)
+*No description*
+
+- **`test_confidence_red_amber_green_rules`**: No description
+- **`test_consent_export_delete_leaves_tombstone`**: No description
+- **`test_explanation_uses_only_supplied_evidence_and_pdf_is_valid`**: No description
+- **`test_hindi_falls_back_to_english_and_display_units_convert`**: No description
+- **`test_not_identified_contract`**: No description
+- **`test_offline_queue_is_idempotent_and_retries`**: No description
+- **`test_risk_questions_scale_and_more_lottery_choices_reduce_gamma`**: No description
+- **`test_today_wraps_values_with_units_uncertainty_provenance`**: No description
+- **`test_unsourced_cvar_table_returns_null_and_placeholder`**: No description
 
 ### [`tests/test_composed_engine.py`](tests/test_composed_engine.py)
 *tests/test_composed_engine.py*

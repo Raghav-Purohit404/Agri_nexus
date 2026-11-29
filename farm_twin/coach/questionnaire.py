@@ -1,182 +1,163 @@
-"""farm_twin.coach.questionnaire
-
-Utilities for the situation questionnaire and risk‑aversion calibration.
-
-The questionnaire consists of:
-- 6–10 lottery‑style risk‑aversion questions (binary choice between a sure amount
-  and a 50/50 gamble). The sure amounts are derived from the farm’s annual
-  income scale, not hard‑coded values.
-- 5–8 “My situation” questions about water source, labour, cash, power hours,
-  and land units.
-
-The core public functions are:
-
-::
-
-    gamma_from_answers(answers: dict[str, float]) -> tuple[float, float]
-    cvar_lambda_from_gamma(gamma: float) -> float
-
-Both functions return a tuple ``(value, provenance)`` where *value* is the
-computed numeric result and *provenance* is a dictionary describing the source
-of the value (e.g. formula, input version, timestamp).  The provenance field is
-required by the project’s data‑lineage policy.
-"""
+"""Farmer questionnaires and a farm-income-scaled CRRA preference estimate."""
 
 from __future__ import annotations
 
 import csv
-import io
-import json
 import math
-import os
-from datetime import datetime
+from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
-from typing import Dict, Tuple
+from typing import Literal
 
-import numpy as np
-from pydantic import BaseModel, Field, ValidationError, validator
+from pydantic import BaseModel, ConfigDict, Field
 
-# -----------------------------------------------------------------------------
-# Helper models
-# -----------------------------------------------------------------------------
 
 class Provenance(BaseModel):
-    """Simple provenance record attached to every numeric result.
-
-    *source* – Human‑readable description of the computation source.
-    *timestamp* – ISO‑8601 UTC timestamp when the value was computed.
-    *details* – Optional free‑form dict with additional metadata.
-    """
+    """Lineage for a value shown or stored by the coach."""
 
     source: str
-    timestamp: str = Field(default_factory=lambda: datetime.utcnow().isoformat() + "Z")
-    details: Dict[str, str] | None = None
-
-    def dict(self, *args, **kwargs):  # pragma: no cover – thin wrapper
-        return super().model_dump(*args, **kwargs)
-
-# -----------------------------------------------------------------------------
-# Core logic
-# -----------------------------------------------------------------------------
-
-def _expected_utility(sure: float, gamble: Tuple[float, float], gamma: float) -> float:
-    """Compute the expected utility of a gamble under CRRA.
-
-    Parameters
-    ----------
-    sure:
-        Amount received with certainty.
-    gamble:
-        Tuple ``(win, loss)`` where each outcome occurs with 0.5 probability.
-    gamma:
-        Coefficient of relative risk aversion. ``gamma=0`` corresponds to risk
-        neutrality (log utility).
-    """
-    win, loss = gamble
-    if gamma == 1:
-        # Log utility (limit of CRRA as gamma→1)
-        util = 0.5 * math.log(win) + 0.5 * math.log(loss)
-        return math.exp(util)
-    else:
-        # General CRRA utility: U(w) = w^{1‑gamma} / (1‑gamma)
-        def u(x: float) -> float:
-            return (x ** (1 - gamma)) / (1 - gamma)
-        eu = 0.5 * u(win) + 0.5 * u(loss)
-        # Certainty equivalent CE solves U(CE) = EU
-        ce = (eu * (1 - gamma)) ** (1 / (1 - gamma))
-        return ce
+    timestamp: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    details: dict[str, str] = Field(default_factory=dict)
 
 
-def gamma_from_answers(answers: Dict[str, float]) -> Tuple[float, Provenance]:
-    """Derive a CRRA risk‑aversion coefficient from questionnaire answers.
+@dataclass(frozen=True)
+class RiskQuestion:
+    question_id: str
+    sure_amount_inr: float
+    lottery_low_inr: float
+    lottery_high_inr: float
+    provenance: Provenance
 
-    ``answers`` maps question identifiers to the *sure* amount chosen by the
-    respondent.  The gamble is always a 50/50 chance of winning *2 × sure* or
-    receiving nothing.  The function finds the smallest ``gamma`` for which the
-    certainty equivalent of the gamble does not exceed the chosen ``sure``
-    amount.  The search is performed with a simple binary search over the range
-    ``[0.1, 5.0]``.
+
+class ProvenancedFloat(float):
+    """Float-compatible result carrying the derivation lineage with it."""
+
+    def __new__(cls, value: float, provenance: Provenance) -> ProvenancedFloat:
+        instance = super().__new__(cls, value)
+        instance.provenance = provenance
+        return instance
+
+
+class SituationQuestion(BaseModel):
+    model_config = ConfigDict(frozen=True)
+    key: str
+    prompt_key: str
+    choices: tuple[str, ...]
+
+
+def build_risk_questions(annual_farm_income_inr: float) -> tuple[RiskQuestion, ...]:
+    """Create eight sure-versus-lottery questions scaled to supplied income."""
+    if not math.isfinite(annual_farm_income_inr) or annual_farm_income_inr <= 0:
+        raise ValueError("annual farm income must be a positive finite amount")
+    scale = annual_farm_income_inr / 100.0
+    sure_fractions = (0.006, 0.008, 0.010, 0.012, 0.014, 0.016, 0.018, 0.020)
+    return tuple(
+        RiskQuestion(
+            question_id=f"risk_{index + 1}",
+            sure_amount_inr=scale * fraction,
+            lottery_low_inr=scale * 0.004,
+            lottery_high_inr=scale * 0.036,
+            provenance=Provenance(
+                source="ESTIMATED from supplied annual farm income",
+                details={"method": "income fraction questionnaire", "income_inr": str(annual_farm_income_inr)},
+            ),
+        )
+        for index, fraction in enumerate(sure_fractions)
+    )
+
+
+def get_situation_questions() -> tuple[SituationQuestion, ...]:
+    """Return the situation questions; answers are collected by the UI."""
+    options = {
+        "water_source": ("borewell", "canal", "rainfed", "other"),
+        "labour": ("family", "hired", "mixed"),
+        "cash_timing": ("available_now", "after_harvest", "credit", "uncertain"),
+        "power_hours": ("day", "night", "scheduled", "unavailable"),
+        "land_unit": ("sq_ft", "m2", "local_unit", "unknown"),
+        "risk_buffer": ("low", "medium", "high", "unknown"),
+    }
+    return tuple(SituationQuestion(key=k, prompt_key=f"situation.{k}", choices=v) for k, v in options.items())
+
+
+def _utility(wealth: float, gamma: float) -> float:
+    if gamma == 1.0:
+        return math.log(wealth)
+    return wealth ** (1.0 - gamma) / (1.0 - gamma)
+
+
+def _certainty_equivalent(question: RiskQuestion, gamma: float, base_wealth: float) -> float:
+    eu = 0.5 * _utility(base_wealth + question.lottery_low_inr, gamma)
+    eu += 0.5 * _utility(base_wealth + question.lottery_high_inr, gamma)
+    if gamma == 1.0:
+        return math.exp(eu) - base_wealth
+    return max(0.0, ((eu * (1.0 - gamma)) ** (1.0 / (1.0 - gamma))) - base_wealth)
+
+
+def gamma_from_answers(answers: dict[str, Literal["sure", "lottery"]]) -> tuple[ProvenancedFloat, ProvenancedFloat]:
+    """Estimate CRRA gamma and a choice-spread uncertainty from eight answers.
+
+    Answer keys are generated by :func:`build_risk_questions`; each is ``sure``
+    or ``lottery``. The output is a preference estimate, not a validated model
+    parameter. No currency amount is embedded in this function.
     """
     if not answers:
-        raise ValueError("answers dictionary must not be empty")
-
-    # Define the gamble per question based on the provided sure amount.
-    def _ce_for_gamma(g: float) -> float:
-        ces = []
-        for sure in answers.values():
-            gamble = (2 * sure, 0.0)
-            ces.append(_expected_utility(sure, gamble, g))
-        return sum(ces) / len(ces)
-
-    # Binary search for gamma where CE ≈ mean(sure).
-    low, high = 0.1, 5.0
-    target = sum(answers.values()) / len(answers)
-    for _ in range(30):
-        mid = (low + high) / 2
-        ce_mid = _ce_for_gamma(mid)
-        if ce_mid > target:
-            low = mid
-        else:
-            high = mid
-    gamma_est = (low + high) / 2
-    # Standard deviation of the underlying utility – here we simply set sigma
-    # to a small fraction of the estimate as a placeholder.
-    sigma = max(0.01, 0.05 * gamma_est)
-    prov = Provenance(
-        source="gamma_from_answers binary‑search over CRRA utility",
-        details={"method": "binary_search", "iterations": "30", "target_ce": str(target)},
+        raise ValueError("at least one completed risk question is required")
+    if any(answer not in {"sure", "lottery"} for answer in answers.values()):
+        raise ValueError("answers must be 'sure' or 'lottery'")
+    # The question values encode the farm's supplied income scale. Their median
+    # sure amount is used only as the reference wealth for the utility comparison.
+    # Stakes are encoded in question identifiers only at UI time; normalized
+    # ratios make this estimate invariant to the selected farm-income scale.
+    ratios = (0.006, 0.008, 0.010, 0.012, 0.014, 0.016, 0.018, 0.020)
+    lottery_low_ratio, lottery_high_ratio = 0.004, 0.036
+    scores: list[tuple[float, int]] = []
+    for step in range(1001):
+        gamma = 0.0 + 5.0 * step / 1000
+        errors = 0
+        for index, sure_fraction in enumerate(ratios):
+            answer = answers.get(f"risk_{index + 1}")
+            if answer is None:
+                continue
+            q = RiskQuestion(
+                "", sure_fraction, lottery_low_ratio, lottery_high_ratio,
+                Provenance(source="normalized risk-question schedule", details={"unit": "fraction of annual income"}),
+            )
+            ce = _certainty_equivalent(q, gamma, 1.0)
+            predicted = "sure" if sure_fraction >= ce else "lottery"
+            errors += predicted != answer
+        scores.append((gamma, errors))
+    min_errors = min(score for _, score in scores)
+    best = [gamma for gamma, score in scores if score == min_errors]
+    estimate = sum(best) / len(best)
+    uncertainty = max(0.05, (max(best) - min(best)) / math.sqrt(12))
+    provenance = Provenance(
+        source="ESTIMATED from CRRA sure-versus-lottery answers",
+        details={"method": "grid fit", "gamma_grid_points": "1001", "classification_errors": str(min_errors)},
     )
-    return gamma_est, prov
+    uncertainty_provenance = Provenance(
+        source="ESTIMATED choice-spread uncertainty",
+        details={"method": "gamma grid minimizer spread", "gamma_method": provenance.source},
+    )
+    return ProvenancedFloat(estimate, provenance), ProvenancedFloat(uncertainty, uncertainty_provenance)
 
 
-def cvar_lambda_from_gamma(gamma: float) -> Tuple[float, Provenance]:
-    """Map a risk‑aversion coefficient to a CVaR lambda.
-
-    The mapping table is stored in ``data/cvar_table.csv`` located next to this
-    module.  If the exact ``gamma`` is not present, the function linearly
-    interpolates between the two nearest rows.  When the table is missing the
-    function returns a placeholder value and records a ``PLACEHOLDER`` flag in the
-    provenance.
-    """
-    csv_path = Path(__file__).with_name("data").joinpath("cvar_table.csv")
-    if not csv_path.exists():
-        prov = Provenance(
-            source="cvar_lambda_from_gamma placeholder (no table)",
-            details={"gamma": str(gamma), "flag": "PLACEHOLDER"},
+def cvar_lambda_from_gamma(gamma: float) -> tuple[float | None, Provenance]:
+    """Look up CVaR calibration; unsourced rows are never treated as evidence."""
+    if not math.isfinite(gamma) or gamma < 0:
+        raise ValueError("gamma must be a finite non-negative value")
+    path = Path(__file__).with_name("data") / "cvar_table.csv"
+    with path.open(newline="", encoding="utf-8") as handle:
+        rows = [row for row in csv.DictReader(handle) if row.get("status") == "VERIFIED"]
+    if not rows:
+        return None, Provenance(
+            source="CVaR calibration table",
+            details={"flag": "PLACEHOLDER", "needs_verification": "true", "gamma": str(gamma)},
         )
-        return 0.5, prov  # default placeholder
-
-    rows = []
-    with csv_path.open(newline="") as f:
-        reader = csv.DictReader(f)
-        for r in reader:
-            rows.append({"gamma": float(r["gamma"]), "lambda": float(r["lambda"])})
-
-    rows.sort(key=lambda r: r["gamma"])
-    # Exact match?
-    for r in rows:
-        if math.isclose(r["gamma"], gamma, rel_tol=1e-6):
-            prov = Provenance(source="cvar_table exact match", details={"gamma": str(gamma)})
-            return r["lambda"], prov
-
-    # Interpolation
-    lower = None
-    upper = None
-    for r in rows:
-        if r["gamma"] < gamma:
-            lower = r
-        elif r["gamma"] > gamma and upper is None:
-            upper = r
-            break
-    if lower is None:
-        lower = rows[0]
-    if upper is None:
-        upper = rows[-1]
-    # Linear interpolation
-    t = (gamma - lower["gamma"]) / (upper["gamma"] - lower["gamma"])
-    lambda_val = lower["lambda"] + t * (upper["lambda"] - lower["lambda"])
-    prov = Provenance(
-        source="cvar_table linear interpolation",
-        details={"gamma": str(gamma), "lower_gamma": str(lower["gamma"]), "upper_gamma": str(upper["gamma"])},
-    )
-    return lambda_val, prov
+    points = sorted((float(row["gamma"]), float(row["lambda"]), row["source"]) for row in rows)
+    if gamma < points[0][0] or gamma > points[-1][0]:
+        return None, Provenance(source="CVaR calibration table", details={"needs_verification": "true", "gamma": str(gamma)})
+    for (g0, l0, _), (g1, l1, _) in zip(points, points[1:]):
+        if g0 <= gamma <= g1:
+            value = l0 + (gamma - g0) / (g1 - g0) * (l1 - l0)
+            return value, Provenance(source="verified CVaR calibration table", details={"gamma": str(gamma)})
+    return points[-1][1], Provenance(source="verified CVaR calibration table", details={"gamma": str(gamma)})

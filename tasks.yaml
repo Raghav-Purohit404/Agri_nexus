@@ -404,17 +404,23 @@ tasks:
   integrated: false
   validated: false
   key_files:
-  - farm_twin/coach/service.py
   - farm_twin/coach/questionnaire.py
   - farm_twin/coach/today.py
   - farm_twin/coach/i18n.py
+  - farm_twin/coach/explain.py
+  - farm_twin/coach/confidence.py
+  - farm_twin/coach/stakeout_pdf.py
+  - farm_twin/coach/consent.py
+  - farm_twin/coach/offline_queue.py
+  - farm_twin/coach/contracts.py
   - farm_twin/coach/README.md
   - tests/test_coach.py
-  pytest: Coach MVP tests included in full suite; required PDF, consent, offline queue,
-    contracts, confidence/explain modules absent
+  - tests/test_coach_deep.py
+  pytest: 11 passed (focused); consent/queue persistence and product integration remain
+    partial
   date: '2026-11-29'
-  next_step: 'Implement missing coach modules and spec tests: PDF, consent/export/delete,
-    offline queue, contracts, confidence and evidence-grounded explain'
+  next_step: Integrate consent and offline queue with durable application services;
+    verify farmer PDF layout and display flows
 - id: W5-C
   wave: WAVE_5
   title: 'AGENTS: LangGraph supervisor + workers, tool catalogue, durable checkpointing,

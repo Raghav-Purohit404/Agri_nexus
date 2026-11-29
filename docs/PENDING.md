@@ -78,8 +78,8 @@
 
 ### [W5-B] FARM COACH: Welcome, situation questionnaire, Today screen, voice/text, PWA, PDF stake-out sheet
 - **Tier**: T2 | **Status**: PARTIAL
-- **Key Files**: `farm_twin/coach/service.py`, `farm_twin/coach/questionnaire.py`, `farm_twin/coach/today.py`, `farm_twin/coach/i18n.py`, `farm_twin/coach/README.md`, `tests/test_coach.py`
-- **Exact Next Step**: Implement missing coach modules and spec tests: PDF, consent/export/delete, offline queue, contracts, confidence and evidence-grounded explain
+- **Key Files**: `farm_twin/coach/questionnaire.py`, `farm_twin/coach/today.py`, `farm_twin/coach/i18n.py`, `farm_twin/coach/explain.py`, `farm_twin/coach/confidence.py`, `farm_twin/coach/stakeout_pdf.py`, `farm_twin/coach/consent.py`, `farm_twin/coach/offline_queue.py`, `farm_twin/coach/contracts.py`, `farm_twin/coach/README.md`, `tests/test_coach.py`, `tests/test_coach_deep.py`
+- **Exact Next Step**: Integrate consent and offline queue with durable application services; verify farmer PDF layout and display flows
 
 ### [W5-C] AGENTS: LangGraph supervisor + workers, tool catalogue, durable checkpointing, approval tokens
 - **Tier**: T2 | **Status**: PARTIAL

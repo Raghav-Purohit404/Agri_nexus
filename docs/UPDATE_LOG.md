@@ -1,9 +1,9 @@
 # RESUME_HERE
-last_completed_task: Phase A disk audit (files audited; W5-B/W5-C and W6 work remain partial)
-in_progress_task: W5-B | file: farm_twin/coach/ | function: missing PDF/consent/offline/contracts/confidence/explain modules | what remains: implement missing modules with tests first, rerun focused tests and ruff, update docs/status, commit
-next_3_tasks: W5-B, W5-C, W6-A
+last_completed_task: W5-B core coach package (PARTIAL; in-memory adapters and unsourced CVaR calibration remain)
+in_progress_task: W5-C | file: farm_twin/agents/ | function: governed tool execution and deterministic supervisor | what remains: complete strict validation, approval HMAC, gates, groundedness, tool catalog and tests
+next_3_tasks: W5-C, W6-A, W6-B
 blockers / needs-developer-decision: None; mypy blocked by Windows Application Control; Playwright E2E completed
-last_updated: 2026-11-29T18:20:00+05:30
+last_updated: 2026-11-29T18:42:00+05:30
 
 # TASK LEDGER
 | ID | title | tier | status | coded | tested | integrated | validated | key files | pytest pass/fail/skip | date |
@@ -29,7 +29,7 @@ last_updated: 2026-11-29T18:20:00+05:30
 | W4-A | DECISION & FINANCE: Payoff tables, CVaR MILP, Pyomo + HiGHS, financial metrics, MeasurementRanker | T2 | PASS1 | YES | YES | YES | NO | `farm_twin/optimization/milp_cvar.py`, `farm_twin/models/finance/cashflow.py`, `farm_twin/voi/value_of_information.py`, `farm_twin/optimization/README.md` | 4 passed | 2026-11-27 |
 | W4-B | API & OPERATIONS: 501 operations, RBAC, leased job queue, TS typegen, contract tests, compose | T2 | PARTIAL | YES | YES | YES | NO | `farm_twin/api/routers.py`, `farm_twin/api/jobs.py`, `farm_twin/api/service.py`, `farm_twin/api/README.md`, `farm_twin/db/repositories.py` | 3 passed (PostGIS integration; operations count/typegen NOT MEASURED) | 2026-11-29 |
 | W5-A | FRONTEND: React production UI, demo mode banner, split tool, plant spacing & drip views, a11y | T2 | PASS1 | YES | YES | YES | NO | `frontend/src/App.tsx`, `frontend/src/components/`, `frontend/README.md` | 27 unit tests passed; build passed; Playwright 18 passed including axe desktop/mobile | 2026-11-29 |
-| W5-B | FARM COACH: Welcome, situation questionnaire, Today screen, voice/text, PWA, PDF stake-out sheet | T2 | PARTIAL | YES | YES | NO | NO | `farm_twin/coach/service.py`, `farm_twin/coach/questionnaire.py`, `farm_twin/coach/today.py`, `farm_twin/coach/i18n.py`, `farm_twin/coach/README.md`, `tests/test_coach.py` | Coach MVP tests included in full suite; required PDF, consent, offline queue, contracts, confidence/explain modules absent | 2026-11-29 |
+| W5-B | FARM COACH: Welcome, situation questionnaire, Today screen, voice/text, PWA, PDF stake-out sheet | T2 | PARTIAL | YES | YES | NO | NO | `farm_twin/coach/questionnaire.py`, `farm_twin/coach/today.py`, `farm_twin/coach/i18n.py`, `farm_twin/coach/explain.py`, `farm_twin/coach/confidence.py`, `farm_twin/coach/stakeout_pdf.py`, `farm_twin/coach/consent.py`, `farm_twin/coach/offline_queue.py`, `farm_twin/coach/contracts.py`, `farm_twin/coach/README.md`, `tests/test_coach.py`, `tests/test_coach_deep.py` | 11 passed focused; 112 passed, 17 skipped, 3 xfailed full suite; consent/queue persistence and product integration remain partial | 2026-11-29 |
 | W5-C | AGENTS: LangGraph supervisor + workers, tool catalogue, durable checkpointing, approval tokens | T2 | PARTIAL | YES | YES | NO | NO | `farm_twin/agents/tools.py`, `farm_twin/agents/state.py`, `farm_twin/agents/governance.py`, `farm_twin/agents/graph.py`, `farm_twin/agents/workers.py`, `farm_twin/agents/evals.py`, `tests/test_agents.py` | Agent tests included in full suite; complete required tests/evals not present | 2026-11-29 |
 | W6-A | MLOPS: Dataset versioning, feature store with leakage tests, model registry, feedback loop T1-T18 | T3 | PARTIAL | YES | NO | NO | NO | `farm_twin/mlops/datasets.py`, `farm_twin/mlops/feature_store.py`, `farm_twin/mlops/registry.py`, `farm_twin/mlops/feedback.py`, `farm_twin/mlops/conformal.py`, `farm_twin/mlops/pipelines.py` | NOT RUN: no tests/test_mlops.py exists | 2026-11-29 |
 | W6-B | VISION: Permissive backbone point-supervised density-map counting, photo protocol, experimental design | T3 | PARTIAL | YES | NO | NO | NO | `farm_twin/ml/counting.py`, `farm_twin/ml/photo_protocol.py`, `farm_twin/ml/splits.py`, `farm_twin/ml/metrics.py`, `farm_twin/ml/canopy.py`, `farm_twin/ml/design_power.py` | NOT RUN: required named vision tests absent | 2026-11-29 |
@@ -390,3 +390,10 @@ last_updated: 2026-11-29T18:20:00+05:30
 - **Files Changed / Added**: `AGENTS.md`; `docs/AUDIT_2026-11-29.md`; `farm_twin/agents/__init__.py`; `experiments/pilot_protocol.py`; `tests/test_coach.py`; `tests/test_pilot_protocol.py`; `tests/TEST_INDEX.md`; task/status ledgers and generated status pages.
 - **Commands Run**: full pytest (103 passed, 17 skipped, 3 xfailed); ruff full repo (99 findings); ruff touched files (clean); HALO docstring check (77 stubs pass); test index check (pass); status generation (pass); PostGIS migration tests (3 passed); mypy (blocked by Windows Application Control); frontend pnpm install/build/unit tests (27 passed); Playwright desktop/mobile E2E and axe (18 passed).
 - **Audit finding**: W5-B/W5-C/W6-A/W6-B/W6-C/W6-D are partial; W4-B operation count is unmeasured; W2-A has 3 strict xfails; provider verification was not run. No model validation is claimed.
+
+
+- **Timestamp**: 2026-11-29T18:35:00+05:30
+- **Task IDs Touched**: W5-B
+- **Files Created / Changed**: `farm_twin/coach/{questionnaire,today,i18n,explain,confidence,stakeout_pdf,consent,offline_queue,contracts}.py`, `farm_twin/coach/README.md`, `farm_twin/coach/data/cvar_table.csv`, `farm_twin/coach/__init__.py`, `tests/test_coach_deep.py`, `docs/HOW_TO_RUN.md`, `tasks.yaml`, `status.yaml`, `docs/UPDATE_LOG.md`, `docs/STATUS.md`, `docs/PENDING.md`, `tests/TEST_INDEX.md`.
+- **Commands Run**: focused W5-B tests **11 passed**; Ruff on package and tests **clean**.
+- **Status**: PARTIAL. Preference outputs carry provenance; unsourced CVaR rows return null/PLACEHOLDER. Consent and offline queue are in-memory adapters and need durable service integration.
