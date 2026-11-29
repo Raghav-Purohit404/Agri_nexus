@@ -403,3 +403,85 @@ class SatSceneORM(Base):
     n_valid_pixels: Mapped[int | None] = mapped_column(Integer)
     valid_frac: Mapped[float | None] = mapped_column(Float)
     dataset_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+
+
+class ModelRegistryEventORM(Base):
+    __tablename__ = "model_registry_event"
+    model_id: Mapped[str] = mapped_column(Text, primary_key=True)
+    sequence: Mapped[int] = mapped_column(Integer, primary_key=True)
+    action: Mapped[str] = mapped_column(Text, nullable=False)
+    state: Mapped[str] = mapped_column(Text, nullable=False)
+    decision: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=text("now()"))
+
+
+class FeatureRecordORM(Base):
+    __tablename__ = "feature_record"
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True)
+    entity_id: Mapped[str] = mapped_column(Text, nullable=False)
+    name: Mapped[str] = mapped_column(Text, nullable=False)
+    value: Mapped[Any] = mapped_column(JSONB, nullable=False)
+    available_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    provenance: Mapped[str] = mapped_column(Text, nullable=False)
+    __table_args__ = (Index("feature_entity_available_idx", "entity_id", "available_at"),)
+
+
+class LearningLedgerORM(Base):
+    __tablename__ = "learning_ledger"
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True)
+    recommendation_id: Mapped[str] = mapped_column(Text, nullable=False)
+    prediction_id: Mapped[str] = mapped_column(Text, nullable=False)
+    intervention_id: Mapped[str] = mapped_column(Text, nullable=False)
+    outcome_id: Mapped[str] = mapped_column(Text, nullable=False)
+    z: Mapped[float] = mapped_column(Float, nullable=False)
+    pit: Mapped[float] = mapped_column(Float, nullable=False)
+    in90: Mapped[bool] = mapped_column(nullable=False)
+    model_error: Mapped[float] = mapped_column(Float, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=text("now()"))
+
+
+class ConsentEventORM(Base):
+    __tablename__ = "consent_event"
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True)
+    user_id: Mapped[str] = mapped_column(Text, nullable=False)
+    purpose: Mapped[str] = mapped_column(Text, nullable=False)
+    granted: Mapped[bool] = mapped_column(nullable=False)
+    recorded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=text("now()"))
+
+
+class UserDataORM(Base):
+    __tablename__ = "user_data"
+    user_id: Mapped[str] = mapped_column(Text, primary_key=True)
+    key: Mapped[str] = mapped_column(Text, primary_key=True)
+    value: Mapped[Any] = mapped_column(JSONB, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=text("now()"))
+
+
+class UserDataTombstoneORM(Base):
+    __tablename__ = "user_data_tombstone"
+    user_id: Mapped[str] = mapped_column(Text, primary_key=True)
+    deleted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=text("now()"))
+
+
+class OfflineQueueORM(Base):
+    __tablename__ = "offline_queue"
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True)
+    kind: Mapped[str] = mapped_column(Text, nullable=False)
+    payload: Mapped[Any] = mapped_column(JSONB, nullable=False)
+    idempotency_key: Mapped[str] = mapped_column(Text, nullable=False, unique=True)
+    status: Mapped[str] = mapped_column(Text, nullable=False, server_default="pending")
+    attempts: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    last_error: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=text("now()"))
+    __table_args__ = (
+        Index("offline_queue_pending_idx", "created_at", postgresql_where=text("status IN ('pending', 'retry')")),
+    )
+
+
+class AgentCheckpointORM(Base):
+    __tablename__ = "agent_checkpoint"
+    thread_id: Mapped[str] = mapped_column(Text, primary_key=True)
+    checkpoint_id: Mapped[str] = mapped_column(Text, primary_key=True)
+    checkpoint: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    metadata_json: Mapped[dict[str, Any]] = mapped_column("metadata", JSONB, nullable=False, server_default=text("'{}'::jsonb"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=text("now()"))

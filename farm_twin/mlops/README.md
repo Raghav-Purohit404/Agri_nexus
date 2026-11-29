@@ -6,8 +6,12 @@ season-blocked conformal intervals, and thin service pipelines for T13/T2/T5.
 
 ## Status and limits
 
-Dataset manifests are written immutably beside the data by default. Feature
-storage, model registry, and learning ledger are process-local. T2/T5 require
+Dataset manifests are written immutably beside the data by default. The feature
+store, model registry, learning ledger, consent ledger, and offline queue accept
+an injected SQLAlchemy session and use the versioned PostGIS repositories in
+`farm_twin.db.mlops_repositories`; their no-session adapters remain for isolated
+unit tests. Production wiring must supply a session from `FARM_TWIN_DB__URL`.
+Restart-proof behavior is tested against the live PostGIS container. T2/T5 require
 injected tested model services. T13 records the emulator version and input hash
 and requires a full-simulator fallback outside its training range. T1 remains a
 candidate until its caller supplies the D1 several-hundred-season threshold and

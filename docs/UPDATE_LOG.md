@@ -1,9 +1,9 @@
 # RESUME_HERE
 last_completed_task: FINAL-REPORT (DONE; residual implementation and evidence needs are documented)
 in_progress_task: W2-A ENGINE golden diagnosis and correction (partial; golden targets still fail)
-next_3_tasks: Continue W2-A by diagnosing the DAP1 evaporation mismatch and aligning ET0/Ks/CC/biomass/HI/irrigation; then proceed PERSISTENCE; then W4-B operation count
+next_3_tasks: Continue W2-A by diagnosing the DAP1 evaporation mismatch and aligning ET0/Ks/CC/biomass/HI/irrigation; then finish production persistence wiring and proceed W4-B operation count
 blockers / needs-developer-decision: No external blocker; two-stage native evaporation remains outside golden tolerance at crop start
-last_updated: 2026-11-29T21:05:00+05:30
+last_updated: 2026-11-29T21:20:00+05:30
 
 # TASK LEDGER
 | ID | title | tier | status | coded | tested | integrated | validated | key files | pytest pass/fail/skip | date |
@@ -37,6 +37,21 @@ last_updated: 2026-11-29T21:05:00+05:30
 | W6-D | HARDENING: Profiling, load testing, security review, privacy consent/delete, runbooks | T3 | PARTIAL | YES | NO | NO | NO | `docs/SECURITY_CHECKLIST.md`, `docs/runbooks/deploy.md`, `docs/runbooks/restore.md` | NOT RUN: no hardening test suite | 2026-11-29 |
 | FINAL-HALO | FINAL: HALO Integration Checklist & Verification (RESULT_INTEGRATION.md) | T1 | TODO | NO | NO | NO | NO | `farm_twin/halo/interfaces.py`, `tests/test_halo_integration.py` | NOT RUN: final integration conformance suite absent; HALO internals intentionally remain stubs | 2026-11-29 |
 # SESSION JOURNAL
+- **Timestamp**: 2026-11-29T21:20:00+05:30
+- **Task IDs Touched**: PERSISTENCE (partial)
+- **Files Created / Changed**:
+  - `migrations/versions/0002_mlops_and_consent_persistence.py`, `farm_twin/db/models.py`, `farm_twin/db/mlops_repositories.py` (durable tables, append-only triggers, session-scoped repositories)
+  - `farm_twin/mlops/registry.py`, `feature_store.py`, `feedback.py`, `farm_twin/coach/consent.py`, `offline_queue.py` (session-injected PostGIS service adapters)
+  - `tests/test_persistence_repositories.py`, `tests/TEST_INDEX.md`, `docs/ERD.md`, package READMEs
+- **Commands Run**:
+  - `.venv311\Scripts\python.exe -m alembic upgrade head` (PostGIS 16 / PostGIS 3.4; applied `0002_mlops_consent_persistence`)
+  - `.venv311\Scripts\python.exe -m pytest tests/test_persistence_repositories.py tests/test_migrations.py tests/test_mlops.py tests/test_coach.py tests/test_coach_deep.py -q` (22 passed)
+  - `.venv311\Scripts\ruff.exe check farm_twin\db\models.py farm_twin\db\mlops_repositories.py farm_twin\mlops\registry.py farm_twin\mlops\feature_store.py farm_twin\mlops\feedback.py farm_twin\coach\consent.py farm_twin\coach\offline_queue.py tests\test_persistence_repositories.py` (passed)
+  - `.venv311\Scripts\python.exe -m pytest -q` (157 passed, 17 skipped, 4 xfailed)
+- **Measured Findings**: DB restart test confirmed model state, feature as-of retrieval, learning residuals, consent export/delete tombstone, offline queue idempotency/retry status, and checkpoint lookup survive new SQLAlchemy sessions. ORM metadata matches the live migrated schema.
+- **Not Run**: Native LangGraph checkpointer integration and deletion/audit hardening suite remain for W5-C/W6-D; app deployment wiring is not present in this repository call path.
+- **Open Issue**: Persistence APIs require callers to inject sessions; wire these adapters into runtime service construction before marking fully integrated.
+
 - **Timestamp**: 2026-11-29T21:05:00+05:30
 - **Task IDs Touched**: W2-A
 - **Files Created / Changed**:

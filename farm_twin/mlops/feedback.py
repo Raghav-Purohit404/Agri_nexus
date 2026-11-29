@@ -32,9 +32,14 @@ class LearningLedgerEntry:
 
 
 class LearningLedger:
-    """Append-only in-memory ledger; only model error is exposed to calibration."""
+    """Append-only learning ledger; production sessions persist only model error to calibration."""
 
-    def __init__(self) -> None:
+    def __init__(self, session: object | None = None) -> None:
+        self._database = None
+        if session is not None:
+            from farm_twin.db.mlops_repositories import PostgresLearningLedger
+
+            self._database = PostgresLearningLedger(session)  # type: ignore[arg-type]
         self.entries: list[LearningLedgerEntry] = []
 
     def record(
@@ -52,6 +57,13 @@ class LearningLedger:
         upper90: float,
         attribution: dict[str, float],
     ) -> LearningLedgerEntry:
+        if self._database is not None:
+            return self._database.record(
+                recommendation_id=recommendation_id, prediction_id=prediction_id,
+                intervention_id=intervention_id, outcome_id=outcome_id, observed=observed,
+                mean=mean, sd=sd, pit=pit, lower90=lower90, upper90=upper90,
+                attribution=attribution,
+            )
         if sd <= 0 or not 0 <= pit <= 1 or lower90 > upper90:
             raise ValueError("invalid predictive distribution or interval")
         if set(attribution) != {"weather", "management", "model"}:
@@ -74,6 +86,8 @@ class LearningLedger:
 
     @property
     def calibration_residuals(self) -> list[float]:
+        if self._database is not None:
+            return self._database.calibration_residuals
         return [entry.model_error for entry in self.entries]
 
 

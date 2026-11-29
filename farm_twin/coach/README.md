@@ -15,8 +15,9 @@ are represented as `ValueWithProv` objects with units and provenance.
 - `confidence` and `explain`: visible model-state warnings and evidence-only
   explanation formatting.
 - `stakeout_pdf`: minimal PDF output for supplied stake-out instructions.
-- `consent` and `offline_queue`: in-memory lifecycle/queue adapters. Production
-  persistence, authentication, and transport are not implemented here.
+- `consent` and `offline_queue`: injectable adapters; pass a SQLAlchemy session
+  to persist consent, user data/tombstones, and retry state in PostGIS. Transport
+  and authentication remain caller supplied.
 - `contracts`: typed `NotIdentifiedState` for unresolved parameters.
 
 ## Run checks

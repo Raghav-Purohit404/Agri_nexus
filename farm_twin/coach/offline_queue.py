@@ -8,7 +8,7 @@ from typing import Any, Callable
 
 @dataclass
 class QueueItem:
-    id: int
+    id: int | str
     kind: str
     payload: Any
     idempotency_key: str
@@ -20,8 +20,20 @@ class QueueItem:
 @dataclass
 class OfflineQueue:
     _items: list[QueueItem] = field(default_factory=list)
+    _session: Any = field(default=None, repr=False)
+
+    @classmethod
+    def for_session(cls, session: Any) -> OfflineQueue:
+        """Create the durable queue adapter used by production services."""
+        return cls(_session=session)
 
     def enqueue(self, kind: str, payload: Any, *, idempotency_key: str) -> QueueItem:
+        if self._session is not None:
+            from farm_twin.db.mlops_repositories import PostgresOfflineQueue
+
+            row = PostgresOfflineQueue(self._session).enqueue(kind, payload, idempotency_key=idempotency_key)
+            return QueueItem(row["id"], row["kind"], row["payload"], row["idempotency_key"],
+                             row["status"], row["attempts"], row["last_error"])
         if not idempotency_key:
             raise ValueError("idempotency_key is required")
         for item in self._items:
@@ -34,6 +46,12 @@ class OfflineQueue:
         return item
 
     def flush(self, sender: Callable[[str, Any, str], Any]) -> list[QueueItem]:
+        if self._session is not None:
+            from farm_twin.db.mlops_repositories import PostgresOfflineQueue
+
+            sent = PostgresOfflineQueue(self._session).flush(sender)
+            return [QueueItem(row["id"], row["kind"], row["payload"], row["idempotency_key"],
+                              row["status"], row["attempts"], row["last_error"]) for row in sent]
         for item in self._items:
             if item.status not in {"pending", "retry"}:
                 continue
@@ -50,4 +68,11 @@ class OfflineQueue:
 
     @property
     def items(self) -> tuple[QueueItem, ...]:
+        if self._session is not None:
+            from sqlalchemy import select
+            from farm_twin.db.models import OfflineQueueORM
+
+            rows = self._session.scalars(select(OfflineQueueORM).order_by(OfflineQueueORM.created_at)).all()
+            return tuple(QueueItem(str(row.id), row.kind, row.payload, row.idempotency_key,
+                                   row.status, row.attempts, row.last_error) for row in rows)
         return tuple(self._items)
