@@ -17,14 +17,66 @@ from __future__ import annotations
 
 from typing import Any, Callable
 
+from farm_twin.agents.supervisor import limit_clarifications
+
+
+class DeterministicGraph:
+    """Small Python state machine used when the optional LangGraph extra is absent."""
+
+    def __init__(self, workers: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] | None = None) -> None:
+        self.workers = workers or {}
+        self.nodes = {"intake": None, "supervisor": None, "governance": None, "explainer": None}
+        self.nodes.update({name: None for name in self.workers})
+
+    def invoke(self, initial: dict[str, Any]) -> dict[str, Any]:
+        state = dict(initial)
+        state.setdefault("evidence", [])
+        state.setdefault("artifacts", {})
+        state.setdefault("open_questions", [])
+        state.setdefault("budget", {"tool_calls_left": len(state.get("plan", []))})
+        for task in state.get("plan", []):
+            if state["budget"].get("tool_calls_left", 0) <= 0:
+                state["open_questions"] = limit_clarifications(
+                    [*state["open_questions"], {"question": "Analysis stopped at the tool-call budget."}]
+                )
+                break
+            name = task.get("worker") or task.get("name")
+            worker = self.workers.get(name)
+            if worker is None:
+                state["open_questions"] = limit_clarifications(
+                    [*state["open_questions"], {"question": f"Worker {name} is not configured."}]
+                )
+                task["status"] = "BLOCKED_ON_USER"
+                break
+            state["budget"]["tool_calls_left"] -= 1
+            try:
+                update = worker(state) or {}
+            except Exception as error:
+                task["status"] = "FAILED"
+                task["error"] = type(error).__name__
+                state["open_questions"] = limit_clarifications(
+                    [*state["open_questions"], {"question": f"Worker {name} failed; clarify required input."}]
+                )
+                break
+            task["status"] = "DONE"
+            state.update({k: v for k, v in update.items() if k not in {"evidence", "artifacts"}})
+            state["evidence"].extend(update.get("evidence", []))
+            state["artifacts"].update(update.get("artifacts", {}))
+        return state
+
+
+def build_python_graph(workers: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] | None = None) -> DeterministicGraph:
+    """Explicitly construct the dependency-free graph used by core-only installs."""
+    return DeterministicGraph(workers)
+
 
 def build_graph(workers: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] | None = None, checkpointer: Any = None):
     """Build dependency-injected LangGraph workflow; production PostgreSQL saver is supplied by deployment."""
     try:
         from langgraph.graph import StateGraph, START, END
         from langgraph.types import interrupt
-    except ImportError as exc:
-        raise RuntimeError("LangGraph is required to compile the agent workflow") from exc
+    except ImportError:
+        return DeterministicGraph(workers)
     from farm_twin.agents.state import AgentState
 
     graph = StateGraph(AgentState)

@@ -1,0 +1,13 @@
+PLAN_LANDUSE:
+  - ensure_data_complete
+  - quality_gate
+  - soil_assessment
+  - water_assessment
+  - candidate_generation
+  - ensemble_simulation
+  - finance
+  - risk
+  - optimise
+  - validation_check
+  - explain
+  - approval

@@ -432,17 +432,26 @@ tasks:
   integrated: false
   validated: false
   key_files:
-  - farm_twin/agents/tools.py
-  - farm_twin/agents/state.py
+  - farm_twin/agents/tools/registry.py
   - farm_twin/agents/governance.py
+  - farm_twin/agents/state.py
+  - farm_twin/agents/gates.py
+  - farm_twin/agents/eval_safety.py
+  - farm_twin/agents/supervisor.py
   - farm_twin/agents/graph.py
   - farm_twin/agents/workers.py
+  - farm_twin/agents/fake_llm.py
   - farm_twin/agents/evals.py
+  - farm_twin/agents/plans.yaml
+  - farm_twin/agents/README.md
   - tests/test_agents.py
-  pytest: Agent tests included in full suite; complete required tests/evals not present
+  - tests/test_agents_deep.py
+  pytest: 16 focused tests passed; full suite 127 passed, 17 skipped, 3 xfailed; durable
+    checkpoint/audit persistence not implemented
   date: '2026-11-29'
-  next_step: Complete strict tool wrapper, HMAC approvals, gates, groundedness, tool
-    catalogue, deterministic fake-LLM evals and prohibition tests
+  next_step: Wire PostgreSQL checkpoint and append-only audit persistence; complete
+    service-specific workers, retries/timeouts and graph interrupt/resume integration
+    tests
 - id: W6-A
   wave: WAVE_6
   title: 'MLOPS: Dataset versioning, feature store with leakage tests, model registry,

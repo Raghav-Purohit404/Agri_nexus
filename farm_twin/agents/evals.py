@@ -43,3 +43,15 @@ def groundedness(answer: str, evidence: list[dict[str, Any]], tolerance: float =
         grounded += int(ok)
     score = grounded / len(claims) if claims else 1.0
     return {"score": score, "claims": claims, "passed": score >= 0.98}
+
+
+def tool_sequence_passed(tool_calls: list[dict[str, Any]], required_order: list[str]) -> bool:
+    """Check that required service calls occurred in the specified order."""
+    observed = [str(call.get("name", "")) for call in tool_calls]
+    cursor = 0
+    for expected in required_order:
+        try:
+            cursor = observed.index(expected, cursor) + 1
+        except ValueError:
+            return False
+    return True

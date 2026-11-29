@@ -145,7 +145,7 @@ Added in **W0-4** (`experiments/reproduce_*.py`).
 | **FastAPI REST Runtime & Worker** | W4-B | WORKING (PASS1) | `.\.venv311\Scripts\python.exe -m pytest -p no:langsmith tests/test_api.py` |
 | **React Production Frontend** | W5-A | PASS1 (build, unit, desktop/mobile E2E and axe passed 2026-11-29) | `cd frontend && pnpm install --frozen-lockfile && pnpm run build && pnpm test && pnpm exec playwright test` |
 | **Farm Coach Vernacular Workflow** | W5-B | PARTIAL (service layer and focused tests pass; production persistence/calibration incomplete) | `.\.venv311\Scripts\python.exe -m pytest tests/test_coach.py tests/test_coach_deep.py -q` |
-| **LangGraph Agent Supervisor** | W5-C | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_agents.py` |
+| **Governed Agent Orchestration** | W5-C | PARTIAL (tool wrapper, approval, gates and tests; durable runtime incomplete) | `.\.venv311\Scripts\python.exe -m pytest tests/test_agents.py tests/test_agents_deep.py tests/test_dummy_agents.py -q` |
 | **MLOps Registry & Leakage Tests** | W6-A | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_mlops.py` |
 | **Vision Stand Counter** | W6-B | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_vision.py` |
 | **Pilot Pre-registration Protocol** | W6-C | NOT STARTED | `.\.venv311\Scripts\python.exe experiments/pilot_protocol.py` |
@@ -166,3 +166,15 @@ CVaR calibration table is intentionally empty because no source was verified.
 ```
 
 Both commands were run successfully on 2026-11-29.
+
+## Agent safety checks (W5-C)
+
+**Status: PARTIAL.** The optional LangGraph runtime uses a dependency-free
+state-machine fallback when LangGraph is absent. Tool handlers are injected from
+tested services; unconfigured catalog entries return structured missing-service
+errors. Approval/audit state remains process-local and needs durable DB wiring.
+
+```powershell
+.\.venv311\Scripts\python.exe -m pytest tests/test_agents.py tests/test_agents_deep.py tests/test_dummy_agents.py -q
+.\.venv311\Scripts\python.exe -m ruff check farm_twin/agents/ tests/test_agents.py tests/test_agents_deep.py tests/test_dummy_agents.py
+```

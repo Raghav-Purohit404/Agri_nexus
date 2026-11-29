@@ -395,8 +395,9 @@ modules:
     tested: true
     integrated: false
     validated: false
-    evidence: Core agent modules exist and tests pass; mandatory governance/evaluation
-      breadth incomplete
+    evidence: 16 focused tests pass and the full suite passes; governed tool registry,
+      approval/gates/groundedness and optional graph fallback exist; persistent checkpoint/audit
+      and service workers remain incomplete
   farm_twin.ml:
     coded: true
     tested: false

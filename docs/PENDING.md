@@ -83,8 +83,8 @@
 
 ### [W5-C] AGENTS: LangGraph supervisor + workers, tool catalogue, durable checkpointing, approval tokens
 - **Tier**: T2 | **Status**: PARTIAL
-- **Key Files**: `farm_twin/agents/tools.py`, `farm_twin/agents/state.py`, `farm_twin/agents/governance.py`, `farm_twin/agents/graph.py`, `farm_twin/agents/workers.py`, `farm_twin/agents/evals.py`, `tests/test_agents.py`
-- **Exact Next Step**: Complete strict tool wrapper, HMAC approvals, gates, groundedness, tool catalogue, deterministic fake-LLM evals and prohibition tests
+- **Key Files**: `farm_twin/agents/tools/registry.py`, `farm_twin/agents/governance.py`, `farm_twin/agents/state.py`, `farm_twin/agents/gates.py`, `farm_twin/agents/eval_safety.py`, `farm_twin/agents/supervisor.py`, `farm_twin/agents/graph.py`, `farm_twin/agents/workers.py`, `farm_twin/agents/fake_llm.py`, `farm_twin/agents/evals.py`, `farm_twin/agents/plans.yaml`, `farm_twin/agents/README.md`, `tests/test_agents.py`, `tests/test_agents_deep.py`
+- **Exact Next Step**: Wire PostgreSQL checkpoint and append-only audit persistence; complete service-specific workers, retries/timeouts and graph interrupt/resume integration tests
 
 ## Wave: WAVE_6
 

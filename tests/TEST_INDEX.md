@@ -10,6 +10,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/halo/test_no_torch_import_in_core.py`](tests/halo/test_no_torch_import_in_core.py) | 1 | tests/halo/test_no_torch_import_in_core.py |
 | [`tests/halo/test_types.py`](tests/halo/test_types.py) | 4 | tests/halo/test_types.py |
 | [`tests/test_agents.py`](tests/test_agents.py) | 0 | tests/test_agents.py |
+| [`tests/test_agents_deep.py`](tests/test_agents_deep.py) | 12 | No description |
 | [`tests/test_api.py`](tests/test_api.py) | 3 | tests/test_api.py |
 | [`tests/test_assimilation.py`](tests/test_assimilation.py) | 3 | tests/test_assimilation.py |
 | [`tests/test_calibration_backends.py`](tests/test_calibration_backends.py) | 3 | tests/test_calibration_backends.py |
@@ -36,8 +37,8 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 30  
-**Total test functions**: 126  
+**Total test files**: 31  
+**Total test functions**: 138  
 
 ## Detailed File Index
 
@@ -82,6 +83,22 @@ A CI test verifies that this file is kept up to date.
 ### [`tests/test_agents.py`](tests/test_agents.py)
 *tests/test_agents.py*
 
+
+### [`tests/test_agents_deep.py`](tests/test_agents_deep.py)
+*No description*
+
+- **`test_agent_prohibitions`**: No description
+- **`test_approval_is_single_use_expiring_scoped_and_role_checked`**: No description
+- **`test_approval_secret_is_read_only_from_environment`**: No description
+- **`test_fake_llm_is_deterministic_and_python_graph_has_required_nodes`**: No description
+- **`test_graph_uses_python_fallback_when_langgraph_is_absent`**: No description
+- **`test_grounded_answer_regenerates_once_then_refuses_unsupported_number`**: No description
+- **`test_quality_and_validation_gates_and_deterministic_plan`**: No description
+- **`test_registry_approval_errors_evidence_and_farm_error_conversion`**: No description
+- **`test_registry_catalog_truncates_to_artifact_and_records_call`**: No description
+- **`test_registry_retries_transient_error_only_for_idempotent_tools`**: No description
+- **`test_registry_validates_before_execution_and_rejects_unknown_fields`**: No description
+- **`test_uploaded_prompt_injection_stays_in_untrusted_data_field`**: No description
 
 ### [`tests/test_api.py`](tests/test_api.py)
 *tests/test_api.py*

@@ -1,9 +1,9 @@
 # RESUME_HERE
-last_completed_task: W5-B core coach package (PARTIAL; in-memory adapters and unsourced CVaR calibration remain)
-in_progress_task: W5-C | file: farm_twin/agents/ | function: governed tool execution and deterministic supervisor | what remains: complete strict validation, approval HMAC, gates, groundedness, tool catalog and tests
-next_3_tasks: W5-C, W6-A, W6-B
+last_completed_task: W5-C governed agent orchestration core (PARTIAL; durable runtime remains incomplete)
+in_progress_task: W6-A | file: farm_twin/mlops/ | function: immutable datasets, as-of feature store and gated model registry | what remains: add named tests, complete feedback/conformal/pipelines, then update docs and commit
+next_3_tasks: W6-A, W6-B, W6-C
 blockers / needs-developer-decision: None; mypy blocked by Windows Application Control; Playwright E2E completed
-last_updated: 2026-11-29T18:42:00+05:30
+last_updated: 2026-11-29T18:25:00+05:30
 
 # TASK LEDGER
 | ID | title | tier | status | coded | tested | integrated | validated | key files | pytest pass/fail/skip | date |
@@ -397,3 +397,10 @@ last_updated: 2026-11-29T18:42:00+05:30
 - **Files Created / Changed**: `farm_twin/coach/{questionnaire,today,i18n,explain,confidence,stakeout_pdf,consent,offline_queue,contracts}.py`, `farm_twin/coach/README.md`, `farm_twin/coach/data/cvar_table.csv`, `farm_twin/coach/__init__.py`, `tests/test_coach_deep.py`, `docs/HOW_TO_RUN.md`, `tasks.yaml`, `status.yaml`, `docs/UPDATE_LOG.md`, `docs/STATUS.md`, `docs/PENDING.md`, `tests/TEST_INDEX.md`.
 - **Commands Run**: focused W5-B tests **11 passed**; Ruff on package and tests **clean**.
 - **Status**: PARTIAL. Preference outputs carry provenance; unsourced CVaR rows return null/PLACEHOLDER. Consent and offline queue are in-memory adapters and need durable service integration.
+
+
+- **Timestamp**: 2026-11-29T18:25:00+05:30
+- **Task IDs Touched**: W5-C
+- **Files Created / Changed**: `farm_twin/agents/README.md`, `farm_twin/agents/{eval_safety,fake_llm,gates,supervisor}.py`, `farm_twin/agents/plans.yaml`, `farm_twin/agents/tools/registry.py`, `farm_twin/agents/tools/__init__.py`, `farm_twin/agents/workers.py`, `farm_twin/agents/graph.py`, `farm_twin/agents/governance.py`, `farm_twin/agents/__init__.py`, `tests/test_agents_deep.py`, `docs/HOW_TO_RUN.md`, `tasks.yaml`, `status.yaml`, `docs/UPDATE_LOG.md`, `docs/STATUS.md`, `docs/PENDING.md`, `tests/TEST_INDEX.md`.
+- **Commands Run**: focused W5-C tests **16 passed**; Ruff on touched agent files/tests **clean**; full suite **127 passed, 17 skipped, 3 xfailed**.
+- **Status**: PARTIAL. Tool handlers are injectable and most service calls remain unconfigured. PostgreSQL persistence, durable graph resume, and full service worker coverage remain open.

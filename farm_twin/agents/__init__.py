@@ -1,5 +1,5 @@
 """Agent orchestration and governed tool interfaces."""
 
-from . import evals, governance, graph, state, tools, workers
+from . import eval_safety, evals, fake_llm, gates, governance, graph, state, supervisor, tools, workers
 
-__all__ = ["evals", "governance", "graph", "state", "tools", "workers"]
+__all__ = ["eval_safety", "evals", "fake_llm", "gates", "governance", "graph", "state", "supervisor", "tools", "workers"]
