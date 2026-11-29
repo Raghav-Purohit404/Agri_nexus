@@ -571,3 +571,20 @@ tasks:
     import boundary verified without optional ML packages; no internals implemented
   next_step: Developer implements HALO milestones M0-M7 and supplies simulator,
     field observations, posterior diagnostics and validation evidence
+- id: FINAL-REPORT
+  wave: FINAL
+  title: 'FINAL: phase evidence, known deviations, and developer handoff report'
+  tier: T1
+  status: DONE
+  coded: true
+  tested: true
+  integrated: true
+  validated: false
+  key_files:
+  - FINAL_REPORT.md
+  - docs/DEVELOPER_TODO.md
+  pytest: N/A (documentation task); evidence cross-checked against recorded command results
+  date: '2026-11-29'
+  evidence: Final report records full-suite, coverage, Ruff, mypy, migration, frontend,
+    provider, model-validation, and HALO outcomes without claiming field validation
+  next_step: Handoff remaining developer inputs listed in docs/DEVELOPER_TODO.md

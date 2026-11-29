@@ -4,10 +4,10 @@
 
 ## 1. High-Level Progress Summary
 
-- **Total Tasks**: 28
-- **DONE**: 8 (28.6%)
-- **PARTIAL**: 8 (28.6%)
-- **PASS1**: 12 (42.9%)
+- **Total Tasks**: 29
+- **DONE**: 9 (31.0%)
+- **PARTIAL**: 8 (27.6%)
+- **PASS1**: 12 (41.4%)
 
 ## 2. Module Four-Level Status (`status.yaml`)
 
@@ -109,3 +109,4 @@
 | `W6-C` | WAVE_6 | VALIDATION: Pilot protocol, immutable pre-registered predictions, skill vs baselines | T3 | PARTIAL | ✅ | ✅ | ❌ | ❌ | 5 named tests passed; no real field evidence is linked and validation remains NO | Collect and link real evidence from at least two seasons; agronomist reviews criteria before any validated status changes |
 | `W6-D` | WAVE_6 | HARDENING: Profiling, load testing, security review, privacy consent/delete, runbooks | T3 | PARTIAL | ✅ | ✅ | ✅ | ❌ | 3 hardening tests passed; full suite 145 passed, 17 skipped, 3 xfailed | Implement durable consent/export/delete and retention after product policy and storage contracts are defined; replace process-local limiter/audit controls before production deployment |
 | `FINAL-HALO` | FINAL | FINAL: HALO Integration Checklist & Verification (RESULT_INTEGRATION.md) | T1 | PARTIAL | ✅ | ✅ | ✅ | ❌ | 7 passed, 17 skipped in HALO package group; 2 conformance tests passed | Developer implements HALO milestones M0-M7 and supplies simulator, field observations, posterior diagnostics and validation evidence |
+| `FINAL-REPORT` | FINAL | FINAL: phase evidence, known deviations, and developer handoff report | T1 | DONE | ✅ | ✅ | ✅ | ❌ | N/A (documentation task); evidence cross-checked against recorded command results | Handoff remaining developer inputs listed in docs/DEVELOPER_TODO.md |

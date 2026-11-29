@@ -1,7 +1,7 @@
 # Farm Digital Twin — Pending Tasks Ledger
 
 > Generated automatically by `tools/gen_status.py` from `tasks.yaml`.
-> Total Pending Tasks: 20 / 28
+> Total Pending Tasks: 20 / 29
 
 ## Wave: WAVE_2
 
