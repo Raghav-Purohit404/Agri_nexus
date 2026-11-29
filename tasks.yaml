@@ -459,7 +459,7 @@ tasks:
   tier: T3
   status: PARTIAL
   coded: true
-  tested: false
+  tested: true
   integrated: false
   validated: false
   key_files:
@@ -469,10 +469,13 @@ tasks:
   - farm_twin/mlops/feedback.py
   - farm_twin/mlops/conformal.py
   - farm_twin/mlops/pipelines.py
-  pytest: 'NOT RUN: no tests/test_mlops.py exists'
+  - farm_twin/mlops/README.md
+  - tests/test_mlops.py
+  pytest: 7 focused tests passed; registry, feature store and feedback ledger remain
+    in-memory
   date: '2026-11-29'
-  next_step: Complete required MLOps functions and add named tests for hashing, leakage,
-    gated registry, attribution, season-blocked conformal and T1 refusal
+  next_step: Persist registry/feedback, finish production pipeline training and metadata
+    wiring, and add calibration pipeline integration tests
 - id: W6-B
   wave: WAVE_6
   title: 'VISION: Permissive backbone point-supervised density-map counting, photo

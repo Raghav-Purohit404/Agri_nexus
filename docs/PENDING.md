@@ -90,8 +90,8 @@
 
 ### [W6-A] MLOPS: Dataset versioning, feature store with leakage tests, model registry, feedback loop T1-T18
 - **Tier**: T3 | **Status**: PARTIAL
-- **Key Files**: `farm_twin/mlops/datasets.py`, `farm_twin/mlops/feature_store.py`, `farm_twin/mlops/registry.py`, `farm_twin/mlops/feedback.py`, `farm_twin/mlops/conformal.py`, `farm_twin/mlops/pipelines.py`
-- **Exact Next Step**: Complete required MLOps functions and add named tests for hashing, leakage, gated registry, attribution, season-blocked conformal and T1 refusal
+- **Key Files**: `farm_twin/mlops/datasets.py`, `farm_twin/mlops/feature_store.py`, `farm_twin/mlops/registry.py`, `farm_twin/mlops/feedback.py`, `farm_twin/mlops/conformal.py`, `farm_twin/mlops/pipelines.py`, `farm_twin/mlops/README.md`, `tests/test_mlops.py`
+- **Exact Next Step**: Persist registry/feedback, finish production pipeline training and metadata wiring, and add calibration pipeline integration tests
 
 ### [W6-B] VISION: Permissive backbone point-supervised density-map counting, photo protocol, experimental design
 - **Tier**: T3 | **Status**: PARTIAL

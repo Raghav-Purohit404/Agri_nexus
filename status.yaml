@@ -386,10 +386,12 @@ modules:
       mapping is an explicit placeholder
   farm_twin.mlops:
     coded: true
-    tested: false
+    tested: true
     integrated: false
     validated: false
-    evidence: Partial modules exist; no named test suite yet
+    evidence: 7 focused tests pass for immutable content manifests, as-of leakage,
+      gate decisions, feedback attribution, season-blocked conformal and gated pipelines;
+      runtime stores remain in-memory
   farm_twin.agents:
     coded: true
     tested: true

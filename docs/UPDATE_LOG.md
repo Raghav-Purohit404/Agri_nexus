@@ -1,9 +1,9 @@
 # RESUME_HERE
-last_completed_task: W5-C governed agent orchestration core (PARTIAL; durable runtime remains incomplete)
-in_progress_task: W6-A | file: farm_twin/mlops/ | function: immutable datasets, as-of feature store and gated model registry | what remains: add named tests, complete feedback/conformal/pipelines, then update docs and commit
-next_3_tasks: W6-A, W6-B, W6-C
+last_completed_task: W6-A MLOps foundations (PARTIAL; persistence and model training remain incomplete)
+in_progress_task: W6-B | file: farm_twin/ml/ | function: point-supervised plant-counting interface | what remains: implement photo protocol, blocked splits, metrics, canopy observation and power design; add tests, docs and commit
+next_3_tasks: W6-B, W6-C, W6-D
 blockers / needs-developer-decision: None; mypy blocked by Windows Application Control; Playwright E2E completed
-last_updated: 2026-11-29T18:25:00+05:30
+last_updated: 2026-11-29T18:31:00+05:30
 
 # TASK LEDGER
 | ID | title | tier | status | coded | tested | integrated | validated | key files | pytest pass/fail/skip | date |
@@ -31,7 +31,7 @@ last_updated: 2026-11-29T18:25:00+05:30
 | W5-A | FRONTEND: React production UI, demo mode banner, split tool, plant spacing & drip views, a11y | T2 | PASS1 | YES | YES | YES | NO | `frontend/src/App.tsx`, `frontend/src/components/`, `frontend/README.md` | 27 unit tests passed; build passed; Playwright 18 passed including axe desktop/mobile | 2026-11-29 |
 | W5-B | FARM COACH: Welcome, situation questionnaire, Today screen, voice/text, PWA, PDF stake-out sheet | T2 | PARTIAL | YES | YES | NO | NO | `farm_twin/coach/questionnaire.py`, `farm_twin/coach/today.py`, `farm_twin/coach/i18n.py`, `farm_twin/coach/explain.py`, `farm_twin/coach/confidence.py`, `farm_twin/coach/stakeout_pdf.py`, `farm_twin/coach/consent.py`, `farm_twin/coach/offline_queue.py`, `farm_twin/coach/contracts.py`, `farm_twin/coach/README.md`, `tests/test_coach.py`, `tests/test_coach_deep.py` | 11 passed focused; 112 passed, 17 skipped, 3 xfailed full suite; consent/queue persistence and product integration remain partial | 2026-11-29 |
 | W5-C | AGENTS: LangGraph supervisor + workers, tool catalogue, durable checkpointing, approval tokens | T2 | PARTIAL | YES | YES | NO | NO | `farm_twin/agents/tools.py`, `farm_twin/agents/state.py`, `farm_twin/agents/governance.py`, `farm_twin/agents/graph.py`, `farm_twin/agents/workers.py`, `farm_twin/agents/evals.py`, `tests/test_agents.py` | Agent tests included in full suite; complete required tests/evals not present | 2026-11-29 |
-| W6-A | MLOPS: Dataset versioning, feature store with leakage tests, model registry, feedback loop T1-T18 | T3 | PARTIAL | YES | NO | NO | NO | `farm_twin/mlops/datasets.py`, `farm_twin/mlops/feature_store.py`, `farm_twin/mlops/registry.py`, `farm_twin/mlops/feedback.py`, `farm_twin/mlops/conformal.py`, `farm_twin/mlops/pipelines.py` | NOT RUN: no tests/test_mlops.py exists | 2026-11-29 |
+| W6-A | MLOPS: Dataset versioning, feature store with leakage tests, model registry, feedback loop T1-T18 | T3 | PARTIAL | YES | YES | NO | NO | `farm_twin/mlops/datasets.py`, `farm_twin/mlops/feature_store.py`, `farm_twin/mlops/registry.py`, `farm_twin/mlops/feedback.py`, `farm_twin/mlops/conformal.py`, `farm_twin/mlops/pipelines.py`, `farm_twin/mlops/README.md`, `tests/test_mlops.py` | 7 focused tests passed; registry, feature store and feedback ledger remain in-memory | 2026-11-29 |
 | W6-B | VISION: Permissive backbone point-supervised density-map counting, photo protocol, experimental design | T3 | PARTIAL | YES | NO | NO | NO | `farm_twin/ml/counting.py`, `farm_twin/ml/photo_protocol.py`, `farm_twin/ml/splits.py`, `farm_twin/ml/metrics.py`, `farm_twin/ml/canopy.py`, `farm_twin/ml/design_power.py` | NOT RUN: required named vision tests absent | 2026-11-29 |
 | W6-C | VALIDATION: Pilot protocol, immutable pre-registered predictions, skill vs baselines | T3 | PARTIAL | YES | YES | NO | NO | `experiments/pilot_protocol.py`, `tests/test_pilot_protocol.py` | 2 pilot protocol tests passed within full suite; full acceptance criteria incomplete | 2026-11-29 |
 | W6-D | HARDENING: Profiling, load testing, security review, privacy consent/delete, runbooks | T3 | PARTIAL | YES | NO | NO | NO | `docs/SECURITY_CHECKLIST.md`, `docs/runbooks/deploy.md`, `docs/runbooks/restore.md` | NOT RUN: no hardening test suite | 2026-11-29 |
@@ -404,3 +404,11 @@ last_updated: 2026-11-29T18:25:00+05:30
 - **Files Created / Changed**: `farm_twin/agents/README.md`, `farm_twin/agents/{eval_safety,fake_llm,gates,supervisor}.py`, `farm_twin/agents/plans.yaml`, `farm_twin/agents/tools/registry.py`, `farm_twin/agents/tools/__init__.py`, `farm_twin/agents/workers.py`, `farm_twin/agents/graph.py`, `farm_twin/agents/governance.py`, `farm_twin/agents/__init__.py`, `tests/test_agents_deep.py`, `docs/HOW_TO_RUN.md`, `tasks.yaml`, `status.yaml`, `docs/UPDATE_LOG.md`, `docs/STATUS.md`, `docs/PENDING.md`, `tests/TEST_INDEX.md`.
 - **Commands Run**: focused W5-C tests **16 passed**; Ruff on touched agent files/tests **clean**; full suite **127 passed, 17 skipped, 3 xfailed**.
 - **Status**: PARTIAL. Tool handlers are injectable and most service calls remain unconfigured. PostgreSQL persistence, durable graph resume, and full service worker coverage remain open.
+
+
+- **Timestamp**: 2026-11-29T18:31:00+05:30
+- **Task IDs Touched**: W6-A
+- **Files Created / Changed**: `farm_twin/mlops/{datasets,feature_store,registry,feedback,conformal,pipelines}.py`, `farm_twin/mlops/README.md`, `farm_twin/mlops/__init__.py`, `tests/test_mlops.py`, `docs/HOW_TO_RUN.md`, `tasks.yaml`, `status.yaml`, `docs/UPDATE_LOG.md`, `docs/STATUS.md`, `docs/PENDING.md`, `tests/TEST_INDEX.md`.
+- **Commands Run**: W6-A tests **7 passed**; full suite **134 passed, 17 skipped, 3 xfailed**; Ruff on package/tests **clean**; `import farm_twin.mlops` passed.
+- **Status**: PARTIAL. Feature/registry/feedback stores remain in-memory; T2/T5 need injected tested model services; T1 threshold must be supplied explicitly to avoid inventing an exact count for D1's “several hundred”.
+

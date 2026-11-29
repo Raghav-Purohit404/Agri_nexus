@@ -146,7 +146,7 @@ Added in **W0-4** (`experiments/reproduce_*.py`).
 | **React Production Frontend** | W5-A | PASS1 (build, unit, desktop/mobile E2E and axe passed 2026-11-29) | `cd frontend && pnpm install --frozen-lockfile && pnpm run build && pnpm test && pnpm exec playwright test` |
 | **Farm Coach Vernacular Workflow** | W5-B | PARTIAL (service layer and focused tests pass; production persistence/calibration incomplete) | `.\.venv311\Scripts\python.exe -m pytest tests/test_coach.py tests/test_coach_deep.py -q` |
 | **Governed Agent Orchestration** | W5-C | PARTIAL (tool wrapper, approval, gates and tests; durable runtime incomplete) | `.\.venv311\Scripts\python.exe -m pytest tests/test_agents.py tests/test_agents_deep.py tests/test_dummy_agents.py -q` |
-| **MLOps Registry & Leakage Tests** | W6-A | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_mlops.py` |
+| **MLOps Registry & Leakage Tests** | W6-A | PARTIAL (7 named tests pass; stores are in-memory and pipeline training is injected) | `.\.venv311\Scripts\python.exe -m pytest tests/test_mlops.py -q` |
 | **Vision Stand Counter** | W6-B | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_vision.py` |
 | **Pilot Pre-registration Protocol** | W6-C | NOT STARTED | `.\.venv311\Scripts\python.exe experiments/pilot_protocol.py` |
 | **Hardening & Security Audits** | W6-D | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_hardening.py` |
@@ -166,6 +166,20 @@ CVaR calibration table is intentionally empty because no source was verified.
 ```
 
 Both commands were run successfully on 2026-11-29.
+
+## MLOps checks (W6-A)
+
+**Status: PARTIAL.** Dataset manifests are immutable and SHA-256 addressed;
+feature reads are prediction-time filtered; model transitions require a
+`PromotionDecision`; feedback separates weather, management and model error; and
+conformal intervals require disjoint season sets. Registry/feature/learning
+state is in-memory. T2/T5 need injected model services and T1 requires a caller
+supplied D1 sample threshold.
+
+```powershell
+.\.venv311\Scripts\python.exe -m pytest tests/test_mlops.py -q
+.\.venv311\Scripts\python.exe -m ruff check farm_twin/mlops/ tests/test_mlops.py
+```
 
 ## Agent safety checks (W5-C)
 

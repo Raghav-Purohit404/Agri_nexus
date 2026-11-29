@@ -67,3 +67,4 @@ This document records architectural decisions, spec conflict resolutions, overri
 | Solar & Agrivoltaics | Perez transposition, Faiman PV, 3D obstacle shadows, strip SVF. | PV golden verified | Agrivoltaic yield response carries undismissable `agrivoltaic_unvalidated` flag. |
 | Optimization | Pyomo + HiGHS exact CVaR MILP; CP-SAT labour scheduler. | Prototype verified (21 ms) | Budget, power window, and chance constraints enforced. |
 | Data Ingestion | Open-Meteo, NASA POWER, SoilGrids, Sentinel-2 mixed-pixel policy. | Provider contracts coded | Sub-pixel plots (< 100 m²) flagged with inflated variance; never reported pure. |
+- D8 (2026-11-29): D1 specifies “several hundred” pooled plot-seasons without an exact count; the T1 pipeline therefore requires an explicit `min_plot_seasons` from its evaluator and has no fabricated default. It still requires positive skill against the best simpler model.

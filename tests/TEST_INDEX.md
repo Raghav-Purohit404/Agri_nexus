@@ -24,6 +24,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_hydraulics.py`](tests/test_hydraulics.py) | 3 | tests/test_hydraulics.py |
 | [`tests/test_ingestion.py`](tests/test_ingestion.py) | 4 | tests/test_ingestion.py |
 | [`tests/test_migrations.py`](tests/test_migrations.py) | 3 | tests/test_migrations.py |
+| [`tests/test_mlops.py`](tests/test_mlops.py) | 7 | No description |
 | [`tests/test_optimization.py`](tests/test_optimization.py) | 4 | tests/test_optimization.py |
 | [`tests/test_p09_p16_contracts.py`](tests/test_p09_p16_contracts.py) | 8 | P09-P16 pure contract tests; runtime execution requires the project's Python 3.11 extras. |
 | [`tests/test_personalization.py`](tests/test_personalization.py) | 10 | tests/test_personalization.py |
@@ -37,8 +38,8 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 31  
-**Total test functions**: 138  
+**Total test files**: 32  
+**Total test functions**: 145  
 
 ## Detailed File Index
 
@@ -200,6 +201,17 @@ A CI test verifies that this file is kept up to date.
 - **`test_alembic_offline_sql_generation`**: Verifies that Alembic can generate offline SQL migration script from base to head.
 - **`test_alembic_upgrade_downgrade_postgis`**: Tests full upgrade -> downgrade -> upgrade migration cycle against real PostGIS.
 - **`test_orm_schema_divergence`**: Checks for schema divergence between SQLAlchemy ORM models and live PostGIS DB.
+
+### [`tests/test_mlops.py`](tests/test_mlops.py)
+*No description*
+
+- **`test_dataset_hash_tracks_content_and_manifest_is_immutable`**: No description
+- **`test_error_attribution_sums_and_learning_ledger_records_z_pit_coverage`**: No description
+- **`test_feature_store_as_of_and_leakage_guard`**: No description
+- **`test_model_registry_requires_promotion_gate_decision`**: No description
+- **`test_split_conformal_uses_disjoint_seasons_and_heldout_coverage`**: No description
+- **`test_t1_residual_pipeline_refuses_below_explicit_d1_threshold`**: No description
+- **`test_thin_pipeline_registry_calls_service`**: No description
 
 ### [`tests/test_optimization.py`](tests/test_optimization.py)
 *tests/test_optimization.py*
