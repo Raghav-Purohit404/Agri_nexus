@@ -17,6 +17,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_coach.py`](tests/test_coach.py) | 2 | Tests for the W5-B Coach MVP components. |
 | [`tests/test_coach_deep.py`](tests/test_coach_deep.py) | 9 | No description |
 | [`tests/test_composed_engine.py`](tests/test_composed_engine.py) | 7 | tests/test_composed_engine.py |
+| [`tests/test_crop_hi_reference.py`](tests/test_crop_hi_reference.py) | 4 | AquaCrop reference harvest-index equations for grain crops. |
 | [`tests/test_crop_library.py`](tests/test_crop_library.py) | 6 | tests/test_crop_library.py |
 | [`tests/test_dummy_agents.py`](tests/test_dummy_agents.py) | 1 | tests/test_dummy_agents.py |
 | [`tests/test_emulator.py`](tests/test_emulator.py) | 2 | tests/test_emulator.py |
@@ -33,16 +34,18 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_personalization.py`](tests/test_personalization.py) | 10 | tests/test_personalization.py |
 | [`tests/test_pilot_protocol.py`](tests/test_pilot_protocol.py) | 5 | Tests for the W6-C pilot protocol MVP. |
 | [`tests/test_promotion_gate.py`](tests/test_promotion_gate.py) | 3 | tests/test_promotion_gate.py |
+| [`tests/test_root_depth_reference.py`](tests/test_root_depth_reference.py) | 2 | Root growth bounds for the crop season engine. |
 | [`tests/test_scientific_kernels.py`](tests/test_scientific_kernels.py) | 6 | Hand-checkable scientific and domain contract tests for P01–P08. |
 | [`tests/test_shading.py`](tests/test_shading.py) | 3 | tests/test_shading.py |
 | [`tests/test_soil_kriging.py`](tests/test_soil_kriging.py) | 1 | tests/test_soil_kriging.py |
 | [`tests/test_spacing.py`](tests/test_spacing.py) | 7 | tests/test_spacing.py |
+| [`tests/test_stress_reference.py`](tests/test_stress_reference.py) | 3 | Water stress threshold adjustment tests against AquaCrop-OSPy. |
 | [`tests/test_test_index_freshness.py`](tests/test_test_index_freshness.py) | 1 | tests/test_test_index_freshness.py |
 | [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 35
-**Total test functions**: 158
+**Total test files**: 38
+**Total test functions**: 167
 
 ## Detailed File Index
 
@@ -154,6 +157,14 @@ A CI test verifies that this file is kept up to date.
 - **`test_rothc_modifiers_and_carbon_balance_r14`**: RothC temperature factors, 1-pool decay, and carbon balance < 1e-9.
 - **`test_salinity_and_nutrients_r14`**: Salinity and nitrogen transport conserve mass within R14 tolerances.
 - **`test_saxton_rawls_pedotransfer_textures`**: Saxton-Rawls produces physical theta_wp < theta_fc < theta_sat across textures.
+
+### [`tests/test_crop_hi_reference.py`](tests/test_crop_hi_reference.py)
+*AquaCrop reference harvest-index equations for grain crops.*
+
+- **`test_co2_productivity_factor_matches_aquacrop_formula_for_1979`**: No description
+- **`test_grain_biomass_productivity_declines_during_yield_formation`**: No description
+- **`test_grain_hi_uses_linear_tail_and_reaches_hi0`**: No description
+- **`test_reference_hi_is_zero_until_after_hi_start`**: No description
 
 ### [`tests/test_crop_library.py`](tests/test_crop_library.py)
 *tests/test_crop_library.py*
@@ -288,6 +299,12 @@ A CI test verifies that this file is kept up to date.
 - **`test_ladder_drift_rollback_and_agent_block`**: D1 baseline ladder skill score, DriftMonitor rollback, and agent promotion guard.
 - **`test_promotion_gate_criteria_and_loso`**: Candidate must achieve CRPS <= 0.95*parent, no RMSE > +10%, coverage in [0.80, 0.97].
 
+### [`tests/test_root_depth_reference.py`](tests/test_root_depth_reference.py)
+*Root growth bounds for the crop season engine.*
+
+- **`test_actual_root_depth_cannot_overshoot_potential_depth`**: No description
+- **`test_potential_root_depth_matches_aquacrop_wheat_dap8`**: No description
+
 ### [`tests/test_scientific_kernels.py`](tests/test_scientific_kernels.py)
 *Hand-checkable scientific and domain contract tests for P01–P08.*
 
@@ -320,6 +337,13 @@ A CI test verifies that this file is kept up to date.
 - **`test_holliday_yield_and_economic_optimum`**: Holliday yield response and rho* match Spec Digest §3.7 unit check.
 - **`test_planting_grid_engine_points_and_feasibility`**: PlantingGridEngine generates coordinates and enforces feasibility rule (<2 rows or <4/row).
 - **`test_stakeout_sheet_generation`**: generate_stakeout_sheet produces farmer-friendly instructions in local units.
+
+### [`tests/test_stress_reference.py`](tests/test_stress_reference.py)
+*Water stress threshold adjustment tests against AquaCrop-OSPy.*
+
+- **`test_cold_transpiration_stress_is_bounded_and_matches_reference_curve`**: No description
+- **`test_et0_adjustment_changes_stress_threshold_at_high_et0`**: No description
+- **`test_et0_adjustment_preserves_no_stress_threshold_at_low_et0`**: No description
 
 ### [`tests/test_test_index_freshness.py`](tests/test_test_index_freshness.py)
 *tests/test_test_index_freshness.py*

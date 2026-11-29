@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 import math
+import json
+from pathlib import Path
 
 import pytest
 
 from farm_twin.models.crop.transpiration_biomass_hi import (
     biomass_increment,
+    co2_productivity_factor,
     find_higc,
     harvest_index_reference,
 )
@@ -40,3 +43,9 @@ def test_grain_biomass_productivity_declines_during_yield_formation() -> None:
     )
     assert before == pytest.approx(0.03)
     assert during < before
+
+
+def test_co2_productivity_factor_matches_aquacrop_formula_for_1979() -> None:
+    fixture = json.loads((Path(__file__).parent / "golden" / "noaa_mauna_loa_co2_annual.json").read_text())
+    ppm = fixture["values"]["1979"]
+    assert co2_productivity_factor(ppm, wp_g_m2=15) == pytest.approx(0.9159492618742547)

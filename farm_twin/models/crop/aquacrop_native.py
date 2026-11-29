@@ -39,10 +39,11 @@ from pydantic import BaseModel, Field
 
 from farm_twin.models.crop.canopy import cc_growth, cc_curve
 from farm_twin.models.crop.phenology_roots import growing_degree_days, potential_root_depth, actual_root_depth, stage_of
-from farm_twin.models.crop.stress import water_stress
+from farm_twin.models.crop.stress import cold_transpiration_stress, water_stress
 from farm_twin.models.crop.transpiration_biomass_hi import (
     find_higc,
     find_hi_linear,
+    co2_productivity_factor,
     harvest_index_reference,
     transpiration_potential,
     biomass_increment,
@@ -119,7 +120,7 @@ def run_season(
     gdd_method = int(param("GDDmethod", 3))
     zmin = float(param("Zmin", 0.3))
     zmax = float(param("Zmax", 1.5))
-    pct_zmin = float(param("PctZmin", 40))
+    pct_zmin = float(param("PctZmin", 70))
     fshape_r = float(param("fshape_r", 1.5))
     hi0 = float(param("HI0", 0.48))
     crop_type = int(param("CropType", 1))
@@ -129,11 +130,21 @@ def run_season(
     higc = find_higc(hi0, max(1, yld_days))
     linear_switch, linear_rate = find_hi_linear(hi0, yld_days, higc)
     wp = float(param("WP", 15))
+    f_co2 = float(param("fCO2", 1.0))
+    co2_ppm = param("CO2ppm")
+    if co2_ppm is not None:
+        f_co2 = co2_productivity_factor(
+            float(co2_ppm),
+            wp_g_m2=wp,
+            bsted=float(param("bsted", 0.000138)),
+            bface=float(param("bface", 0.001165)),
+            fsink=float(param("fsink", 0.5)),
+        )
     model = water_balance or LayeredWaterBalance()
     column = initial_water.model_copy(deep=True)
     cc = biomass = biomass_nostress = irrigation_sum = tr_sum = 0.0
     root_depth = zmin
-    previous_potential = zmin * pct_zmin / 100
+    previous_potential = zmin
     daily = []
     season_cap = float(policy.get("season_cap_mm", float("inf")))
     max_depth = float(policy.get("max_depth_mm", float("inf")))
@@ -164,10 +175,20 @@ def run_season(
         rz = root_zone_water(column.layers, root_depth)
         dr_frac = min(1, max(0, rz.depletion_mm / max(rz.taw_mm, 1e-9)))
         ks_exp = water_stress(
-            dr_frac, float(param("p_up1", 0.2)), float(param("p_lo1", 0.65)), float(param("fshape_w1", 5))
+            dr_frac,
+            float(param("p_up1", 0.2)),
+            float(param("p_lo1", 0.65)),
+            float(param("fshape_w1", 5)),
+            et0_mm=et0,
+            adjust_p_for_et0=bool(param("ETadj", 0)),
         )
         ks_sto = water_stress(
-            dr_frac, float(param("p_up2", 0.65)), float(param("p_lo2", 1)), float(param("fshape_w2", 2.5))
+            dr_frac,
+            float(param("p_up2", 0.65)),
+            float(param("p_lo2", 1)),
+            float(param("fshape_w2", 2.5)),
+            et0_mm=et0,
+            adjust_p_for_et0=bool(param("ETadj", 0)),
         )
         prev_cc = cc
         if time_adj < emergence:
@@ -176,7 +197,14 @@ def run_season(
             cc = cc_growth(time_adj - emergence, cc0, ccx, cgc, cc, ks_exp)
         else:
             cc = cc_curve(time_adj, cc0, ccx, cgc, senescence, cdc, ccx)
-        tr_pot = transpiration_potential(float(param("Kcb", 1.1)), cc, et0)
+        ks_cold = (
+            cold_transpiration_stress(
+                gdd, float(param("GDD_lo", 0)), float(param("GDD_up", 14))
+            )
+            if int(param("TrColdStress", 0)) == 1
+            else 1.0
+        )
+        tr_pot = transpiration_potential(float(param("Kcb", 1.1)), cc, et0, ks_cold)
         gross = 0.0
         mode = policy.get("mode", "RAINFED")
         if mode == "FIXED_SCHEDULE":
@@ -205,6 +233,7 @@ def run_season(
             wp,
             flux.transpiration_mm,
             et0,
+            f_co2=f_co2,
             crop_type=crop_type,
             hi_t=hi_t,
             yld_form_days=yld_days,
@@ -217,6 +246,7 @@ def run_season(
             wp,
             tr_pot,
             et0,
+            f_co2=f_co2,
             crop_type=crop_type,
             hi_t=hi_t,
             yld_form_days=yld_days,

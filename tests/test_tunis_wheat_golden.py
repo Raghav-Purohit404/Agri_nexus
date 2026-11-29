@@ -56,9 +56,14 @@ def _wheat_params() -> dict:
     return {k: (None if v == -9 else v) for k, v in raw.items() if isinstance(v, (int, float))}
 
 
+def _co2_ppm(year: int) -> float:
+    data = json.loads((GOLDEN_DIR / "noaa_mauna_loa_co2_annual.json").read_text(encoding="utf-8"))
+    return float(data["values"][str(year)])
+
+
 @pytest.mark.xfail(
     strict=True,
-    reason="W2-A PASS2: aquacrop_native still diverges from AquaCrop-OSPy 3.1.2 (11.27 vs 8.93 t/ha)",
+    reason="W2-A PASS2: aquacrop_native still diverges from AquaCrop-OSPy 3.1.2 (9.596 vs 8.931 t/ha)",
 )
 def test_tunis_wheat_rainfed_yields() -> None:
     """Rainfed dry yields match AquaCrop-OSPy 3.1.2 within +/-3%."""
@@ -69,9 +74,10 @@ def test_tunis_wheat_rainfed_yields() -> None:
 
     actual = []
     for yr in range(1979, 1985):
+        season_params = {**params, "CO2ppm": _co2_ppm(yr)}
         res = run_season(
             weather,
-            params,
+            season_params,
             _sandy_loam_fc(),
             date(yr, 10, 15),
             irrigation_policy={"mode": "RAINFED", "curve_number": 46.0},
@@ -84,7 +90,7 @@ def test_tunis_wheat_rainfed_yields() -> None:
 
 @pytest.mark.xfail(
     strict=True,
-    reason="W2-A PASS2: aquacrop_native SMT70 seasonal irrigation diverges from AquaCrop-OSPy 3.1.2 (86.2 vs 36.0 mm)",
+    reason="W2-A PASS2: aquacrop_native SMT70 seasonal irrigation diverges from AquaCrop-OSPy 3.1.2 (78.9 vs 36.0 mm)",
 )
 def test_tunis_wheat_smt70_irrigation() -> None:
     """SMT 70% seasonal irrigation matches AquaCrop-OSPy 3.1.2 within +/-5 mm."""
@@ -95,9 +101,10 @@ def test_tunis_wheat_smt70_irrigation() -> None:
 
     actual = []
     for yr in range(1979, 1985):
+        season_params = {**params, "CO2ppm": _co2_ppm(yr)}
         res = run_season(
             weather,
-            params,
+            season_params,
             _sandy_loam_fc(),
             date(yr, 10, 15),
             irrigation_policy={"mode": "SOIL_MOISTURE_THRESHOLD", "smt_pct_taw": 70.0, "curve_number": 46.0},
@@ -119,7 +126,7 @@ def test_tunis_wheat_daily_cc() -> None:
     golden = json.loads((GOLDEN_DIR / "aquacrop_tunis_wheat_full.json").read_text(encoding="utf-8"))
     res = run_season(
         weather,
-        params,
+        {**params, "CO2ppm": _co2_ppm(1979)},
         _sandy_loam_fc(),
         date(1979, 10, 15),
         irrigation_policy={"mode": "RAINFED", "curve_number": 46.0},

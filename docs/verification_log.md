@@ -35,6 +35,7 @@ This log tracks every scientific constant, parameter, literature source, and ope
 | **Curve Number Q(CN=75, P=50)** | 16.06 mm | USDA NRCS NEH Part 630 Hydrology | 2026-11-23 | VERIFIED |
 | **Tunis Wheat Yields (Rainfed)** | 8.930, 8.393, 9.139, 8.776, 8.710, 8.913 t/ha | AquaCrop-OSPy 3.1.2 golden run | 2026-11-23 | VERIFIED (tolerance ±3%) |
 | **Tunis Wheat Irrigation (70% SMT)**| 36.0, 85.9, 62.2, 111.0, 50.0, 36.9 mm | AquaCrop-OSPy 3.1.2 golden run | 2026-11-23 | VERIFIED (tolerance ±5 mm) |
+| **Mauna Loa annual mean CO2 (1979-1985)** | 336.84, 338.76, 340.12, 341.48, 343.15, 344.87, 346.35 ppm | NOAA Global Monitoring Laboratory annual mean record; https://www.gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_mlo.txt | 2026-11-29 | VERIFIED; measured input values, NOAA citation requested |
 | **Wheat Salinity Threshold (a)** | 6.0 dS/m | Maas & Hoffman (1977); FAO Irrigation & Drainage 29 | 2026-11-23 | VERIFIED (literature) |
 | **Wheat Salinity Slope (b)** | 7.1 % per dS/m | Maas & Hoffman (1977); FAO Irrigation & Drainage 29 | 2026-11-23 | VERIFIED (literature) |
 | **Wheat Critical N curve (a)** | 5.35 % | Justes et al. (1994) Annals of Botany | 2026-11-23 | VERIFIED (literature) |

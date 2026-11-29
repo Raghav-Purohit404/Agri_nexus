@@ -32,13 +32,44 @@ import math
 from farm_twin.core.errors import MissingDataError
 
 
-def water_stress(dr_fraction: float, p_up: float, p_lo: float, fshape: float) -> float:
+def water_stress(
+    dr_fraction: float,
+    p_up: float,
+    p_lo: float,
+    fshape: float,
+    *,
+    et0_mm: float | None = None,
+    adjust_p_for_et0: bool = False,
+) -> float:
+    if adjust_p_for_et0:
+        if et0_mm is None or et0_mm < 0:
+            raise ValueError("a nonnegative ET0 is required when adjusting stress thresholds")
+        p_up += 0.04 * (5 - et0_mm) * math.log10(10 - 9 * p_up)
+        p_lo += 0.04 * (5 - et0_mm) * math.log10(10 - 9 * p_lo)
+        p_up = min(1.0, max(0.0, p_up))
+        p_lo = min(1.0, max(0.0, p_lo))
     if not 0 <= dr_fraction <= 1 or not 0 <= p_up < p_lo <= 1 or fshape < 0:
         raise ValueError("invalid depletion or stress threshold parameters")
     dr_rel = min(1.0, max(0.0, (dr_fraction - p_up) / (p_lo - p_up)))
     if fshape == 0:
         return 1 - dr_rel
     return 1 - (math.expm1(fshape * dr_rel) / math.expm1(fshape))
+
+
+def cold_transpiration_stress(gdd: float, gdd_lo: float, gdd_up: float) -> float:
+    """AquaCrop cold response for transpiration between crop GDD thresholds."""
+    if gdd_up <= gdd_lo:
+        raise ValueError("upper GDD threshold must exceed lower threshold")
+    if gdd >= gdd_up:
+        return 1.0
+    if gdd <= gdd_lo:
+        return 0.0
+    ks_up = 1.0
+    ks_lo = 0.02
+    shape = -math.log((ks_lo * ks_up - 0.98 * ks_lo) / (0.98 * (ks_up - ks_lo)))
+    gdd_rel = (gdd - gdd_lo) / (gdd_up - gdd_lo)
+    response = (ks_up * ks_lo) / (ks_lo + (ks_up - ks_lo) * math.exp(-shape * gdd_rel))
+    return min(1.0, max(0.0, response - ks_lo * (1.0 - gdd_rel)))
 
 
 def salinity_stress(ece_root_dSm: float, threshold_dSm: float | None, slope_pct_per_dSm: float | None) -> float:

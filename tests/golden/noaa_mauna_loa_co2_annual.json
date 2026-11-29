@@ -1,0 +1,15 @@
+{
+  "source": "NOAA Global Monitoring Laboratory, Mauna Loa annual mean CO2 data",
+  "source_url": "https://www.gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_mlo.txt",
+  "retrieved_date": "2026-11-29",
+  "units": "ppm dry-air mole fraction",
+  "values": {
+    "1979": 336.84,
+    "1980": 338.76,
+    "1981": 340.12,
+    "1982": 341.48,
+    "1983": 343.15,
+    "1984": 344.87,
+    "1985": 346.35
+  }
+}

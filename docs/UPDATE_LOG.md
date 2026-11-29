@@ -1,9 +1,9 @@
 # RESUME_HERE
 last_completed_task: FINAL-REPORT (DONE; residual implementation and evidence needs are documented)
 in_progress_task: W2-A ENGINE golden diagnosis and correction (partial; golden targets still fail)
-next_3_tasks: Continue W2-A by diffing daily Ks/biomass and resolving first water-balance divergence; then proceed PERSISTENCE; then W4-B operation count
-blockers / needs-developer-decision: No external blocker for engine diagnosis; daily Ks/biomass comparison and golden reproduction remain incomplete
-last_updated: 2026-11-29T19:37:43+05:30
+next_3_tasks: Continue W2-A with two-stage soil evaporation and full daily flux alignment; then proceed PERSISTENCE; then W4-B operation count
+blockers / needs-developer-decision: No external blocker; one-stage native soil evaporation is the first measured water-state divergence
+last_updated: 2026-11-29T20:00:08+05:30
 
 # TASK LEDGER
 | ID | title | tier | status | coded | tested | integrated | validated | key files | pytest pass/fail/skip | date |
@@ -37,6 +37,25 @@ last_updated: 2026-11-29T19:37:43+05:30
 | W6-D | HARDENING: Profiling, load testing, security review, privacy consent/delete, runbooks | T3 | PARTIAL | YES | NO | NO | NO | `docs/SECURITY_CHECKLIST.md`, `docs/runbooks/deploy.md`, `docs/runbooks/restore.md` | NOT RUN: no hardening test suite | 2026-11-29 |
 | FINAL-HALO | FINAL: HALO Integration Checklist & Verification (RESULT_INTEGRATION.md) | T1 | TODO | NO | NO | NO | NO | `farm_twin/halo/interfaces.py`, `tests/test_halo_integration.py` | NOT RUN: final integration conformance suite absent; HALO internals intentionally remain stubs | 2026-11-29 |
 # SESSION JOURNAL
+- **Timestamp**: 2026-11-29T20:00:08+05:30
+- **Task IDs Touched**: W2-A
+- **Files Created / Changed**:
+  - `farm_twin/models/crop/aquacrop_native.py`, `phenology_roots.py`, `stress.py`, `transpiration_biomass_hi.py` (reference HI, CO2, ET0 water-stress, cold transpiration, and root-depth equations)
+  - `tests/test_crop_hi_reference.py`, `tests/test_stress_reference.py`, `tests/test_root_depth_reference.py` (named kernel regressions)
+  - `tests/golden/noaa_mauna_loa_co2_annual.json` (NOAA measured ppm inputs; SHA-256 `20dd8ad0a4996fe6c7e487f613f6edc6274abbaa41bfb8291f677de08e613152`)
+  - `tests/golden/wheat_params.json`, `tests/test_tunis_wheat_golden.py` (added AquaCrop wheat PctZmin=70 and per-season atmospheric CO2 input; corrected calendar alignment)
+  - `tests/TEST_INDEX.md` (regenerated after adding the new named test modules)
+  - `RESULT_W2A.md`, `docs/verification_log.md`, `docs/licence_register.csv` (measured series, remaining gap, data provenance and attribution)
+- **Commands Run**:
+  - `.venv311\Scripts\python.exe -m pytest tests/test_root_depth_reference.py tests/test_stress_reference.py tests/test_crop_hi_reference.py tests/test_tunis_wheat_golden.py -q` (9 passed, 3 xfailed)
+  - `.venv311\Scripts\ruff.exe check farm_twin\models\crop tests\test_root_depth_reference.py tests\test_stress_reference.py tests\test_crop_hi_reference.py tests\test_tunis_wheat_golden.py` (passed)
+  - `.venv311\Scripts\python.exe -m pytest -q` (156 passed, 17 skipped, 3 xfailed; after `tools/gen_test_index.py` regenerated the stale index)
+  - `.venv311\Scripts\python.exe tools\gen_test_index.py` (passed)
+  - `Get-FileHash tests\golden\noaa_mauna_loa_co2_annual.json -Algorithm SHA256` (20DD8AD0A4996FE6C7E487F613F6EDC6274ABBAA41BFB8291F677DE08E613152)
+- **Measured Findings**: root depth matches reference at DAP 8 (0.314295 m); ET0, CC, and HI match at DAP 13; native CC first exceeds 0.01 at DAP 112. Native soil evaporation exceeds reference from DAP 1; by DAP 4 this shifts native Ks_exp to 0.998675 vs 1.0. Current six-season yields and irrigation remain outside golden tolerances; exact arrays are in `RESULT_W2A.md`.
+- **Not Run**: Two-stage soil evaporation correction, performance target, emulator/payoff, E1-E4 reruns, persistence, W4-B, depth tests, W5-C, W6-D, W2-C/W2-B live/container checks, type debt, coverage, and final reconciliation.
+- **Open Issue**: Native evaporation remains one-stage and overdraws water. Implement FAO/AquaCrop stage-1/stage-2 evaporation first; only then retune/evaluate later stress and irrigation differences.
+
 - **Timestamp**: 2026-11-29T19:37:43+05:30
 - **Task IDs Touched**: W2-A
 - **Files Created / Changed**:

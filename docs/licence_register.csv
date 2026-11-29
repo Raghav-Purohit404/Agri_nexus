@@ -42,3 +42,4 @@ NASA_POWER,v2,Public Domain,API boundary,HTTP API,NASA solar/meteorological data
 ISRIC_SoilGrids,v2,CC-BY-4.0,API boundary,HTTP API,Global digital soil mapping
 Agmarknet,v1,Government Open Data,API boundary,HTTP API,Indian agricultural market prices
 IMD_Weather,v1,Government Open Data,API boundary,HTTP API,India Meteorological Department
+NOAA_GML_Mauna_Loa_CO2,Annual mean 1959-2025,NOAA GML public data terms,Test fixture,Test-only,Values imported from https://www.gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_mlo.txt; NOAA GML requests attribution in publications

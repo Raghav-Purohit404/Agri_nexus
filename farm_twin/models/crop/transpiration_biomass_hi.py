@@ -33,10 +33,10 @@ from __future__ import annotations
 import math
 
 
-def transpiration_potential(kcb: float, canopy_cover: float, et0_mm: float) -> float:
+def transpiration_potential(kcb: float, canopy_cover: float, et0_mm: float, ks_temp: float = 1.0) -> float:
     cc = min(1.0, max(0.0, canopy_cover))
     cc_star = min(1.0, 1.72 * cc - cc**2 + 0.3 * cc**3)
-    return max(0.0, kcb * cc_star * et0_mm)
+    return max(0.0, kcb * cc_star * et0_mm * min(1.0, max(0.0, ks_temp)))
 
 
 def transpiration_actual(
@@ -78,6 +78,38 @@ def biomass_increment(
         light_limited_t_ha = rue_g_mj * fpar * par_mj_m2 * 0.01
         return max(0.0, min(water_driven_t_ha, light_limited_t_ha))
     return max(0.0, water_driven_t_ha)
+
+
+def co2_productivity_factor(
+    co2_ppm: float,
+    *,
+    wp_g_m2: float,
+    reference_ppm: float = 369.41,
+    bsted: float = 0.000138,
+    bface: float = 0.001165,
+    fsink: float = 0.5,
+) -> float:
+    """AquaCrop water-productivity adjustment for atmospheric CO2."""
+    if co2_ppm <= 0 or reference_ppm <= 0 or wp_g_m2 < 0 or not 0 <= fsink <= 1:
+        raise ValueError("invalid CO2 or crop productivity parameters")
+    fw = 0.0 if co2_ppm <= reference_ppm else min(1.0, (co2_ppm - reference_ppm) / (550 - reference_ppm))
+    old_factor = (co2_ppm / reference_ppm) / (
+        1.0
+        + (co2_ppm - reference_ppm)
+        * ((1.0 - fw) * bsted + fw * (bsted * fsink + bface * (1.0 - fsink)))
+    )
+    if co2_ppm <= reference_ppm:
+        raw_factor = old_factor
+    else:
+        shape = -4.61824 - 3.43831 * fsink - 5.32587 * fsink**2
+        if co2_ppm >= 2000:
+            new_factor = 1.58
+        else:
+            relative = (co2_ppm - reference_ppm) / (2000 - reference_ppm)
+            new_factor = 1.0 + 0.58 * (math.exp(relative * shape) - 1.0) / (math.exp(shape) - 1.0)
+        raw_factor = old_factor if co2_ppm <= 550 and old_factor < new_factor else new_factor
+    crop_type_factor = 0.0 if wp_g_m2 >= 40 else 1.0 if wp_g_m2 <= 20 else (40 - wp_g_m2) / 20
+    return 1.0 + crop_type_factor * (raw_factor - 1.0)
 
 
 def find_higc(hi0: float, yld_form_days: int, hi_ini: float = 0.01) -> float:

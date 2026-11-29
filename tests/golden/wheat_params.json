@@ -27,6 +27,7 @@
  "Name": "Wheat",
  "PlantMethod": 1.0,
  "PlantPop": 4500000.0,
+ "PctZmin": 70.0,
  "PolColdStress": 1,
  "PolHeatStress": 1,
  "SeedSize": 1.5,

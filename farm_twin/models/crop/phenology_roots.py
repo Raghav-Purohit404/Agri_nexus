@@ -55,14 +55,16 @@ def potential_root_depth(
 ) -> float:
     if max_rooting <= 0 or fshape_r <= 0 or zmax_m < zmin_m:
         raise ValueError("invalid root parameters")
-    zini = max(zmin_m, zmin_m * pct_zmin / 100)
+    if not 0 <= pct_zmin <= 100:
+        raise ValueError("PctZmin must be between 0 and 100")
+    zini = zmin_m * pct_zmin / 100
     t0 = round(emergence / 2)
     if t >= max_rooting:
         return zmax_m
     if t <= t0:
-        return zini
+        return max(zmin_m, zini)
     fraction = (t - t0) / (max_rooting - t0)
-    return zini + (zmax_m - zini) * fraction ** (1 / fshape_r)
+    return max(zmin_m, zini + (zmax_m - zini) * fraction ** (1 / fshape_r))
 
 
 def actual_root_depth(
@@ -82,7 +84,10 @@ def actual_root_depth(
     relative = max(0.0, (theta - theta_wp) / max(1e-12, theta_fc - theta_wp))
     kroot = min(1.0, relative / 0.2)
     limit = min(soil_depth_m, restrictive_depth_m if restrictive_depth_m is not None else soil_depth_m)
-    return min(limit, max(previous_m, previous_m + increment * kroot))
+    # A stressed root system can lag potential growth, but cannot exceed today's
+    # potential depth. Preserve an already established root front if the raw
+    # potential curve starts below it (e.g. Zmin > Zini).
+    return min(limit, max(previous_m, potential_m), max(previous_m, previous_m + increment * kroot))
 
 
 def stage_of(
