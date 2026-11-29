@@ -58,7 +58,7 @@ def _wheat_params() -> dict:
 
 @pytest.mark.xfail(
     strict=True,
-    reason="W2-A PASS2: aquacrop_native simplified canopy/HI/stress diverges from AquaCrop-OSPy 3.1.2 (11.20 vs 8.93 t/ha)",
+    reason="W2-A PASS2: aquacrop_native still diverges from AquaCrop-OSPy 3.1.2 (11.27 vs 8.93 t/ha)",
 )
 def test_tunis_wheat_rainfed_yields() -> None:
     """Rainfed dry yields match AquaCrop-OSPy 3.1.2 within +/-3%."""
@@ -84,7 +84,7 @@ def test_tunis_wheat_rainfed_yields() -> None:
 
 @pytest.mark.xfail(
     strict=True,
-    reason="W2-A PASS2: aquacrop_native SMT70 seasonal irrigation diverges from AquaCrop-OSPy 3.1.2 (84.6 vs 36.0 mm)",
+    reason="W2-A PASS2: aquacrop_native SMT70 seasonal irrigation diverges from AquaCrop-OSPy 3.1.2 (86.2 vs 36.0 mm)",
 )
 def test_tunis_wheat_smt70_irrigation() -> None:
     """SMT 70% seasonal irrigation matches AquaCrop-OSPy 3.1.2 within +/-5 mm."""
@@ -110,7 +110,7 @@ def test_tunis_wheat_smt70_irrigation() -> None:
 
 @pytest.mark.xfail(
     strict=True,
-    reason="W2-A PASS2: aquacrop_native daily CC diverges from AquaCrop-OSPy 3.1.2 (+/-0.01)",
+    reason="W2-A PASS2: aquacrop_native daily CC first exceeds +/-0.01 at DAP 112",
 )
 def test_tunis_wheat_daily_cc() -> None:
     """Daily canopy cover matches AquaCrop-OSPy 3.1.2 within +/-0.01."""
@@ -125,6 +125,11 @@ def test_tunis_wheat_daily_cc() -> None:
         irrigation_policy={"mode": "RAINFED", "curve_number": 46.0},
     )
     actual_cc = [row["cc"] for row in res.daily]
-    expected_cc = golden["rainfed_daily_cc"][: len(actual_cc)]
-    for i, (a, e) in enumerate(zip(actual_cc, expected_cc)):
-        assert a == pytest.approx(e, abs=0.01), f"Day {i}: got {a:.4f}, expected {e:.4f}"
+    # The reference CC series covers the golden simulation window (1979-10-01),
+    # while the forcing CSV starts earlier; align the crop output by calendar date.
+    simulation_start = date(1979, 10, 1)
+    reference_offset = (date(1979, 10, 15) - simulation_start).days
+    expected_cc = golden["rainfed_daily_cc"][reference_offset : reference_offset + len(actual_cc)]
+    assert len(expected_cc) == len(actual_cc), "reference canopy series does not cover the simulated dates"
+    for i, (a, e) in enumerate(zip(actual_cc, expected_cc), start=1):
+        assert a == pytest.approx(e, abs=0.01), f"DAP {i}: got {a:.4f}, expected {e:.4f}"

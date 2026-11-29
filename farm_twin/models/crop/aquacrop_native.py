@@ -42,6 +42,7 @@ from farm_twin.models.crop.phenology_roots import growing_degree_days, potential
 from farm_twin.models.crop.stress import water_stress
 from farm_twin.models.crop.transpiration_biomass_hi import (
     find_higc,
+    find_hi_linear,
     harvest_index_reference,
     transpiration_potential,
     biomass_increment,
@@ -121,8 +122,12 @@ def run_season(
     pct_zmin = float(param("PctZmin", 40))
     fshape_r = float(param("fshape_r", 1.5))
     hi0 = float(param("HI0", 0.48))
+    crop_type = int(param("CropType", 1))
+    wpy_pct = float(param("WPy", 100))
+    determinant = bool(param("Determinant", 1))
     yld_days = int(param("YldForm", param("YldFormCD", 67)))
     higc = find_higc(hi0, max(1, yld_days))
+    linear_switch, linear_rate = find_hi_linear(hi0, yld_days, higc)
     wp = float(param("WP", 15))
     model = water_balance or LayeredWaterBalance()
     column = initial_water.model_copy(deep=True)
@@ -195,11 +200,38 @@ def run_season(
         column, flux = model.step(column, forcing)
         irrigation_sum += flux.irrigation_net_mm
         tr_sum += flux.transpiration_mm
-        db = biomass_increment(wp, flux.transpiration_mm, et0)
+        hi_t = time_adj - hi_start - 1
+        db = biomass_increment(
+            wp,
+            flux.transpiration_mm,
+            et0,
+            crop_type=crop_type,
+            hi_t=hi_t,
+            yld_form_days=yld_days,
+            wpy_pct=wpy_pct,
+            determinant=determinant,
+            linear_switch=linear_switch,
+        )
         biomass += db
-        biomass_nostress += biomass_increment(wp, tr_pot, et0)
-        hi_t = max(0, time_adj - hi_start)
-        hi = harvest_index_reference(hi_t, hi0, higc)
+        biomass_nostress += biomass_increment(
+            wp,
+            tr_pot,
+            et0,
+            crop_type=crop_type,
+            hi_t=hi_t,
+            yld_form_days=yld_days,
+            wpy_pct=wpy_pct,
+            determinant=determinant,
+            linear_switch=linear_switch,
+        )
+        hi = harvest_index_reference(
+            hi_t,
+            hi0,
+            higc,
+            crop_type=crop_type,
+            linear_switch=linear_switch,
+            linear_rate=linear_rate,
+        )
         product_moisture = float(param("FC", 0.12))
         if product_moisture > 1:
             product_moisture /= 100

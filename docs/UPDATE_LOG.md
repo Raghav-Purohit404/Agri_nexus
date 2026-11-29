@@ -1,9 +1,9 @@
 # RESUME_HERE
 last_completed_task: FINAL-REPORT (DONE; residual implementation and evidence needs are documented)
-in_progress_task: None
-next_3_tasks: Developer supplies field/provider evidence, resolves API/type-check debt, implements HALO M0-M7
-blockers / needs-developer-decision: Durable privacy policy, field data and HALO internals require developer/domain-owner input; mypy reports 371 errors across 66 files
-last_updated: 2026-11-29T19:10:00+05:30
+in_progress_task: W2-A ENGINE golden diagnosis and correction (partial; golden targets still fail)
+next_3_tasks: Continue W2-A by diffing daily Ks/biomass and resolving first water-balance divergence; then proceed PERSISTENCE; then W4-B operation count
+blockers / needs-developer-decision: No external blocker for engine diagnosis; daily Ks/biomass comparison and golden reproduction remain incomplete
+last_updated: 2026-11-29T19:37:43+05:30
 
 # TASK LEDGER
 | ID | title | tier | status | coded | tested | integrated | validated | key files | pytest pass/fail/skip | date |
@@ -37,6 +37,19 @@ last_updated: 2026-11-29T19:10:00+05:30
 | W6-D | HARDENING: Profiling, load testing, security review, privacy consent/delete, runbooks | T3 | PARTIAL | YES | NO | NO | NO | `docs/SECURITY_CHECKLIST.md`, `docs/runbooks/deploy.md`, `docs/runbooks/restore.md` | NOT RUN: no hardening test suite | 2026-11-29 |
 | FINAL-HALO | FINAL: HALO Integration Checklist & Verification (RESULT_INTEGRATION.md) | T1 | TODO | NO | NO | NO | NO | `farm_twin/halo/interfaces.py`, `tests/test_halo_integration.py` | NOT RUN: final integration conformance suite absent; HALO internals intentionally remain stubs | 2026-11-29 |
 # SESSION JOURNAL
+- **Timestamp**: 2026-11-29T19:37:43+05:30
+- **Task IDs Touched**: W2-A
+- **Files Created / Changed**:
+  - `tests/test_tunis_wheat_golden.py` (corrected the crop-vs-reference calendar offset; updated measured strict-xfail reasons)
+  - `tests/test_crop_hi_reference.py` (added three reference HI/WPy equation tests)
+  - `farm_twin/models/crop/transpiration_biomass_hi.py`, `farm_twin/models/crop/aquacrop_native.py` (implemented HI-start zero, grain linear-tail, and WPy reference equations)
+  - `RESULT_W2A.md` (recorded measured current failures and remaining diagnostics)
+- **Commands Run**:
+  - `.venv311\Scripts\python.exe -m pytest tests/test_crop_hi_reference.py tests/test_tunis_wheat_golden.py -q --runxfail` (3 passed, 3 failed; the three golden failures are expected and remain strict xfails in normal pytest)
+- **Measured Findings**: golden rainfed first season 11.274 vs 8.931 t/ha; SMT70 first season 86.153 vs 36.01 mm; corrected CC comparison first fails DAP112 at 0.93333 vs 0.92328, while DAP13 matches 0.0675.
+- **Not Run**: Daily ET0/Ks/biomass full diff, performance targets, emulator/payoff, E1-E4, and all later priority tasks.
+- **Open Issue**: First upstream divergence in water balance/stress remains undiagnosed; do not promote W2-A or remove golden xfails.
+
 - **Timestamp**: 2026-11-23T22:55:00+05:30
 - **Task IDs Touched**: T00
 - **Files Created / Changed**:

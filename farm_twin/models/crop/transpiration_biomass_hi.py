@@ -59,11 +59,21 @@ def biomass_increment(
     rue_g_mj: float | None = None,
     fpar: float | None = None,
     par_mj_m2: float | None = None,
+    crop_type: int = 1,
+    hi_t: float = 0.0,
+    yld_form_days: int = 0,
+    wpy_pct: float = 100.0,
+    determinant: bool = True,
+    linear_switch: float = 0.0,
 ) -> float:
     if et0_mm <= 0:
         return 0.0
     # 1 g/m2 equals 0.01 t/ha.
-    water_driven_t_ha = wp_g_m2 * 0.01 * (tr_mm / et0_mm) * ks_temp * f_co2 * ks_sal * ks_n * ks_pk
+    wp_adjusted = wp_g_m2
+    if crop_type == 3 and hi_t > 0 and yld_form_days > 0:
+        fswitch = min(1.0, max(0.0, hi_t / linear_switch)) if determinant and linear_switch > 0 else 1.0
+        wp_adjusted *= 1.0 - (1.0 - wpy_pct / 100.0) * fswitch
+    water_driven_t_ha = wp_adjusted * 0.01 * (tr_mm / et0_mm) * ks_temp * f_co2 * ks_sal * ks_n * ks_pk
     if rue_g_mj is not None and fpar is not None and par_mj_m2 is not None:
         light_limited_t_ha = rue_g_mj * fpar * par_mj_m2 * 0.01
         return max(0.0, min(water_driven_t_ha, light_limited_t_ha))
@@ -73,17 +83,54 @@ def biomass_increment(
 def find_higc(hi0: float, yld_form_days: int, hi_ini: float = 0.01) -> float:
     if not 0 < hi_ini < hi0 <= 1 or yld_form_days <= 0:
         raise ValueError("invalid harvest-index parameters")
-    target = 0.98 * hi0
-    for i in range(1, 100_001):
-        higc = i / 1000
+    higc = 0.001
+    end = 0.0
+    while end <= 0.98 * hi0 and higc < 100:
+        higc += 0.001
         end = hi_ini * hi0 / (hi_ini + (hi0 - hi_ini) * math.exp(-higc * yld_form_days))
-        if end >= target:
-            return higc
-    raise ValueError("HIGC search did not converge")
+    if end >= hi0:
+        higc -= 0.001
+    return higc
 
 
-def harvest_index_reference(t: float, hi0: float, higc: float, hi_ini: float = 0.01) -> float:
-    return hi_ini * hi0 / (hi_ini + (hi0 - hi_ini) * math.exp(-higc * max(0, t)))
+def harvest_index_reference(
+    t: float,
+    hi0: float,
+    higc: float,
+    hi_ini: float = 0.01,
+    *,
+    crop_type: int = 1,
+    linear_switch: float = 0.0,
+    linear_rate: float = 0.0,
+) -> float:
+    if t <= 0:
+        return 0.0
+    logistic_t = min(t, linear_switch) if crop_type == 3 and linear_switch > 0 else t
+    hi = hi_ini * hi0 / (hi_ini + (hi0 - hi_ini) * math.exp(-higc * logistic_t))
+    if crop_type == 3 and linear_switch > 0 and t >= linear_switch:
+        hi += linear_rate * (t - linear_switch)
+    if hi >= 0.9799 * hi0:
+        return hi0
+    if hi <= hi_ini + 0.004:
+        return 0.0
+    return min(hi0, hi)
+
+
+def find_hi_linear(hi0: float, yld_form_days: int, higc: float, hi_ini: float = 0.01) -> tuple[int, float]:
+    """Return AquaCrop's grain HI logistic-to-linear switch and slope."""
+    ti = 0
+    estimate = 0.0
+    previous = hi_ini
+    while estimate <= hi0 and ti < yld_form_days:
+        ti += 1
+        current = hi_ini * hi0 / (hi_ini + (hi0 - hi_ini) * math.exp(-higc * ti))
+        estimate = current + (yld_form_days - ti) * (current - previous)
+        previous = current
+    switch = ti - 1
+    at_switch = (
+        hi_ini * hi0 / (hi_ini + (hi0 - hi_ini) * math.exp(-higc * switch)) if switch > 0 else 0.0
+    )
+    return switch, (hi0 - at_switch) / (yld_form_days - switch)
 
 
 def yield_t_ha(biomass_t_ha: float, hi_adjusted: float, fc_fraction: float = 0.12) -> tuple[float, float]:
