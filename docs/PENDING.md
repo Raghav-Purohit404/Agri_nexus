@@ -100,8 +100,8 @@
 
 ### [W6-C] VALIDATION: Pilot protocol, immutable pre-registered predictions, skill vs baselines
 - **Tier**: T3 | **Status**: PARTIAL
-- **Key Files**: `experiments/pilot_protocol.py`, `tests/test_pilot_protocol.py`
-- **Exact Next Step**: Add baselines, CRPS/coverage/PIT and threshold/evidence-link validation with named tests
+- **Key Files**: `experiments/pilot_protocol.py`, `experiments/README.md`, `tests/test_pilot_protocol.py`
+- **Exact Next Step**: Collect and link real evidence from at least two seasons; agronomist reviews criteria before any validated status changes
 
 ### [W6-D] HARDENING: Profiling, load testing, security review, privacy consent/delete, runbooks
 - **Tier**: T3 | **Status**: PARTIAL

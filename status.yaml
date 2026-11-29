@@ -413,4 +413,5 @@ modules:
     tested: true
     integrated: false
     validated: false
-    evidence: Two immutability/skill tests pass; acceptance harness incomplete
+    evidence: 5 pilot protocol tests pass; skill/baseline, season coverage, fair CRPS/PIT
+      and evidence-link gates exist; no field validation evidence is linked

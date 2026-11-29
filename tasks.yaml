@@ -512,12 +512,13 @@ tasks:
   validated: false
   key_files:
   - experiments/pilot_protocol.py
+  - experiments/README.md
   - tests/test_pilot_protocol.py
-  pytest: 2 pilot protocol tests passed within full suite; full acceptance criteria
-    incomplete
+  pytest: 5 named tests passed; no real field evidence is linked and validation remains
+    NO
   date: '2026-11-29'
-  next_step: Add baselines, CRPS/coverage/PIT and threshold/evidence-link validation
-    with named tests
+  next_step: Collect and link real evidence from at least two seasons; agronomist
+    reviews criteria before any validated status changes
 - id: W6-D
   wave: WAVE_6
   title: 'HARDENING: Profiling, load testing, security review, privacy consent/delete,

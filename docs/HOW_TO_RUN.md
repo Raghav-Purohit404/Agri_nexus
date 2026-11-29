@@ -148,7 +148,7 @@ Added in **W0-4** (`experiments/reproduce_*.py`).
 | **Governed Agent Orchestration** | W5-C | PARTIAL (tool wrapper, approval, gates and tests; durable runtime incomplete) | `.\.venv311\Scripts\python.exe -m pytest tests/test_agents.py tests/test_agents_deep.py tests/test_dummy_agents.py -q` |
 | **MLOps Registry & Leakage Tests** | W6-A | PARTIAL (7 named tests pass; stores are in-memory and pipeline training is injected) | `.\.venv311\Scripts\python.exe -m pytest tests/test_mlops.py -q` |
 | **Vision Stand Counter** | W6-B | PARTIAL (five NumPy/photo/split/design tests pass; model training NOT RUN without weights) | `.\.venv311\Scripts\python.exe -m pytest tests/test_ml.py -q` |
-| **Pilot Pre-registration Protocol** | W6-C | NOT STARTED | `.\.venv311\Scripts\python.exe experiments/pilot_protocol.py` |
+| **Pilot Pre-registration Protocol** | W6-C | PARTIAL (five named tests pass; no field evidence is linked) | `.\.venv311\Scripts\python.exe -m pytest tests/test_pilot_protocol.py -q` |
 | **Hardening & Security Audits** | W6-D | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_hardening.py` |
 | **FINAL HALO Verification** | FINAL-HALO | NOT STARTED | `.\.venv311\Scripts\python.exe tools/verify_halo_integration.py` |
 
@@ -192,6 +192,20 @@ estimates keep a visible `canopy_rgb_unvalidated` flag.
 ```powershell
 .\.venv311\Scripts\python.exe -m pytest tests/test_ml.py -q
 .\.venv311\Scripts\python.exe -m ruff check farm_twin/ml/ tests/test_ml.py
+```
+
+## Pilot validation checks (W6-C)
+
+**Status: PARTIAL.** Predictions are frozen and hashed. The report supports
+multiple baselines, season counts, fair ensemble CRPS, empirical PIT, interval
+coverage, bias and RMSE. The pilot gate requires positive skill against all
+baselines across two seasons, coverage 0.80–0.97, phenology error at most seven
+days, and canopy RMSE at most 0.10. Evidence links are required, but the helper
+keeps `validated=false` pending human review; no actual field evidence is linked.
+
+```powershell
+.\.venv311\Scripts\python.exe -m pytest tests/test_pilot_protocol.py -q
+.\.venv311\Scripts\python.exe -m ruff check experiments/pilot_protocol.py tests/test_pilot_protocol.py
 ```
 
 ## Agent safety checks (W5-C)

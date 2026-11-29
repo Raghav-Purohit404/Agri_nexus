@@ -29,7 +29,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_optimization.py`](tests/test_optimization.py) | 4 | tests/test_optimization.py |
 | [`tests/test_p09_p16_contracts.py`](tests/test_p09_p16_contracts.py) | 8 | P09-P16 pure contract tests; runtime execution requires the project's Python 3.11 extras. |
 | [`tests/test_personalization.py`](tests/test_personalization.py) | 10 | tests/test_personalization.py |
-| [`tests/test_pilot_protocol.py`](tests/test_pilot_protocol.py) | 2 | Tests for the W6-C pilot protocol MVP. |
+| [`tests/test_pilot_protocol.py`](tests/test_pilot_protocol.py) | 5 | Tests for the W6-C pilot protocol MVP. |
 | [`tests/test_promotion_gate.py`](tests/test_promotion_gate.py) | 3 | tests/test_promotion_gate.py |
 | [`tests/test_scientific_kernels.py`](tests/test_scientific_kernels.py) | 6 | Hand-checkable scientific and domain contract tests for P01–P08. |
 | [`tests/test_shading.py`](tests/test_shading.py) | 3 | tests/test_shading.py |
@@ -40,7 +40,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
 **Total test files**: 33  
-**Total test functions**: 150  
+**Total test functions**: 153  
 
 ## Detailed File Index
 
@@ -260,8 +260,11 @@ A CI test verifies that this file is kept up to date.
 ### [`tests/test_pilot_protocol.py`](tests/test_pilot_protocol.py)
 *Tests for the W6-C pilot protocol MVP.*
 
+- **`test_fair_ensemble_crps_and_gate_rejects_one_season_or_low_skill`**: No description
 - **`test_hash_immutable_and_locked`**: No description
 - **`test_skill_report_calculation`**: No description
+- **`test_skill_report_has_multiple_baselines_coverage_bias_crps_and_pit`**: No description
+- **`test_validation_gate_requires_multiple_seasons_skill_coverage_and_evidence_link`**: No description
 
 ### [`tests/test_promotion_gate.py`](tests/test_promotion_gate.py)
 *tests/test_promotion_gate.py*

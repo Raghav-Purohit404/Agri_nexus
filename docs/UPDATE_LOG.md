@@ -1,9 +1,9 @@
 # RESUME_HERE
-last_completed_task: W6-B NumPy vision and field-trial design foundation (PARTIAL; model training NOT RUN)
-in_progress_task: W6-C | file: experiments/pilot_protocol.py | function: pre-registered validation and season-heldout skill report | what remains: add rich CRPS/PIT/coverage and evidence-gated validation tests, update docs/status and commit
-next_3_tasks: W6-C, W6-D, FINAL-HALO
+last_completed_task: W6-C pilot protocol harness (PARTIAL; real field evidence is not linked)
+in_progress_task: W6-D | file: docs/runbooks/ and tools/ | function: security, privacy, backups, SBOM and operations verification | what remains: complete required runbooks/tools/privacy/backups/load measurement, add named tests, update docs/status and commit
+next_3_tasks: W6-D, FINAL-HALO, final report
 blockers / needs-developer-decision: None; mypy blocked by Windows Application Control; Playwright E2E completed
-last_updated: 2026-11-29T18:36:00+05:30
+last_updated: 2026-11-29T18:40:00+05:30
 
 # TASK LEDGER
 | ID | title | tier | status | coded | tested | integrated | validated | key files | pytest pass/fail/skip | date |
@@ -33,7 +33,7 @@ last_updated: 2026-11-29T18:36:00+05:30
 | W5-C | AGENTS: LangGraph supervisor + workers, tool catalogue, durable checkpointing, approval tokens | T2 | PARTIAL | YES | YES | NO | NO | `farm_twin/agents/tools.py`, `farm_twin/agents/state.py`, `farm_twin/agents/governance.py`, `farm_twin/agents/graph.py`, `farm_twin/agents/workers.py`, `farm_twin/agents/evals.py`, `tests/test_agents.py` | Agent tests included in full suite; complete required tests/evals not present | 2026-11-29 |
 | W6-A | MLOPS: Dataset versioning, feature store with leakage tests, model registry, feedback loop T1-T18 | T3 | PARTIAL | YES | YES | NO | NO | `farm_twin/mlops/datasets.py`, `farm_twin/mlops/feature_store.py`, `farm_twin/mlops/registry.py`, `farm_twin/mlops/feedback.py`, `farm_twin/mlops/conformal.py`, `farm_twin/mlops/pipelines.py`, `farm_twin/mlops/README.md`, `tests/test_mlops.py` | 7 focused tests passed; registry, feature store and feedback ledger remain in-memory | 2026-11-29 |
 | W6-B | VISION: Permissive backbone point-supervised density-map counting, photo protocol, experimental design | T3 | PARTIAL | YES | YES | NO | NO | `farm_twin/ml/counting.py`, `farm_twin/ml/photo_protocol.py`, `farm_twin/ml/splits.py`, `farm_twin/ml/metrics.py`, `farm_twin/ml/canopy.py`, `farm_twin/ml/design_power.py`, `farm_twin/ml/README.md`, `tests/test_ml.py` | 5 focused tests passed; model training NOT RUN (no permissive backbone weights supplied) | 2026-11-29 |
-| W6-C | VALIDATION: Pilot protocol, immutable pre-registered predictions, skill vs baselines | T3 | PARTIAL | YES | YES | NO | NO | `experiments/pilot_protocol.py`, `tests/test_pilot_protocol.py` | 2 pilot protocol tests passed within full suite; full acceptance criteria incomplete | 2026-11-29 |
+| W6-C | VALIDATION: Pilot protocol, immutable pre-registered predictions, skill vs baselines | T3 | PARTIAL | YES | YES | NO | NO | `experiments/pilot_protocol.py`, `experiments/README.md`, `tests/test_pilot_protocol.py` | 5 named tests passed; no real field evidence is linked and validation remains NO | 2026-11-29 |
 | W6-D | HARDENING: Profiling, load testing, security review, privacy consent/delete, runbooks | T3 | PARTIAL | YES | NO | NO | NO | `docs/SECURITY_CHECKLIST.md`, `docs/runbooks/deploy.md`, `docs/runbooks/restore.md` | NOT RUN: no hardening test suite | 2026-11-29 |
 | FINAL-HALO | FINAL: HALO Integration Checklist & Verification (RESULT_INTEGRATION.md) | T1 | TODO | NO | NO | NO | NO | `farm_twin/halo/interfaces.py`, `tests/test_halo_integration.py` | NOT RUN: final integration conformance suite absent; HALO internals intentionally remain stubs | 2026-11-29 |
 # SESSION JOURNAL
@@ -419,4 +419,12 @@ last_updated: 2026-11-29T18:36:00+05:30
 - **Files Created / Changed**: `farm_twin/ml/{counting,photo_protocol,splits,metrics,canopy,design_power}.py`, `farm_twin/ml/README.md`, `farm_twin/ml/__init__.py`, `tests/test_ml.py`, `docs/HOW_TO_RUN.md`, `tasks.yaml`, `status.yaml`, `docs/UPDATE_LOG.md`, `docs/STATUS.md`, `docs/PENDING.md`, `tests/TEST_INDEX.md`.
 - **Commands Run**: W6-B tests **5 passed**; full suite **139 passed, 17 skipped, 3 xfailed**; Ruff on package/tests **clean**; `import farm_twin.ml` passed.
 - **Status**: PARTIAL. NumPy reference density integration is tested; model training remains NOT RUN because no permissive weights are available. RGB canopy output is visibly marked unvalidated.
+
+
+
+- **Timestamp**: 2026-11-29T18:40:00+05:30
+- **Task IDs Touched**: W6-C
+- **Files Changed**: `experiments/pilot_protocol.py`, `experiments/README.md`, `tests/test_pilot_protocol.py`, `docs/HOW_TO_RUN.md`, `tasks.yaml`, `status.yaml`, `docs/UPDATE_LOG.md`, `docs/STATUS.md`, `docs/PENDING.md`, `tests/TEST_INDEX.md`.
+- **Commands Run**: W6-C tests **5 passed**; full suite **142 passed, 17 skipped, 3 xfailed**; Ruff on the protocol/tests **clean**.
+- **Status**: PARTIAL. Criteria and metrics are implemented, but no real field evidence is linked. `mark_validated` always leaves `validated=false` for human review.
 
