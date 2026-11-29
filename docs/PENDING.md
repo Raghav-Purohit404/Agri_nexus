@@ -111,6 +111,6 @@
 ## Wave: FINAL
 
 ### [FINAL-HALO] FINAL: HALO Integration Checklist & Verification (RESULT_INTEGRATION.md)
-- **Tier**: T1 | **Status**: TODO
-- **Key Files**: `farm_twin/halo/interfaces.py`, `tests/test_halo_integration.py`
-- **Exact Next Step**: Create final conformance tests and measured RESULT_INTEGRATION.md without implementing HALO internals
+- **Tier**: T1 | **Status**: PARTIAL
+- **Key Files**: `RESULT_INTEGRATION.md`, `tests/test_halo_integration.py`, `farm_twin/halo/IMPLEMENTATION_CHECKLIST.md`
+- **Exact Next Step**: Developer implements HALO milestones M0-M7 and supplies simulator, field observations, posterior diagnostics and validation evidence

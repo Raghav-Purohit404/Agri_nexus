@@ -5,7 +5,7 @@ This document tracks all external dependencies, credentials, services, real-worl
 ---
 
 ## 1. Local Services & Container Daemons
-- [ ] **Docker PostGIS 16 Daemon (Unblocks W0-2)**:
+- [x] **Docker PostGIS 16 Daemon (W0-2)** — verified healthy on 2026-11-29; live migration tests passed (3).
   - Command: `docker compose up -d postgis`
   - Connection string: `postgresql+psycopg://farm_twin:farm_twin_local_dev@localhost:5432/farm_twin`
   - Validation: Run `pytest tests/test_migrations.py` to verify live upgrade, downgrade, and ORM schema divergence.
@@ -37,3 +37,14 @@ When training the neural amortized posterior with PyTorch >= 2.2 / Python >= 3.1
 - [ ] **M5**: Simulation-based calibration & TARP coverage verification (`diagnostics.py`)
 - [ ] **M6**: Multi-level hierarchical pooling across plots (`hierarchy.py`)
 - [ ] **M7**: Active sensing EIG & EVSI ranking (`design.py`)
+
+## 6. Remaining Developer/Product Inputs
+- [ ] **Live provider verification**: Open-Meteo, NASA POWER, SoilGrids, Agmarknet, and IMD. Status: NOT RUN in this audit; do not treat provider contracts as live verification. Save only actual responses as fixtures.
+- [ ] **W4-B API acceptance**: measure the exact operation count from V2-10 and verify generated TypeScript contracts; audit found these counts unmeasured.
+- [ ] **Field-validation evidence**: plot boundaries, soil lab samples, on-site weather, and weighed harvest outcomes across seasons. Until supplied and reviewed, model `validated` flags remain false.
+- [ ] **Privacy policy and durable workflows**: choose consent record, export/delete scope, and retention schedule; then implement persistence and backup deletion behavior against those approved contracts.
+- [ ] **MLOps/vision evidence**: provide reviewed permissive model weights and field photo datasets before training/count evaluation.
+- [ ] **Production deployment controls**: provide identity provider, secret manager, shared rate limiter, and durable append-only audit store.
+- [ ] **HALO**: implement milestones M0–M7 personally per `farm_twin/halo/IMPLEMENTATION_CHECKLIST.md`; the integration report confirms all 77 internals remain stubs.
+
+Node.js is present in the audit environment and W5-A frontend build, unit, browser, and accessibility checks passed. The API PostGIS service is also available; neither item is currently blocked on developer installation.

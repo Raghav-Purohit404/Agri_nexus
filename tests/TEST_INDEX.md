@@ -21,6 +21,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_dummy_agents.py`](tests/test_dummy_agents.py) | 1 | tests/test_dummy_agents.py |
 | [`tests/test_emulator.py`](tests/test_emulator.py) | 2 | tests/test_emulator.py |
 | [`tests/test_golden_pv.py`](tests/test_golden_pv.py) | 3 | Solar-position regression checks against the retained Jodhpur reference fixture. |
+| [`tests/test_halo_integration.py`](tests/test_halo_integration.py) | 2 | Boundary tests for the intentionally unimplemented HALO package. |
 | [`tests/test_hardening.py`](tests/test_hardening.py) | 3 | No description |
 | [`tests/test_hydraulics.py`](tests/test_hydraulics.py) | 3 | tests/test_hydraulics.py |
 | [`tests/test_ingestion.py`](tests/test_ingestion.py) | 4 | tests/test_ingestion.py |
@@ -40,8 +41,8 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 34
-**Total test functions**: 156
+**Total test files**: 35
+**Total test functions**: 158
 
 ## Detailed File Index
 
@@ -181,6 +182,12 @@ A CI test verifies that this file is kept up to date.
 - **`test_jodhpur_hourly_zenith_matches_reference`**: Tests hourly-sampled minimum zenith against reference values (26.20, 5.39, 50.00).
 - **`test_jodhpur_solar_noon_timing_1minute_grid_scan`**: 1-minute grid scan verifying true solar noon occurs between 12:35 and 12:50 IST.
 - **`test_jodhpur_solar_noon_zenith_matches_reference`**: Tests 1-minute grid true solar noon minimum zenith against reference values.
+
+### [`tests/test_halo_integration.py`](tests/test_halo_integration.py)
+*Boundary tests for the intentionally unimplemented HALO package.*
+
+- **`test_core_and_halo_contract_imports_do_not_load_optional_ml_frameworks`**: No description
+- **`test_every_checklist_internal_remains_an_explicit_not_implemented_stub`**: No description
 
 ### [`tests/test_hardening.py`](tests/test_hardening.py)
 *No description*

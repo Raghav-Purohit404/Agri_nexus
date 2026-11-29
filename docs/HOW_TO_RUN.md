@@ -237,3 +237,15 @@ Consent/export/delete retention and shared production controls remain incomplete
 
 See `docs/runbooks/` for deployment, incident response, model rollback, secret
 rotation, and isolated database restore steps.
+
+## HALO skeleton conformance (FINAL-HALO)
+
+**Status: PARTIAL.** Contract imports and stub boundaries pass; all 77 internal
+HALO functions remain intentionally unimplemented. The conformance evidence is in
+`RESULT_INTEGRATION.md`.
+
+```powershell
+.\.venv311\Scripts\python.exe -m pytest tests/halo tests/test_halo_integration.py -q
+.\.venv311\Scripts\python.exe -m ruff check tests/test_halo_integration.py
+.\.venv311\Scripts\python.exe tools/check_halo_docstrings.py
+```
