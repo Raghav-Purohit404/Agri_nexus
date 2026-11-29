@@ -65,52 +65,52 @@
 - **Exact Next Step**: PASS2: Multi-year stochastic solver & Pyomo/HiGHS (when highspy allowlisted)
 
 ### [W4-B] API & OPERATIONS: 501 operations, RBAC, leased job queue, TS typegen, contract tests, compose
-- **Tier**: T2 | **Status**: PASS1
+- **Tier**: T2 | **Status**: PARTIAL
 - **Key Files**: `farm_twin/api/routers.py`, `farm_twin/api/jobs.py`, `farm_twin/api/service.py`, `farm_twin/api/README.md`, `farm_twin/db/repositories.py`
-- **Exact Next Step**: PASS2: Full 501/TS typegen & SSE streaming load tests
+- **Exact Next Step**: Count V2-10 operations, complete missing routes/type generation/contract tests; load test and upload audit
 
 ## Wave: WAVE_5
 
 ### [W5-A] FRONTEND: React production UI, demo mode banner, split tool, plant spacing & drip views, a11y
 - **Tier**: T2 | **Status**: PASS1
 - **Key Files**: `frontend/src/App.tsx`, `frontend/src/components/`, `frontend/README.md`
-- **Exact Next Step**: PASS2: Install Node 20+, run npm run build & playwright a11y/e2e
+- **Exact Next Step**: Verify required draw -> paint -> drip -> evaluate -> optimise flow and plant-spacing service data provenance
 
 ### [W5-B] FARM COACH: Welcome, situation questionnaire, Today screen, voice/text, PWA, PDF stake-out sheet
-- **Tier**: T2 | **Status**: TODO
-- **Key Files**: `farm_twin/coach/service.py`
-- **Exact Next Step**: Build Farm Coach vernacular workflow and PDF stake-out sheet generator
+- **Tier**: T2 | **Status**: PARTIAL
+- **Key Files**: `farm_twin/coach/service.py`, `farm_twin/coach/questionnaire.py`, `farm_twin/coach/today.py`, `farm_twin/coach/i18n.py`, `farm_twin/coach/README.md`, `tests/test_coach.py`
+- **Exact Next Step**: Implement missing coach modules and spec tests: PDF, consent/export/delete, offline queue, contracts, confidence and evidence-grounded explain
 
 ### [W5-C] AGENTS: LangGraph supervisor + workers, tool catalogue, durable checkpointing, approval tokens
-- **Tier**: T2 | **Status**: TODO
-- **Key Files**: `farm_twin/agents/graph.py`, `farm_twin/agents/governance.py`, `farm_twin/agents/evals.py`
-- **Exact Next Step**: Implement agent workflow, tool restrictions, and security evals
+- **Tier**: T2 | **Status**: PARTIAL
+- **Key Files**: `farm_twin/agents/tools.py`, `farm_twin/agents/state.py`, `farm_twin/agents/governance.py`, `farm_twin/agents/graph.py`, `farm_twin/agents/workers.py`, `farm_twin/agents/evals.py`, `tests/test_agents.py`
+- **Exact Next Step**: Complete strict tool wrapper, HMAC approvals, gates, groundedness, tool catalogue, deterministic fake-LLM evals and prohibition tests
 
 ## Wave: WAVE_6
 
 ### [W6-A] MLOPS: Dataset versioning, feature store with leakage tests, model registry, feedback loop T1-T18
-- **Tier**: T3 | **Status**: TODO
-- **Key Files**: `farm_twin/mlops/registry.py`, `farm_twin/mlops/feature_store.py`
-- **Exact Next Step**: Create MLOps pipelines and feedback ledger for error attribution
+- **Tier**: T3 | **Status**: PARTIAL
+- **Key Files**: `farm_twin/mlops/datasets.py`, `farm_twin/mlops/feature_store.py`, `farm_twin/mlops/registry.py`, `farm_twin/mlops/feedback.py`, `farm_twin/mlops/conformal.py`, `farm_twin/mlops/pipelines.py`
+- **Exact Next Step**: Complete required MLOps functions and add named tests for hashing, leakage, gated registry, attribution, season-blocked conformal and T1 refusal
 
 ### [W6-B] VISION: Permissive backbone point-supervised density-map counting, photo protocol, experimental design
-- **Tier**: T3 | **Status**: TODO
-- **Key Files**: `farm_twin/ml/vision_counting.py`, `farm_twin/ml/experimental_design.py`
-- **Exact Next Step**: Build permissive stand counter and field trial power calculator
+- **Tier**: T3 | **Status**: PARTIAL
+- **Key Files**: `farm_twin/ml/counting.py`, `farm_twin/ml/photo_protocol.py`, `farm_twin/ml/splits.py`, `farm_twin/ml/metrics.py`, `farm_twin/ml/canopy.py`, `farm_twin/ml/design_power.py`
+- **Exact Next Step**: Implement photo protocol, blocked splits, metrics, canopy observation and design power; add tests; record training as NOT RUN if weights unavailable
 
 ### [W6-C] VALIDATION: Pilot protocol, immutable pre-registered predictions, skill vs baselines
-- **Tier**: T3 | **Status**: TODO
-- **Key Files**: `experiments/pilot_protocol.py`
-- **Exact Next Step**: Implement validation harness for pre-registered field trial evaluation
+- **Tier**: T3 | **Status**: PARTIAL
+- **Key Files**: `experiments/pilot_protocol.py`, `tests/test_pilot_protocol.py`
+- **Exact Next Step**: Add baselines, CRPS/coverage/PIT and threshold/evidence-link validation with named tests
 
 ### [W6-D] HARDENING: Profiling, load testing, security review, privacy consent/delete, runbooks
-- **Tier**: T3 | **Status**: TODO
-- **Key Files**: `docs/runbooks/`
-- **Exact Next Step**: Perform security and performance audits and write operations runbook
+- **Tier**: T3 | **Status**: PARTIAL
+- **Key Files**: `docs/SECURITY_CHECKLIST.md`, `docs/runbooks/deploy.md`, `docs/runbooks/restore.md`
+- **Exact Next Step**: Complete remaining runbooks, privacy, SBOM/licence tools, backup/restore execution, release notes and measured load test
 
 ## Wave: FINAL
 
 ### [FINAL-HALO] FINAL: HALO Integration Checklist & Verification (RESULT_INTEGRATION.md)
 - **Tier**: T1 | **Status**: TODO
-- **Key Files**: `RESULT_INTEGRATION.md`
-- **Exact Next Step**: Verify all HALO seams and protocols across the repository
+- **Key Files**: `farm_twin/halo/interfaces.py`, `tests/test_halo_integration.py`
+- **Exact Next Step**: Create final conformance tests and measured RESULT_INTEGRATION.md without implementing HALO internals

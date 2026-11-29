@@ -47,19 +47,20 @@ modules:
     tested: true
     integrated: true
     validated: false
-    evidence: SQLAlchemy PostGIS models coded; upgrade/downgrade migration and ORM schema divergence verified on live PostGIS 16-3.4 (tests/test_migrations.py)
+    evidence: SQLAlchemy PostGIS models coded; upgrade/downgrade migration and ORM
+      schema divergence verified on live PostGIS 16-3.4 (tests/test_migrations.py)
   farm_twin.personalization:
-    coded: true
-    tested: true
-    integrated: true
+    coded: false
+    tested: false
+    integrated: false
     validated: false
-    evidence: FarmerProfile, PreferenceProfile CRRA, ConstraintSet, and LocalKnowledgeEntry tested in tests/test_personalization.py
+    evidence: To be coded in Wave 1 (W1-A)
   farm_twin.zones:
-    coded: true
-    tested: true
-    integrated: true
+    coded: false
+    tested: false
+    integrated: false
     validated: false
-    evidence: Zone, ZoneLayout, Obstacle, and R14 area conservation error tested in tests/test_personalization.py
+    evidence: To be coded in Wave 1 (W1-A)
   farm_twin.state.hierarchy:
     coded: true
     tested: true
@@ -67,11 +68,11 @@ modules:
     validated: false
     evidence: 5-level hierarchy resolution and dictionary merging tested in tests/test_personalization.py
   farm_twin.spacing:
-    coded: true
-    tested: true
-    integrated: true
+    coded: false
+    tested: false
+    integrated: false
     validated: false
-    evidence: C1-C14 taxonomy, CropSpacingProfile, PlantingGridEngine, and Holliday/Duncan models tested in tests/test_spacing.py
+    evidence: To be coded in Wave 1 (W1-B)
   farm_twin.db.repositories:
     coded: true
     tested: false
@@ -83,19 +84,22 @@ modules:
     tested: true
     integrated: true
     validated: false
-    evidence: FAO-56 PM Uccle Example 19 (3.9 +/- 0.05 mm/day) and monotonicity verified in tests/test_composed_engine.py
+    evidence: FAO-56 PM Uccle Example 19 (3.9 +/- 0.05 mm/day) and monotonicity verified
+      in tests/test_composed_engine.py
   farm_twin.models.soil.water_balance:
     coded: true
     tested: true
     integrated: true
     validated: false
-    evidence: 365-day fallow R14 closure (<0.5 mm) and curve number runoff verified in tests/test_composed_engine.py
+    evidence: 365-day fallow R14 closure (<0.5 mm) and curve number runoff verified
+      in tests/test_composed_engine.py
   farm_twin.state.engine:
     coded: true
     tested: true
     integrated: true
     validated: false
-    evidence: build_composed_engine determinism, hindcast, and R14 MassBalanceError verified in tests/test_composed_engine.py
+    evidence: build_composed_engine determinism, hindcast, and R14 MassBalanceError
+      verified in tests/test_composed_engine.py
   farm_twin.models.soil.pedotransfer:
     coded: true
     tested: true
@@ -140,7 +144,8 @@ modules:
     tested: true
     integrated: true
     validated: false
-    evidence: Solar position implemented with Michalsky (1988) algorithm and verified against Jodhpur D6 golden fixture (9 tests pass)
+    evidence: Solar position implemented with Michalsky (1988) algorithm and verified
+      against Jodhpur D6 golden fixture (9 tests pass)
   farm_twin.optimization.milp_cvar:
     coded: true
     tested: true
@@ -335,24 +340,6 @@ modules:
     validated: false
     milestone: M6
     evidence: Stub only (NotImplementedError)
-  farm_twin.personalization:
-    coded: false
-    tested: false
-    integrated: false
-    validated: false
-    evidence: To be coded in Wave 1 (W1-A)
-  farm_twin.zones:
-    coded: false
-    tested: false
-    integrated: false
-    validated: false
-    evidence: To be coded in Wave 1 (W1-A)
-  farm_twin.spacing:
-    coded: false
-    tested: false
-    integrated: false
-    validated: false
-    evidence: To be coded in Wave 1 (W1-B)
   farm_twin.models.hydraulics:
     coded: false
     tested: false
@@ -390,14 +377,34 @@ modules:
     validated: false
     evidence: To be coded in Wave 3 (W3-EMU)
   farm_twin.coach:
-    coded: false
-    tested: false
+    coded: true
+    tested: true
     integrated: false
     validated: false
-    evidence: To be coded in Wave 5 (W5-B)
+    evidence: Coach MVP tests pass in full suite; missing PDF/consent/queue/contracts/confidence/explain
+      modules per docs/PENDING.md
   farm_twin.mlops:
-    coded: false
+    coded: true
     tested: false
     integrated: false
     validated: false
-    evidence: To be coded in Wave 6 (W6-A)
+    evidence: Partial modules exist; no named test suite yet
+  farm_twin.agents:
+    coded: true
+    tested: true
+    integrated: false
+    validated: false
+    evidence: Core agent modules exist and tests pass; mandatory governance/evaluation
+      breadth incomplete
+  farm_twin.ml:
+    coded: true
+    tested: false
+    integrated: false
+    validated: false
+    evidence: Counting module partial; required vision modules/tests absent
+  experiments.pilot_protocol:
+    coded: true
+    tested: true
+    integrated: false
+    validated: false
+    evidence: Two immutability/skill tests pass; acceptance harness incomplete

@@ -184,7 +184,8 @@ tasks:
   - RESULT_W2A.md
   pytest: 14 passed, 3 xfailed (Tunis AquaCrop-OSPy 3.1.2 golden xfail -> PASS2)
   date: '2026-11-25'
-  next_step: 'PASS2: First divergence DAP 13 (1979-10-27) cc/biomass/yield (11.12 vs 8.93 t/ha) from -9 sentinel derivation & HI/stress coupling'
+  next_step: 'PASS2: First divergence DAP 13 (1979-10-27) cc/biomass/yield (11.12
+    vs 8.93 t/ha) from -9 sentinel derivation & HI/stress coupling'
 - id: W2-B
   wave: WAVE_2
   title: 'CROP LIBRARY: Crop library with parameter provenance, analog placeholders,
@@ -201,7 +202,8 @@ tasks:
   - farm_twin/models/crop/README.md
   pytest: 6 passed
   date: '2026-11-25'
-  next_step: 'PASS2: Live DSSAT container run (docker/dssat.Dockerfile) & full cultivar catalog'
+  next_step: 'PASS2: Live DSSAT container run (docker/dssat.Dockerfile) & full cultivar
+    catalog'
 - id: W2-C
   wave: WAVE_2
   title: 'INGESTION: Provider live verification, report ingestion, Sentinel-2 mixed-pixel
@@ -358,7 +360,7 @@ tasks:
   title: 'API & OPERATIONS: 501 operations, RBAC, leased job queue, TS typegen, contract
     tests, compose'
   tier: T2
-  status: PASS1
+  status: PARTIAL
   coded: true
   tested: true
   integrated: true
@@ -369,9 +371,10 @@ tasks:
   - farm_twin/api/service.py
   - farm_twin/api/README.md
   - farm_twin/db/repositories.py
-  pytest: 3 passed (verified on real PostGIS 16-3.4)
-  date: '2026-11-27'
-  next_step: 'PASS2: Full 501/TS typegen & SSE streaming load tests'
+  pytest: 3 passed (PostGIS integration; operations count/typegen NOT MEASURED)
+  date: '2026-11-29'
+  next_step: Count V2-10 operations, complete missing routes/type generation/contract
+    tests; load test and upload audit
 - id: W5-A
   wave: WAVE_5
   title: 'FRONTEND: React production UI, demo mode banner, split tool, plant spacing
@@ -379,110 +382,139 @@ tasks:
   tier: T2
   status: PASS1
   coded: true
-  tested: PARTIAL
+  tested: true
   integrated: true
   validated: false
   key_files:
   - frontend/src/App.tsx
   - frontend/src/components/
   - frontend/README.md
-  pytest: 'NOT RUN (Node.js/npm not installed; unblock: install Node 20+ && cd frontend && npm run build && npx playwright test)'
-  date: '2026-11-27'
-  next_step: 'PASS2: Install Node 20+, run npm run build & playwright a11y/e2e'
+  pytest: 27 unit tests passed; build passed; Playwright 18 passed including axe desktop/mobile
+  date: '2026-11-29'
+  next_step: Verify required draw -> paint -> drip -> evaluate -> optimise flow and
+    plant-spacing service data provenance
 - id: W5-B
   wave: WAVE_5
   title: 'FARM COACH: Welcome, situation questionnaire, Today screen, voice/text,
     PWA, PDF stake-out sheet'
   tier: T2
-  status: TODO
-  coded: false
-  tested: false
+  status: PARTIAL
+  coded: true
+  tested: true
   integrated: false
   validated: false
   key_files:
   - farm_twin/coach/service.py
-  pytest: NOT RUN
-  date: '2026-11-23'
-  next_step: Build Farm Coach vernacular workflow and PDF stake-out sheet generator
+  - farm_twin/coach/questionnaire.py
+  - farm_twin/coach/today.py
+  - farm_twin/coach/i18n.py
+  - farm_twin/coach/README.md
+  - tests/test_coach.py
+  pytest: Coach MVP tests included in full suite; required PDF, consent, offline queue,
+    contracts, confidence/explain modules absent
+  date: '2026-11-29'
+  next_step: 'Implement missing coach modules and spec tests: PDF, consent/export/delete,
+    offline queue, contracts, confidence and evidence-grounded explain'
 - id: W5-C
   wave: WAVE_5
   title: 'AGENTS: LangGraph supervisor + workers, tool catalogue, durable checkpointing,
     approval tokens'
   tier: T2
-  status: TODO
-  coded: false
-  tested: false
+  status: PARTIAL
+  coded: true
+  tested: true
   integrated: false
   validated: false
   key_files:
-  - farm_twin/agents/graph.py
+  - farm_twin/agents/tools.py
+  - farm_twin/agents/state.py
   - farm_twin/agents/governance.py
+  - farm_twin/agents/graph.py
+  - farm_twin/agents/workers.py
   - farm_twin/agents/evals.py
-  pytest: NOT RUN
-  date: '2026-11-23'
-  next_step: Implement agent workflow, tool restrictions, and security evals
+  - tests/test_agents.py
+  pytest: Agent tests included in full suite; complete required tests/evals not present
+  date: '2026-11-29'
+  next_step: Complete strict tool wrapper, HMAC approvals, gates, groundedness, tool
+    catalogue, deterministic fake-LLM evals and prohibition tests
 - id: W6-A
   wave: WAVE_6
   title: 'MLOPS: Dataset versioning, feature store with leakage tests, model registry,
     feedback loop T1-T18'
   tier: T3
-  status: TODO
-  coded: false
+  status: PARTIAL
+  coded: true
   tested: false
   integrated: false
   validated: false
   key_files:
-  - farm_twin/mlops/registry.py
+  - farm_twin/mlops/datasets.py
   - farm_twin/mlops/feature_store.py
-  pytest: NOT RUN
-  date: '2026-11-23'
-  next_step: Create MLOps pipelines and feedback ledger for error attribution
+  - farm_twin/mlops/registry.py
+  - farm_twin/mlops/feedback.py
+  - farm_twin/mlops/conformal.py
+  - farm_twin/mlops/pipelines.py
+  pytest: 'NOT RUN: no tests/test_mlops.py exists'
+  date: '2026-11-29'
+  next_step: Complete required MLOps functions and add named tests for hashing, leakage,
+    gated registry, attribution, season-blocked conformal and T1 refusal
 - id: W6-B
   wave: WAVE_6
   title: 'VISION: Permissive backbone point-supervised density-map counting, photo
     protocol, experimental design'
   tier: T3
-  status: TODO
-  coded: false
+  status: PARTIAL
+  coded: true
   tested: false
   integrated: false
   validated: false
   key_files:
-  - farm_twin/ml/vision_counting.py
-  - farm_twin/ml/experimental_design.py
-  pytest: NOT RUN
-  date: '2026-11-23'
-  next_step: Build permissive stand counter and field trial power calculator
+  - farm_twin/ml/counting.py
+  - farm_twin/ml/photo_protocol.py
+  - farm_twin/ml/splits.py
+  - farm_twin/ml/metrics.py
+  - farm_twin/ml/canopy.py
+  - farm_twin/ml/design_power.py
+  pytest: 'NOT RUN: required named vision tests absent'
+  date: '2026-11-29'
+  next_step: Implement photo protocol, blocked splits, metrics, canopy observation
+    and design power; add tests; record training as NOT RUN if weights unavailable
 - id: W6-C
   wave: WAVE_6
   title: 'VALIDATION: Pilot protocol, immutable pre-registered predictions, skill
     vs baselines'
   tier: T3
-  status: TODO
-  coded: false
-  tested: false
+  status: PARTIAL
+  coded: true
+  tested: true
   integrated: false
   validated: false
   key_files:
   - experiments/pilot_protocol.py
-  pytest: NOT RUN
-  date: '2026-11-23'
-  next_step: Implement validation harness for pre-registered field trial evaluation
+  - tests/test_pilot_protocol.py
+  pytest: 2 pilot protocol tests passed within full suite; full acceptance criteria
+    incomplete
+  date: '2026-11-29'
+  next_step: Add baselines, CRPS/coverage/PIT and threshold/evidence-link validation
+    with named tests
 - id: W6-D
   wave: WAVE_6
   title: 'HARDENING: Profiling, load testing, security review, privacy consent/delete,
     runbooks'
   tier: T3
-  status: TODO
-  coded: false
+  status: PARTIAL
+  coded: true
   tested: false
   integrated: false
   validated: false
   key_files:
-  - docs/runbooks/
-  pytest: NOT RUN
-  date: '2026-11-23'
-  next_step: Perform security and performance audits and write operations runbook
+  - docs/SECURITY_CHECKLIST.md
+  - docs/runbooks/deploy.md
+  - docs/runbooks/restore.md
+  pytest: 'NOT RUN: no hardening test suite'
+  date: '2026-11-29'
+  next_step: Complete remaining runbooks, privacy, SBOM/licence tools, backup/restore
+    execution, release notes and measured load test
 - id: FINAL-HALO
   wave: FINAL
   title: 'FINAL: HALO Integration Checklist & Verification (RESULT_INTEGRATION.md)'
@@ -493,7 +525,10 @@ tasks:
   integrated: false
   validated: false
   key_files:
-  - RESULT_INTEGRATION.md
-  pytest: NOT RUN
-  date: '2026-11-23'
-  next_step: Verify all HALO seams and protocols across the repository
+  - farm_twin/halo/interfaces.py
+  - tests/test_halo_integration.py
+  pytest: 'NOT RUN: final integration conformance suite absent; HALO internals intentionally
+    remain stubs'
+  date: '2026-11-29'
+  next_step: Create final conformance tests and measured RESULT_INTEGRATION.md without
+    implementing HALO internals

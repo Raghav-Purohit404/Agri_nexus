@@ -1,11 +1,4 @@
-"""tests/test_coach.py
-
-Tests for Wave 5B Farm Coach vernacular workflow:
-- English & Hindi (vernacular) Today screen generation
-- Production mode rejects missing live state (never falls back to fixtures)
-- Demo mode explicitly banners demo_mode=True
-- Stake-out sheet generation
-"""
+"""Tests for the W5-B Coach MVP components."""
 
 from __future__ import annotations
 

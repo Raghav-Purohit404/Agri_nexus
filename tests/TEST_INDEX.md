@@ -9,11 +9,14 @@ A CI test verifies that this file is kept up to date.
 | [`tests/halo/test_encoder.py`](tests/halo/test_encoder.py) | 1 | tests/halo/test_encoder.py |
 | [`tests/halo/test_no_torch_import_in_core.py`](tests/halo/test_no_torch_import_in_core.py) | 1 | tests/halo/test_no_torch_import_in_core.py |
 | [`tests/halo/test_types.py`](tests/halo/test_types.py) | 4 | tests/halo/test_types.py |
+| [`tests/test_agents.py`](tests/test_agents.py) | 0 | tests/test_agents.py |
 | [`tests/test_api.py`](tests/test_api.py) | 3 | tests/test_api.py |
 | [`tests/test_assimilation.py`](tests/test_assimilation.py) | 3 | tests/test_assimilation.py |
 | [`tests/test_calibration_backends.py`](tests/test_calibration_backends.py) | 3 | tests/test_calibration_backends.py |
+| [`tests/test_coach.py`](tests/test_coach.py) | 2 | Tests for the W5-B Coach MVP components. |
 | [`tests/test_composed_engine.py`](tests/test_composed_engine.py) | 7 | tests/test_composed_engine.py |
 | [`tests/test_crop_library.py`](tests/test_crop_library.py) | 6 | tests/test_crop_library.py |
+| [`tests/test_dummy_agents.py`](tests/test_dummy_agents.py) | 1 | tests/test_dummy_agents.py |
 | [`tests/test_emulator.py`](tests/test_emulator.py) | 2 | tests/test_emulator.py |
 | [`tests/test_golden_pv.py`](tests/test_golden_pv.py) | 3 | Solar-position regression checks against the retained Jodhpur reference fixture. |
 | [`tests/test_hydraulics.py`](tests/test_hydraulics.py) | 3 | tests/test_hydraulics.py |
@@ -22,6 +25,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_optimization.py`](tests/test_optimization.py) | 4 | tests/test_optimization.py |
 | [`tests/test_p09_p16_contracts.py`](tests/test_p09_p16_contracts.py) | 8 | P09-P16 pure contract tests; runtime execution requires the project's Python 3.11 extras. |
 | [`tests/test_personalization.py`](tests/test_personalization.py) | 10 | tests/test_personalization.py |
+| [`tests/test_pilot_protocol.py`](tests/test_pilot_protocol.py) | 2 | Tests for the W6-C pilot protocol MVP. |
 | [`tests/test_promotion_gate.py`](tests/test_promotion_gate.py) | 3 | tests/test_promotion_gate.py |
 | [`tests/test_scientific_kernels.py`](tests/test_scientific_kernels.py) | 6 | Hand-checkable scientific and domain contract tests for P01–P08. |
 | [`tests/test_shading.py`](tests/test_shading.py) | 3 | tests/test_shading.py |
@@ -31,8 +35,8 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 25  
-**Total test functions**: 112  
+**Total test files**: 29  
+**Total test functions**: 117  
 
 ## Detailed File Index
 
@@ -74,6 +78,10 @@ A CI test verifies that this file is kept up to date.
 - **`test_observation_tuple_and_set`**: No description
 - **`test_posterior_result_instantiation`**: No description
 
+### [`tests/test_agents.py`](tests/test_agents.py)
+*tests/test_agents.py*
+
+
 ### [`tests/test_api.py`](tests/test_api.py)
 *tests/test_api.py*
 
@@ -95,6 +103,12 @@ A CI test verifies that this file is kept up to date.
 - **`test_identifiability_rules`**: Identifiability flags under-determined parameters or missing yield modality.
 - **`test_multiplier_conjugate_exact_formula`**: MultiplierBackend posterior mean matches exact Normal-Normal conjugate f_hat formula.
 
+### [`tests/test_coach.py`](tests/test_coach.py)
+*Tests for the W5-B Coach MVP components.*
+
+- **`test_coach_stakeout_summary`**: generate_stakeout_summary formats stake-out dimensions in feet/metres.
+- **`test_coach_today_screen_vernacular_and_demo_guard`**: FarmCoachService renders EN/HI Today screen, banners demo mode, and refuses silent fallback.
+
 ### [`tests/test_composed_engine.py`](tests/test_composed_engine.py)
 *tests/test_composed_engine.py*
 
@@ -115,6 +129,11 @@ A CI test verifies that this file is kept up to date.
 - **`test_synthetic_twin_calibration_95pct_coverage`**: Synthetic-twin calibration achieves >= 90% empirical coverage at 95% nominal over 100 trials.
 - **`test_validate_catches_invalid_crop_params`**: validate() flags out-of-range CCx and inverted p_up >= p_lo.
 - **`test_wheat_reference_params_load_and_sentinel_handling`**: Wheat loads from wheat_params.json with -9 sentinels converted to None and validated=False.
+
+### [`tests/test_dummy_agents.py`](tests/test_dummy_agents.py)
+*tests/test_dummy_agents.py*
+
+- **`test_import_agents`**: No description
 
 ### [`tests/test_emulator.py`](tests/test_emulator.py)
 *tests/test_emulator.py*
@@ -184,6 +203,12 @@ A CI test verifies that this file is kept up to date.
 - **`test_obstacles_in_zone_layout`**: Obstacles are validated and attached to ZoneLayout.
 - **`test_single_zone_equivalence`**: Single zone covering 100% of plot area is mathematically equivalent to plot.
 - **`test_zone_area_conservation_rule_r14`**: Zone areas must sum to plot area within 0.05 sq ft (0.0046 m²); R14.
+
+### [`tests/test_pilot_protocol.py`](tests/test_pilot_protocol.py)
+*Tests for the W6-C pilot protocol MVP.*
+
+- **`test_hash_immutable_and_locked`**: No description
+- **`test_skill_report_calculation`**: No description
 
 ### [`tests/test_promotion_gate.py`](tests/test_promotion_gate.py)
 *tests/test_promotion_gate.py*

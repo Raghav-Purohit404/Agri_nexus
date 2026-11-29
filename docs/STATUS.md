@@ -6,16 +6,19 @@
 
 - **Total Tasks**: 28
 - **DONE**: 8 (28.6%)
-- **PASS1**: 13 (46.4%)
-- **TODO**: 7 (25.0%)
+- **PARTIAL**: 7 (25.0%)
+- **PASS1**: 12 (42.9%)
+- **TODO**: 1 (3.6%)
 
 ## 2. Module Four-Level Status (`status.yaml`)
 
 | Module | Coded | Tested | Integrated | Validated | Milestone | Evidence / Notes |
 |---|:---:|:---:|:---:|:---:|:---:|---|
+| `experiments.pilot_protocol` | ✅ | ✅ | ❌ | ❌ | - | Two immutability/skill tests pass; acceptance harness incomplete |
+| `farm_twin.agents` | ✅ | ✅ | ❌ | ❌ | - | Core agent modules exist and tests pass; mandatory governance/evaluation breadth incomplete |
 | `farm_twin.assimilation` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 3 (W3-ASM) |
 | `farm_twin.calibration.backends` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 3 (W3-CAL) |
-| `farm_twin.coach` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 5 (W5-B) |
+| `farm_twin.coach` | ✅ | ✅ | ❌ | ❌ | - | Coach MVP tests pass in full suite; missing PDF/consent/queue/contracts/confidence/explain modules per docs/PENDING.md |
 | `farm_twin.core.config` | ✅ | ✅ | ✅ | ❌ | - | Pydantic settings configuration loaded in runtime |
 | `farm_twin.core.errors` | ✅ | ✅ | ✅ | ❌ | - | Domain exceptions defined including MassBalanceError and MissingDataError |
 | `farm_twin.core.ids` | ✅ | ✅ | ✅ | ❌ | - | Deterministic ID helpers implemented and tested |
@@ -51,7 +54,8 @@
 | `farm_twin.halo.tokenizer` | ❌ | ❌ | ❌ | ❌ | M2 | Stub only (NotImplementedError) |
 | `farm_twin.halo.train` | ❌ | ❌ | ❌ | ❌ | M2 | Stub only (NotImplementedError) |
 | `farm_twin.halo.types` | ✅ | ✅ | ✅ | ❌ | M0 | Types, Enums, and Pydantic models verified in tests/halo/test_types.py |
-| `farm_twin.mlops` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 6 (W6-A) |
+| `farm_twin.ml` | ✅ | ❌ | ❌ | ❌ | - | Counting module partial; required vision modules/tests absent |
+| `farm_twin.mlops` | ✅ | ❌ | ❌ | ❌ | - | Partial modules exist; no named test suite yet |
 | `farm_twin.models.crop.aquacrop_native` | ✅ | ✅ | ❌ | ❌ | - | AquaCrop modular kernel coded; Tunis wheat golden pending in Wave 2 |
 | `farm_twin.models.crop.crop_library` | ✅ | ✅ | ✅ | ❌ | - | Wheat defined; analog crops need provenance and validation flags in Wave 2 |
 | `farm_twin.models.et.reference_et` | ✅ | ✅ | ✅ | ❌ | - | FAO-56 PM Uccle Example 19 (3.9 +/- 0.05 mm/day) and monotonicity verified in tests/test_composed_engine.py |
@@ -96,12 +100,12 @@
 | `W3-GP` | WAVE_3 | SPATIAL SOIL GP: Kriging / Gaussian Process soil property mapping with LOO CV | T2 | PASS1 | ✅ | ✅ | ✅ | ❌ | 1 passed | PASS2: Anisotropic Matern 5/2 & multi-depth GP kriging |
 | `W3-EMU` | WAVE_3 | FASTTWIN EMULATOR: Latin hypercube/Sobol, GBDT/NN, split-conformal intervals, input-range guard | T1 | PASS1 | ✅ | ✅ | ✅ | ❌ | 2 passed | PASS2: Train FastTwin on 1800 aqua-seasons + E1 100x speedup benchmark |
 | `W4-A` | WAVE_4 | DECISION & FINANCE: Payoff tables, CVaR MILP, Pyomo + HiGHS, financial metrics, MeasurementRanker | T2 | PASS1 | ✅ | ✅ | ✅ | ❌ | 4 passed | PASS2: Multi-year stochastic solver & Pyomo/HiGHS (when highspy allowlisted) |
-| `W4-B` | WAVE_4 | API & OPERATIONS: 501 operations, RBAC, leased job queue, TS typegen, contract tests, compose | T2 | PASS1 | ✅ | ✅ | ✅ | ❌ | 3 passed (verified on real PostGIS 16-3.4) | PASS2: Full 501/TS typegen & SSE streaming load tests |
-| `W5-A` | WAVE_5 | FRONTEND: React production UI, demo mode banner, split tool, plant spacing & drip views, a11y | T2 | PASS1 | ✅ | ✅ | ✅ | ❌ | NOT RUN (Node.js/npm not installed; unblock: install Node 20+ && cd frontend && npm run build && npx playwright test) | PASS2: Install Node 20+, run npm run build & playwright a11y/e2e |
-| `W5-B` | WAVE_5 | FARM COACH: Welcome, situation questionnaire, Today screen, voice/text, PWA, PDF stake-out sheet | T2 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Build Farm Coach vernacular workflow and PDF stake-out sheet generator |
-| `W5-C` | WAVE_5 | AGENTS: LangGraph supervisor + workers, tool catalogue, durable checkpointing, approval tokens | T2 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Implement agent workflow, tool restrictions, and security evals |
-| `W6-A` | WAVE_6 | MLOPS: Dataset versioning, feature store with leakage tests, model registry, feedback loop T1-T18 | T3 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Create MLOps pipelines and feedback ledger for error attribution |
-| `W6-B` | WAVE_6 | VISION: Permissive backbone point-supervised density-map counting, photo protocol, experimental design | T3 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Build permissive stand counter and field trial power calculator |
-| `W6-C` | WAVE_6 | VALIDATION: Pilot protocol, immutable pre-registered predictions, skill vs baselines | T3 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Implement validation harness for pre-registered field trial evaluation |
-| `W6-D` | WAVE_6 | HARDENING: Profiling, load testing, security review, privacy consent/delete, runbooks | T3 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Perform security and performance audits and write operations runbook |
-| `FINAL-HALO` | FINAL | FINAL: HALO Integration Checklist & Verification (RESULT_INTEGRATION.md) | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN | Verify all HALO seams and protocols across the repository |
+| `W4-B` | WAVE_4 | API & OPERATIONS: 501 operations, RBAC, leased job queue, TS typegen, contract tests, compose | T2 | PARTIAL | ✅ | ✅ | ✅ | ❌ | 3 passed (PostGIS integration; operations count/typegen NOT MEASURED) | Count V2-10 operations, complete missing routes/type generation/contract tests; load test and upload audit |
+| `W5-A` | WAVE_5 | FRONTEND: React production UI, demo mode banner, split tool, plant spacing & drip views, a11y | T2 | PASS1 | ✅ | ✅ | ✅ | ❌ | 27 unit tests passed; build passed; Playwright 18 passed including axe desktop/mobile | Verify required draw -> paint -> drip -> evaluate -> optimise flow and plant-spacing service data provenance |
+| `W5-B` | WAVE_5 | FARM COACH: Welcome, situation questionnaire, Today screen, voice/text, PWA, PDF stake-out sheet | T2 | PARTIAL | ✅ | ✅ | ❌ | ❌ | Coach MVP tests included in full suite; required PDF, consent, offline queue, contracts, confidence/explain modules absent | Implement missing coach modules and spec tests: PDF, consent/export/delete, offline queue, contracts, confidence and evidence-grounded explain |
+| `W5-C` | WAVE_5 | AGENTS: LangGraph supervisor + workers, tool catalogue, durable checkpointing, approval tokens | T2 | PARTIAL | ✅ | ✅ | ❌ | ❌ | Agent tests included in full suite; complete required tests/evals not present | Complete strict tool wrapper, HMAC approvals, gates, groundedness, tool catalogue, deterministic fake-LLM evals and prohibition tests |
+| `W6-A` | WAVE_6 | MLOPS: Dataset versioning, feature store with leakage tests, model registry, feedback loop T1-T18 | T3 | PARTIAL | ✅ | ❌ | ❌ | ❌ | NOT RUN: no tests/test_mlops.py exists | Complete required MLOps functions and add named tests for hashing, leakage, gated registry, attribution, season-blocked conformal and T1 refusal |
+| `W6-B` | WAVE_6 | VISION: Permissive backbone point-supervised density-map counting, photo protocol, experimental design | T3 | PARTIAL | ✅ | ❌ | ❌ | ❌ | NOT RUN: required named vision tests absent | Implement photo protocol, blocked splits, metrics, canopy observation and design power; add tests; record training as NOT RUN if weights unavailable |
+| `W6-C` | WAVE_6 | VALIDATION: Pilot protocol, immutable pre-registered predictions, skill vs baselines | T3 | PARTIAL | ✅ | ✅ | ❌ | ❌ | 2 pilot protocol tests passed within full suite; full acceptance criteria incomplete | Add baselines, CRPS/coverage/PIT and threshold/evidence-link validation with named tests |
+| `W6-D` | WAVE_6 | HARDENING: Profiling, load testing, security review, privacy consent/delete, runbooks | T3 | PARTIAL | ✅ | ❌ | ❌ | ❌ | NOT RUN: no hardening test suite | Complete remaining runbooks, privacy, SBOM/licence tools, backup/restore execution, release notes and measured load test |
+| `FINAL-HALO` | FINAL | FINAL: HALO Integration Checklist & Verification (RESULT_INTEGRATION.md) | T1 | TODO | ❌ | ❌ | ❌ | ❌ | NOT RUN: final integration conformance suite absent; HALO internals intentionally remain stubs | Create final conformance tests and measured RESULT_INTEGRATION.md without implementing HALO internals |
