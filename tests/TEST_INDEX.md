@@ -21,6 +21,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_crop_library.py`](tests/test_crop_library.py) | 6 | tests/test_crop_library.py |
 | [`tests/test_dummy_agents.py`](tests/test_dummy_agents.py) | 1 | tests/test_dummy_agents.py |
 | [`tests/test_emulator.py`](tests/test_emulator.py) | 2 | tests/test_emulator.py |
+| [`tests/test_evaporation_reference.py`](tests/test_evaporation_reference.py) | 1 | Daily soil evaporation comparison against the pinned AquaCrop reference. |
 | [`tests/test_golden_pv.py`](tests/test_golden_pv.py) | 3 | Solar-position regression checks against the retained Jodhpur reference fixture. |
 | [`tests/test_halo_integration.py`](tests/test_halo_integration.py) | 2 | Boundary tests for the intentionally unimplemented HALO package. |
 | [`tests/test_hardening.py`](tests/test_hardening.py) | 3 | No description |
@@ -44,8 +45,8 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 38
-**Total test functions**: 167
+**Total test files**: 39
+**Total test functions**: 168
 
 ## Detailed File Index
 
@@ -186,6 +187,11 @@ A CI test verifies that this file is kept up to date.
 
 - **`test_fast_twin_conformal_in_range_fallback_and_hash`**: FastTwinEmulator conforms to EmulatorProtocol, calibrates season-blocked conformal, and guards OOD.
 - **`test_lhs_sampling_within_bounds`**: LHS produces stratified samples strictly inside bounds.
+
+### [`tests/test_evaporation_reference.py`](tests/test_evaporation_reference.py)
+*Daily soil evaporation comparison against the pinned AquaCrop reference.*
+
+- **`test_tunis_wheat_initial_daily_evaporation_matches_reference`**: No description
 
 ### [`tests/test_golden_pv.py`](tests/test_golden_pv.py)
 *Solar-position regression checks against the retained Jodhpur reference fixture.*

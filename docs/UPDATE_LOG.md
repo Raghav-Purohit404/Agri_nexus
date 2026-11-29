@@ -1,9 +1,9 @@
 # RESUME_HERE
 last_completed_task: FINAL-REPORT (DONE; residual implementation and evidence needs are documented)
 in_progress_task: W2-A ENGINE golden diagnosis and correction (partial; golden targets still fail)
-next_3_tasks: Continue W2-A with two-stage soil evaporation and full daily flux alignment; then proceed PERSISTENCE; then W4-B operation count
-blockers / needs-developer-decision: No external blocker; one-stage native soil evaporation is the first measured water-state divergence
-last_updated: 2026-11-29T20:00:08+05:30
+next_3_tasks: Continue W2-A by diagnosing the DAP1 evaporation mismatch and aligning ET0/Ks/CC/biomass/HI/irrigation; then proceed PERSISTENCE; then W4-B operation count
+blockers / needs-developer-decision: No external blocker; two-stage native evaporation remains outside golden tolerance at crop start
+last_updated: 2026-11-29T21:05:00+05:30
 
 # TASK LEDGER
 | ID | title | tier | status | coded | tested | integrated | validated | key files | pytest pass/fail/skip | date |
@@ -37,6 +37,21 @@ last_updated: 2026-11-29T20:00:08+05:30
 | W6-D | HARDENING: Profiling, load testing, security review, privacy consent/delete, runbooks | T3 | PARTIAL | YES | NO | NO | NO | `docs/SECURITY_CHECKLIST.md`, `docs/runbooks/deploy.md`, `docs/runbooks/restore.md` | NOT RUN: no hardening test suite | 2026-11-29 |
 | FINAL-HALO | FINAL: HALO Integration Checklist & Verification (RESULT_INTEGRATION.md) | T1 | TODO | NO | NO | NO | NO | `farm_twin/halo/interfaces.py`, `tests/test_halo_integration.py` | NOT RUN: final integration conformance suite absent; HALO internals intentionally remain stubs | 2026-11-29 |
 # SESSION JOURNAL
+- **Timestamp**: 2026-11-29T21:05:00+05:30
+- **Task IDs Touched**: W2-A
+- **Files Created / Changed**:
+  - `farm_twin/models/crop/aquacrop_native.py`, `farm_twin/models/soil/water_balance.py` (pre-plant fallow, spec-digest two-stage REW evaporation, crop-season evaporation-stage reset)
+  - `tests/test_evaporation_reference.py`, `tests/golden/aquacrop_tunis_wheat_evap_initial.json`, `tests/test_tunis_wheat_golden.py`, `tests/TEST_INDEX.md`
+  - `RESULT_W2A.md` (measured pre-plant and DAP1 evaporation values; strict-xfail state)
+- **Commands Run**:
+  - `.venv311\Scripts\python.exe tools\gen_test_index.py` (passed)
+  - `.venv311\Scripts\python.exe -m pytest tests/test_evaporation_reference.py tests/test_tunis_wheat_golden.py tests/test_root_depth_reference.py tests/test_stress_reference.py tests/test_crop_hi_reference.py -q` (9 passed, 4 xfailed)
+  - `.venv311\Scripts\ruff.exe check farm_twin\models\crop\aquacrop_native.py farm_twin\models\soil\water_balance.py tests\test_evaporation_reference.py tests\test_tunis_wheat_golden.py` (passed)
+  - `.venv311\Scripts\python.exe -m pytest -q` (156 passed, 17 skipped, 4 xfailed)
+- **Measured Findings**: reference DAP1 soil evaporation is 2.359 mm; native is 0.458 mm despite the stage reset. The golden check remains strict xfail; full-season yield and SMT70 tolerances remain unmet.
+- **Not Run**: output-level ET0 diff, performance target, emulator/payoff, E1-E4 reruns, and priority tasks 2-10.
+- **Open Issue**: Diagnose the DAP1 evaporation state before re-evaluating Ks, irrigation, biomass, yield, and full-season golden targets.
+
 - **Timestamp**: 2026-11-29T20:00:08+05:30
 - **Task IDs Touched**: W2-A
 - **Files Created / Changed**:

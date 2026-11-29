@@ -35,11 +35,13 @@ def _load_tunis_weather() -> pd.DataFrame:
 def _sandy_loam_fc() -> WaterColumn:
     # AquaCrop-OSPy SandyLoam hydraulic properties
     return WaterColumn(
+        rew_mm=7.0,
         layers=[
             WaterLayer(
                 top_m=i * 0.2,
                 bottom_m=(i + 1) * 0.2,
                 theta=0.22,
+                theta_dry=0.05,
                 theta_wp=0.10,
                 theta_fc=0.22,
                 theta_sat=0.41,
@@ -75,8 +77,9 @@ def test_tunis_wheat_rainfed_yields() -> None:
     actual = []
     for yr in range(1979, 1985):
         season_params = {**params, "CO2ppm": _co2_ppm(yr)}
+        season_weather = weather[pd.to_datetime(weather["date"]).dt.date >= date(yr, 10, 1)]
         res = run_season(
-            weather,
+            season_weather,
             season_params,
             _sandy_loam_fc(),
             date(yr, 10, 15),
@@ -102,8 +105,9 @@ def test_tunis_wheat_smt70_irrigation() -> None:
     actual = []
     for yr in range(1979, 1985):
         season_params = {**params, "CO2ppm": _co2_ppm(yr)}
+        season_weather = weather[pd.to_datetime(weather["date"]).dt.date >= date(yr, 10, 1)]
         res = run_season(
-            weather,
+            season_weather,
             season_params,
             _sandy_loam_fc(),
             date(yr, 10, 15),
@@ -125,13 +129,13 @@ def test_tunis_wheat_daily_cc() -> None:
     params = _wheat_params()
     golden = json.loads((GOLDEN_DIR / "aquacrop_tunis_wheat_full.json").read_text(encoding="utf-8"))
     res = run_season(
-        weather,
+        weather[pd.to_datetime(weather["date"]).dt.date >= date(1979, 10, 1)],
         {**params, "CO2ppm": _co2_ppm(1979)},
         _sandy_loam_fc(),
         date(1979, 10, 15),
         irrigation_policy={"mode": "RAINFED", "curve_number": 46.0},
     )
-    actual_cc = [row["cc"] for row in res.daily]
+    actual_cc = [row["cc"] for row in res.daily if row["crop_active"]]
     # The reference CC series covers the golden simulation window (1979-10-01),
     # while the forcing CSV starts earlier; align the crop output by calendar date.
     simulation_start = date(1979, 10, 1)

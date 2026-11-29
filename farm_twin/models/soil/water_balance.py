@@ -66,6 +66,7 @@ class WaterLayer(BaseModel):
     top_m: float
     bottom_m: float
     theta: float
+    theta_dry: float = 0.05
     theta_wp: float
     theta_fc: float
     theta_sat: float
@@ -80,6 +81,11 @@ class WaterLayer(BaseModel):
 class WaterColumn(BaseModel):
     layers: list[WaterLayer]
     surface_storage_mm: float = 0
+    rew_mm: float = 9.0
+    evaporation_surface_wet_mm: float = 0.0
+    evaporation_depth_m: float = 0.15
+    evaporation_stage2: bool = True
+    evaporation_stage2_water_rel: float | None = None
 
     def storage_mm(self) -> float:
         return self.surface_storage_mm + sum(layer.theta * layer.depth_mm for layer in self.layers)
@@ -98,6 +104,12 @@ class DailyForcing(BaseModel):
     mulch_pct: float = 0
     rew_mm: float = 9
     kex: float = 1.1
+    evaporation_zmin_m: float = 0.15
+    evaporation_zmax_m: float = 0.30
+    evaporation_fshape: float = 4.0
+    evaporation_wrel_expansion: float = 0.4
+    evaporation_time_steps: int = 20
+    new_crop_season: bool = False
 
 
 class WaterFluxes(BaseModel):
@@ -181,6 +193,62 @@ def root_zone_water(layers: list[WaterLayer], root_depth_m: float) -> RootZoneWa
     return RootZoneWater(taw, depletion)
 
 
+def _water_storage_to_depth(layers: list[WaterLayer], depth_m: float, attribute: str) -> float:
+    total = 0.0
+    for layer in layers:
+        covered = max(0.0, min(layer.bottom_m, depth_m) - layer.top_m)
+        if covered:
+            total += float(getattr(layer, attribute)) * covered * 1000
+    return total
+
+
+def _extract_evaporation(layers: list[WaterLayer], depth_m: float, demand_mm: float) -> float:
+    remaining = max(0.0, demand_mm)
+    extracted = 0.0
+    for layer in layers:
+        covered = max(0.0, min(layer.bottom_m, depth_m) - layer.top_m)
+        if not covered or remaining <= 1e-12:
+            continue
+        available = max(0.0, (layer.theta - layer.theta_dry) * covered * 1000)
+        take = min(available, remaining)
+        layer.theta -= take / layer.depth_mm
+        remaining -= take
+        extracted += take
+    return extracted
+
+
+def _stage2_relative_water(layers: list[WaterLayer], depth_m: float, rew_mm: float) -> float:
+    actual = _water_storage_to_depth(layers, depth_m, "theta")
+    saturated = _water_storage_to_depth(layers, depth_m, "theta_sat")
+    field_capacity = _water_storage_to_depth(layers, depth_m, "theta_fc")
+    air_dry = _water_storage_to_depth(layers, depth_m, "theta_dry")
+    stage2_upper = max(air_dry, field_capacity - rew_mm)
+    stage2_saturated = max(stage2_upper, saturated)
+    denominator = stage2_saturated - stage2_upper
+    if denominator <= 1e-12:
+        return 0.0
+    return min(1.0, max(0.0, (actual - stage2_upper) / denominator))
+
+
+def _stage2_current_water_rel(
+    layers: list[WaterLayer], depth_m: float, rew_mm: float, stage2_start_rel: float
+) -> float:
+    actual = _water_storage_to_depth(layers, depth_m, "theta")
+    saturated = _water_storage_to_depth(layers, depth_m, "theta_sat")
+    field_capacity = _water_storage_to_depth(layers, depth_m, "theta_fc")
+    air_dry = _water_storage_to_depth(layers, depth_m, "theta_dry")
+    field_capacity_upper = max(air_dry, field_capacity - rew_mm)
+    upper = stage2_start_rel * (saturated - field_capacity_upper) + field_capacity_upper
+    return min(1.0, max(0.0, (actual - air_dry) / max(1e-12, upper - air_dry)))
+
+
+def _stage2_kr(water_rel: float, fshape: float) -> float:
+    if fshape <= 0:
+        raise ValueError("evaporation shape factor must be positive")
+    rel = min(1.0, max(0.0, water_rel))
+    return math.expm1(fshape * rel) / math.expm1(fshape)
+
+
 class LayeredWaterBalance:
     def __init__(self, *, mass_balance_tolerance_mm: float = 0.5) -> None:
         self.mass_balance_tolerance_mm = mass_balance_tolerance_mm
@@ -207,8 +275,59 @@ class LayeredWaterBalance:
         new.layers, deep = drainage(new.layers)
         cc = min(1.0, max(0.0, forcing.canopy_cover))
         es_pot = forcing.kex * (1 - cc) * forcing.et0_mm * max(0.0, 1 - forcing.mulch_pct / 100)
-        es = min(es_pot, max(0.0, (new.layers[0].theta - new.layers[0].theta_wp) * new.layers[0].depth_mm))
-        new.layers[0].theta -= es / new.layers[0].depth_mm
+        if forcing.new_crop_season:
+            new.evaporation_surface_wet_mm = 0.0
+            new.evaporation_depth_m = forcing.evaporation_zmin_m
+            new.evaporation_stage2 = True
+            new.evaporation_stage2_water_rel = _stage2_relative_water(
+                new.layers, forcing.evaporation_zmin_m, new.rew_mm
+            )
+        if new.evaporation_stage2_water_rel is None:
+            new.evaporation_stage2_water_rel = _stage2_relative_water(
+                new.layers, forcing.evaporation_zmin_m, new.rew_mm
+            )
+            new.evaporation_depth_m = forcing.evaporation_zmin_m
+        wetting_mm = infiltration + irrigation_net
+        if wetting_mm > 0:
+            new.evaporation_surface_wet_mm = min(new.rew_mm, wetting_mm)
+            new.evaporation_stage2_water_rel = 0.0
+            new.evaporation_depth_m = forcing.evaporation_zmin_m
+            new.evaporation_stage2 = False
+        stage1_potential = min(es_pot, max(0.0, new.evaporation_surface_wet_mm))
+        es_stage1 = _extract_evaporation(new.layers, forcing.evaporation_zmin_m, stage1_potential)
+        new.evaporation_surface_wet_mm = max(0.0, new.evaporation_surface_wet_mm - es_stage1)
+        es_stage2 = 0.0
+        if new.evaporation_surface_wet_mm <= 1e-6:
+            if not new.evaporation_stage2:
+                new.evaporation_stage2_water_rel = _stage2_relative_water(
+                    new.layers, new.evaporation_depth_m, new.rew_mm
+                )
+                new.evaporation_stage2 = True
+            stage2_demand = max(0.0, es_pot - es_stage1)
+            if forcing.evaporation_time_steps <= 0:
+                raise ValueError("evaporation_time_steps must be positive")
+            potential_per_step = stage2_demand / forcing.evaporation_time_steps
+            for _ in range(forcing.evaporation_time_steps):
+                water_rel = _stage2_current_water_rel(
+                    new.layers,
+                    new.evaporation_depth_m,
+                    new.rew_mm,
+                    new.evaporation_stage2_water_rel,
+                )
+                expansion_limit = forcing.evaporation_wrel_expansion * (
+                    forcing.evaporation_zmax_m - new.evaporation_depth_m
+                ) / max(1e-12, forcing.evaporation_zmax_m - forcing.evaporation_zmin_m)
+                if water_rel < expansion_limit:
+                    new.evaporation_depth_m = min(forcing.evaporation_zmax_m, new.evaporation_depth_m + 0.001)
+                stage2_step = _extract_evaporation(
+                    new.layers,
+                    new.evaporation_depth_m,
+                    potential_per_step * _stage2_kr(water_rel, forcing.evaporation_fshape),
+                )
+                es_stage2 += stage2_step
+                if stage2_step < 1e-12:
+                    break
+        es = es_stage1 + es_stage2
         tr_demand = max(0.0, forcing.crop_transpiration_demand_mm)
         tr = 0.0
         for layer in new.layers:

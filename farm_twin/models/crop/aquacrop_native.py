@@ -98,7 +98,6 @@ def run_season(
     if "date" not in data:
         data["date"] = data.index
     data["date"] = pd.to_datetime(data["date"]).dt.date
-    data = data[data.date >= planting_date].reset_index(drop=True)
     if data.empty:
         raise ValueError("weather has no records on or after planting")
 
@@ -149,49 +148,61 @@ def run_season(
     season_cap = float(policy.get("season_cap_mm", float("inf")))
     max_depth = float(policy.get("max_depth_mm", float("inf")))
     gdd_cumulative = 0.0
-    for index, row in data.iterrows():
-        dap = index + 1
+    for _, row in data.iterrows():
+        crop_active = row.date >= planting_date
+        dap = (row.date - planting_date).days + 1 if crop_active else 0
         tmax = float(row.tmax_c)
         tmin = float(row.tmin_c)
         et0 = max(0, float(row.et0_mm))
         rain = max(0, float(row.rain_mm))
-        gdd = growing_degree_days(tmax, tmin, float(param("Tbase", 0)), float(param("Tupp", 26)), gdd_method)
-        gdd_cumulative += gdd
-        time_adj = float(dap) if calendar_type == 1 else gdd_cumulative
-        stage = stage_of(time_adj, emergence, flowering, hi_start, senescence, maturity)
-        potential = potential_root_depth(time_adj, zmin, zmax, pct_zmin, emergence, max_rooting, fshape_r)
-        entered = next(
-            (layer for layer in column.layers if layer.bottom_m >= max(root_depth, potential)), column.layers[-1]
-        )
-        root_depth = actual_root_depth(
-            root_depth,
-            potential,
-            previous_potential,
-            entered.theta,
-            entered.theta_wp,
-            entered.theta_fc,
-            column.layers[-1].bottom_m,
-        )
-        rz = root_zone_water(column.layers, root_depth)
-        dr_frac = min(1, max(0, rz.depletion_mm / max(rz.taw_mm, 1e-9)))
-        ks_exp = water_stress(
-            dr_frac,
-            float(param("p_up1", 0.2)),
-            float(param("p_lo1", 0.65)),
-            float(param("fshape_w1", 5)),
-            et0_mm=et0,
-            adjust_p_for_et0=bool(param("ETadj", 0)),
-        )
-        ks_sto = water_stress(
-            dr_frac,
-            float(param("p_up2", 0.65)),
-            float(param("p_lo2", 1)),
-            float(param("fshape_w2", 2.5)),
-            et0_mm=et0,
-            adjust_p_for_et0=bool(param("ETadj", 0)),
-        )
+        if crop_active:
+            gdd = growing_degree_days(
+                tmax, tmin, float(param("Tbase", 0)), float(param("Tupp", 26)), gdd_method
+            )
+            gdd_cumulative += gdd
+            time_adj = float(dap) if calendar_type == 1 else gdd_cumulative
+            stage_name = stage_of(time_adj, emergence, flowering, hi_start, senescence, maturity).value
+            potential = potential_root_depth(time_adj, zmin, zmax, pct_zmin, emergence, max_rooting, fshape_r)
+            entered = next(
+                (layer for layer in column.layers if layer.bottom_m >= max(root_depth, potential)), column.layers[-1]
+            )
+            root_depth = actual_root_depth(
+                root_depth,
+                potential,
+                previous_potential,
+                entered.theta,
+                entered.theta_wp,
+                entered.theta_fc,
+                column.layers[-1].bottom_m,
+            )
+            rz = root_zone_water(column.layers, root_depth)
+            dr_frac = min(1, max(0, rz.depletion_mm / max(rz.taw_mm, 1e-9)))
+            ks_exp = water_stress(
+                dr_frac,
+                float(param("p_up1", 0.2)),
+                float(param("p_lo1", 0.65)),
+                float(param("fshape_w1", 5)),
+                et0_mm=et0,
+                adjust_p_for_et0=bool(param("ETadj", 0)),
+            )
+            ks_sto = water_stress(
+                dr_frac,
+                float(param("p_up2", 0.65)),
+                float(param("p_lo2", 1)),
+                float(param("fshape_w2", 2.5)),
+                et0_mm=et0,
+                adjust_p_for_et0=bool(param("ETadj", 0)),
+            )
+        else:
+            gdd = 0.0
+            time_adj = 0.0
+            stage_name = "FALLOW"
+            potential = zmin
+            root_depth = zmin
+            rz = root_zone_water(column.layers, root_depth)
+            ks_exp = ks_sto = 1.0
         prev_cc = cc
-        if time_adj < emergence:
+        if not crop_active or time_adj < emergence:
             cc = 0.0
         elif time_adj < senescence:
             cc = cc_growth(time_adj - emergence, cc0, ccx, cgc, cc, ks_exp)
@@ -201,16 +212,17 @@ def run_season(
             cold_transpiration_stress(
                 gdd, float(param("GDD_lo", 0)), float(param("GDD_up", 14))
             )
-            if int(param("TrColdStress", 0)) == 1
+            if crop_active and int(param("TrColdStress", 0)) == 1
             else 1.0
         )
-        tr_pot = transpiration_potential(float(param("Kcb", 1.1)), cc, et0, ks_cold)
+        tr_pot = transpiration_potential(float(param("Kcb", 1.1)), cc, et0, ks_cold) if crop_active else 0.0
         gross = 0.0
         mode = policy.get("mode", "RAINFED")
-        if mode == "FIXED_SCHEDULE":
+        if crop_active and mode == "FIXED_SCHEDULE":
             gross = float(policy.get("schedule_mm", {}).get(str(row.date), 0))
         elif (
-            mode == "SOIL_MOISTURE_THRESHOLD"
+            crop_active
+            and mode == "SOIL_MOISTURE_THRESHOLD"
             and rz.taw_mm > 0
             and dr_frac > 1 - float(policy.get("smt_pct_taw", 70)) / 100
         ):
@@ -224,6 +236,7 @@ def run_season(
             crop_transpiration_demand_mm=tr_pot * ks_sto,
             canopy_cover=cc,
             curve_number=float(policy.get("curve_number", 75)),
+            new_crop_season=crop_active and dap == 1,
         )
         column, flux = model.step(column, forcing)
         irrigation_sum += flux.irrigation_net_mm
@@ -271,7 +284,8 @@ def run_season(
                 "date": row.date,
                 "dap": dap,
                 "gdd": gdd,
-                "stage": stage.value,
+                "stage": stage_name,
+                "crop_active": crop_active,
                 "cc": cc,
                 "cc_previous": prev_cc,
                 "zr_m": root_depth,
@@ -295,7 +309,7 @@ def run_season(
                 "quality_flags": ["fertility_unavailable", "salinity_unavailable"],
             }
         )
-        if time_adj >= maturity or (cc < 0.02 and time_adj >= senescence):
+        if crop_active and (time_adj >= maturity or (cc < 0.02 and time_adj >= senescence)):
             break
         previous_potential = potential
     last = daily[-1]
