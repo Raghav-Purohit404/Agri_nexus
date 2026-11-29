@@ -65,7 +65,7 @@ def _co2_ppm(year: int) -> float:
 
 @pytest.mark.xfail(
     strict=True,
-    reason="W2-A PASS2: aquacrop_native still diverges from AquaCrop-OSPy 3.1.2 (9.596 vs 8.931 t/ha)",
+    reason="W2-A PASS2: aquacrop_native rainfed yield remains outside +/-3% of AquaCrop-OSPy 3.1.2 (9.596 vs 8.931 t/ha)",
 )
 def test_tunis_wheat_rainfed_yields() -> None:
     """Rainfed dry yields match AquaCrop-OSPy 3.1.2 within +/-3%."""
@@ -93,7 +93,7 @@ def test_tunis_wheat_rainfed_yields() -> None:
 
 @pytest.mark.xfail(
     strict=True,
-    reason="W2-A PASS2: aquacrop_native SMT70 seasonal irrigation diverges from AquaCrop-OSPy 3.1.2 (78.9 vs 36.0 mm)",
+    reason="W2-A PASS2: aquacrop_native SMT70 irrigation remains outside +/-5 mm of AquaCrop-OSPy 3.1.2 (54.8 vs 36.0 mm)",
 )
 def test_tunis_wheat_smt70_irrigation() -> None:
     """SMT 70% seasonal irrigation matches AquaCrop-OSPy 3.1.2 within +/-5 mm."""

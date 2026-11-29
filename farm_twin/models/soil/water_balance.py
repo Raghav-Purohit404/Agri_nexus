@@ -227,7 +227,8 @@ def _stage2_relative_water(layers: list[WaterLayer], depth_m: float, rew_mm: flo
     denominator = stage2_saturated - stage2_upper
     if denominator <= 1e-12:
         return 0.0
-    return min(1.0, max(0.0, (actual - stage2_upper) / denominator))
+    # AquaCrop stores Wstage2 rounded to two decimals and only clips its lower bound.
+    return max(0.0, round((actual - stage2_upper) / denominator, 2))
 
 
 def _stage2_current_water_rel(

@@ -1,9 +1,9 @@
 # RESUME_HERE
 last_completed_task: FINAL-REPORT (DONE; residual implementation and evidence needs are documented)
 in_progress_task: W2-A ENGINE golden diagnosis and correction (partial; golden targets still fail)
-next_3_tasks: Continue W2-A by diagnosing the DAP1 evaporation mismatch and aligning ET0/Ks/CC/biomass/HI/irrigation; then finish production persistence wiring and proceed W4-B operation count
-blockers / needs-developer-decision: No external blocker; two-stage native evaporation remains outside golden tolerance at crop start
-last_updated: 2026-11-29T21:20:00+05:30
+next_3_tasks: Continue W2-A by resolving the first Ks divergence at DAP 8 and full-season golden differences; then finish production persistence wiring; then proceed W4-B operation count
+blockers / needs-developer-decision: No external blocker; Ks, CC, yields, and SMT70 irrigation remain outside golden targets
+last_updated: 2026-11-29T21:32:00+05:30
 
 # TASK LEDGER
 | ID | title | tier | status | coded | tested | integrated | validated | key files | pytest pass/fail/skip | date |
@@ -37,6 +37,21 @@ last_updated: 2026-11-29T21:20:00+05:30
 | W6-D | HARDENING: Profiling, load testing, security review, privacy consent/delete, runbooks | T3 | PARTIAL | YES | NO | NO | NO | `docs/SECURITY_CHECKLIST.md`, `docs/runbooks/deploy.md`, `docs/runbooks/restore.md` | NOT RUN: no hardening test suite | 2026-11-29 |
 | FINAL-HALO | FINAL: HALO Integration Checklist & Verification (RESULT_INTEGRATION.md) | T1 | TODO | NO | NO | NO | NO | `farm_twin/halo/interfaces.py`, `tests/test_halo_integration.py` | NOT RUN: final integration conformance suite absent; HALO internals intentionally remain stubs | 2026-11-29 |
 # SESSION JOURNAL
+- **Timestamp**: 2026-11-29T21:32:00+05:30
+- **Task IDs Touched**: W2-A
+- **Files Created / Changed**:
+  - `farm_twin/models/crop/aquacrop_native.py`, `farm_twin/models/soil/water_balance.py` (crop start boundary; ET0/theta daily diagnostics; Wstage2 rounding per reference state)
+  - `tests/test_evaporation_reference.py`, `tests/test_tunis_wheat_golden.py`, `tests/TEST_INDEX.md`
+  - `RESULT_W2A.md` (direct ET0, Es, CC, Ks, biomass, HI, yield, and irrigation comparison)
+- **Commands Run**:
+  - `.venv311\Scripts\python.exe tools\gen_test_index.py` (passed)
+  - `.venv311\Scripts\python.exe -m pytest tests/test_evaporation_reference.py tests/test_tunis_wheat_golden.py -q` (2 passed, 3 xfailed)
+  - `.venv311\Scripts\ruff.exe check farm_twin\models\crop\aquacrop_native.py farm_twin\models\soil\water_balance.py tests\test_evaporation_reference.py` (passed)
+  - `.venv311\Scripts\python.exe -m pytest -q` (159 passed, 17 skipped, 3 xfailed)
+- **Measured Findings**: DAP1-7 Es now match within 0.01 mm; daily ET0 echoes forcing exactly. DAP13 CC, biomass after unit conversion, Ks_exp/Ks_sto, and HI align. First Ks_exp difference >0.001 occurs DAP8 (reference 0.998447 vs native 1.0). Yield and SMT70 series remain outside targets; arrays are in `RESULT_W2A.md`.
+- **Not Run**: Performance, emulator/payoff, E1-E4, and remaining priority tasks 2-10.
+- **Open Issue**: Diagnose the small DAP8 water-stress coefficient difference, then trace later CC drift and re-evaluate yield/irrigation. Keep three Tunis golden tests strict-xfailed.
+
 - **Timestamp**: 2026-11-29T21:20:00+05:30
 - **Task IDs Touched**: PERSISTENCE (partial)
 - **Files Created / Changed**:

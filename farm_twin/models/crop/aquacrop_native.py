@@ -5,7 +5,7 @@ IT MUST BE AN ORIGINAL IMPLEMENTATION written from this specification (modules: 
 
 DAILY ORDER OF OPERATIONS [VERIFIED against the reference daily loop]:
    day = weather row (Tmax,Tmin,P,ET0,date)
-   1  if date outside [planting, maturity]: only soil water balance with no crop (fallow evaporation)
+  1  crop-season entrypoint begins at planting; simulate fallow separately when needed
    2  GDD(day); advance crop calendar (t_adj, stage)
    3  growth stage (emergence -> ... ) and `crop_alive` flag
    4  pre-irrigation-day stress/depletion check: compute TAW, Dr at start of day
@@ -98,6 +98,7 @@ def run_season(
     if "date" not in data:
         data["date"] = data.index
     data["date"] = pd.to_datetime(data["date"]).dt.date
+    data = data[data["date"] >= planting_date].copy()
     if data.empty:
         raise ValueError("weather has no records on or after planting")
 
@@ -286,9 +287,11 @@ def run_season(
                 "gdd": gdd,
                 "stage": stage_name,
                 "crop_active": crop_active,
+                "et0_mm": et0,
                 "cc": cc,
                 "cc_previous": prev_cc,
                 "zr_m": root_depth,
+                "theta_layers": [layer.theta for layer in column.layers],
                 "dr_mm": rz.depletion_mm,
                 "taw_mm": rz.taw_mm,
                 "ks_exp": ks_exp,
