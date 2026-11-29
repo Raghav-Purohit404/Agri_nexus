@@ -483,7 +483,7 @@ tasks:
   tier: T3
   status: PARTIAL
   coded: true
-  tested: false
+  tested: true
   integrated: false
   validated: false
   key_files:
@@ -493,10 +493,13 @@ tasks:
   - farm_twin/ml/metrics.py
   - farm_twin/ml/canopy.py
   - farm_twin/ml/design_power.py
-  pytest: 'NOT RUN: required named vision tests absent'
+  - farm_twin/ml/README.md
+  - tests/test_ml.py
+  pytest: 5 focused tests passed; model training NOT RUN (no permissive backbone weights
+    supplied)
   date: '2026-11-29'
-  next_step: Implement photo protocol, blocked splits, metrics, canopy observation
-    and design power; add tests; record training as NOT RUN if weights unavailable
+  next_step: Supply a reviewed permissive backbone and weights before training; add
+    field photo datasets and measure count error on held-out fields/dates
 - id: W6-C
   wave: WAVE_6
   title: 'VALIDATION: Pilot protocol, immutable pre-registered predictions, skill

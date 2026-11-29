@@ -147,7 +147,7 @@ Added in **W0-4** (`experiments/reproduce_*.py`).
 | **Farm Coach Vernacular Workflow** | W5-B | PARTIAL (service layer and focused tests pass; production persistence/calibration incomplete) | `.\.venv311\Scripts\python.exe -m pytest tests/test_coach.py tests/test_coach_deep.py -q` |
 | **Governed Agent Orchestration** | W5-C | PARTIAL (tool wrapper, approval, gates and tests; durable runtime incomplete) | `.\.venv311\Scripts\python.exe -m pytest tests/test_agents.py tests/test_agents_deep.py tests/test_dummy_agents.py -q` |
 | **MLOps Registry & Leakage Tests** | W6-A | PARTIAL (7 named tests pass; stores are in-memory and pipeline training is injected) | `.\.venv311\Scripts\python.exe -m pytest tests/test_mlops.py -q` |
-| **Vision Stand Counter** | W6-B | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_vision.py` |
+| **Vision Stand Counter** | W6-B | PARTIAL (five NumPy/photo/split/design tests pass; model training NOT RUN without weights) | `.\.venv311\Scripts\python.exe -m pytest tests/test_ml.py -q` |
 | **Pilot Pre-registration Protocol** | W6-C | NOT STARTED | `.\.venv311\Scripts\python.exe experiments/pilot_protocol.py` |
 | **Hardening & Security Audits** | W6-D | NOT STARTED | `.\.venv311\Scripts\python.exe -m pytest tests/test_hardening.py` |
 | **FINAL HALO Verification** | FINAL-HALO | NOT STARTED | `.\.venv311\Scripts\python.exe tools/verify_halo_integration.py` |
@@ -179,6 +179,19 @@ supplied D1 sample threshold.
 ```powershell
 .\.venv311\Scripts\python.exe -m pytest tests/test_mlops.py -q
 .\.venv311\Scripts\python.exe -m ruff check farm_twin/mlops/ tests/test_mlops.py
+```
+
+## Vision checks (W6-B)
+
+**Status: PARTIAL.** NumPy point-density targets and integration, photo metadata
+validation, field/date-blocked splits, count/emergence metrics, RGB canopy
+observations with uncertainty, and design power are implemented. Model training
+is **NOT RUN** because no permissive backbone weights are supplied. Canopy
+estimates keep a visible `canopy_rgb_unvalidated` flag.
+
+```powershell
+.\.venv311\Scripts\python.exe -m pytest tests/test_ml.py -q
+.\.venv311\Scripts\python.exe -m ruff check farm_twin/ml/ tests/test_ml.py
 ```
 
 ## Agent safety checks (W5-C)

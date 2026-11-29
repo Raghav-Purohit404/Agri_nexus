@@ -95,8 +95,8 @@
 
 ### [W6-B] VISION: Permissive backbone point-supervised density-map counting, photo protocol, experimental design
 - **Tier**: T3 | **Status**: PARTIAL
-- **Key Files**: `farm_twin/ml/counting.py`, `farm_twin/ml/photo_protocol.py`, `farm_twin/ml/splits.py`, `farm_twin/ml/metrics.py`, `farm_twin/ml/canopy.py`, `farm_twin/ml/design_power.py`
-- **Exact Next Step**: Implement photo protocol, blocked splits, metrics, canopy observation and design power; add tests; record training as NOT RUN if weights unavailable
+- **Key Files**: `farm_twin/ml/counting.py`, `farm_twin/ml/photo_protocol.py`, `farm_twin/ml/splits.py`, `farm_twin/ml/metrics.py`, `farm_twin/ml/canopy.py`, `farm_twin/ml/design_power.py`, `farm_twin/ml/README.md`, `tests/test_ml.py`
+- **Exact Next Step**: Supply a reviewed permissive backbone and weights before training; add field photo datasets and measure count error on held-out fields/dates
 
 ### [W6-C] VALIDATION: Pilot protocol, immutable pre-registered predictions, skill vs baselines
 - **Tier**: T3 | **Status**: PARTIAL

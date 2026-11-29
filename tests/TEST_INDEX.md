@@ -24,6 +24,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_hydraulics.py`](tests/test_hydraulics.py) | 3 | tests/test_hydraulics.py |
 | [`tests/test_ingestion.py`](tests/test_ingestion.py) | 4 | tests/test_ingestion.py |
 | [`tests/test_migrations.py`](tests/test_migrations.py) | 3 | tests/test_migrations.py |
+| [`tests/test_ml.py`](tests/test_ml.py) | 5 | No description |
 | [`tests/test_mlops.py`](tests/test_mlops.py) | 7 | No description |
 | [`tests/test_optimization.py`](tests/test_optimization.py) | 4 | tests/test_optimization.py |
 | [`tests/test_p09_p16_contracts.py`](tests/test_p09_p16_contracts.py) | 8 | P09-P16 pure contract tests; runtime execution requires the project's Python 3.11 extras. |
@@ -38,8 +39,8 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 32  
-**Total test functions**: 145  
+**Total test files**: 33  
+**Total test functions**: 150  
 
 ## Detailed File Index
 
@@ -201,6 +202,15 @@ A CI test verifies that this file is kept up to date.
 - **`test_alembic_offline_sql_generation`**: Verifies that Alembic can generate offline SQL migration script from base to head.
 - **`test_alembic_upgrade_downgrade_postgis`**: Tests full upgrade -> downgrade -> upgrade migration cycle against real PostGIS.
 - **`test_orm_schema_divergence`**: Checks for schema divergence between SQLAlchemy ORM models and live PostGIS DB.
+
+### [`tests/test_ml.py`](tests/test_ml.py)
+*No description*
+
+- **`test_count_metrics_and_canopy_observation_include_uncertainty`**: No description
+- **`test_date_and_field_blocking_prevents_leakage`**: No description
+- **`test_photo_protocol_flags_missing_metadata_and_out_of_range_height`**: No description
+- **`test_point_target_density_integrates_and_loss`**: No description
+- **`test_power_design_golden_and_pseudoreplication_warning`**: No description
 
 ### [`tests/test_mlops.py`](tests/test_mlops.py)
 *No description*

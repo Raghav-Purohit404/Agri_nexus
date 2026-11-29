@@ -402,10 +402,12 @@ modules:
       and service workers remain incomplete
   farm_twin.ml:
     coded: true
-    tested: false
+    tested: true
     integrated: false
     validated: false
-    evidence: Counting module partial; required vision modules/tests absent
+    evidence: 5 named NumPy/photo/split/metric/canopy/power tests pass; count-model
+      training NOT RUN because no permissive weights are present; canopy estimate
+      has must_show unvalidated flag
   experiments.pilot_protocol:
     coded: true
     tested: true
