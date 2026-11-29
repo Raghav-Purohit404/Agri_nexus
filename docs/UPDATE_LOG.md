@@ -428,3 +428,9 @@ last_updated: 2026-11-29T18:40:00+05:30
 - **Commands Run**: W6-C tests **5 passed**; full suite **142 passed, 17 skipped, 3 xfailed**; Ruff on the protocol/tests **clean**.
 - **Status**: PARTIAL. Criteria and metrics are implemented, but no real field evidence is linked. `mark_validated` always leaves `validated=false` for human review.
 
+
+- **Timestamp**: 2026-11-29T18:57:00+05:30
+- **Task IDs Touched**: W6-D
+- **Files Changed**: `docs/SECURITY_CHECKLIST.md`, `docs/PRIVACY.md`, `docs/runbooks/deploy.md`, `docs/runbooks/restore.md`, `docs/runbooks/incident-response.md`, `docs/runbooks/rollback-model.md`, `docs/runbooks/rotate-secrets.md`, `scripts/backup_restore.ps1`, `scripts/backup_restore.sh`, `tools/make_sbom.py`, `tools/licence_audit.py`, `tools/load_test_api.py`, `tools/gen_release_notes.py`, `tests/test_hardening.py`, `docs/RELEASE_NOTES.md`, `sbom.cdx.json`, `docs/load_test_result.json`, `.env.example`, `docs/HOW_TO_RUN.md`, `tasks.yaml`, `status.yaml`, `docs/UPDATE_LOG.md`, `docs/STATUS.md`, `docs/PENDING.md`, `tests/TEST_INDEX.md`.
+- **Commands Run**: hardening tests **3 passed**; full suite **145 passed, 17 skipped, 3 xfailed**; touched-file Ruff **clean**; test index current; HALO checker **77 stubs pass**; license audit pass; CycloneDX SBOM **120 components**; PostGIS backup/restore **67 user tables**; API load **100/100 success**, p50 **36.5 ms**, p95 **137.2 ms**, p99 **143.8 ms**. System Python full-suite attempt was blocked by missing optional dependencies and Windows Application Control; the pinned `.venv311` run passed.
+- **Status**: PARTIAL. Runbooks, inventory, and verification tooling are in place; durable privacy consent/export/delete, retention policy, shared rate limiting, and durable audit storage remain deployment/product work.

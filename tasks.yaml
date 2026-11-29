@@ -526,17 +526,32 @@ tasks:
   tier: T3
   status: PARTIAL
   coded: true
-  tested: false
-  integrated: false
+  tested: true
+  integrated: true
   validated: false
   key_files:
   - docs/SECURITY_CHECKLIST.md
+  - docs/PRIVACY.md
+  - docs/runbooks/incident-response.md
+  - docs/runbooks/rollback-model.md
+  - docs/runbooks/rotate-secrets.md
   - docs/runbooks/deploy.md
   - docs/runbooks/restore.md
-  pytest: 'NOT RUN: no hardening test suite'
+  - scripts/backup_restore.ps1
+  - scripts/backup_restore.sh
+  - tools/make_sbom.py
+  - tools/licence_audit.py
+  - tools/load_test_api.py
+  - tools/gen_release_notes.py
+  - tests/test_hardening.py
+  pytest: 3 hardening tests passed; full suite 145 passed, 17 skipped, 3 xfailed
   date: '2026-11-29'
-  next_step: Complete remaining runbooks, privacy, SBOM/licence tools, backup/restore
-    execution, release notes and measured load test
+  evidence: Backup and restore exercised against PostGIS into a fresh database (67
+    tables); API load test 100 requests at concurrency 10, 0 failures, p50 36.5 ms,
+    p95 137.2 ms, p99 143.8 ms; SBOM contains 120 components; license audit passes
+  next_step: Implement durable consent/export/delete and retention after product policy
+    and storage contracts are defined; replace process-local limiter/audit controls
+    before production deployment
 - id: FINAL-HALO
   wave: FINAL
   title: 'FINAL: HALO Integration Checklist & Verification (RESULT_INTEGRATION.md)'

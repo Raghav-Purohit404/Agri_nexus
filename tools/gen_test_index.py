@@ -57,8 +57,8 @@ def generate_index_content() -> str:
             details.append(f"- **`{fn_name}`**: {fn_desc}")
 
     lines.append("")
-    lines.append(f"**Total test files**: {len(test_files)}  ")
-    lines.append(f"**Total test functions**: {total_tests}  ")
+    lines.append(f"**Total test files**: {len(test_files)}")
+    lines.append(f"**Total test functions**: {total_tests}")
     lines.append("")
     lines.append("## Detailed File Index")
     lines.extend(details)

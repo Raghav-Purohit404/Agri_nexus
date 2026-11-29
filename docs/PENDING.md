@@ -105,8 +105,8 @@
 
 ### [W6-D] HARDENING: Profiling, load testing, security review, privacy consent/delete, runbooks
 - **Tier**: T3 | **Status**: PARTIAL
-- **Key Files**: `docs/SECURITY_CHECKLIST.md`, `docs/runbooks/deploy.md`, `docs/runbooks/restore.md`
-- **Exact Next Step**: Complete remaining runbooks, privacy, SBOM/licence tools, backup/restore execution, release notes and measured load test
+- **Key Files**: `docs/SECURITY_CHECKLIST.md`, `docs/PRIVACY.md`, `docs/runbooks/incident-response.md`, `docs/runbooks/rollback-model.md`, `docs/runbooks/rotate-secrets.md`, `docs/runbooks/deploy.md`, `docs/runbooks/restore.md`, `scripts/backup_restore.ps1`, `scripts/backup_restore.sh`, `tools/make_sbom.py`, `tools/licence_audit.py`, `tools/load_test_api.py`, `tools/gen_release_notes.py`, `tests/test_hardening.py`
+- **Exact Next Step**: Implement durable consent/export/delete and retention after product policy and storage contracts are defined; replace process-local limiter/audit controls before production deployment
 
 ## Wave: FINAL
 

@@ -1,0 +1,16 @@
+{
+  "base_url": "http://127.0.0.1:8000",
+  "concurrency": 10,
+  "failure_count": 0,
+  "failures": [],
+  "p50_ms": 36.473600019235164,
+  "p95_ms": 137.1689600200625,
+  "p99_ms": 143.82711995043798,
+  "paths": [
+    "/api/v1/health",
+    "/api/v1/openapi.json"
+  ],
+  "request_count": 100,
+  "requests_per_path": 50,
+  "success_count": 100
+}

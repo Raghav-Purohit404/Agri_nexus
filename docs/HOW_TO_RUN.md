@@ -219,3 +219,21 @@ errors. Approval/audit state remains process-local and needs durable DB wiring.
 .\.venv311\Scripts\python.exe -m pytest tests/test_agents.py tests/test_agents_deep.py tests/test_dummy_agents.py -q
 .\.venv311\Scripts\python.exe -m ruff check farm_twin/agents/ tests/test_agents.py tests/test_agents_deep.py tests/test_dummy_agents.py
 ```
+
+## Hardening and release evidence (W6-D)
+
+**Status: PARTIAL.** Security and privacy limits are documented. Backup/restore
+scripts were exercised against local PostGIS, and 100 API requests across health
+and OpenAPI completed with zero failures (p50 36.5 ms, p95 137.2 ms, p99 143.8 ms).
+Consent/export/delete retention and shared production controls remain incomplete.
+
+```powershell
+.\.venv311\Scripts\python.exe -m pytest tests/test_hardening.py -q
+.\.venv311\Scripts\python.exe -m tools.make_sbom --output sbom.cdx.json
+.\.venv311\Scripts\python.exe -m tools.licence_audit
+.\.venv311\Scripts\python.exe -m tools.gen_release_notes
+.\.venv311\Scripts\python.exe -m tools.load_test_api --url http://localhost:8000
+```
+
+See `docs/runbooks/` for deployment, incident response, model rollback, secret
+rotation, and isolated database restore steps.

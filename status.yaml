@@ -415,3 +415,11 @@ modules:
     validated: false
     evidence: 5 pilot protocol tests pass; skill/baseline, season coverage, fair CRPS/PIT
       and evidence-link gates exist; no field validation evidence is linked
+  farm_twin.hardening:
+    coded: true
+    tested: true
+    integrated: true
+    validated: false
+    evidence: Security/privacy review, operational runbooks, CycloneDX SBOM and license
+      audit, tested backup/restore, and 100-request API load evidence are present;
+      durable privacy workflows and production controls remain pending

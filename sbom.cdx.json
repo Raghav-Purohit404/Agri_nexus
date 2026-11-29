@@ -1,0 +1,1456 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "name": "affine",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/affine@3.0.1",
+      "type": "library",
+      "version": "3.0.1"
+    },
+    {
+      "name": "alembic",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/alembic@1.17.0",
+      "type": "library",
+      "version": "1.17.0"
+    },
+    {
+      "name": "altair",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/altair@6.3.0",
+      "type": "library",
+      "version": "6.3.0"
+    },
+    {
+      "name": "annotated-doc",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/annotated-doc@0.0.5",
+      "type": "library",
+      "version": "0.0.5"
+    },
+    {
+      "name": "annotated-types",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/annotated-types@0.8.0",
+      "type": "library",
+      "version": "0.8.0"
+    },
+    {
+      "name": "anyio",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/anyio@4.16.0",
+      "type": "library",
+      "version": "4.16.0"
+    },
+    {
+      "name": "attrs",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/attrs@26.1.0",
+      "type": "library",
+      "version": "26.1.0"
+    },
+    {
+      "name": "certifi",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/certifi@2026.10.23",
+      "type": "library",
+      "version": "2026.10.23"
+    },
+    {
+      "name": "cffi",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/cffi@2.1.1",
+      "type": "library",
+      "version": "2.1.1"
+    },
+    {
+      "name": "charset-normalizer",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/charset-normalizer@3.5.2",
+      "type": "library",
+      "version": "3.5.2"
+    },
+    {
+      "name": "click",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/click@8.5.1",
+      "type": "library",
+      "version": "8.5.1"
+    },
+    {
+      "name": "click-plugins",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/click-plugins@1.1.1.2",
+      "type": "library",
+      "version": "1.1.1.2"
+    },
+    {
+      "name": "cligj",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/cligj@0.7.2",
+      "type": "library",
+      "version": "0.7.2"
+    },
+    {
+      "name": "colorama",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/colorama@0.4.6",
+      "type": "library",
+      "version": "0.4.6"
+    },
+    {
+      "name": "cryptography",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/cryptography@50.0.2",
+      "type": "library",
+      "version": "50.0.2"
+    },
+    {
+      "name": "distro",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/distro@1.9.0",
+      "type": "library",
+      "version": "1.9.0"
+    },
+    {
+      "name": "docker",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/docker@7.2.0",
+      "type": "library",
+      "version": "7.2.0"
+    },
+    {
+      "name": "farm-twin",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/farm-twin@0.1.0",
+      "type": "library",
+      "version": "0.1.0"
+    },
+    {
+      "name": "farm-twin",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/farm-twin@0.1.0",
+      "type": "library",
+      "version": "0.1.0"
+    },
+    {
+      "name": "fastapi",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/fastapi@0.162.2",
+      "type": "library",
+      "version": "0.162.2"
+    },
+    {
+      "name": "flexcache",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/flexcache@0.3",
+      "type": "library",
+      "version": "0.3"
+    },
+    {
+      "name": "flexparser",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/flexparser@0.4",
+      "type": "library",
+      "version": "0.4"
+    },
+    {
+      "name": "GeoAlchemy2",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/geoalchemy2@0.20.0",
+      "type": "library",
+      "version": "0.20.0"
+    },
+    {
+      "name": "geopandas",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/geopandas@1.1.1",
+      "type": "library",
+      "version": "1.1.1"
+    },
+    {
+      "name": "greenlet",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/greenlet@3.5.6",
+      "type": "library",
+      "version": "3.5.6"
+    },
+    {
+      "name": "h11",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/h11@0.16.0",
+      "type": "library",
+      "version": "0.16.0"
+    },
+    {
+      "name": "h5py",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/h5py@3.16.0",
+      "type": "library",
+      "version": "3.16.0"
+    },
+    {
+      "name": "highspy",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/highspy@1.15.1",
+      "type": "library",
+      "version": "1.15.1"
+    },
+    {
+      "name": "httpcore",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/httpcore@1.0.9",
+      "type": "library",
+      "version": "1.0.9"
+    },
+    {
+      "name": "httpcore2",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/httpcore2@2.16.0",
+      "type": "library",
+      "version": "2.16.0"
+    },
+    {
+      "name": "httpx",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/httpx@0.28.1",
+      "type": "library",
+      "version": "0.28.1"
+    },
+    {
+      "name": "httpx2",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/httpx2@2.16.0",
+      "type": "library",
+      "version": "2.16.0"
+    },
+    {
+      "name": "hypothesis",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/hypothesis@6.148.1",
+      "type": "library",
+      "version": "6.148.1"
+    },
+    {
+      "name": "idna",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/idna@3.20",
+      "type": "library",
+      "version": "3.20"
+    },
+    {
+      "name": "iniconfig",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/iniconfig@2.3.1",
+      "type": "library",
+      "version": "2.3.1"
+    },
+    {
+      "name": "itsdangerous",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/itsdangerous@2.2.0",
+      "type": "library",
+      "version": "2.2.0"
+    },
+    {
+      "name": "Jinja2",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/jinja2@3.1.6",
+      "type": "library",
+      "version": "3.1.6"
+    },
+    {
+      "name": "jsonpatch",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/jsonpatch@1.45",
+      "type": "library",
+      "version": "1.45"
+    },
+    {
+      "name": "jsonpointer",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/jsonpointer@3.10",
+      "type": "library",
+      "version": "3.10"
+    },
+    {
+      "name": "jsonschema",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/jsonschema@4.26.0",
+      "type": "library",
+      "version": "4.26.0"
+    },
+    {
+      "name": "jsonschema-specifications",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/jsonschema-specifications@2025.9.1",
+      "type": "library",
+      "version": "2025.9.1"
+    },
+    {
+      "name": "langchain-core",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/langchain-core@1.7.6",
+      "type": "library",
+      "version": "1.7.6"
+    },
+    {
+      "name": "langchain-protocol",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/langchain-protocol@0.0.21",
+      "type": "library",
+      "version": "0.0.21"
+    },
+    {
+      "name": "langgraph",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/langgraph@1.2.20",
+      "type": "library",
+      "version": "1.2.20"
+    },
+    {
+      "name": "langgraph-checkpoint",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/langgraph-checkpoint@4.3.1",
+      "type": "library",
+      "version": "4.3.1"
+    },
+    {
+      "name": "langgraph-prebuilt",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/langgraph-prebuilt@1.1.1",
+      "type": "library",
+      "version": "1.1.1"
+    },
+    {
+      "name": "langgraph-sdk",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/langgraph-sdk@0.4.14",
+      "type": "library",
+      "version": "0.4.14"
+    },
+    {
+      "name": "langsmith",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/langsmith@0.14.17",
+      "type": "library",
+      "version": "0.14.17"
+    },
+    {
+      "name": "Mako",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/mako@1.4.3",
+      "type": "library",
+      "version": "1.4.3"
+    },
+    {
+      "name": "MarkupSafe",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/markupsafe@3.0.4",
+      "type": "library",
+      "version": "3.0.4"
+    },
+    {
+      "name": "mypy",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/mypy@1.18.2",
+      "type": "library",
+      "version": "1.18.2"
+    },
+    {
+      "name": "mypy_extensions",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/mypy-extensions@1.2.0",
+      "type": "library",
+      "version": "1.2.0"
+    },
+    {
+      "name": "narwhals",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/narwhals@2.28.0",
+      "type": "library",
+      "version": "2.28.0"
+    },
+    {
+      "name": "numpy",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/numpy@2.2.6",
+      "type": "library",
+      "version": "2.2.6"
+    },
+    {
+      "name": "opentelemetry-api",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/opentelemetry-api@1.45.2",
+      "type": "library",
+      "version": "1.45.2"
+    },
+    {
+      "name": "orjson",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/orjson@3.13.0",
+      "type": "library",
+      "version": "3.13.0"
+    },
+    {
+      "name": "ormsgpack",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/ormsgpack@1.13.1",
+      "type": "library",
+      "version": "1.13.1"
+    },
+    {
+      "name": "packaging",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/packaging@26.3",
+      "type": "library",
+      "version": "26.3"
+    },
+    {
+      "name": "pandas",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/pandas@2.2.3",
+      "type": "library",
+      "version": "2.2.3"
+    },
+    {
+      "name": "pathspec",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/pathspec@1.1.1",
+      "type": "library",
+      "version": "1.1.1"
+    },
+    {
+      "name": "pdfminer.six",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/pdfminer.six@20250506",
+      "type": "library",
+      "version": "20250506"
+    },
+    {
+      "name": "pdfplumber",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/pdfplumber@0.11.7",
+      "type": "library",
+      "version": "0.11.7"
+    },
+    {
+      "name": "pillow",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/pillow@11.3.0",
+      "type": "library",
+      "version": "11.3.0"
+    },
+    {
+      "name": "Pint",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/pint@0.24.4",
+      "type": "library",
+      "version": "0.24.4"
+    },
+    {
+      "name": "pip",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/pip@26.3",
+      "type": "library",
+      "version": "26.3"
+    },
+    {
+      "name": "platformdirs",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/platformdirs@4.14.5",
+      "type": "library",
+      "version": "4.14.5"
+    },
+    {
+      "name": "pluggy",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/pluggy@1.7.0",
+      "type": "library",
+      "version": "1.7.0"
+    },
+    {
+      "name": "protobuf",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/protobuf@7.36.2",
+      "type": "library",
+      "version": "7.36.2"
+    },
+    {
+      "name": "psycopg",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/psycopg@3.2.10",
+      "type": "library",
+      "version": "3.2.10"
+    },
+    {
+      "name": "psycopg-binary",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/psycopg-binary@3.2.10",
+      "type": "library",
+      "version": "3.2.10"
+    },
+    {
+      "name": "pvlib",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/pvlib@0.13.1",
+      "type": "library",
+      "version": "0.13.1"
+    },
+    {
+      "name": "pyarrow",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/pyarrow@26.0.1",
+      "type": "library",
+      "version": "26.0.1"
+    },
+    {
+      "name": "pycparser",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/pycparser@3.12",
+      "type": "library",
+      "version": "3.12"
+    },
+    {
+      "name": "pydantic",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/pydantic@2.13.5",
+      "type": "library",
+      "version": "2.13.5"
+    },
+    {
+      "name": "pydantic-settings",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/pydantic-settings@2.12.0",
+      "type": "library",
+      "version": "2.12.0"
+    },
+    {
+      "name": "pydantic_core",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/pydantic-core@2.46.5",
+      "type": "library",
+      "version": "2.46.5"
+    },
+    {
+      "name": "pydeck",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/pydeck@0.9.3",
+      "type": "library",
+      "version": "0.9.3"
+    },
+    {
+      "name": "Pygments",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/pygments@2.21.0",
+      "type": "library",
+      "version": "2.21.0"
+    },
+    {
+      "name": "pyogrio",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/pyogrio@0.13.0",
+      "type": "library",
+      "version": "0.13.0"
+    },
+    {
+      "name": "pyomo",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/pyomo@6.10.1",
+      "type": "library",
+      "version": "6.10.1"
+    },
+    {
+      "name": "pyparsing",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/pyparsing@3.3.3",
+      "type": "library",
+      "version": "3.3.3"
+    },
+    {
+      "name": "pypdfium2",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/pypdfium2@5.15.2",
+      "type": "library",
+      "version": "5.15.2"
+    },
+    {
+      "name": "pyproj",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/pyproj@3.7.2",
+      "type": "library",
+      "version": "3.7.2"
+    },
+    {
+      "name": "pytesseract",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/pytesseract@0.3.13",
+      "type": "library",
+      "version": "0.3.13"
+    },
+    {
+      "name": "pytest",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/pytest@8.4.2",
+      "type": "library",
+      "version": "8.4.2"
+    },
+    {
+      "name": "python-dateutil",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/python-dateutil@4.0.0",
+      "type": "library",
+      "version": "4.0.0"
+    },
+    {
+      "name": "python-dotenv",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/python-dotenv@1.2.4",
+      "type": "library",
+      "version": "1.2.4"
+    },
+    {
+      "name": "python-multipart",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/python-multipart@0.0.33",
+      "type": "library",
+      "version": "0.0.33"
+    },
+    {
+      "name": "pytz",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/pytz@2026.6",
+      "type": "library",
+      "version": "2026.6"
+    },
+    {
+      "name": "pywin32",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/pywin32@312",
+      "type": "library",
+      "version": "312"
+    },
+    {
+      "name": "PyYAML",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/pyyaml@6.0.3",
+      "type": "library",
+      "version": "6.0.3"
+    },
+    {
+      "name": "rasterio",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/rasterio@1.4.3",
+      "type": "library",
+      "version": "1.4.3"
+    },
+    {
+      "name": "referencing",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/referencing@0.37.0",
+      "type": "library",
+      "version": "0.37.0"
+    },
+    {
+      "name": "requests",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/requests@2.34.2",
+      "type": "library",
+      "version": "2.34.2"
+    },
+    {
+      "name": "requests-toolbelt",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/requests-toolbelt@1.0.0",
+      "type": "library",
+      "version": "1.0.0"
+    },
+    {
+      "name": "rpds-py",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/rpds-py@2026.9.1",
+      "type": "library",
+      "version": "2026.9.1"
+    },
+    {
+      "name": "ruff",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/ruff@0.14.3",
+      "type": "library",
+      "version": "0.14.3"
+    },
+    {
+      "name": "scipy",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/scipy@1.15.3",
+      "type": "library",
+      "version": "1.15.3"
+    },
+    {
+      "name": "setuptools",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/setuptools@65.5.0",
+      "type": "library",
+      "version": "65.5.0"
+    },
+    {
+      "name": "shapely",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/shapely@2.1.2",
+      "type": "library",
+      "version": "2.1.2"
+    },
+    {
+      "name": "sniffio",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/sniffio@1.3.1",
+      "type": "library",
+      "version": "1.3.1"
+    },
+    {
+      "name": "sortedcontainers",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/sortedcontainers@2.4.0",
+      "type": "library",
+      "version": "2.4.0"
+    },
+    {
+      "name": "SQLAlchemy",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/sqlalchemy@2.0.44",
+      "type": "library",
+      "version": "2.0.44"
+    },
+    {
+      "name": "starlette",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/starlette@1.10.0",
+      "type": "library",
+      "version": "1.10.0"
+    },
+    {
+      "name": "streamlit",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/streamlit@1.67.0",
+      "type": "library",
+      "version": "1.67.0"
+    },
+    {
+      "name": "tenacity",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/tenacity@9.1.2",
+      "type": "library",
+      "version": "9.1.2"
+    },
+    {
+      "name": "testcontainers",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/testcontainers@4.13.2",
+      "type": "library",
+      "version": "4.13.2"
+    },
+    {
+      "name": "truststore",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/truststore@0.10.5",
+      "type": "library",
+      "version": "0.10.5"
+    },
+    {
+      "name": "typing-inspection",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/typing-inspection@0.4.5",
+      "type": "library",
+      "version": "0.4.5"
+    },
+    {
+      "name": "typing_extensions",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "type": "library",
+      "version": "4.16.0"
+    },
+    {
+      "name": "tzdata",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/tzdata@2026.6",
+      "type": "library",
+      "version": "2026.6"
+    },
+    {
+      "name": "urllib3",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/urllib3@2.8.0",
+      "type": "library",
+      "version": "2.8.0"
+    },
+    {
+      "name": "uuid_utils",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/uuid-utils@0.19.0",
+      "type": "library",
+      "version": "0.19.0"
+    },
+    {
+      "name": "uvicorn",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/uvicorn@0.54.0",
+      "type": "library",
+      "version": "0.54.0"
+    },
+    {
+      "name": "watchdog",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/watchdog@7.1.0",
+      "type": "library",
+      "version": "7.1.0"
+    },
+    {
+      "name": "websockets",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/websockets@17.4",
+      "type": "library",
+      "version": "17.4"
+    },
+    {
+      "name": "wrapt",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/wrapt@2.5.2",
+      "type": "library",
+      "version": "2.5.2"
+    },
+    {
+      "name": "xarray",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/xarray@2025.10.1",
+      "type": "library",
+      "version": "2025.10.1"
+    },
+    {
+      "name": "xxhash",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/xxhash@4.1.0",
+      "type": "library",
+      "version": "4.1.0"
+    },
+    {
+      "name": "zstandard",
+      "properties": [
+        {
+          "name": "licenseVerificationStatus",
+          "value": "NOT_VERIFIED"
+        }
+      ],
+      "purl": "pkg:pypi/zstandard@0.25.0",
+      "type": "library",
+      "version": "0.25.0"
+    }
+  ],
+  "metadata": {
+    "timestamp": "2026-11-29T13:26:52.732396+00:00",
+    "tools": [
+      {
+        "name": "farm-twin-make-sbom"
+      }
+    ]
+  },
+  "serialNumber": "urn:uuid:9e327d0d-3210-447f-94c1-21b2fbb7e4d8",
+  "specVersion": "1.5",
+  "version": 1
+}
