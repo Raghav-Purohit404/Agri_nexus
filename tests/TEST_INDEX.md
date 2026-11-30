@@ -44,6 +44,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_pilot_protocol.py`](tests/test_pilot_protocol.py) | 5 | Tests for the W6-C pilot protocol MVP. |
 | [`tests/test_promotion_gate.py`](tests/test_promotion_gate.py) | 4 | tests/test_promotion_gate.py |
 | [`tests/test_readiness.py`](tests/test_readiness.py) | 1 | No description |
+| [`tests/test_real_aquacrop_emulator_benchmark.py`](tests/test_real_aquacrop_emulator_benchmark.py) | 2 | Tests for the reproducible real AquaCrop emulator benchmark helpers. |
 | [`tests/test_root_depth_reference.py`](tests/test_root_depth_reference.py) | 2 | Root growth bounds for the crop season engine. |
 | [`tests/test_runtime_config.py`](tests/test_runtime_config.py) | 4 | No description |
 | [`tests/test_runtime_services.py`](tests/test_runtime_services.py) | 1 | Runtime authentication and API persistence are integration-tested with real PostGIS. |
@@ -56,8 +57,8 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 50
-**Total test functions**: 198
+**Total test files**: 51
+**Total test functions**: 200
 
 ## Detailed File Index
 
@@ -375,6 +376,12 @@ A CI test verifies that this file is kept up to date.
 *No description*
 
 - **`test_root_health_and_ready_report_real_postgis_state`**: No description
+
+### [`tests/test_real_aquacrop_emulator_benchmark.py`](tests/test_real_aquacrop_emulator_benchmark.py)
+*Tests for the reproducible real AquaCrop emulator benchmark helpers.*
+
+- **`test_real_benchmark_design_is_seeded_and_within_crop_bounds`**: No description
+- **`test_season_features_use_only_the_selected_seasons_daily_forcing`**: No description
 
 ### [`tests/test_root_depth_reference.py`](tests/test_root_depth_reference.py)
 *Root growth bounds for the crop season engine.*
