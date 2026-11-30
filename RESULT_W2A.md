@@ -1,7 +1,7 @@
 # Wave 2A Verification Results (`RESULT_W2A.md`)
 
 **Date**: 2026-11-30
-**Status**: PASS1 (engine kernels coded; Tunis AquaCrop-OSPy 3.1.2 golden remains XFAIL)
+**Status**: PASS1 (AquaCrop-OSPy 3.1.2 is the primary adapter; native engine remains experimental and its strict Tunis xfails remain)
 
 ## Golden & Unit Check Matrix
 
@@ -22,6 +22,25 @@
 | Tunis Wheat soil evaporation (daily, +/-0.01 mm) | `tests/test_evaporation_reference.py::test_tunis_wheat_initial_daily_evaporation_matches_reference` | PASS | Seven daily Es values from DAP 1 match AquaCrop-OSPy within 0.01 mm |
 | Daily ET0 forcing | `tests/test_evaporation_reference.py::test_native_daily_et0_is_the_reference_et_forcing` | PASS | Every crop-day ET0 output exactly equals the supplied ReferenceET column |
 | 100-scenario vectorised performance (< 1 s) | — | NOT RUN (PASS2) | Deferred to PASS 2 |
+
+## 2026-11-30 D8 Reference Adapter
+
+`farm_twin.models.crop.engine.AquaCropOSPyEngine` is the stable primary Level-1 crop-engine adapter and `aquacrop==3.1.2` is pinned in project dependencies. The local demo explicitly continues to call `aquacrop_native` and displays `native engine not reference-matched`; this is an explicit demo selection. The reference adapter includes daily ET0, canopy cover, biomass, harvest index and irrigation fields, season summaries, and data/code/simulator hashes. Its simulator hash covers the installed AquaCrop package files.
+
+| Reference adapter check | Measured result | Status |
+|---|---:|---|
+| Rainfed dry yield (1980-1985, t/ha) | 8.9314, 8.3952, 9.1391, 8.7846, 8.7176, 8.9238 | PASS, each within 3% of golden |
+| SMT70 irrigation (1980-1985, mm) | 38.25, 90.10, 61.60, 115.38, 50.00, 37.71 | PASS, each within 5 mm of golden |
+| Daily rainfed CC rows | 2,069 / 2,069 | PASS |
+| Maximum absolute daily CC error | 0.00001036 | PASS, tolerance 0.01 |
+| Reference adapter tests | 3 passed | PASS |
+| Native Tunis regression tests | 3 strict xfailed | Expected native/reference divergence; no xfail removed |
+| Six-season adapter wall time, rainfed | 1.988 s | Measured; not the 100-scenario target |
+| Six-season adapter wall time, SMT70 | 8.225 s | Measured; not the 100-scenario target |
+
+The fixture provides daily ET0 and CC, but no golden series for stress coefficients (Ks), biomass, or HI. The adapter exposes reference daily biomass and HI; those fields are not claimed golden-matched. No synthetic reference values were added. Native model divergence repair and the multi-scenario performance targets remain open.
+
+Commands run for this adapter checkpoint: `.venv311\Scripts\python.exe -m pytest tests/test_tunis_wheat_golden.py tests/test_aquacrop_reference_engine.py -q` (3 passed, 3 xfailed); `.venv311\Scripts\python.exe -m ruff check farm_twin/models/crop/engine.py farm_twin/models/crop/__init__.py tests/test_aquacrop_reference_engine.py` (passed).
 
 ## 2026-11-29 Engine Diagnosis
 

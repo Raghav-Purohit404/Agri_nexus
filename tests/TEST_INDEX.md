@@ -12,6 +12,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_agents.py`](tests/test_agents.py) | 0 | tests/test_agents.py |
 | [`tests/test_agents_deep.py`](tests/test_agents_deep.py) | 13 | No description |
 | [`tests/test_api.py`](tests/test_api.py) | 6 | tests/test_api.py |
+| [`tests/test_aquacrop_reference_engine.py`](tests/test_aquacrop_reference_engine.py) | 3 | Real AquaCrop-OSPy adapter regression tests against the pinned Tunis fixture. |
 | [`tests/test_assimilation.py`](tests/test_assimilation.py) | 4 | tests/test_assimilation.py |
 | [`tests/test_calibration_backends.py`](tests/test_calibration_backends.py) | 4 | tests/test_calibration_backends.py |
 | [`tests/test_coach.py`](tests/test_coach.py) | 2 | Tests for the W5-B Coach MVP components. |
@@ -55,8 +56,8 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 49
-**Total test functions**: 195
+**Total test files**: 50
+**Total test functions**: 198
 
 ## Detailed File Index
 
@@ -128,6 +129,13 @@ A CI test verifies that this file is kept up to date.
 - **`test_postgis_audit_and_job_queue`**: Append-only AuditRepo and PostgresJobQueue enqueue/claim/complete on real PostGIS.
 - **`test_postgis_property_plot_crud_and_idempotency`**: Create & list property + GeoJSON plot against real PostGIS with Idempotency-Key.
 - **`test_v2_10_operation_adapter_is_routed_and_missing_adapter_is_not_fabricated`**: No description
+
+### [`tests/test_aquacrop_reference_engine.py`](tests/test_aquacrop_reference_engine.py)
+*Real AquaCrop-OSPy adapter regression tests against the pinned Tunis fixture.*
+
+- **`test_primary_crop_engine_factory_selects_pinned_reference`**: No description
+- **`test_reference_engine_matches_all_six_tunis_rainfed_yields_and_daily_cc`**: No description
+- **`test_reference_engine_matches_all_six_tunis_smt70_irrigation_totals`**: No description
 
 ### [`tests/test_assimilation.py`](tests/test_assimilation.py)
 *tests/test_assimilation.py*

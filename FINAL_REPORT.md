@@ -32,6 +32,10 @@
 - Frontend build passed; unit tests **32 passed**; live Playwright **13 passed, 1 skipped**. The skip is mobile canvas drawing because no touch drawing handler exists; desktop draw/persist/evaluate passed. Serious/critical axe checks passed on desktop and mobile. Four browser screenshots are saved in `docs/screenshots/`.
 - The visible UI labels all plots and crop outputs as demo/estimated and the engine as `native engine not reference-matched`; crop yield is not presented.
 
+## D8 crop-engine adapter
+
+The primary crop-engine factory now selects the pinned AquaCrop-OSPy 3.1.2 adapter. Real reference-run measurements are recorded in [RESULT_W2A.md](RESULT_W2A.md): 6 rainfed yield seasons, 6 SMT70 irrigation totals, and 2,069 daily CC values pass their fixture tolerances. The demo explicitly retains `aquacrop_native` with a visible must-show warning. Native strict xfails remain.
+
 ## Verification results
 
 - Full pinned Python suite: **173 passed, 17 skipped, 3 xfailed** in 21.91 s.

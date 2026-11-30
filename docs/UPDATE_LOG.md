@@ -575,3 +575,12 @@ last_updated: 2026-11-30
 - **Measured Values**: REST health ok; DB ready; migration `0003_demo_data_and_accounts`; 1 property, 3 plots; simulation/optimization `SUCCEEDED`; coach cards 1; agent SSE HTTP 200; approval `APPROVED`; four screenshots.
 - **Open Issues**: mobile drawing lacks touch handler; optimize stays NOT CONFIGURED in UI without supplied measured payoffs/capex; remaining V2-10 responses/science adapters and full downstream acceptance are pending.
 - **Status**: Demo sequence steps 1-6 PASS for local demo readiness; scientific validation NO; post-demo work resumes at D8 reference engine as requested.
+
+
+- **Timestamp**: 2026-11-30T22:10:00+05:30
+- **Task IDs Touched**: W2-A / D8
+- **Files Changed**: `farm_twin/models/crop/engine.py`, `farm_twin/models/crop/__init__.py`, `pyproject.toml`, `farm_twin/models/crop/README.md`, `tests/test_aquacrop_reference_engine.py`, `tests/TEST_INDEX.md`, `RESULT_W2A.md`, `tasks.yaml`, `status.yaml`, `docs/STATUS.md`, `docs/PENDING.md`, `FINAL_REPORT.md`.
+- **Commands Run**: `.venv311\Scripts\python.exe -m pytest tests/test_aquacrop_reference_engine.py tests/test_tunis_wheat_golden.py -q` — 3 passed, 3 xfailed; touched-file Ruff — passed. Direct pinned reference measurement: rainfed and SMT70 six-season runs and full daily CC.
+- **Measured Values**: rainfed yields 8.9314, 8.3952, 9.1391, 8.7846, 8.7176, 8.9238 t/ha; SMT70 irrigation 38.25, 90.10, 61.60, 115.38, 50.00, 37.71 mm; 2,069 daily CC rows; max absolute CC error 0.00001036; reference package 3.1.2. Six-season wall times 1.988 s rainfed and 8.225 s SMT70 for this local run.
+- **Open Issues**: native reference divergence remains and strict xfails remain; golden fixture has no daily Ks, biomass, or HI target series; requested 100-scenario and 10-year performance targets remain NOT RUN.
+- **Status**: D8 primary reference adapter PASS1; no agronomic field validation claimed. Local demo remains explicitly pinned to native experimental engine.
