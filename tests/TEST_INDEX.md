@@ -24,7 +24,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_evaporation_reference.py`](tests/test_evaporation_reference.py) | 2 | Daily soil evaporation comparison against the pinned AquaCrop reference. |
 | [`tests/test_golden_pv.py`](tests/test_golden_pv.py) | 3 | Solar-position regression checks against the retained Jodhpur reference fixture. |
 | [`tests/test_halo_integration.py`](tests/test_halo_integration.py) | 2 | Boundary tests for the intentionally unimplemented HALO package. |
-| [`tests/test_hardening.py`](tests/test_hardening.py) | 3 | No description |
+| [`tests/test_hardening.py`](tests/test_hardening.py) | 4 | No description |
 | [`tests/test_hydraulics.py`](tests/test_hydraulics.py) | 3 | tests/test_hydraulics.py |
 | [`tests/test_ingestion.py`](tests/test_ingestion.py) | 4 | tests/test_ingestion.py |
 | [`tests/test_live_provider_fixtures.py`](tests/test_live_provider_fixtures.py) | 3 | Contract checks over genuine provider responses captured from Jodhpur queries. |
@@ -49,7 +49,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
 **Total test files**: 42
-**Total test functions**: 183
+**Total test functions**: 184
 
 ## Detailed File Index
 
@@ -220,6 +220,7 @@ A CI test verifies that this file is kept up to date.
 ### [`tests/test_hardening.py`](tests/test_hardening.py)
 *No description*
 
+- **`test_backup_restore_round_trip_uses_real_postgis`**: Exercise the repository backup/restore scripts and verify the isolated restored DB.
 - **`test_licence_audit_flags_copyleft_in_runtime_but_allows_process_boundary`**: No description
 - **`test_release_notes_include_all_four_levels`**: No description
 - **`test_sbom_is_cyclonedx_and_does_not_guess_unknown_licences`**: No description

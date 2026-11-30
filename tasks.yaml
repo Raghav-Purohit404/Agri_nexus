@@ -182,7 +182,7 @@ tasks:
   - farm_twin/models/soil/nutrients.py
   - farm_twin/models/soil/rothc.py
   - RESULT_W2A.md
-  pytest: 'Latest full suite: 172 passed, 17 skipped, 3 xfailed; focused W2-A: 2 passed, 3 xfailed'
+  pytest: 'Latest full suite: 173 passed, 17 skipped, 3 xfailed; focused W2-A: 2 passed, 3 xfailed'
   date: '2026-11-30'
   next_step: 'Align stress-stage semantics from DAP 8 onward, then resolve CC divergence at DAP 112 and rerun all six seasonal yield and SMT70 goldens; performance and E1-E4 remain NOT RUN'
 - id: W2-B
@@ -538,7 +538,7 @@ tasks:
   - tools/load_test_api.py
   - tools/gen_release_notes.py
   - tests/test_hardening.py
-  pytest: 'Upload sniffing/encoding/25 MiB limit and rate-limit tests pass; append-only behavior tested on live PostGIS; backup/restore previously restored 67 tables'
+  pytest: 'Upload sniffing/encoding/25 MiB limit and rate-limit tests pass; append-only and isolated PostGIS backup/restore tests pass'
   date: '2026-11-30'
   evidence: Backup and restore exercised against PostGIS into a fresh database (67
     tables); API load test 100 requests at concurrency 10, 0 failures, p50 36.5 ms,
@@ -594,7 +594,7 @@ tasks:
   validated: false
   key_files:
   - tests/
-  pytest: 'Full suite 172 passed, 17 skipped, 3 xfailed; whole-package coverage 56.05 percent (8619 statements, 3788 missed)'
+  pytest: 'Full suite 173 passed, 17 skipped, 3 xfailed; whole-package coverage 56.05 percent (8619 statements, 3788 missed)'
   date: '2026-11-30'
   evidence: Coverage is measured with the pinned Python 3.11 environment; no vacuous tests were added.
   next_step: Add branch tests in the engine, calibration, api, and mlops modules to increase coverage toward 75 percent.

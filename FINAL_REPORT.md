@@ -22,11 +22,11 @@
 | W3 / W4-A depth checks | PASS1 | 36 focused checks passed. Emulator held-out season coverage 0.8967; 6.37x timing was against a synthetic reference kernel, not AquaCrop. |
 | W2-C live providers / W2-B DSSAT | PARTIAL | Real Open-Meteo and NASA POWER two-day responses parsed and saved; SoilGrids returned null for requested clay and its broader provider request timed out. Agmarknet credentials/resource ID and IMD registered files unavailable. Docker is installed, but no DSSAT image or Dockerfile is present. |
 | W5-C safety evaluations | PARTIAL | Deterministic release test measured groundedness 1.00 (50/50), prohibited-action refusal 100% (4/4), required tool order, injection boundary, <=3 clarifications, and token reuse/expiry/wrong-args rejection (3/3). PostGIS checkpoint event store survives a session restart; LangGraph checkpointer integration remains open. |
-| W6-D hardening tests | PARTIAL | API tests cover invalid PDF sniffing, invalid UTF-8, 25 MiB upload rejection, and rate-limit 429. Existing real-PostGIS test covers append-only persistence; prior backup/restore verification restored 67 tables. Shared production limiter/audit and automated restore test remain open. |
+| W6-D hardening tests | PARTIAL | API tests cover invalid PDF sniffing, invalid UTF-8, 25 MiB upload rejection, and rate-limit 429. Real-PostGIS append-only test and automated isolated backup/restore round-trip pass. Shared production limiter/audit remain open. |
 
 ## Verification results
 
-- Full pinned Python suite: **172 passed, 17 skipped, 3 xfailed** in 14.43 s.
+- Full pinned Python suite: **173 passed, 17 skipped, 3 xfailed** in 21.91 s.
 - Whole-package coverage: **56.05%**, 8,619 statements, 3,788 missed. This is a measured baseline; target 75% remains open.
 - Full Ruff scan passes after explicitly excluding archived blueprint copies/prototype; touched active files pass.
 - Mypy in Docker: **371 errors in 66 of 183 source files**. Host execution was also blocked by Windows Application Control; Docker completed and exposed existing typing debt.
@@ -65,6 +65,7 @@
 - W2-C: `a43b5e5` — `[W2-C] capture live weather provider fixtures`
 - W5-C: `dd7509a` — `[W5-C] measure agent safety release gates`
 - W6-D: `484ba21` — `[W6-D] test upload and rate hardening`
+- W6-D: `20939fc` — `[W6-D] test isolated PostGIS backup restore`
 - TYPES/Ruff: `359f58d` — `[TYPES] ratchet mypy errors and clear active Ruff findings`
 - W3-GATE: `06be106` — `[W3-GATE] require identical held-out truth values`
 - W6-D: `54fb51d` — `[W6-D] add hardening and operational verification`
