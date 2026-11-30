@@ -1,8 +1,8 @@
 # RESUME_HERE
-last_completed_task: W5-A mobile zone edit/delete and Farm setup foundation; backend document-batch persistence committed 64d7843. API migration 0004 applied; remaining onboarding and ingestion workflows stay partial.
-in_progress_task: Finish Task 4 onboarding/drafts, plot detail editing and document parser/review workflows; then Task 5 shared rate limiting, durable audit and privacy. Map pan/zoom and freeform boundary drawing remain open. Do not implement HALO internals.
-next_3_tasks: finish Task 4 onboarding edits/drafts and category-specific parsing/retry; implement Task 5 shared limiter/audit/privacy; continue Task 6 mypy and coverage.
-blockers / needs-developer-decision: full browser matrix last measured 14 passes, 1 expected desktop-only skip, 1 failure from API HTTP 429 at the final mobile axe setup. Focused draw/edit/delete, farm setup/document-list flows pass. Category-specific parsers, freeform map boundaries, pan/zoom, and privacy/hardening remain open. Keep the local stack running.
+last_completed_task: W5-A map zoom/reset/touch pan, onboarding draft recovery, and authenticated PostGIS-backed plot boundary editing; commits 8292fff, aab5fad, fe38fd7, 359cb88. API migration 0004 remains applied; category parsing and broader onboarding remain partial.
+in_progress_task: Finish Task 4 onboarding fields and document parser/review workflows; then Task 5 shared rate limiting, durable audit and privacy. Freehand WGS84 boundary drawing remains open until the UI has a valid basemap/spatial-reference workflow. Do not implement HALO internals.
+next_3_tasks: complete category-specific parsing/review and remaining onboarding data fields; implement Task 5 shared limiter/audit/privacy; continue Task 6 mypy and coverage.
+blockers / needs-developer-decision: freehand geographic boundary drawing needs a basemap and explicit projection handling; do not infer WGS84 coordinates from screen pixels. Full browser matrix last measured 14 passes, 1 expected desktop-only skip, 1 failure from API HTTP 429 at final mobile axe setup. Focused map, plot edit, setup, and document-list flows pass. Category-specific parsers and privacy/hardening remain open. Keep the local stack running.
 last_updated: 2026-12-01
 
 ### D1 multiplier comparator checkpoint
