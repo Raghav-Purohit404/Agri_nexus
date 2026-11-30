@@ -25,14 +25,29 @@ class IdentifiabilityReport:
     warnings: list[str]
 
 
-def check_identifiability(obs_sets: Sequence[ObservationSet], param_names: Sequence[str]) -> IdentifiabilityReport:
+def check_identifiability(
+    obs_sets: Sequence[ObservationSet],
+    param_names: Sequence[str],
+    *,
+    level: str | None = None,
+    prior_sd: dict[str, float] | None = None,
+    posterior_sd: dict[str, float] | None = None,
+) -> IdentifiabilityReport:
     """Check basic structural identifiability before accepting a calibration fit."""
     all_obs = [o for s in obs_sets for o in s.observations]
     n_obs = len(all_obs)
     n_params = len(param_names)
     warnings: list[str] = []
-    if n_obs < n_params:
-        warnings.append(f"underdetermined: {n_obs} observations < {n_params} parameters")
+    minimum_observations = 5 * n_params if (level or "").upper() == "PLOT" else n_params
+    if n_obs < minimum_observations:
+        comparator = "5 * n_parameters" if (level or "").upper() == "PLOT" else "n_parameters"
+        warnings.append(f"underdetermined: {n_obs} observations < {comparator} ({minimum_observations})")
+    if prior_sd is not None and posterior_sd is not None:
+        for name in param_names:
+            if name in prior_sd and name in posterior_sd and prior_sd[name] > 0:
+                contraction = 1.0 - posterior_sd[name] / prior_sd[name]
+                if contraction < 0.20 - 1e-12:
+                    warnings.append(f"not_identified_contraction:{name} ({contraction:.3f} < 0.200)")
     modalities = {o.modality for o in all_obs}
     if Modality.YIELD not in modalities:
         warnings.append("no_yield_observations: yield-gap / HI parameters unidentifiable")

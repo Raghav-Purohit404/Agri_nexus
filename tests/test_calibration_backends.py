@@ -82,6 +82,26 @@ def test_identifiability_rules() -> None:
     assert report_ok.warnings == []
 
 
+def test_plot_level_requires_five_observations_per_parameter_and_contraction_below_twenty_percent() -> None:
+    obs = _sample_obs_sets()
+    insufficient = check_identifiability(obs, ["WP"], level="PLOT")
+    assert insufficient.identifiable is False
+    assert "underdetermined: 4 observations < 5 * n_parameters (5)" in insufficient.warnings[0]
+
+    enough = [*obs, *obs[:1]]
+    report = check_identifiability(
+        enough, ["WP"], level="PLOT", prior_sd={"WP": 1.0}, posterior_sd={"WP": 0.85}
+    )
+    assert report.n_observations == 6
+    assert report.identifiable is False
+    assert any("not_identified_contraction:WP" in warning for warning in report.warnings)
+
+    identified = check_identifiability(
+        enough, ["WP"], level="PLOT", prior_sd={"WP": 1.0}, posterior_sd={"WP": 0.8}
+    )
+    assert identified.identifiable is True
+
+
 def test_multiplier_conjugate_exact_formula() -> None:
     """MultiplierBackend posterior mean matches exact Normal-Normal conjugate f_hat formula."""
     obs = _sample_obs_sets()  # yields 3.8, 4.2 with sigma=0.3, baseline=4.0 -> ratios 0.95, 1.05

@@ -1,9 +1,15 @@
 # RESUME_HERE
-last_completed_task: FINAL-REPORT (DONE; residual implementation and evidence needs are documented)
+last_completed_task: W3 depth checks (PASS; 36 focused tests passed)
 in_progress_task: W2-A ENGINE golden diagnosis and correction (partial; golden targets still fail)
-next_3_tasks: Continue W2-A by aligning same-stage stress series and seasonal goldens; then finish production persistence wiring; then continue W4-B adapters and contract coverage
-blockers / needs-developer-decision: No external blocker; Ks, CC, yields, and SMT70 irrigation remain outside golden targets
-last_updated: 2026-11-30T16:45:00+05:30
+next_3_tasks: Continue W2-A diagnostics at DAP 13; finish persistence runtime wiring; finish W4-B contract measurement and adapter coverage
+blockers / needs-developer-decision: AquaCrop golden divergences remain; timing result for W3-EMU used a synthetic reference kernel and is not a real AquaCrop speedup
+last_updated: 2026-11-30T19:10:00+05:30
+
+### Resume batch — W3 depth checks
+- Added exact seeded scalar EnKF equality, plot-level calibration sample/contraction gates, fair season-blocked LOSO comparison, GP LOO refits, and held-out-season emulator coverage/fallback speed measurement.
+- GP LOO no longer relies on the shortcut that assumed a fixed full-data mean; it refits the mean for each omitted point, and the new named test matches brute-force refits.
+- Verification: 36 focused tests passed across W3-ASM/CAL/GATE/GP/EMU/HYD/SHD and W4-A. W3-EMU coverage measured 0.8967; measured synthetic-reference speedup 6.37x (not a real AquaCrop benchmark). Ruff on changed code/tests passed.
+- Corrected W4 OpenAPI JSON-200-schema measured count from 46 to 44 (46 total operations remain).
 
 # TASK LEDGER
 | ID | title | tier | status | coded | tested | integrated | validated | key files | pytest pass/fail/skip | date |

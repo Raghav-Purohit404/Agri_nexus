@@ -5,7 +5,7 @@
 | V2-10 documented service operation groups | 20 |
 | OpenAPI HTTP operations | 46 |
 | OpenAPI paths | 37 |
-| OpenAPI response schemas with a JSON contract | 46 |
+| OpenAPI operations with a JSON 200 response schema | 44 |
 | New V2-10 HTTP operations added in this batch | 11 |
 | Remaining `501` responses in `farm_twin/api` | 0 |
 | PostGIS API integration tests passed | 4 |

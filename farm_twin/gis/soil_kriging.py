@@ -53,13 +53,24 @@ class SoilKrigingGP:
         return mean, np.sqrt(var)
 
     def leave_one_out_cv(self) -> dict[str, float]:
-        """Exact closed-form GP LOO-CV (Rasmussen & Williams Eq. 5.12)."""
+        """Exact leave-one-out refits, including re-estimation of the constant mean."""
         if self._coords is None or self._y is None or self._K_inv is None or self._alpha is None:
             raise RuntimeError("SoilKrigingGP must be fitted before leave_one_out_cv()")
-        diag_inv = np.diag(self._K_inv)
-        loo_err = self._alpha / diag_inv
-        loo_std = np.sqrt(np.maximum(1e-9, 1.0 / diag_inv))
+        errors: list[float] = []
+        standardized: list[bool] = []
+        for held_out in range(len(self._y)):
+            keep = np.arange(len(self._y)) != held_out
+            fold = SoilKrigingGP(
+                length_scale=self.length_scale,
+                signal_std=self.signal_std,
+                noise_std=self.noise_std,
+            ).fit(self._coords[keep], self._y[keep])
+            mean, sd = fold.predict(self._coords[[held_out]])
+            error = float(self._y[held_out] - mean[0])
+            errors.append(error)
+            standardized.append(abs(error) <= 1.645 * float(sd[0]))
+        loo_err = np.asarray(errors)
         rmse = float(np.sqrt(np.mean(loo_err**2)))
         mae = float(np.mean(np.abs(loo_err)))
-        cov90 = float(np.mean(np.abs(loo_err) <= 1.645 * loo_std))
+        cov90 = float(np.mean(standardized))
         return {"rmse": rmse, "mae": mae, "coverage90": cov90}

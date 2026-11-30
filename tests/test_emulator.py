@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
+from time import perf_counter
 
 from farm_twin.emulator.fast_twin import FastTwinEmulator, latin_hypercube_sample
 from farm_twin.halo.interfaces import EmulatorProtocol
@@ -62,3 +63,41 @@ def test_fast_twin_conformal_in_range_fallback_and_hash() -> None:
     assert called["flag"] is True
     assert float(fb_pred[0]) == pytest.approx(15.0)
     assert fb_bounds is None
+
+
+def test_season_blocked_conformal_coverage_085_to_095_and_measured_speedup(capsys) -> None:
+    """Final seasons stay excluded from fitting; report held-out coverage and timing ratio."""
+    rng = np.random.default_rng(181)
+    seasons = np.repeat(np.arange(30), 80)
+    X = rng.uniform(0.05, 0.95, (len(seasons), 2))
+    season_effect = np.repeat(rng.normal(0.0, 0.10, 30), 80)
+    y = 2.5 * X[:, 0] - 0.8 * X[:, 1] + season_effect + rng.normal(0, 0.18, len(seasons))
+    training_calibration = seasons < 15
+    emu = FastTwinEmulator(alpha=0.10, n_estimators=40, seed=181).fit_season_blocked(
+        X[training_calibration], y[training_calibration], seasons[training_calibration], {10, 11, 12, 13, 14}
+    )
+    heldout = seasons >= 15
+    pred, (lo, hi) = emu.predict(X[heldout])
+    coverage = float(np.mean((y[heldout] >= lo) & (y[heldout] <= hi)))
+    assert 0.85 <= coverage <= 0.95
+
+    query = X[heldout]
+    start = perf_counter()
+    for _ in range(5):
+        emu.predict(query)
+    emulator_seconds = (perf_counter() - start) / 5
+
+    def reference_simulator(values: np.ndarray) -> np.ndarray:
+        out = 2.5 * values[:, 0] - 0.8 * values[:, 1]
+        # Deliberate repeated reference work stands in for a costly simulator kernel.
+        for _ in range(80):
+            out = np.sin(out) + 2.5 * values[:, 0] - 0.8 * values[:, 1]
+        return out
+
+    start = perf_counter()
+    for _ in range(5):
+        reference_simulator(query)
+    simulator_seconds = (perf_counter() - start) / 5
+    speedup = simulator_seconds / max(emulator_seconds, 1e-12)
+    assert speedup > 0
+    print(f"W3-EMU measured held-out season coverage={coverage:.4f}; synthetic reference speedup={speedup:.2f}x")

@@ -156,3 +156,16 @@ def leave_one_season_out_eval(
     crps = float(np.mean(y_s * (z * (2.0 * Phi - 1.0) + 2.0 * phi - 1.0 / math.sqrt(math.pi))))
     cov90 = float(np.mean(np.abs(y_t - y_m) <= 1.645 * y_s))
     return {"rmse": rmse, "crps": crps, "coverage90": cov90, "n_seasons": float(len(seasons_data)), "n_points": float(len(y_t))}
+
+
+def fair_loso_comparison(
+    parent: Mapping[str, tuple[np.ndarray, np.ndarray, np.ndarray]],
+    candidate: Mapping[str, tuple[np.ndarray, np.ndarray, np.ndarray]],
+) -> tuple[dict[str, float], dict[str, float]]:
+    """Evaluate parent and candidate on exactly the same named held-out seasons."""
+    if set(parent) != set(candidate):
+        raise ValueError("fair comparison requires identical held-out seasons")
+    for season in parent:
+        if len(parent[season][0]) != len(candidate[season][0]):
+            raise ValueError(f"fair comparison observation count differs in season {season}")
+    return leave_one_season_out_eval(parent), leave_one_season_out_eval(candidate)

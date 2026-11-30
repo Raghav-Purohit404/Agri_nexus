@@ -69,3 +69,22 @@ def test_enkf_matches_closed_form_kalman_large_n() -> None:
     var_exact = (1.0 - k_exact) * p0
     assert float(res.posterior_mean[0]) == pytest.approx(mean_exact, abs=0.15)
     assert float(np.var(res.posterior[:, 0])) == pytest.approx(var_exact, abs=0.15)
+
+
+def test_enkf_scalar_analysis_matches_closed_form_update_exactly() -> None:
+    """With a supplied ensemble and perturbations, the EnKF analysis is the Kalman update."""
+    ensemble = np.array([[0.0], [2.0], [4.0], [6.0]])
+    observation = np.array([5.0])
+    observation_var = np.array([[0.5]])
+    expected_rng = np.random.default_rng(712)
+    perturbations = expected_rng.multivariate_normal(np.zeros(1), observation_var, size=len(ensemble))
+    mean = ensemble.mean(axis=0)
+    anomalies = ensemble - mean
+    p = anomalies.T @ anomalies / (len(ensemble) - 1)
+    gain = p @ np.linalg.inv(p + observation_var)
+    expected = ensemble + (observation + perturbations - ensemble) @ gain.T
+    result = EnsembleKalmanFilter(state_dim=1, initial_ensemble=ensemble).assimilate(
+        y=observation, H=np.array([[1.0]]), R=observation_var, rng=np.random.default_rng(712)
+    )
+    np.testing.assert_allclose(result.kalman_gain, gain, rtol=0, atol=1e-14)
+    np.testing.assert_allclose(result.posterior, expected, rtol=0, atol=1e-14)

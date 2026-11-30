@@ -18,6 +18,7 @@ from farm_twin.calibration.promotion_gate import (
     ParameterSetLifecycle,
     enforce_agent_cannot_promote,
     evaluate_candidate,
+    fair_loso_comparison,
     leave_one_season_out_eval,
     skill_score,
 )
@@ -98,3 +99,14 @@ def test_crps_closed_form_zero_error() -> None:
     res = leave_one_season_out_eval(seasons)
     expected_crps = sigma * (2.0 / math.sqrt(2.0 * math.pi) - 1.0 / math.sqrt(math.pi))
     assert res["crps"] == pytest.approx(expected_crps, rel=1e-5)
+
+
+def test_gate_fair_crps_uses_identical_season_blocks_and_refuses_mismatch() -> None:
+    truth = np.array([1.0, 2.0, 3.0])
+    parent = {"2024": (truth, truth + 0.3, np.ones(3)), "2025": (truth, truth + 0.3, np.ones(3))}
+    candidate = {"2024": (truth, truth + 0.1, np.ones(3)), "2025": (truth, truth + 0.1, np.ones(3))}
+    parent_scores, candidate_scores = fair_loso_comparison(parent, candidate)
+    assert candidate_scores["crps"] < parent_scores["crps"]
+    assert candidate_scores["coverage90"] == parent_scores["coverage90"]
+    with pytest.raises(ValueError, match="identical held-out seasons"):
+        fair_loso_comparison(parent, {"2025": candidate["2025"]})
