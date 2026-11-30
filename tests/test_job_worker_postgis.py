@@ -2,7 +2,7 @@
 import asyncio
 from uuid import uuid4
 
-from sqlalchemy import create_engine, select, text
+from sqlalchemy import create_engine, text
 
 from farm_twin.api.jobs import PostgresJobQueue, run_worker
 from farm_twin.core.config import Settings
