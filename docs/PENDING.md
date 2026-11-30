@@ -81,7 +81,7 @@
 ### [W5-A] FRONTEND: React production UI, demo mode banner, split tool, plant spacing & drip views, a11y
 - **Tier**: T2 | **Status**: PASS1
 - **Key Files**: `frontend/src/App.tsx`, `frontend/src/components/`, `frontend/README.md`
-- **Exact Next Step**: Add touch drawing and expose API-backed Today/agent/approval views; retain explicit NOT CONFIGURED state for optimization until measured payoff/capex inputs exist
+- **Exact Next Step**: Continue with polygon edit vertices and multi-category batch document workflows; expose API-backed Today/agent/approval views; retain explicit NOT CONFIGURED state for optimization until measured payoff/capex inputs exist
 
 ### [W5-B] FARM COACH: Welcome, situation questionnaire, Today screen, voice/text, PWA, PDF stake-out sheet
 - **Tier**: T2 | **Status**: PARTIAL

@@ -611,3 +611,9 @@ last_updated: 2026-11-30
 - **Measured Values**: rainfed yields 8.9314, 8.3952, 9.1391, 8.7846, 8.7176, 8.9238 t/ha; SMT70 irrigation 38.25, 90.10, 61.60, 115.38, 50.00, 37.71 mm; 2,069 daily CC rows; max absolute CC error 0.00001036; reference package 3.1.2. Six-season wall times 1.988 s rainfed and 8.225 s SMT70 for this local run.
 - **Open Issues**: native reference divergence remains and strict xfails remain; golden fixture has no daily Ks, biomass, or HI target series; requested 100-scenario and 10-year performance targets remain NOT RUN.
 - **Status**: D8 primary reference adapter PASS1; no agronomic field validation claimed. Local demo remains explicitly pinned to native experimental engine.
+
+### Mobile plot drawing checkpoint
+- Removed the mobile drawing skip. Touch pointer events now draw and persist zones on the live PostGIS-backed API; pointer cancellation clears the in-progress gesture, and zero-width/height drags are ignored.
+- Verification: mobile draw/persist/evaluate 1 passed; mobile cancel/degenerate test 1 passed; desktop draw/persist/evaluate regression 1 passed; frontend unit suite 32 passed; TypeScript/Vite production build passed. Four browser checks used touch-emulated Playwright, not native iOS Safari. Axe was not rerun in this focused step; previous axe checks remain the only evidence.
+- Per-task status: W5-A mobile drawing PASS for tested flow; polygon vertex editing remains NOT IMPLEMENTED; broader frontend backlog remains open.
+- Full Playwright matrix (16 tests): 14 passed, 1 expected desktop-only skip, 1 failed because the final mobile axe setup was blocked by live API HTTP 429 on `/api/v1/properties`; this is an open test-environment/rate-limit issue. The focused mobile draw/cancel/degenerate and desktop draw flows all pass.

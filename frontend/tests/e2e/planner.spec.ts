@@ -34,7 +34,7 @@ test('loads plots and providers from the authenticated PostGIS API', async ({ pa
 });
 
 test('draws a drip zone, persists it, and evaluates the selected plot through the API', async ({ page }, info) => {
-  test.skip(info.project.name === 'mobile', 'The current SVG canvas has no touch drawing handler; desktop flow exercises the real API write.');
+
   const reset = page.waitForResponse(response => response.url().includes('/zones') && response.request().method() === 'PUT' && response.ok());
   await page.getByRole('button', { name: 'Reset plan' }).click();
   await reset;
@@ -43,18 +43,51 @@ test('draws a drip zone, persists it, and evaluates the selected plot through th
   const saved = page.waitForResponse(response => response.url().includes('/zones') && response.request().method() === 'PUT' && response.ok());
   const box = await page.locator('svg.plot-svg').boundingBox();
   expect(box).not.toBeNull();
-  await page.mouse.move(box!.x + 90, box!.y + 90);
-  await page.mouse.down();
-  await page.mouse.move(box!.x + 315, box!.y + 285, { steps: 5 });
-  await page.mouse.up();
+  if (info.project.name === 'mobile') {
+    for (const [type, x, y] of [['pointerdown', 90, 90], ['pointermove', 315, 285], ['pointerup', 315, 285]] as const) {
+      await page.locator('svg.plot-svg').evaluate((svg, point) => {
+        const target = svg as SVGSVGElement;
+        target.dispatchEvent(new PointerEvent(point.type, { bubbles: true, pointerId: 7, pointerType: 'touch', isPrimary: true, clientX: point.x, clientY: point.y }));
+      }, { type, x: box!.x + x, y: box!.y + y });
+    }
+  } else {
+    await page.mouse.move(box!.x + 90, box!.y + 90);
+    await page.mouse.down();
+    await page.mouse.move(box!.x + 315, box!.y + 285, { steps: 5 });
+    await page.mouse.up();
+  }
   await saved;
   await expect(page.locator('.canvas-foot')).toContainText('1 zones');
   await expect(page.getByLabel('Irrigation style')).toHaveValue('drip');
   await saveScreenshot(page, 'plot-map-drip', info);
   await page.getByRole('button', { name: 'Evaluate current plot' }).click();
   await expect(page.getByText('Geometry evaluation complete')).toBeVisible();
-  await expect(page.getByText(/ESTIMATED · NOT_VALIDATED/)).toBeVisible();
+  await expect(page.getByText(/ESTIMATED Â· NOT_VALIDATED/)).toBeVisible();
   await saveScreenshot(page, 'geometry-evaluation', info);
+});
+
+test('cancels mobile drawing and ignores degenerate touch geometry', async ({ page }, info) => {
+  test.skip(info.project.name !== 'mobile', 'Pointer cancellation and degenerate touch geometry are mobile-specific checks.');
+  const reset = page.waitForResponse(response => response.url().includes('/zones') && response.request().method() === 'PUT' && response.ok());
+  await page.getByRole('button', { name: 'Reset plan' }).click();
+  await reset;
+  await page.waitForTimeout(200);
+  await page.getByRole('button', { name: /Paint a zone/ }).click();
+  const map = page.locator('svg.plot-svg');
+  const box = await map.boundingBox();
+  expect(box).not.toBeNull();
+  const send = (type: string, x: number, y: number) => map.evaluate((svg, point) => {
+    (svg as SVGSVGElement).dispatchEvent(new PointerEvent(point.type, {
+      bubbles: true, pointerId: 19, pointerType: 'touch', isPrimary: true, clientX: point.x, clientY: point.y,
+    }));
+  }, { type, x: box!.x + x, y: box!.y + y });
+  const unexpectedSave = page.waitForRequest(request => request.url().includes('/zones') && request.method() === 'PUT', { timeout: 1000 }).catch(() => undefined);
+  await send('pointerdown', 100, 100);
+  await send('pointercancel', 210, 210);
+  await send('pointerdown', 100, 100);
+  await send('pointerup', 100, 100);
+  await expect(page.locator('.canvas-foot')).toContainText('0 zones');
+  expect(await unexpectedSave).toBeUndefined();
 });
 
 test('switches between the three persisted plot geometries and exact nominal areas', async ({ page }) => {
@@ -71,7 +104,7 @@ test('switches between the three persisted plot geometries and exact nominal are
 test('shows optimization as not configured when no payoff/capex inputs exist', async ({ page }) => {
   await page.getByRole('tab', { name: 'Compare' }).click();
   await expect(page.getByText(/No measured payoff matrix or capex data/)).toBeVisible();
-  await expect(page.getByText(/NOT CONFIGURED · no returns fabricated/)).toBeVisible();
+  await expect(page.getByText(/NOT CONFIGURED Â· no returns fabricated/)).toBeVisible();
 });
 
 test('reports no invented water or financial estimates', async ({ page }) => {

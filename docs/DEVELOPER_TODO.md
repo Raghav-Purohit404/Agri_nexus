@@ -49,3 +49,5 @@ When training the neural amortized posterior with PyTorch >= 2.2 / Python >= 3.1
 - [ ] **HALO**: implement milestones M0–M7 personally per `farm_twin/halo/IMPLEMENTATION_CHECKLIST.md`; the integration report confirms all 77 internals remain stubs.
 
 Node.js is present in the audit environment and W5-A frontend build, unit, browser, and accessibility checks passed. The API PostGIS service is also available; neither item is currently blocked on developer installation.
+
+- Live Playwright suite rate-limit issue (2026-11-30): current full 16-case run measured 14 passed, 1 intentional desktop-only skip, 1 failure. The final mobile axe test login succeeded but `/api/v1/properties` returned HTTP 429 after the suite's accumulated requests. Review demo/dev test rate-limit configuration before claiming full-suite pass; do not disable production rate limiting.
