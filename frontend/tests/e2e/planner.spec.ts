@@ -136,6 +136,23 @@ test('opens farm setup and reads existing farms and plot associations from PostG
   await expect(page.getByRole('alert')).toHaveCount(0);
 });
 
+test('edits a saved plot through Farm setup and restores its demo name', async ({ page }) => {
+  await page.getByRole('button', { name: 'Manage farms and plots' }).click();
+  await page.getByLabel('Farm', { exact: true }).selectOption({ label: 'DEMO DATA — Jodhpur Farm Twin' });
+  const row = page.locator('.farm-list li').filter({ hasText: 'DEMO Plot A (800 sqft)' });
+  await expect(row).toBeVisible();
+  await row.getByRole('button', { name: 'Edit plot' }).click();
+  const name = page.getByLabel('Plot name or identifier');
+  await name.fill('DEMO Plot A edit verification');
+  await page.getByRole('button', { name: 'Save plot changes' }).click();
+  await expect(page.locator('.farm-list')).toContainText('DEMO Plot A edit verification');
+  const edited = page.locator('.farm-list li').filter({ hasText: 'DEMO Plot A edit verification' });
+  await edited.getByRole('button', { name: 'Edit plot' }).click();
+  await name.fill('DEMO Plot A (800 sqft)');
+  await page.getByRole('button', { name: 'Save plot changes' }).click();
+  await expect(page.locator('.farm-list')).toContainText('DEMO Plot A (800 sqft)');
+});
+
 test('zooms and pans the plot map on touch and resets to the whole plot', async ({ page }, info) => {
   const map = page.locator('svg.plot-svg');
   const before = await map.getAttribute('viewBox');
