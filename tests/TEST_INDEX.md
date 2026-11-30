@@ -27,6 +27,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_emulator.py`](tests/test_emulator.py) | 3 | tests/test_emulator.py |
 | [`tests/test_engine_edge_branches.py`](tests/test_engine_edge_branches.py) | 3 | Exercise FarmStateEngine scenario, intervention, and state-lineage branches. |
 | [`tests/test_evaporation_reference.py`](tests/test_evaporation_reference.py) | 2 | Daily soil evaporation comparison against the pinned AquaCrop reference. |
+| [`tests/test_experiment_reproduction_honesty.py`](tests/test_experiment_reproduction_honesty.py) | 1 | Historical E1-E4 scripts must never emit their former fabricated metrics. |
 | [`tests/test_golden_pv.py`](tests/test_golden_pv.py) | 3 | Solar-position regression checks against the retained Jodhpur reference fixture. |
 | [`tests/test_halo_integration.py`](tests/test_halo_integration.py) | 2 | Boundary tests for the intentionally unimplemented HALO package. |
 | [`tests/test_hardening.py`](tests/test_hardening.py) | 4 | No description |
@@ -60,8 +61,8 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 54
-**Total test functions**: 212
+**Total test files**: 55
+**Total test functions**: 213
 
 ## Detailed File Index
 
@@ -245,6 +246,11 @@ A CI test verifies that this file is kept up to date.
 
 - **`test_native_daily_et0_is_the_reference_et_forcing`**: No description
 - **`test_tunis_wheat_initial_daily_evaporation_matches_reference`**: No description
+
+### [`tests/test_experiment_reproduction_honesty.py`](tests/test_experiment_reproduction_honesty.py)
+*Historical E1-E4 scripts must never emit their former fabricated metrics.*
+
+- **`test_e1_e4_scripts_report_not_run_until_required_evidence_exists`**: No description
 
 ### [`tests/test_golden_pv.py`](tests/test_golden_pv.py)
 *Solar-position regression checks against the retained Jodhpur reference fixture.*

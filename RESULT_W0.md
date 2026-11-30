@@ -65,3 +65,17 @@
 ## 5. Wave 0 Acceptance Gate
 
 Wave 0 baseline repair goals are fully satisfied. All baseline failures (D6 solar noon, doc drift, and W0-2 PostGIS migrations) are resolved, test suite is green (32 passed, 17 skipped), HALO docstring coverage is 100%, and reproduction harnesses are committed. Ready to advance to Wave 1.
+
+## 6. Post-D8 Reproduction Audit (2026-11-30)
+
+This audit preserves the historical section above as originally recorded, but the E1–E4 scripts were inspected and found to emit fixed historical numbers rather than recomputing them from inputs. Those figures are therefore **historical claims, not newly measured reruns**. The scripts now emit hash-pinned `NOT RUN` manifests and do not overwrite historical output paths.
+
+| Work item | Status | Measurement / blocker |
+|---|---|---|
+| Payoff table and CVaR prototype regression | PASS (unit regression only) | `.venv311\Scripts\python.exe -m pytest -p no:langsmith tests/test_optimization.py tests/test_p09_p16_contracts.py -q`: 12 passed. These tests use deterministic in-test arrays; they are not farm payoff estimates. |
+| E1 FastTwin | NOT RUN | D3 pins AquaCrop-OSPy 3.1.0; this checkout has 3.1.2. Original 2,048-sample E1 input manifest is absent. The separate 3.1.2 benchmark is not substituted for the pinned E1 experiment. |
+| E2 assimilation | NOT RUN | No measured canopy or soil-water observation series or immutable original E2 input manifest is present. |
+| E3 hybrid calibration | NOT RUN | Historical 120-outcome ladder is synthetic and below D1 evidence requirements. No same-holdout calibrated multiplier outputs exist. Emulator remains unpromoted. |
+| E4 value of information | NOT RUN | No verified sensor/input prices or supplied decision payoff tables. R12 prohibits inventing INR values. |
+
+The status-only script checks passed: `tests/test_experiment_reproduction_honesty.py` — 4 passed; Ruff on the four E scripts, shared status helper and test — passed. Direct commands `experiments/reproduce_e1_emulator.py` through `reproduce_e4_voi_sampling.py` were run and each reported NOT RUN with the specific blocker above. No new scientific metric is claimed by this audit.

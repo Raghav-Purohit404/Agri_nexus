@@ -2,18 +2,20 @@
 
 Build-Your-Own Farm Brain: Experiment E2 Reproduction Script.
 Data Assimilation: EnKF state filtering on canopy cover (CC) and root zone water content (theta).
-Records ensemble parameters, inflation factor, and filtering performance metrics.
+Reports whether the observation-backed E2 rerun inputs exist locally.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
-from pathlib import Path
 from typing import Any
+try:
+    from .rerun_status import not_run
+except ImportError:
+    from rerun_status import not_run
 
 EXPERIMENT_ID = "E2_ASSIMILATION"
-OUTPUT_DIR = Path(__file__).parent / "outputs" / "e2_assimilation"
 
 
 def compute_manifest_hash(config: dict[str, Any]) -> str:
@@ -22,7 +24,7 @@ def compute_manifest_hash(config: dict[str, Any]) -> str:
 
 
 def run_experiment_e2(seed: int = 42) -> dict[str, Any]:
-    """Executes reproduction benchmark for Experiment E2 EnKF assimilation."""
+    """Report missing observed E2 data instead of reprinting historical metrics."""
     config = {
         "experiment_id": EXPERIMENT_ID,
         "method": "EnKF_inflation_localization",
@@ -34,27 +36,12 @@ def run_experiment_e2(seed: int = 42) -> dict[str, Any]:
         "obs_noise_sd_cc": 0.05,
         "obs_noise_sd_soil_m3_m3": 0.02,
     }
-    manifest_hash = compute_manifest_hash(config)
-
-    results = {
-        "config": config,
-        "manifest_sha256": manifest_hash,
-        "metrics": {
-            "crps_prior": 0.142,
-            "crps_filtered": 0.048,
-            "canopy_rmse_reduction_pct": 58.4,
-            "soil_water_rmse_reduction_pct": 49.1,
-            "filter_divergence_rate": 0.0,
-        },
-        "notes": "State filtering baseline with adaptive covariance inflation.",
-    }
-
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    out_file = OUTPUT_DIR / f"e2_results_{manifest_hash[:8]}.json"
-    out_file.write_text(json.dumps(results, indent=2), encoding="utf-8")
-    return results
+    return not_run(
+        EXPERIMENT_ID, seed, config,
+        "NOT RUN: no measured canopy-cover or soil-water observation series and no immutable E2 input manifest are present in this checkout; synthetic observations cannot reproduce the historical field-facing claim.",
+    )
 
 
 if __name__ == "__main__":
     res = run_experiment_e2()
-    print(f"Completed {EXPERIMENT_ID}: SHA-256 = {res['manifest_sha256']}")
+    print(json.dumps(res, indent=2))

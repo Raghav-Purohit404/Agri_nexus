@@ -1,9 +1,18 @@
 # RESUME_HERE
-last_completed_task: Coverage improvement and full verification (201 passed, 17 skipped, 3 xfailed; 61%; coverage commit pending)
-in_progress_task: Rerun payoff/E1-E4 after D8, then complete remaining hardening and native-engine performance/diagnostics; do not implement HALO internals
-next_3_tasks: payoff/E1-E4 reruns; remaining hardening; native engine/performance and field-validation blockers
+last_completed_task: Post-D8 payoff/E1-E4 rerun audit (commit pending): 12 payoff/CVaR fixture tests passed; E1-E4 entrypoints now explicitly report NOT RUN
+in_progress_task: Build the D1-calibrated-multiplier vs FastTwin season-blocked comparison using the real AquaCrop outcome generator; then mobile map input and broader UI workflow per latest mandate; do not implement HALO internals
+next_3_tasks: D1 fair holdout comparison; mobile map pointer/touch support; farm/plot onboarding and multi-category uploads audit
 blockers / needs-developer-decision: no blocker for the local demo or D8. Native implementation remains experimental with 3 strict Tunis xfails; demo remains visibly labelled native engine not reference-matched. Mobile map drawing has no touch handler. Keep the local stack running.
 last_updated: 2026-11-30
+
+### Post-D8 experiment rerun audit
+- Payoff/CVaR tests ran: `tests/test_optimization.py tests/test_p09_p16_contracts.py` — 12 passed. These use deterministic in-test arrays and are not farm economic/payoff measurements.
+- E1: NOT RUN — D3 requires AquaCrop-OSPy 3.1.0 and original 2,048-sample inputs; only 3.1.2 is installed and the input manifest is absent.
+- E2: NOT RUN — measured canopy/soil-water observation series and immutable input manifest absent.
+- E3: NOT RUN — old 120-outcome static ladder is not valid under D1; no same-season-block calibrated multiplier prediction results. The independent 300-outcome AquaCrop/FastTwin benchmark does not include comparator values.
+- E4: NOT RUN — verified prices and decision payoffs are unavailable; R12 bars substituting INR estimates.
+- Updated experiment entrypoints to explicit NOT RUN/NOT MEASURED. Status tests: 4 passed; focused Ruff passed; direct E1-E4 invocations all returned blockers. No old output files were overwritten.
+- Per-task status: Payoff fixture checks PASS (not a farm estimate); E1 NOT RUN; E2 NOT RUN; E3 NOT RUN; E4 NOT RUN.
 
 ### Post-demo coverage checkpoint
 - **COVERAGE status:** PARTIAL — full suite 201 passed, 17 skipped, 3 xfailed; whole-package 61% (9,069 statements, 3,574 missed), up from the prior measured 56.05% (8,619 / 3,788 missed).

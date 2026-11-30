@@ -1,7 +1,14 @@
 # Farm Digital Twin — Pending Tasks Ledger
 
 > Generated automatically by `tools/gen_status.py` from `tasks.yaml`.
-> Total Pending Tasks: 22 / 31
+> Total Pending Tasks: 23 / 31
+
+## Wave: WAVE_0
+
+### [W0-4] BASELINE REPAIR: Reproduction scripts under experiments/ (E1-E4, HALO PoC inputs)
+- **Tier**: T1 | **Status**: PARTIAL
+- **Key Files**: `experiments/reproduce_e1_emulator.py`, `experiments/reproduce_e2_assimilation.py`, `experiments/reproduce_e3_hybrid_calibration.py`, `experiments/reproduce_e4_voi_sampling.py`, `experiments/reproduce_halo_poc_inputs.py`, `docs/RUNBOOK_RESUME.md`, `docs/DEVELOPER_TODO.md`, `RESULT_W0.md`
+- **Exact Next Step**: Reproduce each experiment only when its specified version, immutable data, and economic inputs are available; do not substitute synthetic outcomes or alter D1 gates.
 
 ## Wave: WAVE_2
 

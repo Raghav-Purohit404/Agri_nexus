@@ -5,8 +5,8 @@
 ## 1. High-Level Progress Summary
 
 - **Total Tasks**: 31
-- **DONE**: 9 (29.0%)
-- **PARTIAL**: 11 (35.5%)
+- **DONE**: 8 (25.8%)
+- **PARTIAL**: 12 (38.7%)
 - **PASS1**: 11 (35.5%)
 
 ## 2. Module Four-Level Status (`status.yaml`)
@@ -88,7 +88,7 @@
 | `W0-1` | WAVE_0 | BASELINE REPAIR: PV golden fix per D6 (+ 1-minute scan test) | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 9 passed (full suite 28 passed, 17 skipped) | None (completed) |
 | `W0-2` | WAVE_0 | BASELINE REPAIR: Alembic up/down against real PostGIS & ORM-schema divergence test | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 3 passed (upgrade/downgrade cycle & ORM divergence verified on PostGIS 16-3.4) | None (completed) |
 | `W0-3` | WAVE_0 | BASELINE REPAIR: Fix doc drift, crop validated API status, TEST_INDEX, CI check | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 30 passed, 19 skipped | None (completed) |
-| `W0-4` | WAVE_0 | BASELINE REPAIR: Reproduction scripts under experiments/ (E1-E4, HALO PoC inputs) | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 5/5 reproduction scripts executed successfully | None (completed) |
+| `W0-4` | WAVE_0 | BASELINE REPAIR: Reproduction scripts under experiments/ (E1-E4, HALO PoC inputs) | T1 | PARTIAL | ✅ | ✅ | ✅ | ❌ | Post-D8 script audit: honesty tests 4 passed; four E1-E4 scripts run and correctly report NOT RUN. Payoff/CVaR regression tests 12 passed (deterministic fixtures only). Historical E1-E4 outputs were static values, not reproducible measurements. | Reproduce each experiment only when its specified version, immutable data, and economic inputs are available; do not substitute synthetic outcomes or alter D1 gates. |
 | `W1-A` | WAVE_1 | PERSONALISATION: FarmerProfile, PreferenceProfile CRRA, ConstraintSet, LocalKnowledge, Zones, Hierarchy | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 10 passed (full suite 42 passed, 17 skipped) | None (completed) |
 | `W1-B` | WAVE_1 | SPACING: C1-C14 taxonomy, CropSpacingProfile, planting points in polygon, CC0, Holliday/Duncan | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 7 passed (full suite 49 passed, 17 skipped) | None (completed) |
 | `W2-A` | WAVE_2 | ENGINE: Composed engine (ET0, layered water balance, AquaCrop, salinity, nutrients, RothC, Tunis golden) | T1 | PASS1 | ✅ | ✅ | ✅ | ❌ | Reference adapter tests 3 passed for six Tunis yields, SMT70 irrigation, daily CC, and daily output mapping; native Tunis tests remain 3 strict xfailed; full suite not rerun in this checkpoint | Align stress-stage semantics from DAP 8 onward, then resolve CC divergence at DAP 112 and rerun all six seasonal yield and SMT70 goldens; performance and E1-E4 remain NOT RUN |

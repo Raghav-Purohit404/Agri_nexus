@@ -40,6 +40,21 @@
 
 The fixture provides daily ET0 and CC, but no golden series for stress coefficients (Ks), biomass, or HI. The adapter exposes reference daily biomass and HI; those fields are not claimed golden-matched. No synthetic reference values were added. Native model divergence repair and the multi-scenario performance targets remain open.
 
+## Post-D8 E1–E4 / payoff rerun status (2026-11-30)
+
+The primary adapter remains AquaCrop-OSPy 3.1.2 and passes its committed Tunis checks (including daily CC and six-season yield/irrigation fixture comparisons). This does not authorize changing the D3 experiment pin or imply field validation.
+
+| Item | Status | Evidence |
+|---|---|---|
+| Reference adapter regression | PASS | Covered in the 201-passed full test run recorded in `FINAL_REPORT.md`; focused prior command: `.venv311\Scripts\python.exe -m pytest tests/test_aquacrop_reference_engine.py tests/test_tunis_wheat_golden.py -q` (3 passed, 3 strict xfailed). |
+| Payoff/CVaR unit regression | PASS, synthetic test fixture only | `tests/test_optimization.py` + `tests/test_p09_p16_contracts.py`: 12 passed. No production farm payoff or economic recommendation was measured. |
+| E1 | NOT RUN | D3 pin 3.1.0 and original 2,048-sample input manifest unavailable; installed/current adapter 3.1.2 is not silently substituted. |
+| E2 | NOT RUN | Measured canopy/soil-water observations and immutable experiment inputs unavailable. |
+| E3 | NOT RUN | No calibrated multiplier baseline evaluated on the same real AquaCrop season holdout. Existing 120-sample results were fixed synthetic values and are not evidence. |
+| E4 | NOT RUN | Verified prices and supplied decision payoffs are missing; no INR ranks are emitted. |
+
+The rerun entry points now print explicit `NOT RUN`/`NOT MEASURED` manifests instead of repeating static values. Reproduction checks: `tests/test_experiment_reproduction_honesty.py` — 4 passed; Ruff — passed. Exact blockers and hashes are summarized in `RESULT_W0.md`.
+
 Commands run for this adapter checkpoint: `.venv311\Scripts\python.exe -m pytest tests/test_tunis_wheat_golden.py tests/test_aquacrop_reference_engine.py -q` (3 passed, 3 xfailed); `.venv311\Scripts\python.exe -m ruff check farm_twin/models/crop/engine.py farm_twin/models/crop/__init__.py tests/test_aquacrop_reference_engine.py` (passed).
 
 ## 2026-11-29 Engine Diagnosis
