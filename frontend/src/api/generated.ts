@@ -20,6 +20,7 @@ export const apiOperations = [
   { id: 'models_list_api_v1_models_get', method: 'GET', path: '/api/v1/models' },
   { id: 'optimize_api_v1_optimize_post', method: 'POST', path: '/api/v1/optimize' },
   { id: 'outcome_create_api_v1_outcomes_post', method: 'POST', path: '/api/v1/outcomes' },
+  { id: 'plot_update_api_v1_plots__plot_id__put', method: 'PUT', path: '/api/v1/plots/{plot_id}' },
   { id: 'observations_list_api_v1_plots__plot_id__observations_get', method: 'GET', path: '/api/v1/plots/{plot_id}/observations' },
   { id: 'observations_create_api_v1_plots__plot_id__observations_post', method: 'POST', path: '/api/v1/plots/{plot_id}/observations' },
   { id: 'plot_state_api_v1_plots__plot_id__state_get', method: 'GET', path: '/api/v1/plots/{plot_id}/state' },
