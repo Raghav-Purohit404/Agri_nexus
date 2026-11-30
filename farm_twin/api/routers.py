@@ -204,6 +204,7 @@ def create_app(service: Any = None):
         ("/api/v1/properties", "properties_create", ["POST"]),
         ("/api/v1/properties/{property_id}/plots", "plots_list", ["GET"]),
         ("/api/v1/properties/{property_id}/plots", "plots_create", ["POST"]),
+        ("/api/v1/plots/{plot_id}", "plot_update", ["PUT"]),
         ("/api/v1/plots/{plot_id}/state", "plot_state", ["GET"]),
         ("/api/v1/plots/{plot_id}/observations", "observations_list", ["GET"]),
         ("/api/v1/plots/{plot_id}/observations", "observations_create", ["POST"]),

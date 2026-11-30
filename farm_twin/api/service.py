@@ -100,7 +100,7 @@ class SQLApplicationService:
                 return False
         if operation.startswith("calibration_") and operation != "calibration_status" and "ADMIN" not in roles:
             return False
-        if operation in {"properties_create", "plots_create", "observations_create", "outcome_create", "document_upload",
+        if operation in {"properties_create", "plots_create", "plot_update", "observations_create", "outcome_create", "document_upload",
                          "scenarios_create", "scenario_update", "scenario_delete", "scenario_run",
                          "simulate", "optimize"} and not roles.intersection({"FARMER", "ADMIN", "AGRONOMIST_ADVISOR"}):
             return False
@@ -308,6 +308,40 @@ class SQLApplicationService:
             AuditRepo(session).append(actor, "plot.create", "plot", item.id, None,
                                       {"name": item.name, "area_m2": item.area_m2})
             return self._public_plot(session.get(PlotORM, self._uuid(item.id)))
+        if operation == "plot_update":
+            plot_id = self._uuid(path["plot_id"])
+            row = session.get(PlotORM, plot_id)
+            if row is None:
+                raise APIServiceError(404, "plot not found")
+            from shapely.geometry import shape
+            from geoalchemy2.shape import from_shape, to_shape
+
+            old = self._public_plot(row)
+            geometry_data = body.get("geometry")
+            if isinstance(geometry_data, dict) and geometry_data.get("type") == "Feature":
+                geometry_data = geometry_data.get("geometry")
+            if not isinstance(geometry_data, dict) or geometry_data.get("type") != "Polygon":
+                raise APIServiceError(422, "plot geometry must be GeoJSON Polygon")
+            geometry = shape(geometry_data)
+            siblings = [to_shape(other.geom) for other in session.scalars(select(PlotORM).where(
+                PlotORM.property_id == row.property_id, PlotORM.id != row.id
+            ))]
+            issues = validate_plot(geometry, siblings)
+            fatal = [issue for issue in issues if issue.get("severity") == "ERROR"]
+            if fatal:
+                raise APIServiceError(422, f"plot geometry rejected: {fatal}")
+            row.name = str(body.get("name", row.name))
+            row.geom = from_shape(geometry, srid=4326)
+            row.area_m2 = area_m2(geometry)
+            if "eligible_uses" in body:
+                row.eligible_uses = [LandUse(value).value for value in body["eligible_uses"]]
+            if "land_use_current" in body:
+                row.land_use = LandUse(body["land_use_current"]).value
+            session.flush()
+            updated = self._public_plot(row)
+            AuditRepo(session).append(actor, "plot.update", "plot", path["plot_id"], old,
+                                      {"name": updated["name"], "area_m2": updated["area_m2"]})
+            return updated
         if operation == "plot_state":
             plot_id = self._uuid(path["plot_id"])
             plot = session.get(PlotORM, plot_id)

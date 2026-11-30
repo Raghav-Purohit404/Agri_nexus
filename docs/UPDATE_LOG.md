@@ -647,3 +647,8 @@ last_updated: 2026-12-01
 ### Frontend regression after map and draft work (2026-12-01)
 - Full frontend Vitest suite: 41 passed across 7 files. Map zoom/reset Playwright: 2 passed (desktop and mobile); touch pan exercised in mobile project. FarmSetup draft recovery suite: 3 passed. Production TypeScript/Vite build passed.
 - Desktop drag-pan is not counted as verified; freeform geographic boundary drawing remains open pending a basemap/spatial-reference workflow.
+
+### Plot boundary editing checkpoint (2026-12-01)
+- Added authenticated `PUT /api/v1/plots/{plot_id}`. It validates caller-supplied WGS84 Polygon geometry against sibling plot geometry, recalculates area through the existing GIS service, and appends a before/after audit event. The Farm setup UI can load a saved plot's exact backend geometry, edit the name/GeoJSON, and submit the update.
+- Test-first real PostGIS API test observed 404 before implementation, then passed after the route/service was added. `tests/test_api.py::test_postgis_property_plot_crud_and_idempotency`: 1 passed against PostGIS; focused Ruff passed. FarmSetup UI suite: 4 passed; TypeScript/Vite production build passed.
+- Per-task status: W5-A plot edit path PASS for the named API/UI flows; plot deletion and other farm/crop/soil/water profile forms remain open.

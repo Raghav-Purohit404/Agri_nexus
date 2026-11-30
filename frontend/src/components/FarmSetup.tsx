@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { createFarm, createPlot, listFarms, listPlots } from '../api/client';
+import { createFarm, createPlot, listFarms, listPlots, updatePlot } from '../api/client';
 import { DocumentUploadPanel } from './DocumentUploadPanel';
 
 type Farm = Record<string, unknown>;
@@ -15,6 +15,7 @@ export function FarmSetup({ token, onClose }: { token: string; onClose: () => vo
   const [farms, setFarms] = useState<Farm[]>([]);
   const [plots, setPlots] = useState<Plot[]>([]);
   const [draft, setDraft] = useState<SetupDraft>(readDraft);
+  const [editingPlotId, setEditingPlotId] = useState('');
   const { farmId, farmName, country, region, longitude, latitude, plotName, geometryText } = draft;
   const setField = (field: keyof SetupDraft, value: string) => setDraft(current => ({ ...current, [field]: value }));
   const [error, setError] = useState('');
@@ -51,8 +52,10 @@ export function FarmSetup({ token, onClose }: { token: string; onClose: () => vo
       const geometry = parsed && typeof parsed === 'object' && 'type' in parsed && parsed.type === 'Feature' && 'geometry' in parsed
         ? parsed.geometry : parsed;
       if (!geometry || typeof geometry !== 'object' || !('type' in geometry) || geometry.type !== 'Polygon' || !('coordinates' in geometry)) throw new Error('Plot boundary must be a GeoJSON Polygon.');
-      await createPlot(token, farmId, { name: plotName.trim(), geometry, eligible_uses: ['CROPLAND', 'FALLOW'] });
-      setPlots(await listPlots(token, farmId)); setField('plotName', ''); setField('geometryText', ''); setNotice('Plot saved. The backend validated the boundary and calculated its area.');
+      const payload = { name: plotName.trim(), geometry, eligible_uses: ['CROPLAND', 'FALLOW'] };
+      if (editingPlotId) await updatePlot(token, editingPlotId, payload);
+      else await createPlot(token, farmId, payload);
+      setPlots(await listPlots(token, farmId)); setField('plotName', ''); setField('geometryText', ''); setEditingPlotId(''); setNotice('Plot saved. The backend validated the boundary and calculated its area.');
     } catch (reason) { setError(message(reason)); } finally { setBusy(false); }
   }
 
@@ -69,15 +72,15 @@ export function FarmSetup({ token, onClose }: { token: string; onClose: () => vo
         <button className="primary" disabled={busy}>Save farm</button>
       </form>
       <form className="setup-form" onSubmit={submitPlot}>
-        <h3>Add a plot</h3>
+        <h3>{editingPlotId ? 'Edit plot' : 'Add a plot'}</h3>
         <label className="field-label" htmlFor="farm-choice">Farm</label><select id="farm-choice" value={farmId} onChange={event=>{setField('farmId',event.target.value);void listPlots(token,event.target.value).then(setPlots).catch(reason=>setError(message(reason)));}} required><option value="">Select a farm</option>{farms.map(farm=><option key={String(farm.id)} value={String(farm.id)}>{String(farm.name)}</option>)}</select>
         <label className="field-label" htmlFor="plot-name">Plot name or identifier</label><input id="plot-name" value={plotName} onChange={event=>setField('plotName',event.target.value)} required maxLength={120}/>
         <label className="field-label" htmlFor="plot-geojson">Boundary GeoJSON</label><textarea id="plot-geojson" value={geometryText} onChange={event=>setField('geometryText',event.target.value)} required rows={5} placeholder='{"type":"Polygon","coordinates":[...]}'/>
         <p className="helper">Paste a surveyed or user-drawn WGS84 polygon. The server rejects invalid boundaries; this form does not estimate coordinates or area.</p>
-        <button className="primary" disabled={busy || !farmId}>Save plot</button>
+        {editingPlotId&&<button type="button" className="outline" onClick={()=>{setEditingPlotId('');setField('plotName','');setField('geometryText','');}}>Cancel edit</button>}<button className="primary" disabled={busy || !farmId}>{editingPlotId ? 'Save plot changes' : 'Save plot'}</button>
       </form>
     </div>
-    <div className="farm-list"><h3>Saved plots</h3>{!plots.length?<p>No plots in this farm yet.</p>:<ul>{plots.map(plot=><li key={String(plot.id)}><b>{String(plot.name)}</b><span>{typeof plot.area_m2==='number'?`${plot.area_m2.toFixed(2)} m² · `:''}backend validated</span></li>)}</ul>}</div>
+    <div className="farm-list"><h3>Saved plots</h3>{!plots.length?<p>No plots in this farm yet.</p>:<ul>{plots.map(plot=><li key={String(plot.id)}><b>{String(plot.name)}</b><span>{typeof plot.area_m2==='number'?`${plot.area_m2.toFixed(2)} m² · `:''}backend validated</span><button type="button" className="outline" onClick={()=>{const geometry=plot.geometry;setEditingPlotId(String(plot.id));setField('plotName',String(plot.name));setField('geometryText',JSON.stringify(geometry));}}>Edit plot</button></li>)}</ul>}</div>
     {farmId&&<DocumentUploadPanel token={token} propertyId={farmId} plots={plots.map(plot=>({id:String(plot.id),name:String(plot.name)}))}/>}
   </section>;
 }

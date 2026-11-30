@@ -72,6 +72,12 @@ export async function createPlot(token: string, propertyId: string, payload: Rec
   return result as Record<string, unknown>;
 }
 
+export async function updatePlot(token: string, plotId: string, payload: Record<string, unknown>): Promise<Record<string, unknown>> {
+  const result = await request(`/plots/${encodeURIComponent(plotId)}`, token, { method: 'PUT', body: JSON.stringify(payload) });
+  if (!result || Array.isArray(result) || typeof result !== 'object') throw new Error('Invalid plot update response.');
+  return result as Record<string, unknown>;
+}
+
 export async function loginDemo(username: string, password: string): Promise<string> {
   const response = await fetch(`${base}/auth/demo-login`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },

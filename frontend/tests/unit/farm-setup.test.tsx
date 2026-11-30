@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FarmSetup } from '../../src/components/FarmSetup';
 
 const api = vi.hoisted(() => ({
-  listFarms: vi.fn(), listPlots: vi.fn(), createFarm: vi.fn(), createPlot: vi.fn(), listDocuments: vi.fn(), uploadDocuments: vi.fn(),
+  listFarms: vi.fn(), listPlots: vi.fn(), createFarm: vi.fn(), createPlot: vi.fn(), updatePlot: vi.fn(), listDocuments: vi.fn(), uploadDocuments: vi.fn(),
 }));
 vi.mock('../../src/api/client', () => api);
 
@@ -15,6 +15,7 @@ describe('FarmSetup', () => {
     api.listPlots.mockResolvedValue([]);
     api.createFarm.mockResolvedValue({ id: 'farm-2', name: 'New farm' });
     api.createPlot.mockResolvedValue({ id: 'plot-2', name: 'Bed 2' });
+    api.updatePlot.mockResolvedValue({ id: 'plot-1', name: 'Renamed plot' });
     api.listDocuments.mockResolvedValue([]); api.uploadDocuments.mockResolvedValue([]);
   });
   afterEach(cleanup);
@@ -51,5 +52,15 @@ describe('FarmSetup', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Save plot' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('must be a GeoJSON Polygon');
     expect(api.createPlot).not.toHaveBeenCalled();
+  });
+
+  it('edits an existing plot by sending its caller-supplied geometry to the API', async () => {
+    api.listPlots.mockResolvedValue([{ id: 'plot-1', name: 'Bed 1', geometry: { type: 'Polygon', coordinates: [[[73, 26], [73.001, 26], [73.001, 26.001], [73, 26.001], [73, 26]]] } }]);
+    render(<FarmSetup token="token" onClose={() => undefined}/>);
+    await screen.findByRole('button', { name: 'Edit plot' });
+    fireEvent.click(screen.getByRole('button', { name: 'Edit plot' }));
+    fireEvent.change(screen.getByLabelText('Plot name or identifier'), { target: { value: 'Renamed plot' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save plot changes' }));
+    await waitFor(() => expect(api.updatePlot).toHaveBeenCalledWith('token', 'plot-1', expect.objectContaining({ name: 'Renamed plot', geometry: expect.objectContaining({ type: 'Polygon' }) })));
   });
 });

@@ -259,6 +259,14 @@ def test_postgis_property_plot_crud_and_idempotency(api_client: TestClient) -> N
         json=plot_payload,
     )
     assert rp.status_code in (200, 201), rp.text
+    plot_id = rp.json()["id"]
+    updated = api_client.put(
+        f"/api/v1/plots/{plot_id}", headers={"Authorization": "Bearer admin-tok"},
+        json={"name": "Plot 1 edited", "geometry": {"type": "Polygon", "coordinates": [[[73.0243, 26.2389], [73.0245, 26.2389], [73.0245, 26.2390], [73.0243, 26.2390], [73.0243, 26.2389]]]}},
+    )
+    assert updated.status_code == 200, updated.text
+    assert updated.json()["name"] == "Plot 1 edited"
+    assert updated.json()["area_m2"] > rp.json()["area_m2"]
 
 
 def test_postgis_audit_and_job_queue() -> None:
