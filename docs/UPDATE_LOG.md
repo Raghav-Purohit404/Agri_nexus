@@ -643,3 +643,7 @@ last_updated: 2026-12-01
 - Farm setup now restores farm and plot form fields from browser localStorage after remount. It does not store credentials. Unit test `restores an unfinished farm and plot form after remount` passed; FarmSetup suite 3 passed; build passed.
 - Freehand farm/plot boundary drawing remains open: the interface has no basemap and a screen-coordinate polygon cannot be truthfully converted into WGS84 without an explicit spatial reference/transform. Current GeoJSON entry preserves caller-supplied geometry.
 - Per-task status: W5-A map pan/zoom PASS for exercised paths; onboarding draft recovery PASS; freehand boundary drawing PARTIAL / NOT IMPLEMENTED.
+
+### Frontend regression after map and draft work (2026-12-01)
+- Full frontend Vitest suite: 41 passed across 7 files. Map zoom/reset Playwright: 2 passed (desktop and mobile); touch pan exercised in mobile project. FarmSetup draft recovery suite: 3 passed. Production TypeScript/Vite build passed.
+- Desktop drag-pan is not counted as verified; freeform geographic boundary drawing remains open pending a basemap/spatial-reference workflow.
