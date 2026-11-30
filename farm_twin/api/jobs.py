@@ -144,7 +144,7 @@ async def run_worker(
                 result = await handler(payload)
             else:
                 result = await asyncio.to_thread(handler, payload)
-                if asyncio.isawaitable(result):
+                if inspect.isawaitable(result):
                     result = await result
             if not isinstance(result, dict):
                 raise TypeError("job handler must return a JSON object")
