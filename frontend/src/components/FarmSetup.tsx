@@ -4,18 +4,19 @@ import { DocumentUploadPanel } from './DocumentUploadPanel';
 
 type Farm = Record<string, unknown>;
 type Plot = Record<string, unknown>;
+type SetupDraft = { farmName: string; country: string; region: string; longitude: string; latitude: string; farmId: string; plotName: string; geometryText: string };
+const draftKey = 'farm-twin.setup-draft.v1';
+function readDraft(): SetupDraft {
+  try { const value = localStorage.getItem(draftKey); return value ? { ...emptyDraft, ...JSON.parse(value) } : emptyDraft; } catch { return emptyDraft; }
+}
+const emptyDraft: SetupDraft = { farmName: '', country: 'IN', region: 'IN-RJ', longitude: '', latitude: '', farmId: '', plotName: '', geometryText: '' };
 
 export function FarmSetup({ token, onClose }: { token: string; onClose: () => void }) {
   const [farms, setFarms] = useState<Farm[]>([]);
   const [plots, setPlots] = useState<Plot[]>([]);
-  const [farmId, setFarmId] = useState('');
-  const [farmName, setFarmName] = useState('');
-  const [country, setCountry] = useState('IN');
-  const [region, setRegion] = useState('IN-RJ');
-  const [longitude, setLongitude] = useState('');
-  const [latitude, setLatitude] = useState('');
-  const [plotName, setPlotName] = useState('');
-  const [geometryText, setGeometryText] = useState('');
+  const [draft, setDraft] = useState<SetupDraft>(readDraft);
+  const { farmId, farmName, country, region, longitude, latitude, plotName, geometryText } = draft;
+  const setField = (field: keyof SetupDraft, value: string) => setDraft(current => ({ ...current, [field]: value }));
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
@@ -24,11 +25,12 @@ export function FarmSetup({ token, onClose }: { token: string; onClose: () => vo
     const result = await listFarms(token);
     setFarms(result);
     const nextId = preferredId ?? (farmId || String(result[0]?.id ?? ''));
-    setFarmId(nextId);
+    setField('farmId', nextId);
     if (nextId) setPlots(await listPlots(token, nextId));
   }
 
   useEffect(() => { void refreshFarms().catch(reason => setError(message(reason))); }, []);
+  useEffect(() => { try { localStorage.setItem(draftKey, JSON.stringify(draft)); } catch { /* private browsing may disable storage; form remains usable */ } }, [draft]);
 
   async function submitFarm(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); setError(''); setNotice(''); setBusy(true);
@@ -36,7 +38,7 @@ export function FarmSetup({ token, onClose }: { token: string; onClose: () => vo
       const lon = Number(longitude), lat = Number(latitude);
       if (!Number.isFinite(lon) || lon < -180 || lon > 180 || !Number.isFinite(lat) || lat < -90 || lat > 90) throw new Error('Enter a valid longitude and latitude in WGS84 degrees.');
       const created = await createFarm(token, { name: farmName.trim(), country_iso: country.trim().toUpperCase(), region_code: region.trim() || undefined, reference_point: [lon, lat] });
-      await refreshFarms(String(created.id)); setFarmName(''); setNotice('Farm saved to the backend. Location is user supplied; boundary is not surveyed.');
+      await refreshFarms(String(created.id)); setField('farmName', ''); setNotice('Farm saved to the backend. Location is user supplied; boundary is not surveyed.');
     } catch (reason) { setError(message(reason)); } finally { setBusy(false); }
   }
 
@@ -50,7 +52,7 @@ export function FarmSetup({ token, onClose }: { token: string; onClose: () => vo
         ? parsed.geometry : parsed;
       if (!geometry || typeof geometry !== 'object' || !('type' in geometry) || geometry.type !== 'Polygon' || !('coordinates' in geometry)) throw new Error('Plot boundary must be a GeoJSON Polygon.');
       await createPlot(token, farmId, { name: plotName.trim(), geometry, eligible_uses: ['CROPLAND', 'FALLOW'] });
-      setPlots(await listPlots(token, farmId)); setPlotName(''); setGeometryText(''); setNotice('Plot saved. The backend validated the boundary and calculated its area.');
+      setPlots(await listPlots(token, farmId)); setField('plotName', ''); setField('geometryText', ''); setNotice('Plot saved. The backend validated the boundary and calculated its area.');
     } catch (reason) { setError(message(reason)); } finally { setBusy(false); }
   }
 
@@ -61,16 +63,16 @@ export function FarmSetup({ token, onClose }: { token: string; onClose: () => vo
     <div className="setup-columns">
       <form className="setup-form" onSubmit={submitFarm}>
         <h3>Create a farm</h3>
-        <label className="field-label" htmlFor="farm-name">Farm name</label><input id="farm-name" value={farmName} onChange={event=>setFarmName(event.target.value)} required maxLength={120}/>
-        <div className="setup-row"><div><label className="field-label" htmlFor="farm-country">Country code</label><input id="farm-country" value={country} onChange={event=>setCountry(event.target.value)} required maxLength={2}/></div><div><label className="field-label" htmlFor="farm-region">State or region code</label><input id="farm-region" value={region} onChange={event=>setRegion(event.target.value)} maxLength={16}/></div></div>
-        <div className="setup-row"><div><label className="field-label" htmlFor="farm-lon">Reference longitude</label><input id="farm-lon" inputMode="decimal" value={longitude} onChange={event=>setLongitude(event.target.value)} required/></div><div><label className="field-label" htmlFor="farm-lat">Reference latitude</label><input id="farm-lat" inputMode="decimal" value={latitude} onChange={event=>setLatitude(event.target.value)} required/></div></div>
+        <label className="field-label" htmlFor="farm-name">Farm name</label><input id="farm-name" value={farmName} onChange={event=>setField('farmName',event.target.value)} required maxLength={120}/>
+        <div className="setup-row"><div><label className="field-label" htmlFor="farm-country">Country code</label><input id="farm-country" value={country} onChange={event=>setField('country',event.target.value)} required maxLength={2}/></div><div><label className="field-label" htmlFor="farm-region">State or region code</label><input id="farm-region" value={region} onChange={event=>setField('region',event.target.value)} maxLength={16}/></div></div>
+        <div className="setup-row"><div><label className="field-label" htmlFor="farm-lon">Reference longitude</label><input id="farm-lon" inputMode="decimal" value={longitude} onChange={event=>setField('longitude',event.target.value)} required/></div><div><label className="field-label" htmlFor="farm-lat">Reference latitude</label><input id="farm-lat" inputMode="decimal" value={latitude} onChange={event=>setField('latitude',event.target.value)} required/></div></div>
         <button className="primary" disabled={busy}>Save farm</button>
       </form>
       <form className="setup-form" onSubmit={submitPlot}>
         <h3>Add a plot</h3>
-        <label className="field-label" htmlFor="farm-choice">Farm</label><select id="farm-choice" value={farmId} onChange={event=>{setFarmId(event.target.value);void listPlots(token,event.target.value).then(setPlots).catch(reason=>setError(message(reason)));}} required><option value="">Select a farm</option>{farms.map(farm=><option key={String(farm.id)} value={String(farm.id)}>{String(farm.name)}</option>)}</select>
-        <label className="field-label" htmlFor="plot-name">Plot name or identifier</label><input id="plot-name" value={plotName} onChange={event=>setPlotName(event.target.value)} required maxLength={120}/>
-        <label className="field-label" htmlFor="plot-geojson">Boundary GeoJSON</label><textarea id="plot-geojson" value={geometryText} onChange={event=>setGeometryText(event.target.value)} required rows={5} placeholder='{"type":"Polygon","coordinates":[...]}'/>
+        <label className="field-label" htmlFor="farm-choice">Farm</label><select id="farm-choice" value={farmId} onChange={event=>{setField('farmId',event.target.value);void listPlots(token,event.target.value).then(setPlots).catch(reason=>setError(message(reason)));}} required><option value="">Select a farm</option>{farms.map(farm=><option key={String(farm.id)} value={String(farm.id)}>{String(farm.name)}</option>)}</select>
+        <label className="field-label" htmlFor="plot-name">Plot name or identifier</label><input id="plot-name" value={plotName} onChange={event=>setField('plotName',event.target.value)} required maxLength={120}/>
+        <label className="field-label" htmlFor="plot-geojson">Boundary GeoJSON</label><textarea id="plot-geojson" value={geometryText} onChange={event=>setField('geometryText',event.target.value)} required rows={5} placeholder='{"type":"Polygon","coordinates":[...]}'/>
         <p className="helper">Paste a surveyed or user-drawn WGS84 polygon. The server rejects invalid boundaries; this form does not estimate coordinates or area.</p>
         <button className="primary" disabled={busy || !farmId}>Save plot</button>
       </form>

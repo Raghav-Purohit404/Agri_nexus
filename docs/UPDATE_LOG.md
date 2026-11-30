@@ -637,3 +637,9 @@ last_updated: 2026-12-01
 - Live API was restarted onto the updated code, then `/health` and `/ready` returned `ok`/`ready`; OpenAPI 49 operations, 40 paths, 46 JSON 200 response schemas. PostGIS and frontend remain running.
 - Task 4 status: PARTIAL — UI supports farm and plot creation from user-supplied location/GeoJSON and multi-file category selection with plot/source/date metadata. Parser execution, review/correction, resumable drafts, crop/soil/water detail forms, file history/versioning and privacy deletion remain open.
 - Task 3 status: PARTIAL — touch zone draw/edit/delete/cancel works; freeform boundary drawing and pan/zoom remain unimplemented.
+
+### Plot map controls and onboarding draft checkpoint (2026-12-01)
+- Added map zoom in/out, reset-to-whole-plot and pointer pan. Playwright target `zooms and pans` passed desktop and mobile projects (2 passed); frontend production build passed.
+- Farm setup now restores farm and plot form fields from browser localStorage after remount. It does not store credentials. Unit test `restores an unfinished farm and plot form after remount` passed; FarmSetup suite 3 passed; build passed.
+- Freehand farm/plot boundary drawing remains open: the interface has no basemap and a screen-coordinate polygon cannot be truthfully converted into WGS84 without an explicit spatial reference/transform. Current GeoJSON entry preserves caller-supplied geometry.
+- Per-task status: W5-A map pan/zoom PASS for exercised paths; onboarding draft recovery PASS; freehand boundary drawing PARTIAL / NOT IMPLEMENTED.

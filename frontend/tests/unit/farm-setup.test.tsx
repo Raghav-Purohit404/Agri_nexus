@@ -9,6 +9,7 @@ vi.mock('../../src/api/client', () => api);
 
 describe('FarmSetup', () => {
   beforeEach(() => {
+    localStorage.clear();
     vi.clearAllMocks();
     api.listFarms.mockResolvedValue([{ id: 'farm-1', name: 'Pilot farm' }]);
     api.listPlots.mockResolvedValue([]);
@@ -17,6 +18,18 @@ describe('FarmSetup', () => {
     api.listDocuments.mockResolvedValue([]); api.uploadDocuments.mockResolvedValue([]);
   });
   afterEach(cleanup);
+
+  it('restores an unfinished farm and plot form after remount', async () => {
+    render(<FarmSetup token="token" onClose={() => undefined}/>);
+    await screen.findByRole('option', { name: 'Pilot farm' });
+    fireEvent.change(screen.getByLabelText('Farm name'), { target: { value: 'Draft farm' } });
+    fireEvent.change(screen.getByLabelText('Plot name or identifier'), { target: { value: 'Draft plot' } });
+    await waitFor(() => expect(localStorage.getItem('farm-twin.setup-draft.v1')).toContain('Draft plot'));
+    cleanup();
+    render(<FarmSetup token="token" onClose={() => undefined}/>);
+    expect(await screen.findByLabelText('Farm name')).toHaveValue('Draft farm');
+    expect(screen.getByLabelText('Plot name or identifier')).toHaveValue('Draft plot');
+  });
 
   it('loads real farm records and saves a user-entered location', async () => {
     render(<FarmSetup token="token" onClose={() => undefined}/>);
