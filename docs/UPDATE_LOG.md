@@ -1,30 +1,25 @@
 # RESUME_HERE
-last_completed_task: Local demo interface priority steps 1-6; seed, real runtime, scripts, frontend, REST/E2E checks, and handoff docs complete (commits 3d1ef3a, 6fa291d, e97635f, 447bc02, 6e1e888, 3c0f820, 3cfed75, a9ce0cb, c29e2d6, da27139)
-in_progress_task: Continue post-demo work in the user's priority order, beginning with D8 AquaCrop-OSPy reference integration and Tunis goldens; do not implement HALO internals
-next_3_tasks: D8 reference engine/golden diagnosis; emulator speed/performance and E1-E4 reruns; remaining persistence/W4-B/depth tests/W5-C/W6-D/types/coverage in original priority order
-blockers / needs-developer-decision: none for the local demo. Native engine remains not reference-matched; 3 Tunis strict xfails remain; mobile canvas drawing remains unsupported. Keep local stack running unless explicitly requested otherwise.
+last_completed_task: Demo interface priority steps 1-6 (commit 49791ba) and D8 primary AquaCrop-OSPy 3.1.2 adapter/golden checks (commit 6097acc)
+in_progress_task: Measure real AquaCrop/emulator performance and rerun emulator/payoff/E1-E4 experiments; next run Docker mypy ratchet and raise coverage; do not implement HALO internals
+next_3_tasks: real AquaCrop vs emulator speedup and E1-E4 reruns; Docker mypy ratchet; coverage improvement toward 75 percent
+blockers / needs-developer-decision: no blocker for the local demo or D8. Native implementation remains experimental with 3 strict Tunis xfails; demo remains visibly labelled native engine not reference-matched. Mobile map drawing has no touch handler. Keep the local stack running.
 last_updated: 2026-11-30
 
-### Iteration 3 live demo checkpoint
-- Seed test ran twice against real PostGIS and passed; property has 3 illustrative plots and 4 role accounts. Passwords are only in ignored `.env.local-credentials`.
-- `scripts/run_all.ps1` and `scripts/stop_all.ps1` were exercised. PostGIS, API, worker and frontend are running. Logs are under `logs/`.
-- Live PowerShell REST: health `ok`; ready/database `ready`/`ok`; migration `0003_demo_data_and_accounts`; 1 property, 3 plots, plot detail 200; season and optimization jobs `SUCCEEDED`; Today returned 1 card; Fake LLM SSE message returned HTTP 200; approval decision `APPROVED`.
-- Frontend build passed, 32 unit tests passed, Playwright 13 passed / 1 skipped, and serious/critical axe checks passed at desktop/mobile sizes. Mobile drawing is skipped because the SVG canvas has no touch handler. Screenshots: `docs/screenshots/`.
-- Four-level status remains unvalidated; the UI clearly labels demo geometry ESTIMATED and native engine not reference-matched. No model or farm validation is claimed.
+### Live demo checkpoint
+- Demo seed is idempotent against real PostGIS; 1 illustrative Jodhpur property, 3 plots, and 4 generated role accounts. Passwords are only in ignored `.env.local-credentials`.
+- Stack start/stop scripts and the running PostGIS/API/worker/frontend were exercised. `docs/RUN_NOW.md` contains URLs and safe usage steps.
+- Live REST verified both jobs `SUCCEEDED`, Coach Today 1 card, Fake LLM SSE, recommendation approval, 1 property, and 3 plots. Browser suite: 13 passed / 1 mobile drawing skip; serious/critical axe checks passed; 4 screenshots are checked in.
+- The interface uses PostGIS data, shows DEMO DATA and provider states, and labels the native engine as not reference-matched. No field or model validation is claimed.
 
 ### Per-task status (requested demo sequence)
-1. Seed: PASS — repeatable against PostGIS; 1 property / 3 plots / 4 roles.
-2. Runtime assembly: PASS — 11 new V2-10 handlers return 200; real simulation/optimization worker jobs, Today, SSE/checkpoint and approval verified.
-3. Run/stop scripts: PASS — startup/readiness and stop/restart were exercised; final stack is running.
-4. Frontend integration: PASS — live API workspace, explicit provider states, DEMO DATA banner, no silent fixture fallback; optimize is visibly not configured without data.
-5. Live verification: PASS — PowerShell endpoints plus 13 browser passes; 1 mobile drawing skip; four screenshots saved.
-6. Handoff: PASS — RUN_NOW, HOW_TO_RUN, TROUBLESHOOTING, TODO, status, ledger and final report refreshed.
+1. Seed: PASS — idempotence test ran against PostGIS; 1 property / 3 plots / 4 roles.
+2. Runtime assembly: PASS — 11 added operations return 200; real simulation/optimization jobs, Today, SSE/checkpoint, and approval verified.
+3. Run/stop scripts: PASS — startup/readiness and stop/restart exercised; stack left running.
+4. Frontend integration: PASS — live API workspace, explicit provider states, DEMO DATA banner, no silent fixture fallback; optimization visibly not configured without measured inputs.
+5. Live verification: PASS — REST flow and 13 browser passes; 1 mobile drawing skip; 4 screenshots.
+6. Handoff docs: PASS — RUN_NOW, HOW_TO_RUN, TROUBLESHOOTING, TODO, status, ledger, and final report refreshed.
+7. D8 adapter: PASS1 — AquaCrop-OSPy 3.1.2 matches the six yield/SMT70 targets and all daily CC tolerances; native strict xfails retained.
 
-### Iteration 3 checkpoint
-- `.env` and ignored `.env.local-credentials` were generated locally; `.env.example`, compose, Alembic, settings, API and DB integration tests now share `FARM_TWIN_DB__URL` / Postgres variables. `tools/check_env.py` reports variable names only. Real DB password was updated and PostGIS 3.4 confirmed; `alembic upgrade head` reached `0002_mlops_consent_persistence`.
-- Verification: runtime config + offline migration tests 5 passed; API + readiness tests 7 passed; Ruff passed for changed API/native files; `docker compose config --quiet` passed. Local role passwords remain only in ignored `.env.local-credentials`.
-- Native crop summaries now carry `must_show: native engine not reference-matched`. Verification: native warning test passed; Tunis golden suite remains 1 passed, 3 strict xfailed. No reference engine run/golden path is wired yet; readiness honestly reports `aquacrop_native`.
-- Remaining iteration acceptance has not been run: demo seed/accounts, runtime service assembly, run/stop scripts, E2E and screenshots, Docker mypy baseline/ratchet, final ledger/report reconciliation. Keep stack state as found; no claim of demo-runnable.
 # TASK LEDGER
 | ID | title | tier | status | coded | tested | integrated | validated | key files | pytest pass/fail/skip | date |
 |---|---|:---:|:---:|:---:|:---:|:---:|:---:|---|---|---|
