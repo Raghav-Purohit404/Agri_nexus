@@ -1,9 +1,13 @@
 # RESUME_HERE
-last_completed_task: Real AquaCrop emulator benchmark (300 plot-seasons; code commit 04919b3; results pending documentation commit)
-in_progress_task: Run Docker mypy ratchet and reduce errors; then improve measured coverage; rerun payoff/E1-E4 and resolve remaining hardening in priority order; do not implement HALO internals
-next_3_tasks: Docker mypy ratchet; coverage toward 75 percent; payoff/E1-E4 reruns and remaining hardening
+last_completed_task: Real AquaCrop emulator benchmark (300 plot-seasons; result commit 5ee9fb0) and Docker mypy ratchet tightened to 317 diagnostics
+in_progress_task: Improve measured coverage; rerun payoff/E1-E4; resolve remaining hardening and native engine items in user priority order; do not implement HALO internals
+next_3_tasks: coverage toward 75 percent; payoff/E1-E4 reruns; remaining hardening and engine performance
 blockers / needs-developer-decision: no blocker for the local demo or D8. Native implementation remains experimental with 3 strict Tunis xfails; demo remains visibly labelled native engine not reference-matched. Mobile map drawing has no touch handler. Keep the local stack running.
 last_updated: 2026-11-30
+
+### Post-demo static type checkpoint
+- **TYPES status:** PARTIAL — Docker mypy 1.18.2 on `farm_twin` reported 317 diagnostics; the CI maximum was reduced from 371 to 317 and the checker passed at that ceiling. `tests/test_mypy_baseline.py`: 1 passed. Native Windows mypy remains blocked by Application Control; diagnostics by file were NOT MEASURED.
+- Core type errors remain; this step tightens the CI limit only and does not claim typing cleanup.
 
 ### Post-demo emulator checkpoint
 - Real benchmark used 50 LHS crop parameter sets and six complete AquaCrop-OSPy 3.1.2 Tunis seasons each (300 simulated outcomes), seed 181. Fit season blocks 0–3, calibrated on block 4, evaluated on held-out block 5.

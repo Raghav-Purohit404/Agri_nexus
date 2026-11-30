@@ -582,9 +582,9 @@ tasks:
   - tests/test_mypy_baseline.py
   - .github/workflows/ci.yml
   - pyproject.toml
-  pytest: 'Mypy ratchet counter test passed; Ruff full scan passed; mypy analysis NOT RUN locally because Windows Application Control blocked its compiled extension'
+  pytest: 'Docker mypy 1.18.2 on farm_twin: 317 diagnostics, maximum 317 (passed); tests/test_mypy_baseline.py: 1 passed. Native Windows mypy remains blocked by Application Control.'
   date: '2026-11-30'
-  evidence: Baseline ceiling is 371 errors from the prior measured 66-file run; mypy error debt was not reduced in this turn.
+  evidence: CI ceiling tightened from 371 to 317 diagnostics based on the measured Docker run. Count of files with diagnostics was not measured in this run.
   next_step: Reduce mypy diagnostics by module, beginning with core, domain, state, models, calibration, emulator, and api; preserve a non-increasing baseline.
 - id: COVERAGE
   wave: FINAL

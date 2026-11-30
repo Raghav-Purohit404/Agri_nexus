@@ -42,7 +42,7 @@ The primary crop-engine factory now selects the pinned AquaCrop-OSPy 3.1.2 adapt
 - Full pinned Python suite: **173 passed, 17 skipped, 3 xfailed** in 21.91 s.
 - Whole-package coverage: **56.05%**, 8,619 statements, 3,788 missed. This is a measured baseline; target 75% remains open.
 - Full Ruff scan passes after explicitly excluding archived blueprint copies/prototype; touched active files pass.
-- Mypy in Docker: **371 errors in 66 of 183 source files**. Host execution was also blocked by Windows Application Control; Docker completed and exposed existing typing debt.
+- Mypy in Docker (Python 3.11, mypy 1.18.2, `farm_twin`): **317 diagnostics**, under the tightened CI ceiling of 317. Diagnostic file count was NOT MEASURED; Windows host execution remains blocked by Application Control.
 - HALO checker: **27 files / 77 stubs**, all docstring/module checklist checks pass. HALO test group: **7 passed, 17 skipped** (optional HALO environment not installed).
 - Migration suite: **3 passed** against live PostGIS. Backup/restore exercised with a real database dump; isolated restore contained **67 user tables**. The verification database and local dump were removed.
 - API load: **100/100 successful requests**, concurrency 10; p50 **36.5 ms**, p95 **137.2 ms**, p99 **143.8 ms** for health and OpenAPI endpoints on local Compose.
@@ -58,7 +58,7 @@ The primary crop-engine factory now selects the pinned AquaCrop-OSPy 3.1.2 adapt
 - Agmarknet/IMD live checks: NOT RUN (missing API credentials/resource ID and registered source files). SoilGrids full profile adapter: TIMEOUT at 20 s; saved direct response contains null clay mean. DSSAT container: NOT RUN; `docker images` showed no DSSAT image and checkout contains no DSSAT Dockerfile.
 - No local field evidence supports crop/model validation. Keep `validated=false` until reviewed evidence is supplied.
 - Full Ruff scan passes after `pyproject.toml` explicitly excludes archived blueprint copies and the archived CVaR prototype; two active demo-app findings were fixed.
-- Mypy was NOT RUN to completion in this turn: Windows Application Control blocked the compiled extension before analysis. Existing measured baseline remains 371 errors / 66 files; CI now enforces that the full `farm_twin` error count cannot increase above 371.
+- Native Windows mypy remains NOT RUN to completion because Application Control blocks its compiled extension. Docker produced 317 diagnostics and CI now enforces that the full `farm_twin` diagnostic count cannot increase above 317; reducing those diagnostics remains open.
 - Production privacy policy and durable consent/export/delete, shared rate limiting, and durable audit persistence require product and deployment contracts.
 
 ## Developer next steps
@@ -88,3 +88,4 @@ The primary crop-engine factory now selects the pinned AquaCrop-OSPy 3.1.2 adapt
 - FINAL-HALO: `fe4f798` — `[FINAL-HALO] verify skeleton integration boundaries`
 - The final report commit is recorded in Git history and the chat completion summary.
 - D8 AquaCrop-OSPy 3.1.2 adapter: `6097acc`; real AquaCrop/FastTwin benchmark script and tests: `04919b3`; benchmark results are recorded in the current post-demo checkpoint commit.
+- CI mypy ceiling reduced to the measured Docker count of 317 in the latest checkpoint commit.
