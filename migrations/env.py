@@ -7,11 +7,11 @@ from alembic import context
 from sqlalchemy import engine_from_config, pool
 
 from farm_twin.db.models import Base
+from farm_twin.core.config import Settings
 
 config = context.config
-database_url = os.environ.get("FARM_TWIN_DB__URL")
-if database_url:
-    config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
+database_url = os.environ.get("FARM_TWIN_DB__URL") or Settings().db.url
+config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
 if config.config_file_name:
     fileConfig(config.config_file_name)
 target_metadata = Base.metadata

@@ -51,6 +51,10 @@ This document records architectural decisions, spec conflict resolutions, overri
   2. `AbcSmcBackend`: Sequential Monte Carlo ABC with adaptive tolerances.
   3. `HaloBackend`: Stub delegating to fallback until HALO extra is trained and active.
 
+### D8: Reference crop engine
+- **Decision**: AquaCrop-OSPy 3.1.2 (Apache-2.0) is the primary Level-1 crop engine behind a stable adapter. `aquacrop_native` remains experimental until it passes the reference goldens and always carries `must_show: native engine not reference-matched` on outputs.
+- **Evidence boundary**: This selects the implementation and version; it does not claim AquaCrop-OSPy reproduces the local Tunis fixtures until the reference adapter tests pass.
+
 ---
 
 ## Core Operational Limitations and Honest Flags

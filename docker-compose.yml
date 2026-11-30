@@ -1,28 +1,47 @@
-# Codex: complete this. Services: postgis (postgis/postgis:16-3.4), api (uvicorn), worker (queue), ui (streamlit), optional dssat (built from upstream repo at a pinned tag).
+# Local development stack: PostGIS, API, worker, and React frontend.
 services:
   postgis:
     image: postgis/postgis:16-3.4
     container_name: farm_twin_postgis
     environment:
-      POSTGRES_USER: farm_twin
-      POSTGRES_PASSWORD: farm_twin_local_dev
-      POSTGRES_DB: farm_twin
-    ports: ["5432:5432"]
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?generate POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB in .env}
+    ports: ["${POSTGRES_PORT:-5432}:5432"]
     volumes:
       - farm_twin_postgis_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U farm_twin -d farm_twin"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 12
   api:
     build: .
-    command: ["uvicorn", "farm_twin.api.runtime:app", "--host", "0.0.0.0", "--port", "8000"]
+    command: ["uvicorn", "farm_twin.api.runtime:app", "--host", "0.0.0.0", "--port", "${API_PORT:-8000}"]
     environment:
-      FARM_TWIN_DB__URL: postgresql+psycopg://farm_twin:farm_twin_local_dev@postgis:5432/farm_twin
+      FARM_TWIN_DB__URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgis:5432/${POSTGRES_DB}
+      FARM_TWIN_JWT_SECRET: ${FARM_TWIN_JWT_SECRET:?set FARM_TWIN_JWT_SECRET in .env}
+      FARMTWIN_APPROVAL_SECRET: ${FARMTWIN_APPROVAL_SECRET:?set FARMTWIN_APPROVAL_SECRET in .env}
+      FARM_TWIN_AUDIT_KEY: ${FARM_TWIN_AUDIT_KEY:?set FARM_TWIN_AUDIT_KEY in .env}
+      FARM_TWIN_SESSION_SECRET: ${FARM_TWIN_SESSION_SECRET:?set FARM_TWIN_SESSION_SECRET in .env}
       FARM_TWIN_SERVICE_FACTORY: ${FARM_TWIN_SERVICE_FACTORY:-}
-      FARM_TWIN_CORS_ORIGINS: ${FARM_TWIN_CORS_ORIGINS:-}
-    ports: ["8000:8000"]
+      FARM_TWIN_CORS_ORIGINS: ${CORS_ORIGINS}
+      OPEN_METEO_BASE_URL: ${OPEN_METEO_BASE_URL}
+      NASA_POWER_BASE_URL: ${NASA_POWER_BASE_URL}
+      SOILGRIDS_BASE_URL: ${SOILGRIDS_BASE_URL}
+      AGMARKNET_API_KEY: ${AGMARKNET_API_KEY:-}
+      AGMARKNET_RESOURCE_ID: ${AGMARKNET_RESOURCE_ID:-}
+      IMD_DATA_DIR: ${IMD_DATA_DIR:-./data/imd}
+      LLM_PROVIDER: ${LLM_PROVIDER:-fake}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      DEMO_MODE: ${DEMO_MODE:-false}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      UPLOAD_MAX_MB: ${UPLOAD_MAX_MB:-25}
+      RATE_LIMIT_PER_MIN: ${RATE_LIMIT_PER_MIN:-120}
+      FARM_TWIN_RATE_LIMIT_PER_MIN: ${RATE_LIMIT_PER_MIN:-120}
+      DEFAULT_LANG: ${DEFAULT_LANG:-en}
+    ports: ["${API_PORT:-8000}:${API_PORT:-8000}"]
     depends_on:
       postgis:
         condition: service_healthy
@@ -30,20 +49,10 @@ services:
     build: .
     command: ["python", "-m", "farm_twin.api.worker"]
     environment:
-      FARM_TWIN_DB__URL: postgresql+psycopg://farm_twin:farm_twin_local_dev@postgis:5432/farm_twin
+      FARM_TWIN_DB__URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgis:5432/${POSTGRES_DB}
       FARM_TWIN_WORKER_FACTORY: ${FARM_TWIN_WORKER_FACTORY:-}
     depends_on:
       postgis:
         condition: service_healthy
-  ui:
-    build: .
-    command: ["streamlit", "run", "farm_twin/ui/app_spec.py", "--server.address=0.0.0.0", "--server.port=8501"]
-    environment:
-      FARM_TWIN_API_URL: http://api:8000/api/v1
-      FARM_TWIN_API_TOKEN: ${FARM_TWIN_API_TOKEN:-}
-    ports: ["8501:8501"]
-    depends_on:
-      - api
-
 volumes:
   farm_twin_postgis_data:

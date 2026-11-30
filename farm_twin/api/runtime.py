@@ -12,6 +12,9 @@ import importlib
 import os
 
 from farm_twin.api.routers import create_app
+from farm_twin.core.config import require_startup_environment
+
+require_startup_environment()
 
 
 def _load_service():

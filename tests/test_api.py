@@ -9,7 +9,6 @@ Integration & contract tests for Wave 4B FastAPI REST Runtime & Worker against R
 
 from __future__ import annotations
 
-import os
 from uuid import uuid4
 
 import pytest
@@ -20,13 +19,11 @@ from sqlalchemy.orm import sessionmaker
 from farm_twin.api.jobs import PostgresJobQueue
 from farm_twin.api.routers import create_app
 from farm_twin.api.service import SQLApplicationService
+from farm_twin.core.config import Settings
 from farm_twin.db.models import AuditLogORM
 from farm_twin.db.repositories import AuditRepo
 
-DB_URL = os.environ.get(
-    "FARM_TWIN_DB_URL",
-    "postgresql+psycopg://farm_twin:farm_twin_local_dev@localhost:5432/farm_twin",
-)
+DB_URL = Settings().db.url
 
 
 def _auth_token(token: str) -> dict | None:

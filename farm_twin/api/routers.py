@@ -47,7 +47,10 @@ def create_app(service: Any = None):
         )
     logger = logging.getLogger("farm_twin.api")
     rate_window_s = 60.0
-    max_requests = max(1, int(os.environ.get("FARM_TWIN_RATE_LIMIT_PER_MIN", "120")))
+    max_requests = max(
+        1,
+        int(os.environ.get("RATE_LIMIT_PER_MIN", os.environ.get("FARM_TWIN_RATE_LIMIT_PER_MIN", "120"))),
+    )
     request_history: dict[str, list[float]] = {}
 
     async def dispatch(request, operation: str, payload: dict[str, Any] | None = None):

@@ -8,7 +8,6 @@ unblock instructions (Rule R3).
 
 from __future__ import annotations
 
-import os
 from pathlib import Path
 import socket
 from typing import Any
@@ -18,13 +17,11 @@ from alembic import command
 from alembic.config import Config
 import pytest
 from sqlalchemy import create_engine, text
+from farm_twin.core.config import Settings
 
 ALEMBIC_INI = Path(__file__).parent.parent / "alembic.ini"
-DEFAULT_DB_URL = "postgresql+psycopg://farm_twin:farm_twin_local_dev@localhost:5432/farm_twin"
-
-
 def get_db_url() -> str:
-    return os.environ.get("FARM_TWIN_DB__URL", DEFAULT_DB_URL)
+    return Settings().db.url
 
 
 def is_postgis_available() -> bool:

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
-import os
 from uuid import uuid4
 
 from alembic import command
@@ -14,6 +13,7 @@ from sqlalchemy.orm import Session
 
 from farm_twin.calibration.promotion_gate import PromotionDecision
 from farm_twin.db.mlops_repositories import PostgresCheckpointStore
+from farm_twin.core.config import Settings
 from farm_twin.coach.consent import ConsentLedger
 from farm_twin.coach.offline_queue import OfflineQueue
 from farm_twin.mlops.feature_store import Feature
@@ -22,9 +22,7 @@ from farm_twin.mlops.feature_store import FeatureStore
 from farm_twin.mlops.registry import ModelRegistry
 
 
-DB_URL = os.environ.get(
-    "FARM_TWIN_DB__URL", "postgresql+psycopg://farm_twin:farm_twin_local_dev@localhost:5432/farm_twin"
-)
+DB_URL = Settings().db.url
 
 
 def _database_available() -> bool:

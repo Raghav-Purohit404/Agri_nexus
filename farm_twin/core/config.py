@@ -25,9 +25,39 @@ from multiprocessing import cpu_count
 from pathlib import Path
 from typing import Any
 
-from pydantic import SecretStr
-from pydantic import Field
+from dotenv import dotenv_values
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from sqlalchemy.engine import make_url
+
+STARTUP_REQUIRED_ENV = (
+    "FARM_TWIN_DB__URL",
+    "FARM_TWIN_JWT_SECRET",
+    "FARMTWIN_APPROVAL_SECRET",
+    "FARM_TWIN_AUDIT_KEY",
+    "FARM_TWIN_SESSION_SECRET",
+)
+STARTUP_OPTIONAL_ENV = (
+    "OPEN_METEO_BASE_URL",
+    "NASA_POWER_BASE_URL",
+    "SOILGRIDS_BASE_URL",
+    "AGMARKNET_API_KEY",
+    "AGMARKNET_RESOURCE_ID",
+    "IMD_DATA_DIR",
+    "LLM_PROVIDER",
+    "ANTHROPIC_API_KEY",
+    "OPENAI_API_KEY",
+    "API_HOST",
+    "API_PORT",
+    "FRONTEND_PORT",
+    "CORS_ORIGINS",
+    "VITE_API_BASE_URL",
+    "DEMO_MODE",
+    "LOG_LEVEL",
+    "UPLOAD_MAX_MB",
+    "RATE_LIMIT_PER_MIN",
+    "DEFAULT_LANG",
+)
 
 
 class ProviderConfig(BaseSettings):
@@ -42,7 +72,7 @@ class ProviderConfig(BaseSettings):
 
 
 class DatabaseConfig(BaseSettings):
-    url: str = "postgresql+psycopg://farm_twin:farm_twin_local_dev@localhost:5432/farm_twin"
+    url: str = "postgresql+psycopg://farm_twin@localhost:5432/farm_twin"
     pool_size: int = 5
 
 
@@ -58,7 +88,13 @@ class SimulationConfig(BaseSettings):
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_prefix="FARM_TWIN_", env_nested_delimiter="__", extra="ignore")
+    model_config = SettingsConfigDict(
+        env_prefix="FARM_TWIN_",
+        env_nested_delimiter="__",
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
     db: DatabaseConfig = DatabaseConfig()
     paths: PathConfig = PathConfig()
     providers: dict[str, ProviderConfig] = Field(default_factory=dict)
@@ -78,5 +114,30 @@ class Settings(BaseSettings):
 
     def config_hash(self) -> str:
         data = self.model_dump(mode="json", exclude={"agents"})
+        # Hash the connection identity while excluding the credential component.
+        data["db"]["url"] = make_url(self.db.url).render_as_string(hide_password=True)
         raw = json.dumps(data, sort_keys=True, separators=(",", ":"), default=str)
         return hashlib.sha256(raw.encode()).hexdigest()
+
+
+def validate_startup_environment(environ: dict[str, str] | None = None) -> tuple[set[str], set[str]]:
+    """Print configuration variable names and return configured/missing sets without exposing values."""
+    env = {key: value or "" for key, value in dotenv_values(".env").items()} if environ is None else dict(environ)
+    if environ is None:
+        env.update(os.environ)
+    required = set(STARTUP_REQUIRED_ENV)
+    optional = set(STARTUP_OPTIONAL_ENV)
+    configured = {name for name in required | optional if env.get(name, "").strip()}
+    missing = required - configured
+    print("Environment configuration (names only):")
+    for name in sorted(required | optional):
+        state = "SET" if name in configured else "MISSING" if name in required else "NOT CONFIGURED"
+        print(f"  {name}: {state}")
+    return configured, missing
+
+
+def require_startup_environment(environ: dict[str, str] | None = None) -> None:
+    """Fail API startup with missing variable names, never secret values."""
+    _, missing = validate_startup_environment(environ)
+    if missing:
+        raise RuntimeError("required environment variables missing: " + ", ".join(sorted(missing)))
