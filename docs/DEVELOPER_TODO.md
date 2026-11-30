@@ -40,7 +40,8 @@ When training the neural amortized posterior with PyTorch >= 2.2 / Python >= 3.1
 
 ## 6. Remaining Developer/Product Inputs
 - [x] **Live provider verification**: Open-Meteo and NASA POWER returned two-day HTTP 200 fixtures and parsed through adapters; SoilGrids direct HTTP 200 returned null clay mean and full profile call timed out. Evidence: `docs/provider_verification.md` and fixture manifest. Agmarknet NOT RUN (API key/resource ID absent); IMD NOT RUN (registered files absent).
-- [ ] **W4-B API acceptance**: measure the exact operation count from V2-10 and verify generated TypeScript contracts; audit found these counts unmeasured.
+- [x] **Local demo runtime acceptance**: seeded the DEMO Jodhpur property idempotently in real PostGIS; live API and desktop/mobile planner checks run; simulation and optimization jobs both SUCCEEDED; Coach Today, Fake LLM SSE, and approval returned successfully. Evidence: `docs/RUN_NOW.md` and `docs/screenshots/`.
+- [ ] **W4-B full API acceptance**: OpenAPI currently measures 46 HTTP operations across 37 paths, 20 V2-10 service groups, 11 added routes, and 44 JSON 200 schemas. Strict per-operation response contracts and remaining science adapters are still open.
 - [ ] **Field-validation evidence**: plot boundaries, soil lab samples, on-site weather, and weighed harvest outcomes across seasons. Until supplied and reviewed, model `validated` flags remain false.
 - [ ] **Privacy policy and durable workflows**: choose consent record, export/delete scope, and retention schedule; then implement persistence and backup deletion behavior against those approved contracts.
 - [ ] **MLOps/vision evidence**: provide reviewed permissive model weights and field photo datasets before training/count evaluation.

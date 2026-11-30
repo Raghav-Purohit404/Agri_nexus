@@ -4,6 +4,24 @@ Comprehensive guide to prerequisites, environment setup, database management, te
 
 ---
 
+## Run the live local demo
+
+From the repository root, start the complete local stack with:
+
+```powershell
+.\scripts\run_all.ps1
+```
+
+The script starts and health-checks PostGIS, applies migrations, seeds the illustrative Jodhpur demo farm, launches the authenticated API and queue worker, launches the frontend, polls readiness, prints URLs, and opens the browser. Visit http://127.0.0.1:5173. Demo role usernames are `farmer`, `adviser`, `viewer`, and `admin`; generated passwords are in the ignored `.env.local-credentials` file. Never commit or copy those passwords.
+
+Stop API, worker, and frontend while leaving PostGIS running with:
+
+```powershell
+.\scripts\stop_all.ps1
+```
+
+Use `-StopDatabase` only to stop PostGIS too. Full limits and live status are in [RUN_NOW.md](RUN_NOW.md).
+
 ## 1. Prerequisites
 
 - **Host OS**: Windows 10/11 (or Linux / macOS)

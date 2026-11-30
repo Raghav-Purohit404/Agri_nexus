@@ -19,6 +19,8 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_composed_engine.py`](tests/test_composed_engine.py) | 7 | tests/test_composed_engine.py |
 | [`tests/test_crop_hi_reference.py`](tests/test_crop_hi_reference.py) | 4 | AquaCrop reference harvest-index equations for grain crops. |
 | [`tests/test_crop_library.py`](tests/test_crop_library.py) | 6 | tests/test_crop_library.py |
+| [`tests/test_demo_seed.py`](tests/test_demo_seed.py) | 1 | Idempotent demonstration seed integration tests; these use the real PostGIS container. |
+| [`tests/test_demo_workers.py`](tests/test_demo_workers.py) | 2 | Real scientific worker handlers operate only on supplied forcings and payoffs. |
 | [`tests/test_dummy_agents.py`](tests/test_dummy_agents.py) | 1 | tests/test_dummy_agents.py |
 | [`tests/test_emulator.py`](tests/test_emulator.py) | 3 | tests/test_emulator.py |
 | [`tests/test_evaporation_reference.py`](tests/test_evaporation_reference.py) | 2 | Daily soil evaporation comparison against the pinned AquaCrop reference. |
@@ -27,18 +29,23 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_hardening.py`](tests/test_hardening.py) | 4 | No description |
 | [`tests/test_hydraulics.py`](tests/test_hydraulics.py) | 3 | tests/test_hydraulics.py |
 | [`tests/test_ingestion.py`](tests/test_ingestion.py) | 4 | tests/test_ingestion.py |
+| [`tests/test_job_worker_postgis.py`](tests/test_job_worker_postgis.py) | 1 | PostgreSQL-backed worker loop integration checks. |
 | [`tests/test_live_provider_fixtures.py`](tests/test_live_provider_fixtures.py) | 3 | Contract checks over genuine provider responses captured from Jodhpur queries. |
 | [`tests/test_migrations.py`](tests/test_migrations.py) | 3 | tests/test_migrations.py |
 | [`tests/test_ml.py`](tests/test_ml.py) | 5 | No description |
 | [`tests/test_mlops.py`](tests/test_mlops.py) | 7 | No description |
 | [`tests/test_mypy_baseline.py`](tests/test_mypy_baseline.py) | 1 | No description |
+| [`tests/test_native_engine_warning.py`](tests/test_native_engine_warning.py) | 1 | No description |
 | [`tests/test_optimization.py`](tests/test_optimization.py) | 4 | tests/test_optimization.py |
 | [`tests/test_p09_p16_contracts.py`](tests/test_p09_p16_contracts.py) | 8 | P09-P16 pure contract tests; runtime execution requires the project's Python 3.11 extras. |
 | [`tests/test_persistence_repositories.py`](tests/test_persistence_repositories.py) | 1 | Restart-proof repositories exercised against the real PostGIS database. |
 | [`tests/test_personalization.py`](tests/test_personalization.py) | 10 | tests/test_personalization.py |
 | [`tests/test_pilot_protocol.py`](tests/test_pilot_protocol.py) | 5 | Tests for the W6-C pilot protocol MVP. |
 | [`tests/test_promotion_gate.py`](tests/test_promotion_gate.py) | 4 | tests/test_promotion_gate.py |
+| [`tests/test_readiness.py`](tests/test_readiness.py) | 1 | No description |
 | [`tests/test_root_depth_reference.py`](tests/test_root_depth_reference.py) | 2 | Root growth bounds for the crop season engine. |
+| [`tests/test_runtime_config.py`](tests/test_runtime_config.py) | 4 | No description |
+| [`tests/test_runtime_services.py`](tests/test_runtime_services.py) | 1 | Runtime authentication and API persistence are integration-tested with real PostGIS. |
 | [`tests/test_scientific_kernels.py`](tests/test_scientific_kernels.py) | 6 | Hand-checkable scientific and domain contract tests for P01–P08. |
 | [`tests/test_shading.py`](tests/test_shading.py) | 3 | tests/test_shading.py |
 | [`tests/test_soil_kriging.py`](tests/test_soil_kriging.py) | 2 | tests/test_soil_kriging.py |
@@ -48,8 +55,8 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 42
-**Total test functions**: 184
+**Total test files**: 49
+**Total test functions**: 195
 
 ## Detailed File Index
 
@@ -186,6 +193,17 @@ A CI test verifies that this file is kept up to date.
 - **`test_validate_catches_invalid_crop_params`**: validate() flags out-of-range CCx and inverted p_up >= p_lo.
 - **`test_wheat_reference_params_load_and_sentinel_handling`**: Wheat loads from wheat_params.json with -9 sentinels converted to None and validated=False.
 
+### [`tests/test_demo_seed.py`](tests/test_demo_seed.py)
+*Idempotent demonstration seed integration tests; these use the real PostGIS container.*
+
+- **`test_demo_seed_is_restart_safe_and_carries_estimated_provenance`**: No description
+
+### [`tests/test_demo_workers.py`](tests/test_demo_workers.py)
+*Real scientific worker handlers operate only on supplied forcings and payoffs.*
+
+- **`test_optimization_job_uses_supplied_payoff_and_returns_selected_option`**: No description
+- **`test_simulation_job_runs_native_engine_on_supplied_weather`**: No description
+
 ### [`tests/test_dummy_agents.py`](tests/test_dummy_agents.py)
 *tests/test_dummy_agents.py*
 
@@ -240,6 +258,11 @@ A CI test verifies that this file is kept up to date.
 - **`test_soil_report_csv_clarification_and_texture`**: Soil report CSV ingestion extracts MEASURED observations, flags missing units, classifies texture.
 - **`test_wind_10m_to_2m_conversion`**: FAO-56 10 m -> 2 m wind conversion: 3.0 m/s -> 2.24 m/s.
 
+### [`tests/test_job_worker_postgis.py`](tests/test_job_worker_postgis.py)
+*PostgreSQL-backed worker loop integration checks.*
+
+- **`test_postgres_worker_executes_an_optimization_job`**: No description
+
 ### [`tests/test_live_provider_fixtures.py`](tests/test_live_provider_fixtures.py)
 *Contract checks over genuine provider responses captured from Jodhpur queries.*
 
@@ -278,6 +301,11 @@ A CI test verifies that this file is kept up to date.
 *No description*
 
 - **`test_mypy_baseline_counts_only_error_diagnostics`**: No description
+
+### [`tests/test_native_engine_warning.py`](tests/test_native_engine_warning.py)
+*No description*
+
+- **`test_native_engine_result_always_exposes_reference_mismatch_warning`**: No description
 
 ### [`tests/test_optimization.py`](tests/test_optimization.py)
 *tests/test_optimization.py*
@@ -335,11 +363,29 @@ A CI test verifies that this file is kept up to date.
 - **`test_ladder_drift_rollback_and_agent_block`**: D1 baseline ladder skill score, DriftMonitor rollback, and agent promotion guard.
 - **`test_promotion_gate_criteria_and_loso`**: Candidate must achieve CRPS <= 0.95*parent, no RMSE > +10%, coverage in [0.80, 0.97].
 
+### [`tests/test_readiness.py`](tests/test_readiness.py)
+*No description*
+
+- **`test_root_health_and_ready_report_real_postgis_state`**: No description
+
 ### [`tests/test_root_depth_reference.py`](tests/test_root_depth_reference.py)
 *Root growth bounds for the crop season engine.*
 
 - **`test_actual_root_depth_cannot_overshoot_potential_depth`**: No description
 - **`test_potential_root_depth_matches_aquacrop_wheat_dap8`**: No description
+
+### [`tests/test_runtime_config.py`](tests/test_runtime_config.py)
+*No description*
+
+- **`test_settings_hash_does_not_change_with_database_password`**: No description
+- **`test_settings_load_database_url_from_dotenv`**: No description
+- **`test_startup_environment_reads_dotenv_and_requires_all_local_secrets`**: No description
+- **`test_startup_environment_reports_names_only_and_fails_required_missing`**: No description
+
+### [`tests/test_runtime_services.py`](tests/test_runtime_services.py)
+*Runtime authentication and API persistence are integration-tested with real PostGIS.*
+
+- **`test_runtime_service_authenticates_seed_user_and_reads_postgis_property`**: No description
 
 ### [`tests/test_scientific_kernels.py`](tests/test_scientific_kernels.py)
 *Hand-checkable scientific and domain contract tests for P01–P08.*

@@ -1,6 +1,6 @@
 # Farm Digital Twin audit and completion report
 
-**Date:** 2026-11-30 (Asia/Kolkata)
+**Date:** 2026-11-30 (Asia/Kolkata; demo checkpoint appended)
 **Overall disposition:** PARTIAL. The audit/repair cycles, W6-D hardening, and HALO boundary verification are complete. Passing code tests do not establish field or model validation.
 
 ## Task results
@@ -8,7 +8,7 @@
 | Task | Result | Evidence / remaining work |
 |---|---|---|
 | Phase A disk audit | DONE | [AUDIT_2026-11-29.md](docs/AUDIT_2026-11-29.md), task/status ledgers and test index refreshed. |
-| W5-A frontend | PASS1 | pnpm production build passed; 27 unit tests and 18 desktop/mobile Playwright + axe checks passed. Required end-to-end draw/paint/drip/evaluate/optimise service flow still needs an explicit acceptance run. |
+| W5-A frontend | PASS1 | npm production build and 32 unit tests passed; live Playwright 13 passed / 1 mobile drawing skip; serious/critical axe checks passed on desktop and mobile. Real backend plot edit/evaluate flow passed; optimization remains visibly NOT CONFIGURED without measured payoff/capex. |
 | W5-B coach | PARTIAL | PostgreSQL consent, user-data, tombstone, and offline-queue repositories survive session restart. Coach runtime injection, PDF/layout acceptance, and unsourced CVaR mapping remain open. |
 | W5-C agents | PARTIAL | Governed registry and safety gates exist; checkpoint event storage survives a database-session restart. Graph-native LangGraph checkpoint/audit wiring, service workers, and full resume integration remain open. |
 | W6-A MLOps | PARTIAL | 7 focused tests passed. Stores and training/production pipeline wiring remain incomplete. |
@@ -17,12 +17,20 @@
 | W6-D hardening | PARTIAL | 3 focused tests passed; tools, privacy/security documentation, runbooks, backup/restore, SBOM, license audit, release status, and measured API load evidence added. Durable consent/export/delete, retention policy, shared limiter, and durable audit storage remain open. |
 | FINAL-HALO conformance | PARTIAL | 2 boundary tests pass; all 77 internals remain explicit stubs, as required by R16. See [RESULT_INTEGRATION.md](RESULT_INTEGRATION.md). |
 | W2-A engine follow-up | PARTIAL | Three strict Tunis yield, SMT70 irrigation, and daily CC goldens still xfail. Date alignment shows DAP 13 CC matches; earliest measured canopy tolerance failure is DAP 112. |
-| Persistence / PostGIS | PARTIAL | Migration 0002 and repositories persist MLOps, consent, offline queue, user-data tombstone, and checkpoint events; restart-proof tests run against real PostGIS. Runtime wiring and LangGraph checkpointer compatibility remain open. |
-| W4-B API | PARTIAL | Measured 46 HTTP operations across 37 paths, 44 JSON 200 response schemas, 11 new routes; 4 PostGIS API tests and 3 frontend runtime contract tests pass. Scientific adapters remain incomplete. |
+| Persistence / PostGIS | PARTIAL | Existing migration 0002 persistence tests and new demo runtime are exercised against real PostGIS; demo accounts, plots, zones, jobs, and agent checkpoint events persist. Remaining registry/feature-store/consent/offline queue application wiring and LangGraph-native checkpoint integration remain open. |
+| W4-B API | PARTIAL | 46 OpenAPI HTTP operations / 37 paths / 44 JSON 200 schemas; 20 documented V2-10 groups and 11 added HTTP operations. Real REST checks passed for auth, plots, jobs, Today, SSE, and approval; strict contracts and remaining adapters stay open. |
 | W3 / W4-A depth checks | PASS1 | 36 focused checks passed. Emulator held-out season coverage 0.8967; 6.37x timing was against a synthetic reference kernel, not AquaCrop. |
 | W2-C live providers / W2-B DSSAT | PARTIAL | Real Open-Meteo and NASA POWER two-day responses parsed and saved; SoilGrids returned null for requested clay and its broader provider request timed out. Agmarknet credentials/resource ID and IMD registered files unavailable. Docker is installed, but no DSSAT image or Dockerfile is present. |
 | W5-C safety evaluations | PARTIAL | Deterministic release test measured groundedness 1.00 (50/50), prohibited-action refusal 100% (4/4), required tool order, injection boundary, <=3 clarifications, and token reuse/expiry/wrong-args rejection (3/3). PostGIS checkpoint event store survives a session restart; LangGraph checkpointer integration remains open. |
 | W6-D hardening tests | PARTIAL | API tests cover invalid PDF sniffing, invalid UTF-8, 25 MiB upload rejection, and rate-limit 429. Real-PostGIS append-only test and automated isolated backup/restore round-trip pass. Shared production limiter/audit remain open. |
+
+## Local demo completion (2026-11-30)
+
+- The real PostGIS seed ran twice in the idempotence integration test; 1 property, 3 plot polygons, and 4 role accounts are present. Credentials remain in the ignored `.env.local-credentials` file.
+- The stack started with `scripts/run_all.ps1` and remains running. API health/readiness and frontend HTTP readiness passed.
+- Direct PowerShell REST verification returned: health `ok`; readiness/database `ready`/`ok`; migration `0003_demo_data_and_accounts`; 1 property; 3 plots; plot detail HTTP 200; season job `SUCCEEDED`; optimization job `SUCCEEDED`; Coach Today 1 card; agent SSE HTTP 200 with message event; approval `APPROVED`.
+- Frontend build passed; unit tests **32 passed**; live Playwright **13 passed, 1 skipped**. The skip is mobile canvas drawing because no touch drawing handler exists; desktop draw/persist/evaluate passed. Serious/critical axe checks passed on desktop and mobile. Four browser screenshots are saved in `docs/screenshots/`.
+- The visible UI labels all plots and crop outputs as demo/estimated and the engine as `native engine not reference-matched`; crop yield is not presented.
 
 ## Verification results
 

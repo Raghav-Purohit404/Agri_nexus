@@ -1,9 +1,24 @@
 # RESUME_HERE
-last_completed_task: Phase 1 environment configuration; D8 native must_show warning; root health/readiness endpoints (commits f4871ca, 5874504, 1a75ee5)
-in_progress_task: Phase 1.2 idempotent real-PostGIS demo seed and Phase 2 runtime assembly
-next_3_tasks: finish demo property/accounts seed; add run_all/stop_all with real API runtime; make AquaCrop-OSPy 3.1.2 primary engine adapter and re-run goldens
-blockers / needs-developer-decision: none. Reference engine not wired; Tunis strict xfails remain. Do not report iteration complete until real-stack E2E and acceptance evidence exist.
+last_completed_task: Local demo interface priority steps 1-6; seed, real runtime, scripts, frontend, REST/E2E checks, and handoff docs complete (commits 3d1ef3a, 6fa291d, e97635f, 447bc02, 6e1e888, 3c0f820, 3cfed75, a9ce0cb, c29e2d6, da27139)
+in_progress_task: Continue post-demo work in the user's priority order, beginning with D8 AquaCrop-OSPy reference integration and Tunis goldens; do not implement HALO internals
+next_3_tasks: D8 reference engine/golden diagnosis; emulator speed/performance and E1-E4 reruns; remaining persistence/W4-B/depth tests/W5-C/W6-D/types/coverage in original priority order
+blockers / needs-developer-decision: none for the local demo. Native engine remains not reference-matched; 3 Tunis strict xfails remain; mobile canvas drawing remains unsupported. Keep local stack running unless explicitly requested otherwise.
 last_updated: 2026-11-30
+
+### Iteration 3 live demo checkpoint
+- Seed test ran twice against real PostGIS and passed; property has 3 illustrative plots and 4 role accounts. Passwords are only in ignored `.env.local-credentials`.
+- `scripts/run_all.ps1` and `scripts/stop_all.ps1` were exercised. PostGIS, API, worker and frontend are running. Logs are under `logs/`.
+- Live PowerShell REST: health `ok`; ready/database `ready`/`ok`; migration `0003_demo_data_and_accounts`; 1 property, 3 plots, plot detail 200; season and optimization jobs `SUCCEEDED`; Today returned 1 card; Fake LLM SSE message returned HTTP 200; approval decision `APPROVED`.
+- Frontend build passed, 32 unit tests passed, Playwright 13 passed / 1 skipped, and serious/critical axe checks passed at desktop/mobile sizes. Mobile drawing is skipped because the SVG canvas has no touch handler. Screenshots: `docs/screenshots/`.
+- Four-level status remains unvalidated; the UI clearly labels demo geometry ESTIMATED and native engine not reference-matched. No model or farm validation is claimed.
+
+### Per-task status (requested demo sequence)
+1. Seed: PASS — repeatable against PostGIS; 1 property / 3 plots / 4 roles.
+2. Runtime assembly: PASS — 11 new V2-10 handlers return 200; real simulation/optimization worker jobs, Today, SSE/checkpoint and approval verified.
+3. Run/stop scripts: PASS — startup/readiness and stop/restart were exercised; final stack is running.
+4. Frontend integration: PASS — live API workspace, explicit provider states, DEMO DATA banner, no silent fixture fallback; optimize is visibly not configured without data.
+5. Live verification: PASS — PowerShell endpoints plus 13 browser passes; 1 mobile drawing skip; four screenshots saved.
+6. Handoff: PASS — RUN_NOW, HOW_TO_RUN, TROUBLESHOOTING, TODO, status, ledger and final report refreshed.
 
 ### Iteration 3 checkpoint
 - `.env` and ignored `.env.local-credentials` were generated locally; `.env.example`, compose, Alembic, settings, API and DB integration tests now share `FARM_TWIN_DB__URL` / Postgres variables. `tools/check_env.py` reports variable names only. Real DB password was updated and PostGIS 3.4 confirmed; `alembic upgrade head` reached `0002_mlops_consent_persistence`.
@@ -551,3 +566,12 @@ last_updated: 2026-11-30
 - **Files Changed**: `FINAL_REPORT.md`, `docs/DEVELOPER_TODO.md`, `docs/AUDIT_2026-11-29.md`, `docs/PENDING.md`, `docs/STATUS.md`, `docs/UPDATE_LOG.md`, `tasks.yaml`.
 - **Commands Run**: final full-suite run **147 passed, 17 skipped, 3 xfailed**; coverage report **53%**; full Ruff audit **32 findings** in archived/duplicated blueprint examples; Docker mypy **371 errors / 66 files**; report cross-checked against W5-A, PostGIS, backup/restore, API load, license, SBOM, and HALO evidence.
 - **Status**: DONE. Final report and human-owned follow-up list are committed; no real model/field validation is claimed.
+
+
+- **Timestamp**: 2026-11-30T21:20:00+05:30
+- **Task IDs Touched**: W4-B, W5-A, FINAL-REPORT
+- **Files Changed**: `scripts/seed_demo.py`, `farm_twin/runtime_services.py`, `farm_twin/api/demo_adapters.py`, `farm_twin/api/demo_workers.py`, `farm_twin/api/jobs.py`, `farm_twin/api/service.py`, `farm_twin/api/worker.py`, `farm_twin/api/routers.py`, `frontend/src/App.tsx`, `frontend/src/api/client.ts`, `frontend/src/state/store.ts`, `frontend/tests/e2e/planner.spec.ts`, `frontend/tests/unit/api/client.test.ts`, `scripts/run_all.ps1`, `scripts/stop_all.ps1`, `docs/RUN_NOW.md`, `docs/screenshots/`, `docs/HOW_TO_RUN.md`, `docs/TROUBLESHOOTING.md`, `docs/DEVELOPER_TODO.md`, `FINAL_REPORT.md`, `tasks.yaml`, `status.yaml`.
+- **Commands Run**: real seed/idempotence tests passed; frontend build passed; frontend unit tests 32 passed; browser suite 13 passed / 1 skipped; axe serious/critical assertions passed at two viewports; runtime PostGIS integration test 1 passed; worker PostGIS integration test 1 passed; touched-file Ruff passed; `Invoke-RestMethod`/`Invoke-WebRequest` flow passed with both jobs `SUCCEEDED`.
+- **Measured Values**: REST health ok; DB ready; migration `0003_demo_data_and_accounts`; 1 property, 3 plots; simulation/optimization `SUCCEEDED`; coach cards 1; agent SSE HTTP 200; approval `APPROVED`; four screenshots.
+- **Open Issues**: mobile drawing lacks touch handler; optimize stays NOT CONFIGURED in UI without supplied measured payoffs/capex; remaining V2-10 responses/science adapters and full downstream acceptance are pending.
+- **Status**: Demo sequence steps 1-6 PASS for local demo readiness; scientific validation NO; post-demo work resumes at D8 reference engine as requested.

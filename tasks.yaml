@@ -369,7 +369,7 @@ tasks:
   - farm_twin/api/service.py
   - farm_twin/api/README.md
   - farm_twin/db/repositories.py
-  pytest: '4 PostGIS integration tests passed; OpenAPI 46 operations/37 paths/44 JSON 200 schemas; 11 routes added; frontend runtime contract tests 3 passed'
+  pytest: 'PostGIS API integration 1 passed; worker PostGIS integration 1 passed; full V2-10 contracts remain partial; OpenAPI 46 operations/37 paths/44 JSON 200 schemas; 11 added operations wired; live REST simulation/optimization SUCCEEDED'
   date: '2026-11-30'
   next_step: 'Complete remaining V2-10 science adapters, strict per-operation OpenAPI response models, service wiring, and upload/security acceptance coverage'
 - id: W5-A
@@ -386,10 +386,9 @@ tasks:
   - frontend/src/App.tsx
   - frontend/src/components/
   - frontend/README.md
-  pytest: 27 unit tests passed; build passed; Playwright 18 passed including axe desktop/mobile
-  date: '2026-11-29'
-  next_step: Verify required draw -> paint -> drip -> evaluate -> optimise flow and
-    plant-spacing service data provenance
+  pytest: '32 unit tests passed; production build passed; live Playwright 13 passed, 1 mobile drawing test skipped; desktop/mobile axe serious/critical checks passed'
+  date: '2026-11-30'
+  next_step: Add touch drawing and expose API-backed Today/agent/approval views; retain explicit NOT CONFIGURED state for optimization until measured payoff/capex inputs exist
 - id: W5-B
   wave: WAVE_5
   title: 'FARM COACH: Welcome, situation questionnaire, Today screen, voice/text,

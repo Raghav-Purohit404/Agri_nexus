@@ -417,3 +417,10 @@ modules:
     evidence: Security/privacy review, operational runbooks, CycloneDX SBOM and license
       audit, tested backup/restore, and 100-request API load evidence are present;
       durable privacy workflows and production controls remain pending
+
+  farm_twin.api:
+    coded: true
+    tested: true
+    integrated: true
+    validated: false
+    evidence: Real PostGIS runtime serves authenticated properties, plot detail, 11 added V2-10 operations, queued jobs, Coach Today, Fake LLM SSE checkpoints, and human approval; live REST verification passed; full API acceptance remains incomplete.

@@ -70,3 +70,18 @@ Common issues, failure modes, root causes, and verified resolutions for the Farm
 - **Symptoms**: Solar zenith at equinox off by ~0.33° from pvlib ephemeris reference.
 - **Cause**: Spencer approximation lacks higher-order astronomical perturbations; Jodhpur (73.0243° E) is 9.48° west of IST meridian (82.5° E), causing true solar noon to occur at ~12:36–12:45 IST rather than 12:00.
 - **Fix**: Implemented Kepler-based Michalsky (1988) algorithm matching pvlib `ephemeris()` to $< 0.01^\circ$. Tests scan 1-minute grid for true solar noon and record both true solar noon and hourly sampled values.
+
+
+## 6. Local demo runtime
+
+### Issue: Browser login succeeds but workspace requests fail
+- **Cause**: Browser CORS preflight must be answered before bearer-token middleware.
+- **Fix**: Keep `FARM_TWIN_CORS_ORIGINS` aligned with the Vite URL; restart with `scripts\run_all.ps1`. The runtime answers `OPTIONS` without requiring a bearer token.
+
+### Issue: Queue jobs remain queued or fail
+- **Cause**: The worker process is separate from the API. On Windows, asyncio's event loop does not support `add_signal_handler`; on older checkouts the worker exited during startup.
+- **Fix**: Check `logs\worker.err.log` and restart the stack. The current worker includes the Windows signal fallback; real job errors are available from the authenticated `/api/v1/jobs/{job_id}` response and `logs\worker.log`.
+
+### Issue: Demo records appear realistic
+- **Cause**: The seed uses coordinates to construct illustrative, contiguous plot polygons.
+- **Fix**: Treat the visible `DEMO DATA` and ESTIMATED provenance labels as mandatory. Replace geometry only with surveyed evidence and its provenance. The engine is labelled `native engine not reference-matched`.
