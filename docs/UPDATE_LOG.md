@@ -1,8 +1,8 @@
 # RESUME_HERE
-last_completed_task: D1 calibrated-multiplier comparison on real AquaCrop outcomes (result commit pending): 300 outcomes, SS 0.78088; NOT PROMOTED due one held-out year and no prior emulator version
-in_progress_task: Implement and test mobile map pointer/touch drawing while preserving existing map interactions; then audit farm/plot onboarding and multi-category uploads; do not implement HALO internals
-next_3_tasks: mobile polygon touch/edit/cancel/delete tests; farm/plot onboarding and batch document association; shared rate limiting and durable audit/privacy review
-blockers / needs-developer-decision: no blocker for the local demo or D8. Native implementation remains experimental with 3 strict Tunis xfails; demo remains visibly labelled native engine not reference-matched. Mobile map drawing has no touch handler. Keep the local stack running.
+last_completed_task: D1 calibrated-multiplier comparison on real AquaCrop outcomes (committed 51b7e98; status regenerated 9647188): 300 outcomes, SS 0.78088; NOT PROMOTED due one held-out year and no prior emulator version
+in_progress_task: Complete W5-A polygon editing/onboarding and multi-category batch uploads; then shared rate limiting/audit/privacy. Mobile touch drawing is committed and tested; preserve the API 429 full-suite finding. Do not implement HALO internals.
+next_3_tasks: W5-A polygon vertex edit and onboarding; multi-category batch document uploads; shared rate limiting with durable audit/privacy.
+blockers / needs-developer-decision: full 16-case Playwright matrix reached API HTTP 429 on final mobile axe test after 14 passes and 1 intentional skip; focused draw/cancel flows and build pass. Native implementation remains experimental with 3 strict Tunis xfails; demo remains visibly labelled native engine not reference-matched. Keep the local stack running.
 last_updated: 2026-11-30
 
 ### D1 multiplier comparator checkpoint
@@ -617,3 +617,4 @@ last_updated: 2026-11-30
 - Verification: mobile draw/persist/evaluate 1 passed; mobile cancel/degenerate test 1 passed; desktop draw/persist/evaluate regression 1 passed; frontend unit suite 32 passed; TypeScript/Vite production build passed. Four browser checks used touch-emulated Playwright, not native iOS Safari. Axe was not rerun in this focused step; previous axe checks remain the only evidence.
 - Per-task status: W5-A mobile drawing PASS for tested flow; polygon vertex editing remains NOT IMPLEMENTED; broader frontend backlog remains open.
 - Full Playwright matrix (16 tests): 14 passed, 1 expected desktop-only skip, 1 failed because the final mobile axe setup was blocked by live API HTTP 429 on `/api/v1/properties`; this is an open test-environment/rate-limit issue. The focused mobile draw/cancel/degenerate and desktop draw flows all pass.
+
