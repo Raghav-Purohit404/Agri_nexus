@@ -1,5 +1,5 @@
 # RESUME_HERE
-last_completed_task: W6-D automated PostGIS backup/restore test (PASS)
+last_completed_task: W10 reconciliation; latest W6-D restore evidence recorded
 in_progress_task: W2-A ENGINE golden diagnosis and correction (partial; 3 strict golden xfails remain)
 next_3_tasks: Resolve AquaCrop stress divergence beginning DAP 8 and CC tolerance failure DAP 112; integrate Postgres checkpoint with LangGraph; complete remaining V2-10 adapters/contracts
 blockers / needs-developer-decision: No approval blocker. AquaCrop mechanism remains unresolved; Agmarknet credentials/IMD files absent; local mypy extension blocked by Windows Application Control.

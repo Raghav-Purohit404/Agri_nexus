@@ -70,6 +70,7 @@
 - W3-GATE: `06be106` — `[W3-GATE] require identical held-out truth values`
 - W6-D verification docs: `7e50829` — `[W6-D] record isolated restore verification`
 - FINAL reconciliation: `e523aa5` — `[FINAL-REPORT] reconcile task evidence and resume state`
+- W6-D final evidence and regenerated ledgers: `89a9d5f` — `[W6-D] refresh final restore evidence`
 - W6-D: `54fb51d` — `[W6-D] add hardening and operational verification`
 - FINAL-HALO: `fe4f798` — `[FINAL-HALO] verify skeleton integration boundaries`
 - The final report commit is recorded in Git history and the chat completion summary.
