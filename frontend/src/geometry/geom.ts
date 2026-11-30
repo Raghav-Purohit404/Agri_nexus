@@ -227,6 +227,14 @@ export function validateRing(ring: Ring, minAreaSqft = 1): string[] {
   return errors;
 }
 
+export function moveRingVertex(closedRing: Ring, vertexIndex: number, point: Point): Ring | null {
+  const openRing = closedRing.slice(0, -1).map(([x, y]) => [x, y] as Point);
+  if (vertexIndex < 0 || vertexIndex >= openRing.length || !point.every(Number.isFinite)) return null;
+  openRing[vertexIndex] = [...point];
+  if (validateRing(openRing).length) return null;
+  return [...openRing, [...openRing[0]!] as Point];
+}
+
 function distanceToSegment(p: Point, a: Point, b: Point): number {
   const dx = b[0] - a[0], dy = b[1] - a[1];
   const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)));

@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { crops } from '../api/fixtures';
 import type { Layout, PlotDTO, Zone, LandUse, IrrigationKind } from '../api/types';
-import { paintRegion, toMP, type PaintZone, type Ring } from '../geometry/geom';
+import { moveRingVertex, paintRegion, pointInMP, toMP, type PaintZone, type Point, type Ring } from '../geometry/geom';
 
 type Tool = 'select'|'paint'|'erase'|'split';
 interface PlannerState {
@@ -9,7 +9,7 @@ interface PlannerState {
   tool: Tool; cropId: string; landUse: LandUse; irrigation: IrrigationKind;
   history: Record<string,Layout[]>; future: Record<string,Layout[]>; tab: string;
   selectPlot: (id:string)=>void; setTool:(tool:Tool)=>void; setCrop:(id:string)=>void; setUse:(use:LandUse)=>void; setIrrigation:(kind:IrrigationKind)=>void;
-  selectZone:(id?:string)=>void; paint:(ring:Ring)=>void; erase:(id:string)=>void; toggleLock:(id:string)=>void; split:(id:string,ring:Ring)=>void;
+  selectZone:(id?:string)=>void; paint:(ring:Ring)=>void; erase:(id:string)=>void; moveVertex:(zoneId:string,polygonIndex:number,vertexIndex:number,point:Point)=>boolean; toggleLock:(id:string)=>void; split:(id:string,ring:Ring)=>void;
   undo:()=>void; redo:()=>void; setTab:(tab:string)=>void; reset:()=>void;
   applyWorkspace:(plots:PlotDTO[],layouts:Record<string,Layout>)=>void;
 }
@@ -25,6 +25,7 @@ export const usePlanner = create<PlannerState>((set,get)=>({
     set({layouts:{...s.layouts,[p.id]:{plotId:p.id,zones:clean}},history:{...s.history,[p.id]:[...(s.history[p.id]??[]),before].slice(-100)},future:{...s.future,[p.id]:[]}});
   },
   erase:(id)=>{const s=get(),p=s.selectedPlotId,layout=s.layouts[p]!;set({layouts:{...s.layouts,[p]:{...layout,zones:layout.zones.filter(z=>z.id!==id)}},history:{...s.history,[p]:[...(s.history[p]??[]),layout].slice(-100)},future:{...s.future,[p]:[]},selectedZoneId:undefined});},
+  moveVertex:(zoneId,polygonIndex,vertexIndex,point)=>{const s=get(),p=s.selectedPlotId,plot=s.plots.find(item=>item.id===p)!,layout=s.layouts[p]!,zone=layout.zones.find(item=>item.id===zoneId);if(!zone||!pointInMP(point,toMP(plot.boundaryFt)))return false;const polygon=zone.geometryFt[polygonIndex];if(!polygon)return false;const ring=moveRingVertex(polygon[0]!,vertexIndex,point);if(!ring)return false;const geometryFt=zone.geometryFt.map((item,index)=>index===polygonIndex?[ring,...item.slice(1)]:item);set({layouts:{...s.layouts,[p]:{...layout,zones:layout.zones.map(item=>item.id===zoneId?{...item,geometryFt}:item)}},history:{...s.history,[p]:[...(s.history[p]??[]),layout].slice(-100)},future:{...s.future,[p]:[]},selectedZoneId:zoneId});return true;},
   toggleLock:(id)=>{const s=get(),p=s.selectedPlotId,l=s.layouts[p]!,old=l.zones.find(z=>z.id===id);if(!old)return;set({layouts:{...s.layouts,[p]:{...l,zones:l.zones.map(z=>z.id===id?{...z,locked:!z.locked}:z)}},history:{...s.history,[p]:[...(s.history[p]??[]),l].slice(-100)}});},
   split:(_id,_ring)=>{},
   undo:()=>{const s=get(),p=s.selectedPlotId,h=s.history[p]??[];if(!h.length)return;const prior=h[h.length-1]!;set({layouts:{...s.layouts,[p]:prior},history:{...s.history,[p]:h.slice(0,-1)},future:{...s.future,[p]:[...(s.future[p]??[]),s.layouts[p]! ]}});},

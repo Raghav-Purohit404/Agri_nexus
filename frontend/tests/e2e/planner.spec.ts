@@ -62,8 +62,34 @@ test('draws a drip zone, persists it, and evaluates the selected plot through th
   await saveScreenshot(page, 'plot-map-drip', info);
   await page.getByRole('button', { name: 'Evaluate current plot' }).click();
   await expect(page.getByText('Geometry evaluation complete')).toBeVisible();
-  await expect(page.getByText(/ESTIMATED Â· NOT_VALIDATED/)).toBeVisible();
+  await expect(page.getByText(/ESTIMATED.*NOT_VALIDATED/)).toBeVisible();
   await saveScreenshot(page, 'geometry-evaluation', info);
+  await page.getByRole('button', { name: 'Select', exact: true }).click();
+  await page.locator('svg.plot-svg [data-zone-id]').first().click({ force: true });
+  await expect(page.locator('.selected-note')).toBeVisible();
+  await page.getByRole('button', { name: 'Edit corners' }).click();
+  const handle = page.getByRole('button', { name: 'Move corner 1' });
+  const vertex = await handle.boundingBox();
+  expect(vertex).not.toBeNull();
+  const edited = page.waitForResponse(response => response.url().includes('/zones') && response.request().method() === 'PUT' && response.ok());
+  if (info.project.name === 'mobile') {
+    for (const [type, x, y] of [['pointerdown', 0, 0], ['pointermove', 20, -20], ['pointerup', 20, -20]] as const) {
+      await page.locator('svg.plot-svg').evaluate((svg, point) => {
+        const target = point.type === 'pointerdown' ? svg.querySelector('[aria-label="Move corner 1"]') : svg;
+        target?.dispatchEvent(new PointerEvent(point.type, { bubbles: true, pointerId: 23, pointerType: 'touch', isPrimary: true, clientX: point.x, clientY: point.y }));
+      }, { type, x: vertex!.x + vertex!.width / 2 + x, y: vertex!.y + vertex!.height / 2 + y });
+    }
+  } else {
+    await page.mouse.move(vertex!.x + vertex!.width / 2, vertex!.y + vertex!.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(vertex!.x + vertex!.width / 2 + 20, vertex!.y + vertex!.height / 2 - 20);
+    await page.mouse.up();
+  }
+  await edited;
+  const deleted = page.waitForResponse(response => response.url().includes('/zones') && response.request().method() === 'PUT' && response.ok());
+  await page.getByRole('button', { name: 'Delete selected' }).click();
+  await deleted;
+  await expect(page.locator('.canvas-foot')).toContainText('0 zones');
 });
 
 test('cancels mobile drawing and ignores degenerate touch geometry', async ({ page }, info) => {

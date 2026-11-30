@@ -95,3 +95,4 @@ The primary crop-engine factory now selects the pinned AquaCrop-OSPy 3.1.2 adapt
 - D8 AquaCrop-OSPy 3.1.2 adapter: `6097acc`; real AquaCrop/FastTwin benchmark script and tests: `04919b3`; benchmark results are recorded in the current post-demo checkpoint commit.
 - CI mypy ceiling reduced to the measured Docker count of 317 in the latest checkpoint commit.
 - Coverage regression tests and `/scenarios/compare` routing fix are recorded in the latest checkpoint commit.
+

@@ -624,3 +624,8 @@ last_updated: 2026-11-30
 - Added focused API and UI tests for request contracts, farm creation form submission, invalid geometry rejection, plus a Playwright mobile check reading the seeded farm through PostGIS. Frontend tests: 36 passed; TypeScript/Vite build passed; targeted mobile live-stack check: 1 passed.
 - Scope status: ONBOARDING FOUNDATION / PARTIAL. Plot editing/removal, soil/crop/season/water inputs, draft resume, and the 12-category batch-document ingestion and validation workflow remain unimplemented. Full browser matrix remains partially blocked by the independently recorded API 429.
 
+
+### Plot-zone vertex edit and deletion checkpoint
+- Selected zones now expose editable shell-corner handles and a delete-selected action. Pointer cancel clears both active paint and vertex gestures. Store rejects corner changes outside plot bounds and rejects degenerate or self-intersecting rings; area is recalculated from persisted geometry using the existing geometry kernel.
+- Verification: full frontend unit tests 37 passed; TypeScript/Vite production build passed; live PostGIS desktop draw/edit/delete 1 passed; mobile touch draw/edit/delete 1 passed; mobile touch cancel/degenerate 1 passed. Earlier farm setup read-only E2E 1 passed.
+- Per-task status: W5-A map tools PARTIAL/PASS for exercised zone paths. Native mobile Safari not run. Freeform farm-boundary drawing and map pan/zoom remain unimplemented; full browser matrix has the separate API 429 issue.
