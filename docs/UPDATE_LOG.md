@@ -658,3 +658,7 @@ last_updated: 2026-12-01
 ### Plot editing browser evidence (2026-12-01)
 - Playwright exercised Farm setup plot edit and restored the original seeded name on both configured desktop/mobile projects: 2 passed against the live PostGIS-backed stack. Full unit suite remains 42 passed and the TypeScript/Vite build passed; this E2E is additional live evidence.
 - Per-task status: W5-A plot editing PASS for these flows; overall W5-A PARTIAL. Browser full-matrix 429 issue remains open.
+
+### Pan pointer-capture regression fix (2026-12-01)
+- Full Playwright run exposed zone tap selection regression: capture on pointer-down redirected click from the zone to the SVG, preventing selected-zone controls. Capture now begins after pan movement exceeds 4 CSS pixels, preserving taps.
+- Rechecked draw/edit/delete + pan/zoom target flows: 4 passed (desktop/mobile); full frontend Vitest 42 passed; TypeScript/Vite build passed. Full suite will be rerun after this correction.
