@@ -60,3 +60,6 @@ pgdata/
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Local process state
+.run/

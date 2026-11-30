@@ -11,9 +11,11 @@ from __future__ import annotations
 import importlib
 import os
 
+from dotenv import load_dotenv
 from farm_twin.api.routers import create_app
 from farm_twin.core.config import require_startup_environment
 
+load_dotenv()
 require_startup_environment()
 
 
