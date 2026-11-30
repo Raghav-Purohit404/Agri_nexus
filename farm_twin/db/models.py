@@ -42,6 +42,7 @@ class PropertyORM(Base):
     local_epsg: Mapped[int] = mapped_column(Integer, nullable=False)
     currency: Mapped[str] = mapped_column(CHAR(3), nullable=False, server_default="INR")
     land_unit_factors: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False, server_default=text("'{}'::jsonb"))
+    metadata_json: Mapped[dict[str, Any]] = mapped_column("metadata", JSONB, nullable=False, server_default=text("'{}'::jsonb"))
     created_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), server_default=text("now()"))
 
 
@@ -57,6 +58,7 @@ class PlotORM(Base):
     elevation_m: Mapped[float | None] = mapped_column(Float)
     slope_deg: Mapped[float | None] = mapped_column(Float)
     aspect_deg: Mapped[float | None] = mapped_column(Float)
+    metadata_json: Mapped[dict[str, Any]] = mapped_column("metadata", JSONB, nullable=False, server_default=text("'{}'::jsonb"))
     __table_args__ = (
         UniqueConstraint("property_id", "name"),
         Index("plot_geom_gix", "geom", postgresql_using="gist"),
@@ -461,6 +463,17 @@ class UserDataTombstoneORM(Base):
     __tablename__ = "user_data_tombstone"
     user_id: Mapped[str] = mapped_column(Text, primary_key=True)
     deleted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=text("now()"))
+
+
+class DemoAccountORM(Base):
+    """Local demo identities; production authentication is delegated to an OIDC provider."""
+
+    __tablename__ = "demo_account"
+    username: Mapped[str] = mapped_column(Text, primary_key=True)
+    role: Mapped[str] = mapped_column(Text, nullable=False)
+    password_hash: Mapped[str] = mapped_column(Text, nullable=False)
+    property_ids: Mapped[list[str]] = mapped_column(ARRAY(Text), nullable=False, server_default=text("'{}'::text[]"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=text("now()"))
 
 
 class OfflineQueueORM(Base):
