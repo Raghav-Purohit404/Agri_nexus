@@ -12,7 +12,7 @@ Full pinned Python 3.11 run: **201 passed, 17 skipped, 3 xfailed**; whole-packag
 | Task | Result | Evidence / remaining work |
 |---|---|---|
 | Phase A disk audit | DONE | [AUDIT_2026-11-29.md](docs/AUDIT_2026-11-29.md), task/status ledgers and test index refreshed. |
-| W5-A frontend | PASS1 | npm production build and 32 unit tests passed; live Playwright mobile draw/cancel/degenerate tests and desktop draw regression passed; existing serious/critical axe checks passed on desktop and mobile. Real backend plot edit/evaluate flow passed; optimization remains visibly NOT CONFIGURED without measured payoff/capex. |
+| W5-A frontend | PASS1 | npm production build and 36 unit tests passed; live Playwright mobile draw/cancel/degenerate tests and desktop draw regression passed; existing serious/critical axe checks passed on desktop and mobile. Real backend plot edit/evaluate flow passed; optimization remains visibly NOT CONFIGURED without measured payoff/capex. |
 | W5-B coach | PARTIAL | PostgreSQL consent, user-data, tombstone, and offline-queue repositories survive session restart. Coach runtime injection, PDF/layout acceptance, and unsourced CVaR mapping remain open. |
 | W5-C agents | PARTIAL | Governed registry and safety gates exist; checkpoint event storage survives a database-session restart. Graph-native LangGraph checkpoint/audit wiring, service workers, and full resume integration remain open. |
 | W6-A MLOps | PARTIAL | 7 focused tests passed. Stores and training/production pipeline wiring remain incomplete. |
@@ -95,4 +95,3 @@ The primary crop-engine factory now selects the pinned AquaCrop-OSPy 3.1.2 adapt
 - D8 AquaCrop-OSPy 3.1.2 adapter: `6097acc`; real AquaCrop/FastTwin benchmark script and tests: `04919b3`; benchmark results are recorded in the current post-demo checkpoint commit.
 - CI mypy ceiling reduced to the measured Docker count of 317 in the latest checkpoint commit.
 - Coverage regression tests and `/scenarios/compare` routing fix are recorded in the latest checkpoint commit.
-

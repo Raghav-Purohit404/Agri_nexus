@@ -101,6 +101,13 @@ test('switches between the three persisted plot geometries and exact nominal are
   await expect(plot).toContainText('1,300 sq ft');
 });
 
+test('opens farm setup and reads existing farms and plot associations from PostGIS', async ({ page }) => {
+  await page.getByRole('button', { name: 'Manage farms and plots' }).click();
+  await expect(page.getByRole('heading', { name: 'Set up farms and plots' })).toBeVisible();
+  await expect(page.getByRole('option', { name: /Jodhpur Farm Twin/ })).toBeAttached();
+  await expect(page.getByRole('heading', { name: 'Saved plots' })).toBeVisible();
+});
+
 test('shows optimization as not configured when no payoff/capex inputs exist', async ({ page }) => {
   await page.getByRole('tab', { name: 'Compare' }).click();
   await expect(page.getByText(/No measured payoff matrix or capex data/)).toBeVisible();

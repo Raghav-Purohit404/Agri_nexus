@@ -618,3 +618,9 @@ last_updated: 2026-11-30
 - Per-task status: W5-A mobile drawing PASS for tested flow; polygon vertex editing remains NOT IMPLEMENTED; broader frontend backlog remains open.
 - Full Playwright matrix (16 tests): 14 passed, 1 expected desktop-only skip, 1 failed because the final mobile axe setup was blocked by live API HTTP 429 on `/api/v1/properties`; this is an open test-environment/rate-limit issue. The focused mobile draw/cancel/degenerate and desktop draw flows all pass.
 
+
+### Guided farm setup foundation
+- Added a responsive Farm setup overlay reachable from desktop navigation and the mobile planner. It reads farms and plot associations from the real API; creates farm records with user-entered reference coordinates; creates plots from caller-supplied WGS84 GeoJSON and delegates geometry validation/area calculation to the backend. No guessed boundaries or calculated areas are supplied.
+- Added focused API and UI tests for request contracts, farm creation form submission, invalid geometry rejection, plus a Playwright mobile check reading the seeded farm through PostGIS. Frontend tests: 36 passed; TypeScript/Vite build passed; targeted mobile live-stack check: 1 passed.
+- Scope status: ONBOARDING FOUNDATION / PARTIAL. Plot editing/removal, soil/crop/season/water inputs, draft resume, and the 12-category batch-document ingestion and validation workflow remain unimplemented. Full browser matrix remains partially blocked by the independently recorded API 429.
+

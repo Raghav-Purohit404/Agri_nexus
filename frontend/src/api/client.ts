@@ -19,6 +19,37 @@ async function request(path: string, token: string, init: RequestInit = {}) {
   return readApiJson(response);
 }
 
+export interface FarmCreatePayload {
+  name: string;
+  country_iso: string;
+  region_code?: string;
+  reference_point: [number, number];
+}
+
+export async function listFarms(token: string): Promise<Record<string, unknown>[]> {
+  const result = await request('/properties', token);
+  if (!Array.isArray(result)) throw new Error('The backend returned an invalid farms response.');
+  return result as Record<string, unknown>[];
+}
+
+export async function listPlots(token: string, propertyId: string): Promise<Record<string, unknown>[]> {
+  const result = await request(`/properties/${encodeURIComponent(propertyId)}/plots`, token);
+  if (!Array.isArray(result)) throw new Error('The backend returned an invalid plots response.');
+  return result as Record<string, unknown>[];
+}
+
+export async function createFarm(token: string, payload: FarmCreatePayload): Promise<Record<string, unknown>> {
+  const result = await request('/properties', token, { method: 'POST', body: JSON.stringify(payload) });
+  if (!result || Array.isArray(result) || typeof result !== 'object') throw new Error('Invalid farm creation response.');
+  return result as Record<string, unknown>;
+}
+
+export async function createPlot(token: string, propertyId: string, payload: Record<string, unknown>): Promise<Record<string, unknown>> {
+  const result = await request(`/properties/${encodeURIComponent(propertyId)}/plots`, token, { method: 'POST', body: JSON.stringify(payload) });
+  if (!result || Array.isArray(result) || typeof result !== 'object') throw new Error('Invalid plot creation response.');
+  return result as Record<string, unknown>;
+}
+
 export async function loginDemo(username: string, password: string): Promise<string> {
   const response = await fetch(`${base}/auth/demo-login`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },

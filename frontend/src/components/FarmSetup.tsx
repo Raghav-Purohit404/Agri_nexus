@@ -1,0 +1,81 @@
+import { useEffect, useState } from 'react';
+import { createFarm, createPlot, listFarms, listPlots } from '../api/client';
+
+type Farm = Record<string, unknown>;
+type Plot = Record<string, unknown>;
+
+export function FarmSetup({ token, onClose }: { token: string; onClose: () => void }) {
+  const [farms, setFarms] = useState<Farm[]>([]);
+  const [plots, setPlots] = useState<Plot[]>([]);
+  const [farmId, setFarmId] = useState('');
+  const [farmName, setFarmName] = useState('');
+  const [country, setCountry] = useState('IN');
+  const [region, setRegion] = useState('IN-RJ');
+  const [longitude, setLongitude] = useState('');
+  const [latitude, setLatitude] = useState('');
+  const [plotName, setPlotName] = useState('');
+  const [geometryText, setGeometryText] = useState('');
+  const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  async function refreshFarms(preferredId?: string) {
+    const result = await listFarms(token);
+    setFarms(result);
+    const nextId = preferredId ?? (farmId || String(result[0]?.id ?? ''));
+    setFarmId(nextId);
+    if (nextId) setPlots(await listPlots(token, nextId));
+  }
+
+  useEffect(() => { void refreshFarms().catch(reason => setError(message(reason))); }, []);
+
+  async function submitFarm(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault(); setError(''); setNotice(''); setBusy(true);
+    try {
+      const lon = Number(longitude), lat = Number(latitude);
+      if (!Number.isFinite(lon) || lon < -180 || lon > 180 || !Number.isFinite(lat) || lat < -90 || lat > 90) throw new Error('Enter a valid longitude and latitude in WGS84 degrees.');
+      const created = await createFarm(token, { name: farmName.trim(), country_iso: country.trim().toUpperCase(), region_code: region.trim() || undefined, reference_point: [lon, lat] });
+      await refreshFarms(String(created.id)); setFarmName(''); setNotice('Farm saved to the backend. Location is user supplied; boundary is not surveyed.');
+    } catch (reason) { setError(message(reason)); } finally { setBusy(false); }
+  }
+
+  async function submitPlot(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault(); setError(''); setNotice(''); setBusy(true);
+    try {
+      if (!farmId) throw new Error('Create or select a farm first.');
+      let parsed: unknown;
+      try { parsed = JSON.parse(geometryText); } catch { throw new Error('Enter valid GeoJSON for a Polygon.'); }
+      const geometry = parsed && typeof parsed === 'object' && 'type' in parsed && parsed.type === 'Feature' && 'geometry' in parsed
+        ? parsed.geometry : parsed;
+      if (!geometry || typeof geometry !== 'object' || !('type' in geometry) || geometry.type !== 'Polygon' || !('coordinates' in geometry)) throw new Error('Plot boundary must be a GeoJSON Polygon.');
+      await createPlot(token, farmId, { name: plotName.trim(), geometry, eligible_uses: ['CROPLAND', 'FALLOW'] });
+      setPlots(await listPlots(token, farmId)); setPlotName(''); setGeometryText(''); setNotice('Plot saved. The backend validated the boundary and calculated its area.');
+    } catch (reason) { setError(message(reason)); } finally { setBusy(false); }
+  }
+
+  return <section className="farm-setup panel-card" aria-labelledby="farm-setup-title">
+    <div className="panel-title"><div><span className="eyebrow">FARM WORKSPACE</span><h2 id="farm-setup-title">Set up farms and plots</h2></div><button className="outline" onClick={onClose}>Return to planner</button></div>
+    <p className="helper">Farm records and plot boundaries save to the connected backend. Enter only locations and boundaries you know; geometry is validated by the server.</p>
+    {error && <p role="alert" className="api-error">{error}</p>}{notice && <p role="status" className="setup-notice">{notice}</p>}
+    <div className="setup-columns">
+      <form className="setup-form" onSubmit={submitFarm}>
+        <h3>Create a farm</h3>
+        <label className="field-label" htmlFor="farm-name">Farm name</label><input id="farm-name" value={farmName} onChange={event=>setFarmName(event.target.value)} required maxLength={120}/>
+        <div className="setup-row"><div><label className="field-label" htmlFor="farm-country">Country code</label><input id="farm-country" value={country} onChange={event=>setCountry(event.target.value)} required maxLength={2}/></div><div><label className="field-label" htmlFor="farm-region">State or region code</label><input id="farm-region" value={region} onChange={event=>setRegion(event.target.value)} maxLength={16}/></div></div>
+        <div className="setup-row"><div><label className="field-label" htmlFor="farm-lon">Reference longitude</label><input id="farm-lon" inputMode="decimal" value={longitude} onChange={event=>setLongitude(event.target.value)} required/></div><div><label className="field-label" htmlFor="farm-lat">Reference latitude</label><input id="farm-lat" inputMode="decimal" value={latitude} onChange={event=>setLatitude(event.target.value)} required/></div></div>
+        <button className="primary" disabled={busy}>Save farm</button>
+      </form>
+      <form className="setup-form" onSubmit={submitPlot}>
+        <h3>Add a plot</h3>
+        <label className="field-label" htmlFor="farm-choice">Farm</label><select id="farm-choice" value={farmId} onChange={event=>{setFarmId(event.target.value);void listPlots(token,event.target.value).then(setPlots).catch(reason=>setError(message(reason)));}} required><option value="">Select a farm</option>{farms.map(farm=><option key={String(farm.id)} value={String(farm.id)}>{String(farm.name)}</option>)}</select>
+        <label className="field-label" htmlFor="plot-name">Plot name or identifier</label><input id="plot-name" value={plotName} onChange={event=>setPlotName(event.target.value)} required maxLength={120}/>
+        <label className="field-label" htmlFor="plot-geojson">Boundary GeoJSON</label><textarea id="plot-geojson" value={geometryText} onChange={event=>setGeometryText(event.target.value)} required rows={5} placeholder='{"type":"Polygon","coordinates":[...]}'/>
+        <p className="helper">Paste a surveyed or user-drawn WGS84 polygon. The server rejects invalid boundaries; this form does not estimate coordinates or area.</p>
+        <button className="primary" disabled={busy || !farmId}>Save plot</button>
+      </form>
+    </div>
+    <div className="farm-list"><h3>Saved plots</h3>{!plots.length?<p>No plots in this farm yet.</p>:<ul>{plots.map(plot=><li key={String(plot.id)}><b>{String(plot.name)}</b><span>{typeof plot.area_m2==='number'?`${plot.area_m2.toFixed(2)} m² · `:''}backend validated</span></li>)}</ul>}</div>
+  </section>;
+}
+
+function message(value: unknown): string { return value instanceof Error ? value.message : 'The backend could not save this record.'; }
