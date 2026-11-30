@@ -1,8 +1,8 @@
 # RESUME_HERE
-last_completed_task: W5-A map zoom/reset/touch pan, onboarding draft recovery, and authenticated PostGIS-backed plot boundary editing; commits 8292fff, aab5fad, fe38fd7, 359cb88. API migration 0004 remains applied; category parsing and broader onboarding remain partial.
-in_progress_task: Finish Task 4 onboarding fields and document parser/review workflows; then Task 5 shared rate limiting, durable audit and privacy. Freehand WGS84 boundary drawing remains open until the UI has a valid basemap/spatial-reference workflow. Do not implement HALO internals.
-next_3_tasks: complete category-specific parsing/review and remaining onboarding data fields; implement Task 5 shared limiter/audit/privacy; continue Task 6 mypy and coverage.
-blockers / needs-developer-decision: freehand geographic boundary drawing needs a basemap and explicit projection handling; do not infer WGS84 coordinates from screen pixels. Full browser matrix last measured 14 passes, 1 expected desktop-only skip, 1 failure from API HTTP 429 at final mobile axe setup. Focused map, plot edit, setup, and document-list flows pass. Category-specific parsers and privacy/hardening remain open. Keep the local stack running.
+last_completed_task: W5-A map zoom/reset/mobile touch pan, local onboarding draft recovery, PostGIS plot boundary editing, full live browser matrix; latest evidence commit d48a0ca.
+in_progress_task: Continue remaining Task 4 onboarding: category-specific parsing/review, crop/soil/water fields, and privacy-safe plot/document lifecycle; freehand WGS84 boundary capture needs a basemap and explicit projection handling. Then continue Task 5 shared limiter/audit/privacy. Do not implement HALO internals.
+next_3_tasks: complete safe document parsing/review and remaining onboarding fields; resolve geographic drawing only with a valid spatial reference; then implement shared limiter/audit/privacy.
+blockers / needs-developer-decision: geographic freehand boundaries need basemap and explicit projection; never infer WGS84 from screen pixels. Latest full live browser matrix passed 21 with 1 expected desktop-only skip under the ignored local demo rate limit of 400/minute; the service default remains 120/minute. Keep the local stack running.
 last_updated: 2026-12-01
 
 ### D1 multiplier comparator checkpoint
