@@ -92,11 +92,12 @@ def create_app(service: Any = None):
             return JSONResponse(status_code=413, content={"detail": "request exceeds 25 MB"})
         client_key = request.client.host if request.client else "unknown"
         now = time.monotonic()
-        recent = [stamp for stamp in request_history.get(client_key, []) if now - stamp < rate_window_s]
-        if len(recent) >= max_requests:
-            return JSONResponse(status_code=429, content={"detail": "request rate limit exceeded"})
-        recent.append(now)
-        request_history[client_key] = recent
+        if request.method != "OPTIONS":
+            recent = [stamp for stamp in request_history.get(client_key, []) if now - stamp < rate_window_s]
+            if len(recent) >= max_requests:
+                return JSONResponse(status_code=429, content={"detail": "request rate limit exceeded"})
+            recent.append(now)
+            request_history[client_key] = recent
         request_id = request.headers.get("X-Request-ID", "")
         if not re.fullmatch(r"[A-Za-z0-9._:-]{1,128}", request_id):
             request_id = str(uuid4())

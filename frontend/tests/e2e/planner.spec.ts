@@ -59,9 +59,11 @@ test('draws a drip zone, persists it, and evaluates the selected plot through th
 test('switches between the three persisted plot geometries and exact nominal areas', async ({ page }) => {
   const plot = page.getByLabel('Plot', { exact: true });
   await expect(plot).toContainText('800 sq ft');
-  await plot.selectOption({ label: 'DEMO Plot B · 600 sq ft' });
+  await page.getByRole('button', { name: /Plot B \(600 sqft\)/ }).click();
+  await expect(page.getByRole('heading', { name: 'Plot B (600 sqft)' })).toBeVisible();
   await expect(plot).toContainText('600 sq ft');
-  await plot.selectOption({ label: 'DEMO Plot C · 1,300 sq ft' });
+  await page.getByRole('button', { name: /Plot C \(1300 sqft\)/ }).click();
+  await expect(page.getByRole('heading', { name: 'Plot C (1300 sqft)' })).toBeVisible();
   await expect(plot).toContainText('1,300 sq ft');
 });
 

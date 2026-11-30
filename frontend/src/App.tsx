@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { crops } from './api/fixtures';
 import { PlotCanvas } from './components/PlotCanvas';
 import { explainPlot } from './explain/explain';
@@ -26,7 +26,8 @@ export default function App(){
 function Planner({token,providerStatus,onLogout}:{token:string;providerStatus:Record<string,string>;onLogout:()=>void}){
  const s=usePlanner(),plot=s.plots.find(p=>p.id===s.selectedPlotId)!,layout=s.layouts[plot.id]!;
  const [lang,setLang]=useState<'English'|'हिन्दी'>('English'),[busy,setBusy]=useState(false),[apiError,setApiError]=useState(''),[evaluation,setEvaluation]=useState<Record<string,unknown>|null>(null);
- useEffect(()=>{for(const [plotId,item] of Object.entries(s.layouts)){void saveZones(token,plotId,item as Layout).catch(error=>setApiError(error instanceof Error?error.message:'Could not save plot zones to PostGIS.'));}},[s.layouts,token]);
+ const lastLayouts=useRef(s.layouts);
+ useEffect(()=>{const previous=lastLayouts.current;lastLayouts.current=s.layouts;const changed=Object.entries(s.layouts).filter(([plotId,item])=>previous[plotId]!==item);const timers=changed.map(([plotId,item])=>window.setTimeout(()=>{void saveZones(token,plotId,item as Layout).catch(error=>setApiError(error instanceof Error?error.message:'Could not save plot zones to PostGIS.'));},150));return()=>timers.forEach(window.clearTimeout);},[s.layouts,token]);
  const lines=useMemo(()=>explainPlot(plot,layout,crops),[plot,layout]);
  const zoned=layout.zones.reduce((sum,z)=>sum+mpArea(z.geometryFt),0);
  return <div className="app-shell">
