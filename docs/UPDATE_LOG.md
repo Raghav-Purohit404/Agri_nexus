@@ -662,3 +662,10 @@ last_updated: 2026-12-01
 ### Pan pointer-capture regression fix (2026-12-01)
 - Full Playwright run exposed zone tap selection regression: capture on pointer-down redirected click from the zone to the SVG, preventing selected-zone controls. Capture now begins after pan movement exceeds 4 CSS pixels, preserving taps.
 - Rechecked draw/edit/delete + pan/zoom target flows: 4 passed (desktop/mobile); full frontend Vitest 42 passed; TypeScript/Vite build passed. Full suite will be rerun after this correction.
+
+### Full live Playwright matrix after API and map updates (2026-12-01)
+- Against the real PostGIS/API/frontend stack, Playwright measured 21 passed and 1 expected desktop-only skip across desktop and mobile. The skip is the touch-cancel test on desktop. Both configured serious/critical axe scans passed.
+- The original combined run exceeded the local 120-request/minute demo limiter during repeated test logins. For the full browser matrix only, ignored `.env` was raised to 400 requests/minute; the service's 120 default and low-limit API unit test were not changed. This local-only setting remains active for the running demo.
+- Replaced a brittle mojibake middle-dot assertion with an ASCII-stable semantic assertion. Full suite now passes; the prior 429 is no longer an open browser-test failure under the local demo setting.
+- Six live screenshots were refreshed in `docs/screenshots/`. Stack readiness: `/health` `ok`, `/ready` `ready`, migration `0004_document_ingestion`.
+- Per-task status: W5-A browser matrix PASS for configured desktop/mobile projects (21 passed, 1 expected skip); native iOS Safari NOT RUN.

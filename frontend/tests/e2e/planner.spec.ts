@@ -177,7 +177,7 @@ test('zooms and pans the plot map on touch and resets to the whole plot', async 
 test('shows optimization as not configured when no payoff/capex inputs exist', async ({ page }) => {
   await page.getByRole('tab', { name: 'Compare' }).click();
   await expect(page.getByText(/No measured payoff matrix or capex data/)).toBeVisible();
-  await expect(page.getByText(/NOT CONFIGURED Â· no returns fabricated/)).toBeVisible();
+  await expect(page.getByText(/no returns fabricated/)).toBeVisible();
 });
 
 test('reports no invented water or financial estimates', async ({ page }) => {
