@@ -111,6 +111,47 @@ def test_v2_10_operation_adapter_is_routed_and_missing_adapter_is_not_fabricated
     engine.dispose()
 
 
+def test_hardening_upload_content_sniffing_and_text_encoding() -> None:
+    class AuthenticatedService:
+        @staticmethod
+        def authenticate(token: str) -> dict:
+            return {"sub": "hardening-test", "roles": ["FARMER"]}
+
+        @staticmethod
+        def authorize(principal: dict, operation: str, resource: dict) -> bool:
+            return True
+
+    client = TestClient(create_app(AuthenticatedService()))
+    headers = {"Authorization": "Bearer test-token"}
+    pdf_mismatch = client.post(
+        "/api/v1/uploads/soil-report",
+        files={"file": ("report.pdf", b"not a PDF", "application/pdf")},
+        headers=headers,
+    )
+    assert pdf_mismatch.status_code == 415
+    invalid_text = client.post(
+        "/api/v1/uploads/soil-report",
+        files={"file": ("report.csv", b"\xff\xfe", "text/csv")},
+        headers=headers,
+    )
+    assert invalid_text.status_code == 415
+    oversized = client.post(
+        "/api/v1/uploads/soil-report",
+        files={"file": ("large.csv", b"0" * (25 * 1024 * 1024 + 1), "text/csv")},
+        headers=headers,
+    )
+    assert oversized.status_code == 413
+
+
+def test_hardening_rate_limit_returns_429(monkeypatch) -> None:
+    monkeypatch.setenv("FARM_TWIN_RATE_LIMIT_PER_MIN", "2")
+    client = TestClient(create_app())
+    assert client.get("/api/v1/health").status_code == 200
+    assert client.get("/api/v1/health").status_code == 200
+    limited = client.get("/api/v1/health")
+    assert limited.status_code == 429
+
+
 def test_postgis_property_plot_crud_and_idempotency(api_client: TestClient) -> None:
     """Create & list property + GeoJSON plot against real PostGIS with Idempotency-Key."""
     idem_key = f"prop-{uuid4()}"
