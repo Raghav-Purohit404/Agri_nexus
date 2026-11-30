@@ -12,10 +12,13 @@ import importlib
 import os
 import signal
 
+from dotenv import load_dotenv
+
 from farm_twin.api.jobs import run_worker
 
 
 async def serve() -> None:
+    load_dotenv()
     target = os.environ.get("FARM_TWIN_WORKER_FACTORY")
     if not target or ":" not in target:
         raise RuntimeError("FARM_TWIN_WORKER_FACTORY must be set to module:callable")

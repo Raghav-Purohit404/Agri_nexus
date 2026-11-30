@@ -11,11 +11,12 @@ from typing import Any
 
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
-from dotenv import dotenv_values
+from dotenv import dotenv_values, load_dotenv
 
 from farm_twin.api.service import SQLApplicationService
 from farm_twin.core.config import Settings
 from farm_twin.db.models import DemoAccountORM
+from farm_twin.api.demo_adapters import dispatch_demo_operation
 
 
 def _b64(data: bytes) -> str:
@@ -40,6 +41,7 @@ def _check_password(password: str, encoded: str) -> bool:
 
 def create_service() -> SQLApplicationService:
     """Build API repositories/services with one shared SQLAlchemy session factory."""
+    load_dotenv()
     secret = os.environ.get("FARM_TWIN_JWT_SECRET") or dotenv_values(".env").get("FARM_TWIN_JWT_SECRET", "")
     if len(secret) < 32:
         raise RuntimeError("FARM_TWIN_JWT_SECRET must contain at least 32 characters")
@@ -79,4 +81,59 @@ def create_service() -> SQLApplicationService:
             }
         return {"access_token": sign(payload), "token_type": "bearer", "expires_in": 43200}
 
-    return SQLApplicationService(sessions, authenticate_token=verify, demo_login=login)
+    def coach_today(_payload: dict[str, Any], _principal: Any) -> dict[str, Any]:
+        from farm_twin.coach.today import build_today
+
+        return build_today({}, demo=True).model_dump(mode="json")
+
+    def agent_stream(payload: dict[str, Any], principal: Any):
+        from uuid import uuid4
+        from farm_twin.agents.fake_llm import FakeLLM
+        from farm_twin.db.mlops_repositories import PostgresCheckpointStore
+
+        thread_id = str(payload.get("thread_id") or f"demo-{uuid4()}")
+        user_text = str(payload.get("message", ""))
+        if not user_text.strip():
+            raise ValueError("message is required")
+        reply = FakeLLM(["DEMO DATA: I can help review the illustrative farm record. No field measurements or validated crop predictions are represented in this response."]).invoke(user_text)
+        with sessions() as session, session.begin():
+            PostgresCheckpointStore(session).put(
+                thread_id, str(uuid4()),
+                {"message": user_text, "reply": reply, "user_id": principal["sub"]},
+                {"provider": "fake", "demo": True},
+            )
+
+        async def events():
+            yield {"type": "message", "thread_id": thread_id, "text": reply, "provider": "fake",
+                   "must_show": "DEMO DATA"}
+
+        return events()
+
+    operations = (
+        "zones_get", "zones_replace", "evaluate", "spacing_plan", "hydraulics_design", "optimize",
+        "shading_evaluate", "emulator_what_if", "farmer_profile_get", "farmer_profile_update",
+        "farmer_preferences_get", "farmer_preferences_update",
+    )
+    def adapter_for(operation: str):
+        def invoke(**kwargs: Any) -> Any:
+            adapter_kwargs = dict(kwargs)
+            adapter_kwargs["query"] = {**kwargs["query"], "_operation": operation}
+            return dispatch_demo_operation(**adapter_kwargs)
+        return invoke
+
+    handlers = {operation: adapter_for(operation) for operation in operations}
+    return SQLApplicationService(
+        sessions, authenticate_token=verify, demo_login=login, coach_today_handler=coach_today,
+        agent_stream_handler=agent_stream, job_handlers=handlers,
+    )
+
+
+def create_worker():
+    """Return the same real PostGIS sessions and non-mocked scientific job handlers."""
+    from farm_twin.api.demo_workers import run_optimization_job, run_simulation_job
+
+    service = create_service()
+    return service.session_factory, {
+        "simulate_season": run_simulation_job,
+        "optimize": run_optimization_job,
+    }

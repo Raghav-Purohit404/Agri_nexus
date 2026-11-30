@@ -252,6 +252,16 @@ def create_app(service: Any = None):
             }}}},
         )
 
+    @app.post("/api/v1/coach/today")
+    async def coach_today(request: Request, payload: dict[str, Any]):
+        await authorize(request, "coach_today", {})
+        if service is None or not hasattr(service, "coach_today"):
+            raise HTTPException(503, "coach Today service is not configured")
+        result = service.coach_today(payload, request.state.principal)
+        if inspect.isawaitable(result):
+            result = await result
+        return result.model_dump(mode="json") if hasattr(result, "model_dump") else result
+
     @app.post("/api/v1/agent/chat")
     async def agent_chat(request: Request, payload: dict[str, Any]):
         from fastapi.responses import StreamingResponse
@@ -265,7 +275,8 @@ def create_app(service: Any = None):
 
         async def event_stream():
             async for event in events:
-                yield f"data: {json.dumps(event, default=str)}\n\n"
+                event_type = str(event.get("type", "message")) if isinstance(event, dict) else "message"
+                yield f"event: {event_type}\ndata: {json.dumps(event, default=str)}\n\n"
 
         return StreamingResponse(event_stream(), media_type="text/event-stream")
 

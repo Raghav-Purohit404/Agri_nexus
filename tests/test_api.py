@@ -60,7 +60,7 @@ def test_health_openapi_and_auth_rbac(api_client: TestClient) -> None:
         for method, item in path_item.items()
         if method in {"get", "post", "put", "patch", "delete"}
     }
-    assert len(operation_ids) == 46
+    assert len(operation_ids) == 47
     assert {
         "/api/v1/plots/{plot_id}/zones", "/api/v1/evaluate", "/api/v1/spacing/plan",
         "/api/v1/hydraulics/design", "/api/v1/shading/evaluate", "/api/v1/emulator/what-if",
@@ -142,6 +142,7 @@ def test_hardening_upload_content_sniffing_and_text_encoding() -> None:
 
 def test_hardening_rate_limit_returns_429(monkeypatch) -> None:
     monkeypatch.setenv("FARM_TWIN_RATE_LIMIT_PER_MIN", "2")
+    monkeypatch.setenv("RATE_LIMIT_PER_MIN", "2")
     client = TestClient(create_app())
     assert client.get("/api/v1/health").status_code == 200
     assert client.get("/api/v1/health").status_code == 200

@@ -64,7 +64,7 @@ def seed_demo(database_url: str | None = None) -> dict[str, object]:
         "uncertainty": "Boundary position and shape are not surveyed; area is nominal from the supplied square-foot value",
         "must_show": DEMO_LABEL,
     }
-    property_ids = [str(DEMO_PROPERTY_ID)]
+    property_ids = [f"property_{DEMO_PROPERTY_ID}"]
     plot_ids: list[str] = []
     with Session(engine) as session, session.begin():
         prop = session.get(PropertyORM, DEMO_PROPERTY_ID)

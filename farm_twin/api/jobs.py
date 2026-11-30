@@ -54,7 +54,10 @@ class PostgresJobQueue:
             raise ValueError("Idempotency-Key was already used with a different request payload")
         return {"job_id": str(row.id), "status": row.status, "created": bool(inserted)}
 
-    def claim(self, *, limit: int = 1, lease_seconds: int = 300, now: datetime | None = None) -> list[Any]:
+    def claim(
+        self, *, limit: int = 1, lease_seconds: int = 300, now: datetime | None = None,
+        kind: str | None = None, idempotency_key: str | None = None,
+    ) -> list[Any]:
         if limit < 1 or lease_seconds < 1:
             raise ValueError("limit and lease duration must be positive")
         instant = now or datetime.now(timezone.utc)
@@ -66,6 +69,10 @@ class PostgresJobQueue:
             .limit(limit)
             .with_for_update(skip_locked=True)
         )
+        if kind is not None:
+            statement = statement.where(self.model.kind == kind)
+        if idempotency_key is not None:
+            statement = statement.where(self.model.idempotency_key == idempotency_key)
         rows = list(self.session.scalars(statement))
         for row in rows:
             row.status = "RUNNING"

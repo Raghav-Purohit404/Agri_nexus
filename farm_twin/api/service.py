@@ -50,6 +50,8 @@ class SQLApplicationService:
         upload_ingestor: Callable[[str | None, bytes, str], dict[str, Any]] | None = None,
         upload_scanner: Callable[[bytes, str | None, str], bool] | None = None,
         demo_login: Callable[[str, str], dict[str, Any] | None] | None = None,
+        coach_today_handler: Callable[[dict[str, Any], Any], Any] | None = None,
+        agent_stream_handler: Callable[[dict[str, Any], Any], Any] | None = None,
     ) -> None:
         self.session_factory = session_factory
         self.authenticate_token = authenticate_token
@@ -59,12 +61,24 @@ class SQLApplicationService:
         self.upload_ingestor = upload_ingestor
         self.upload_scanner = upload_scanner
         self.demo_login_handler = demo_login
+        self.coach_today_handler = coach_today_handler
+        self.agent_stream_handler = agent_stream_handler
         self._principal: ContextVar[dict[str, Any] | None] = ContextVar("farm_twin_principal", default=None)
 
     def login_demo(self, username: str, password: str) -> dict[str, Any] | None:
         if self.demo_login_handler is None:
             return None
         return self.demo_login_handler(username, password)
+
+    def coach_today(self, payload: dict[str, Any], principal: Any) -> Any:
+        if self.coach_today_handler is None:
+            raise APIServiceError(503, "coach Today adapter is not configured")
+        return self.coach_today_handler(payload, principal)
+
+    def stream_agent(self, payload: dict[str, Any], principal: Any) -> Any:
+        if self.agent_stream_handler is None:
+            raise APIServiceError(503, "agent chat adapter is not configured")
+        return self.agent_stream_handler(payload, principal)
 
     def authenticate(self, bearer_token: str) -> dict[str, Any] | None:
         if self.authenticate_token is None:
@@ -100,7 +114,8 @@ class SQLApplicationService:
             with self.session_factory() as session:
                 scenario = session.get(ScenarioORM, self._uuid(resource["scenario_id"]))
                 property_id = str(scenario.property_id) if scenario else None
-        if property_id and "*" not in permitted and property_id not in permitted and "ADMIN" not in roles:
+        normalized_permitted = {str(item).removeprefix("property_") for item in permitted}
+        if property_id and "*" not in permitted and str(property_id).removeprefix("property_") not in normalized_permitted and "ADMIN" not in roles:
             return False
         return True
 

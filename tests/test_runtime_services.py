@@ -1,8 +1,14 @@
 """Runtime authentication and API persistence are integration-tested with real PostGIS."""
 from dotenv import dotenv_values
+from datetime import date
+import json
+from pathlib import Path
+from uuid import uuid4
+
+import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import create_engine, text
+from sqlalchemy import create_engine, select, text
 
 from farm_twin.api.routers import create_app
 from farm_twin.core.config import Settings
@@ -28,3 +34,110 @@ def test_runtime_service_authenticates_seed_user_and_reads_postgis_property() ->
         properties = client.get("/api/v1/properties", headers={"Authorization": f"Bearer {token}"})
         assert properties.status_code == 200
         assert any("DEMO DATA" in item["name"] for item in properties.json())
+        property_id = properties.json()[0]["id"]
+        plots = client.get(f"/api/v1/properties/{property_id}/plots", headers={"Authorization": f"Bearer {token}"})
+        assert plots.status_code == 200 and len(plots.json()) == 3
+        plot_id = plots.json()[0]["id"]
+        headers = {"Authorization": f"Bearer {token}"}
+        requests = [
+            client.get(f"/api/v1/plots/{plot_id}/zones", headers=headers),
+            client.put(f"/api/v1/plots/{plot_id}/zones", headers=headers, json={"zones": []}),
+            client.post("/api/v1/evaluate", headers=headers, json={"plot_id": plot_id}),
+            client.post("/api/v1/spacing/plan", headers=headers, json={"plot_id": plot_id, "row_spacing_m": 0.6, "plant_spacing_m": 0.6}),
+            client.post("/api/v1/hydraulics/design", headers=headers, json={"k": 1.0, "head_m": 10.0}),
+            client.post("/api/v1/shading/evaluate", headers=headers, json={"plot_id": plot_id, "obstacles": [], "solar_elevation_deg": 45, "solar_azimuth_deg": 180}),
+            client.post("/api/v1/emulator/what-if", headers=headers, json={"features": {}}),
+            client.get("/api/v1/farmer/profile", headers=headers),
+            client.put("/api/v1/farmer/profile", headers=headers, json={"language": "en"}),
+            client.get("/api/v1/farmer/preferences", headers=headers),
+            client.put("/api/v1/farmer/preferences", headers=headers, json={"risk_aversion": 2}),
+        ]
+        assert [response.status_code for response in requests] == [200] * 11, [response.text for response in requests]
+
+        optimization_key = f"runtime-optimize-{uuid4()}"
+        optimized = client.post(
+            "/api/v1/optimize", headers={**headers, "Idempotency-Key": optimization_key},
+            json={"payoff": [[[5, 6], [3, 10]]], "capex": [[1, 2]], "budget": 2,
+                  "alpha": 0.5, "risk_lambda": 0},
+        )
+        assert optimized.status_code == 200, optimized.text
+        assert optimized.json()["status"] == "QUEUED"
+        from farm_twin.api.jobs import PostgresJobQueue
+        from farm_twin.runtime_services import create_worker
+
+        session_factory, job_handlers = create_worker()
+        with session_factory() as session, session.begin():
+            claimed = PostgresJobQueue(session).claim(
+                limit=1, kind="optimize", idempotency_key=optimization_key,
+            )
+            assert claimed and claimed[0].kind == "optimize"
+            job_id, job_payload = claimed[0].id, dict(claimed[0].payload)
+        job_result = job_handlers["optimize"](job_payload)
+        with session_factory() as session, session.begin():
+            PostgresJobQueue(session).complete(job_id, job_result)
+        completed = client.get(f"/api/v1/jobs/{job_id}", headers=headers)
+        assert completed.status_code == 200
+        assert completed.json()["status"] == "SUCCEEDED"
+        assert completed.json()["result"]["option_indices"] == [1]
+
+        root = Path(__file__).parent / "golden"
+        weather = pd.read_csv(root / "tunis_climate.csv").rename(columns={
+            "Date": "date", "MinTemp": "tmin_c", "MaxTemp": "tmax_c",
+            "Precipitation": "rain_mm", "ReferenceET": "et0_mm",
+        }).to_dict(orient="records")
+        crop = json.loads((root / "wheat_params.json").read_text(encoding="utf-8"))
+        crop = {key: value for key, value in crop.items() if isinstance(value, (int, float)) and value != -9}
+        layers = [{"top_m": i * .2, "bottom_m": (i + 1) * .2, "theta": .22, "theta_dry": .05,
+                   "theta_wp": .10, "theta_fc": .22, "theta_sat": .41, "ksat_mm_day": 1200, "tau": .78}
+                  for i in range(10)]
+        simulation_key = f"runtime-simulation-{uuid4()}"
+        simulated = client.post(
+            "/api/v1/simulate/season", headers={**headers, "Idempotency-Key": simulation_key},
+            json={"weather": weather, "crop_parameters": crop, "soil": {"rew_mm": 7, "layers": layers},
+                  "planting_date": date(1979, 10, 15).isoformat(), "irrigation_policy": {"mode": "RAINFED"}},
+        )
+        assert simulated.status_code == 202, simulated.text
+        simulation_job_id = simulated.json()["job_id"]
+        with session_factory() as session, session.begin():
+            claimed = PostgresJobQueue(session).claim(
+                limit=1, kind="simulate_season", idempotency_key=simulation_key,
+            )
+            assert claimed
+            simulation_id, simulation_payload = claimed[0].id, dict(claimed[0].payload)
+        simulation_result = job_handlers["simulate_season"](simulation_payload)
+        with session_factory() as session, session.begin():
+            PostgresJobQueue(session).complete(simulation_id, simulation_result)
+        simulation_completed = client.get(f"/api/v1/jobs/{simulation_job_id}", headers=headers)
+        assert simulation_completed.status_code == 200
+        assert simulation_completed.json()["status"] == "SUCCEEDED"
+        assert simulation_completed.json()["result"]["engine_id"] == "aquacrop_native"
+
+        today = client.post("/api/v1/coach/today", headers=headers, json={})
+        assert today.status_code == 200, today.text
+        assert today.json()["cards"][0]["banner"]
+        thread_id = f"demo-{uuid4()}"
+        chat = client.post("/api/v1/agent/chat", headers=headers,
+                           json={"thread_id": thread_id, "message": "Summarize my demo farm status."})
+        assert chat.status_code == 200, chat.text
+        assert "event: message" in chat.text and "DEMO DATA" in chat.text
+        from farm_twin.db.models import AgentCheckpointORM
+
+        with session_factory() as session:
+            saved_checkpoint = session.scalar(select(AgentCheckpointORM).where(AgentCheckpointORM.thread_id == thread_id))
+            assert saved_checkpoint is not None
+            assert saved_checkpoint.metadata_json["provider"] == "fake"
+
+        from farm_twin.db.models import RecommendationORM
+
+        recommendation_id = uuid4()
+        with session_factory() as session, session.begin():
+            session.add(RecommendationORM(
+                id=recommendation_id, summary="DEMO approval test", expected={}, evidence_refs=[],
+                assumptions=["DEMO DATA"], status="PENDING",
+            ))
+        approved = client.post(
+            f"/api/v1/recommendations/{recommendation_id}/approve", headers=headers,
+            json={"note": "approved in demo"},
+        )
+        assert approved.status_code == 200, approved.text
+        assert approved.json()["decision"] == "APPROVED"
