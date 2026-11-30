@@ -253,6 +253,22 @@ class SQLApplicationService:
             AuditRepo(session).append(actor, "plot.create", "plot", item.id, None,
                                       {"name": item.name, "area_m2": item.area_m2})
             return self._public_plot(session.get(PlotORM, self._uuid(item.id)))
+        if operation == "plot_state":
+            plot_id = self._uuid(path["plot_id"])
+            plot = session.get(PlotORM, plot_id)
+            if plot is None:
+                raise APIServiceError(404, "plot not found")
+            as_of = date.fromisoformat(query["date"]) if query.get("date") else date.today()
+            observations = session.scalars(
+                select(ObservationORM).where(
+                    ObservationORM.plot_id == plot_id,
+                    ObservationORM.observed_at <= datetime.combine(as_of, datetime.max.time(), tzinfo=timezone.utc),
+                    ObservationORM.superseded_by.is_(None),
+                ).order_by(ObservationORM.observed_at)
+            )
+            return {"plot": self._public_plot(plot), "as_of": as_of.isoformat(),
+                    "observations": [self._public_observation(row) for row in observations],
+                    "state": None, "state_provenance": "MISSING"}
         if operation in {"observations_list", "observations_create"}:
             plot_id = self._uuid(path["plot_id"])
             plot = session.get(PlotORM, plot_id)

@@ -39,6 +39,10 @@ def test_runtime_service_authenticates_seed_user_and_reads_postgis_property() ->
         assert plots.status_code == 200 and len(plots.json()) == 3
         plot_id = plots.json()[0]["id"]
         headers = {"Authorization": f"Bearer {token}"}
+        plot_state = client.get(f"/api/v1/plots/{plot_id}/state?date=2026-11-30", headers=headers)
+        assert plot_state.status_code == 200
+        assert plot_state.json()["plot"]["id"] == plot_id
+        assert plot_state.json()["state_provenance"] == "MISSING"
         requests = [
             client.get(f"/api/v1/plots/{plot_id}/zones", headers=headers),
             client.put(f"/api/v1/plots/{plot_id}/zones", headers=headers, json={"zones": []}),
