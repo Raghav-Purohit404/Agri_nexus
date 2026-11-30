@@ -654,3 +654,7 @@ last_updated: 2026-12-01
 - Per-task status: W5-A plot edit path PASS for the named API/UI flows; plot deletion and other farm/crop/soil/water profile forms remain open.
 - Live-stack check after API restart: `/health` returned `ok`, `/ready` returned `ready`, and authenticated admin PUT of the existing demo plot returned its backend name and area (74.32243200041952 m²). OpenAPI type generation measured 50 operation contracts after adding the plot edit operation. API and UI edits are now on the running stack.
 - Live browser regression: Farm setup plot edit and restoration of the original seeded name passed in both Playwright desktop and mobile projects (2 passed) against the real PostGIS/API stack; the seeded geometry and name were restored by the test.
+
+### Plot editing browser evidence (2026-12-01)
+- Playwright exercised Farm setup plot edit and restored the original seeded name on both configured desktop/mobile projects: 2 passed against the live PostGIS-backed stack. Full unit suite remains 42 passed and the TypeScript/Vite build passed; this E2E is additional live evidence.
+- Per-task status: W5-A plot editing PASS for these flows; overall W5-A PARTIAL. Browser full-matrix 429 issue remains open.
