@@ -9,6 +9,7 @@ Integration & contract tests for Wave 4B FastAPI REST Runtime & Worker against R
 
 from __future__ import annotations
 
+import json
 from uuid import uuid4
 
 import pytest
@@ -60,7 +61,7 @@ def test_health_openapi_and_auth_rbac(api_client: TestClient) -> None:
         for method, item in path_item.items()
         if method in {"get", "post", "put", "patch", "delete"}
     }
-    assert len(operation_ids) == 47
+    assert len(operation_ids) == 49
     assert {
         "/api/v1/plots/{plot_id}/zones", "/api/v1/evaluate", "/api/v1/spacing/plan",
         "/api/v1/hydraulics/design", "/api/v1/shading/evaluate", "/api/v1/emulator/what-if",
@@ -77,6 +78,72 @@ def test_health_openapi_and_auth_rbac(api_client: TestClient) -> None:
         json={"note": "test"},
     )
     assert r_rbac.status_code == 403
+
+
+def test_batch_documents_persist_categories_and_property_associations(api_client: TestClient, request: pytest.FixtureRequest) -> None:
+    """Different categories in one upload remain distinct and restart-readable in PostGIS."""
+    assert "/api/v1/uploads/documents" in api_client.get("/api/v1/openapi.json").json()["paths"]
+    denied = api_client.post(
+        "/api/v1/uploads/documents", headers={"Authorization": "Bearer viewer-tok"},
+        data={"metadata": json.dumps([{"category": "soil_report", "property_id": f"property_{uuid4()}"}])},
+        files=[("files", ("soil.csv", b"ph,7.1\n", "text/csv"))],
+    )
+    assert denied.status_code == 403
+    created = api_client.post(
+        "/api/v1/properties", headers={"Authorization": "Bearer admin-tok"},
+        json={"name": f"upload-test-{uuid4()}", "country_iso": "IN", "reference_point": [73.0243, 26.2389]},
+    )
+    assert created.status_code == 200
+    property_id = created.json()["id"]
+    def cleanup_test_property() -> None:
+        engine = create_engine(DB_URL, future=True)
+        from sqlalchemy import text
+        with engine.begin() as connection:
+            connection.execute(text("DELETE FROM property WHERE id = :id"), {"id": property_id.removeprefix("property_")})
+        engine.dispose()
+    request.addfinalizer(cleanup_test_property)
+    plot = api_client.post(
+        f"/api/v1/properties/{property_id}/plots", headers={"Authorization": "Bearer admin-tok"},
+        json={"name": "Upload test plot", "geometry": {"type": "Polygon", "coordinates": [[[73.024, 26.238], [73.025, 26.238], [73.025, 26.239], [73.024, 26.239], [73.024, 26.238]]]}},
+    )
+    assert plot.status_code == 200, plot.text
+    invalid_batch = api_client.post(
+        "/api/v1/uploads/documents", headers={"Authorization": "Bearer admin-tok"},
+        data={"metadata": json.dumps([
+            {"category": "soil_report", "property_id": property_id, "plot_id": plot.json()["id"]},
+            {"category": "weather_climate", "property_id": property_id, "plot_id": f"plot_{uuid4()}"},
+        ])},
+        files=[("files", ("soil.csv", b"ph,7.1\n", "text/csv")), ("files", ("weather.csv", b"rain,1\n", "text/csv"))],
+    )
+    assert invalid_batch.status_code == 422
+    assert api_client.get(f"/api/v1/properties/{property_id}/documents", headers={"Authorization": "Bearer admin-tok"}).json()["documents"] == []
+    upload = api_client.post(
+        "/api/v1/uploads/documents", headers={"Authorization": "Bearer admin-tok"},
+        data={"metadata": json.dumps([
+            {"category": "soil_report", "property_id": property_id, "plot_id": plot.json()["id"], "source": "test lab", "provenance": "IMPORTED"},
+            {"category": "weather_climate", "property_id": property_id, "source": "test station", "provenance": "IMPORTED"},
+        ])},
+        files=[
+            ("files", ("soil.csv", b"ph,7.1\n", "text/csv")),
+            ("files", ("weather.csv", b"date,rain_mm\n2026-01-01,2.4\n", "text/csv")),
+        ],
+    )
+    assert upload.status_code == 202, upload.text
+    records = upload.json()["documents"]
+    assert len(records) == 2
+    assert [item["category"] for item in records] == ["soil_report", "weather_climate"]
+    assert records[0]["plot_id"] == plot.json()["id"] and records[1]["plot_id"] is None
+    assert all(item["property_id"] == property_id and item["processing_status"] == "PENDING_PARSER" for item in records)
+    listing = api_client.get(f"/api/v1/properties/{property_id}/documents", headers={"Authorization": "Bearer admin-tok"})
+    assert listing.status_code == 200
+    assert {item["id"] for item in listing.json()["documents"]} == {item["id"] for item in records}
+    assert api_client.get(f"/api/v1/properties/{property_id}/documents", headers={"Authorization": "Bearer viewer-tok"}).status_code == 403
+    duplicate = api_client.post(
+        "/api/v1/uploads/documents", headers={"Authorization": "Bearer admin-tok"},
+        data={"metadata": json.dumps([{"category": "soil_report", "property_id": property_id, "plot_id": plot.json()["id"]}])},
+        files=[("files", ("soil.csv", b"ph,7.1\n", "text/csv"))],
+    )
+    assert duplicate.status_code == 202 and duplicate.json()["documents"][0]["duplicate"] is True
 
 
 def test_v2_10_operation_adapter_is_routed_and_missing_adapter_is_not_fabricated() -> None:

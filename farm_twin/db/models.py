@@ -11,12 +11,14 @@ from sqlalchemy import (
     ARRAY,
     BigInteger,
     CHAR,
+    CheckConstraint,
     Date,
     DateTime,
     Float,
     ForeignKey,
     Index,
     Integer,
+    LargeBinary,
     Text,
     UniqueConstraint,
     text,
@@ -88,6 +90,35 @@ class DatasetORM(Base):
     time_start: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     time_end: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     meta: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+
+
+class DocumentUploadORM(Base):
+    __tablename__ = "document_upload"
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True)
+    owner_id: Mapped[str] = mapped_column(Text, nullable=False)
+    property_id: Mapped[UUID] = mapped_column(ForeignKey("property.id", ondelete="CASCADE"), nullable=False)
+    plot_id: Mapped[UUID | None] = mapped_column(ForeignKey("plot.id", ondelete="CASCADE"))
+    category: Mapped[str] = mapped_column(Text, nullable=False)
+    filename: Mapped[str] = mapped_column(Text, nullable=False)
+    content_type: Mapped[str] = mapped_column(Text, nullable=False)
+    content_sha256: Mapped[str] = mapped_column(CHAR(64), nullable=False)
+    content_bytes: Mapped[bytes] = mapped_column(LargeBinary, nullable=False)
+    byte_size: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    source: Mapped[str | None] = mapped_column(Text)
+    observation_start: Mapped[date | None] = mapped_column(Date)
+    observation_end: Mapped[date | None] = mapped_column(Date)
+    provenance: Mapped[str] = mapped_column(Text, nullable=False, server_default="IMPORTED")
+    processing_status: Mapped[str] = mapped_column(Text, nullable=False, server_default="PENDING_PARSER")
+    validation_status: Mapped[str] = mapped_column(Text, nullable=False, server_default="PENDING_REVIEW")
+    metadata_json: Mapped[dict[str, Any]] = mapped_column("metadata", JSONB, nullable=False, server_default=text("'{}'::jsonb"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=text("now()"))
+    __table_args__ = (
+        Index("document_property_created_idx", "property_id", "created_at"),
+        Index("document_owner_hash_idx", "owner_id", "content_sha256"),
+        CheckConstraint("category IN ('soil_report','weather_climate','crop_cultivation','irrigation_water','groundwater_quality','farm_gis','satellite_remote_sensing','solar_energy','machinery_infrastructure','market_economics','sensor_iot','other')", name="document_upload_category_check"),
+        CheckConstraint("byte_size > 0 AND byte_size <= 26214400", name="document_upload_size_check"),
+        CheckConstraint("observation_start IS NULL OR observation_end IS NULL OR observation_start <= observation_end", name="document_upload_period_check"),
+    )
 
 
 class ScenarioORM(Base):

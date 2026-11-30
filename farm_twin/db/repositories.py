@@ -515,6 +515,57 @@ class AuditRepo(Repository):
         self.session.flush()
 
 
+class DocumentUploadRepo(Repository):
+    """Durably store uploaded document bytes and return metadata without blobs."""
+
+    def __init__(self, session: Session) -> None:
+        from farm_twin.db.models import DocumentUploadORM
+
+        super().__init__(session, DocumentUploadORM)
+
+    @staticmethod
+    def _public(row: Any, *, duplicate: bool = False) -> dict[str, Any]:
+        return {
+            "id": f"document_{row.id}", "owner_id": row.owner_id,
+            "property_id": f"property_{row.property_id}",
+            "plot_id": f"plot_{row.plot_id}" if row.plot_id else None,
+            "category": row.category, "filename": row.filename,
+            "content_type": row.content_type, "content_sha256": row.content_sha256,
+            "byte_size": row.byte_size, "source": row.source,
+            "observation_start": row.observation_start.isoformat() if row.observation_start else None,
+            "observation_end": row.observation_end.isoformat() if row.observation_end else None,
+            "provenance": row.provenance, "processing_status": row.processing_status,
+            "validation_status": row.validation_status, "metadata": row.metadata_json,
+            "created_at": row.created_at.isoformat() if row.created_at else None,
+            "duplicate": duplicate,
+        }
+
+    def create(self, values: dict[str, Any]) -> dict[str, Any]:
+        from sqlalchemy import select
+
+        existing = self.session.scalar(select(self.model).where(
+            self.model.owner_id == values["owner_id"],
+            self.model.property_id == values["property_id"],
+            self.model.plot_id == values["plot_id"],
+            self.model.category == values["category"],
+            self.model.content_sha256 == values["content_sha256"],
+        ).order_by(self.model.created_at).limit(1))
+        if existing is not None:
+            return self._public(existing, duplicate=True)
+        row = self.model(**values)
+        self.session.add(row)
+        self.session.flush()
+        return self._public(row)
+
+    def list_for_property(self, property_id: UUID) -> list[dict[str, Any]]:
+        from sqlalchemy import select
+
+        rows = self.session.scalars(select(self.model).where(
+            self.model.property_id == property_id,
+        ).order_by(self.model.created_at, self.model.id))
+        return [self._public(row) for row in rows]
+
+
 class ObservationRepo:
     """Append-only observation insertion; ORM model is supplied by caller."""
 

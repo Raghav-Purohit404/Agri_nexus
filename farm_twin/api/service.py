@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from contextvars import ContextVar
 from datetime import date, datetime, timezone
+import hashlib
 import json
 from typing import Any, Callable
 from uuid import uuid4
@@ -18,7 +19,7 @@ from farm_twin.db.models import (
     PropertyORM, RecommendationORM, ScenarioORM, VariableDefORM,
 )
 from farm_twin.db.repositories import (
-    ApprovalRepo, AuditRepo, ObservationRepo, OutcomeRepo, PlotRepo, PropertyRepo,
+    ApprovalRepo, AuditRepo, DocumentUploadRepo, ObservationRepo, OutcomeRepo, PlotRepo, PropertyRepo,
     RecommendationRepo,
 )
 from farm_twin.domain.property_plot import LandUse, Plot, Property
@@ -99,7 +100,7 @@ class SQLApplicationService:
                 return False
         if operation.startswith("calibration_") and operation != "calibration_status" and "ADMIN" not in roles:
             return False
-        if operation in {"properties_create", "plots_create", "observations_create", "outcome_create",
+        if operation in {"properties_create", "plots_create", "observations_create", "outcome_create", "document_upload",
                          "scenarios_create", "scenario_update", "scenario_delete", "scenario_run",
                          "simulate", "optimize"} and not roles.intersection({"FARMER", "ADMIN", "AGRONOMIST_ADVISOR"}):
             return False
@@ -128,6 +129,60 @@ class SQLApplicationService:
         if self.upload_ingestor is None:
             raise APIServiceError(503, "soil-report parser/storage adapter is not configured")
         return self.upload_ingestor(filename, data, content_type)
+
+    def store_documents(self, documents: list[dict[str, Any]], principal: dict[str, Any]) -> list[dict[str, Any]]:
+        """Store a fully validated file batch atomically with category and provenance metadata."""
+        from farm_twin.db.models import PlotORM, PropertyORM
+
+        actor = str(principal["sub"])
+        prepared = []
+        for document in documents:
+            metadata = document["metadata"]
+            property_id = self._uuid(str(metadata["property_id"]))
+            plot_id = self._uuid(str(metadata["plot_id"])) if metadata.get("plot_id") else None
+            try:
+                start = date.fromisoformat(metadata["observation_start"]) if metadata.get("observation_start") else None
+                end = date.fromisoformat(metadata["observation_end"]) if metadata.get("observation_end") else None
+            except ValueError as exc:
+                raise APIServiceError(422, "observation dates must use YYYY-MM-DD") from exc
+            if start and end and start > end:
+                raise APIServiceError(422, "observation_start must not be after observation_end")
+            content = document["content"]
+            prepared.append({
+                "id": uuid4(), "owner_id": actor, "property_id": property_id, "plot_id": plot_id,
+                "category": str(metadata["category"]), "filename": document["filename"][:255],
+                "content_type": document["content_type"], "content_sha256": hashlib.sha256(content).hexdigest(),
+                "content_bytes": content, "byte_size": len(content), "source": str(metadata.get("source") or "")[:500] or None,
+                "observation_start": start, "observation_end": end, "provenance": "IMPORTED",
+                "processing_status": "PENDING_PARSER", "validation_status": "PENDING_REVIEW", "metadata_json": {},
+            })
+        with self.session_factory() as session, session.begin():
+            for values in prepared:
+                if session.get(PropertyORM, values["property_id"]) is None:
+                    raise APIServiceError(404, "property not found")
+                if values["plot_id"]:
+                    plot = session.get(PlotORM, values["plot_id"])
+                    if plot is None or plot.property_id != values["property_id"]:
+                        raise APIServiceError(422, "plot does not belong to the selected property")
+            repository = DocumentUploadRepo(session)
+            results = []
+            for values in prepared:
+                response = repository.create(values)
+                if not response["duplicate"]:
+                    AuditRepo(session).append(actor, "document.upload", "document", response["id"], None,
+                                              {"property_id": response["property_id"], "plot_id": response["plot_id"],
+                                               "category": response["category"], "content_sha256": response["content_sha256"]})
+                results.append(response)
+            return results
+
+    def list_property_documents(self, property_id: str) -> list[dict[str, Any]]:
+        from farm_twin.db.models import PropertyORM
+
+        identifier = self._uuid(property_id)
+        with self.session_factory() as session:
+            if session.get(PropertyORM, identifier) is None:
+                raise APIServiceError(404, "property not found")
+            return DocumentUploadRepo(session).list_for_property(identifier)
 
     def _tenant(self) -> str:
         principal = self._principal.get()

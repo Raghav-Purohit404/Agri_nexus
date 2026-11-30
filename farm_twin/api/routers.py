@@ -30,7 +30,7 @@ def create_app(service: Any = None):
         import asyncio
         import inspect
 
-        from fastapi import FastAPI, HTTPException, UploadFile, File, Header, Request
+        from fastapi import FastAPI, HTTPException, UploadFile, File, Header, Request, Form
         from fastapi.responses import JSONResponse
         from fastapi.middleware.cors import CORSMiddleware
     except ImportError as exc:
@@ -339,5 +339,75 @@ def create_app(service: Any = None):
             if status_code is not None:
                 raise HTTPException(int(status_code), str(exc)) from exc
             raise
+
+    document_categories = {
+        "soil_report", "weather_climate", "crop_cultivation", "irrigation_water",
+        "groundwater_quality", "farm_gis", "satellite_remote_sensing", "solar_energy",
+        "machinery_infrastructure", "market_economics", "sensor_iot", "other",
+    }
+
+    @app.post("/api/v1/uploads/documents", status_code=202)
+    async def upload_documents(request: Request, files: list[UploadFile] = File(...), metadata: str = Form(...)):
+        if service is None or not hasattr(service, "store_documents"):
+            raise HTTPException(503, "durable document storage is not configured")
+        try:
+            entries = json.loads(metadata)
+        except (TypeError, json.JSONDecodeError) as exc:
+            raise HTTPException(422, "metadata must be a JSON array") from exc
+        if not isinstance(entries, list) or len(entries) != len(files) or not files:
+            raise HTTPException(422, "provide one metadata entry per uploaded file")
+        prepared = []
+        total_size = 0
+        for file, item in zip(files, entries, strict=True):
+            if not isinstance(item, dict) or item.get("category") not in document_categories:
+                raise HTTPException(422, "each file requires a supported category")
+            property_id = str(item.get("property_id", ""))
+            plot_id = str(item.get("plot_id", "")) or None
+            await authorize(request, "document_upload", {"property_id": property_id, "plot_id": plot_id})
+            content_type = (file.content_type or "application/octet-stream").lower()
+            data = await file.read(MAX_UPLOAD_BYTES + 1)
+            total_size += len(data)
+            if not data or len(data) > MAX_UPLOAD_BYTES or total_size > MAX_UPLOAD_BYTES:
+                raise HTTPException(413, "document batch must be between 1 byte and 25 MB")
+            if content_type == "application/pdf" and not data.startswith(b"%PDF-"):
+                raise HTTPException(415, "file content does not match PDF declaration")
+            if content_type in {"text/csv", "text/plain"}:
+                try:
+                    data.decode("utf-8-sig")
+                except UnicodeDecodeError as exc:
+                    raise HTTPException(415, "text upload must be valid UTF-8") from exc
+            elif content_type in {"application/json", "application/geo+json"}:
+                try:
+                    json.loads(data)
+                except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+                    raise HTTPException(415, "JSON upload is invalid") from exc
+            elif content_type == "application/zip" and not data.startswith((b"PK\x03\x04", b"PK\x05\x06", b"PK\x07\x08")):
+                raise HTTPException(415, "file content does not match ZIP declaration")
+            elif content_type not in {"application/pdf", "text/csv", "text/plain", "application/json", "application/geo+json", "application/zip"}:
+                raise HTTPException(415, "unsupported document content type")
+            scanner = getattr(service, "upload_scanner", None)
+            if scanner is not None:
+                clean = scanner(data, file.filename, content_type)
+                if hasattr(clean, "__await__"):
+                    clean = await clean
+                if not clean:
+                    raise HTTPException(422, "upload rejected by malware scanning hook")
+            prepared.append({"metadata": item, "filename": file.filename or "upload", "content_type": content_type, "content": data})
+        try:
+            documents = await asyncio.to_thread(service.store_documents, prepared, request.state.principal)
+        except Exception as exc:
+            status_code = getattr(exc, "status_code", None)
+            if status_code is not None:
+                raise HTTPException(int(status_code), str(exc)) from exc
+            raise
+        return {"documents": documents, "must_show": "Files are stored as IMPORTED; parser and validation review are pending."}
+
+    @app.get("/api/v1/properties/{property_id}/documents")
+    async def property_documents(request: Request, property_id: str):
+        await authorize(request, "documents_list", {"property_id": property_id})
+        if service is None or not hasattr(service, "list_property_documents"):
+            raise HTTPException(503, "durable document storage is not configured")
+        records = await asyncio.to_thread(service.list_property_documents, property_id)
+        return {"documents": records}
 
     return app
