@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import csv
 from pathlib import Path
+import shutil
+import subprocess
+from uuid import uuid4
 
 from tools.make_sbom import build_sbom
 from tools.licence_audit import find_violations
@@ -34,3 +37,44 @@ def test_release_notes_include_all_four_levels() -> None:
     notes = generate_release_notes(Path("status.yaml"))
     assert "Coded" in notes and "Tested" in notes and "Integrated" in notes and "Validated" in notes
     assert "farm_twin.mlops" in notes
+
+
+def test_backup_restore_round_trip_uses_real_postgis(tmp_path: Path) -> None:
+    """Exercise the repository backup/restore scripts and verify the isolated restored DB."""
+    docker = shutil.which("docker")
+    powershell = shutil.which("powershell") or shutil.which("pwsh")
+    if docker is None or powershell is None:
+        import pytest
+
+        pytest.skip("requires Docker and PowerShell to exercise the PostGIS backup script")
+    container = "farm_twin_postgis"
+    state = subprocess.run(
+        [docker, "inspect", "--format", "{{.State.Running}}", container], capture_output=True, text=True
+    )
+    if state.returncode != 0 or state.stdout.strip() != "true":
+        import pytest
+
+        pytest.skip("requires the live farm_twin_postgis container")
+
+    target = f"ft_restore_test_{uuid4().hex[:12]}"
+    backup = tmp_path / "farm_twin-test.dump"
+    script = Path("scripts/backup_restore.ps1").resolve()
+    try:
+        created = subprocess.run(
+            [powershell, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(script),
+             "-Action", "backup", "-BackupFile", str(backup)],
+            capture_output=True, text=True, check=True, timeout=120,
+        )
+        assert backup.is_file() and backup.stat().st_size > 0, created.stdout + created.stderr
+        restored = subprocess.run(
+            [powershell, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(script),
+             "-Action", "restore", "-BackupFile", str(backup), "-RestoreDatabase", target],
+            capture_output=True, text=True, check=True, timeout=180,
+        )
+        assert "Restore verified:" in restored.stdout
+        assert "tables=" in restored.stdout
+    finally:
+        subprocess.run(
+            [docker, "exec", container, "dropdb", "-U", "farm_twin", "--if-exists", target],
+            capture_output=True, text=True, check=False, timeout=30,
+        )
