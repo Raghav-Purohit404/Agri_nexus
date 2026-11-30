@@ -68,6 +68,8 @@
 - W6-D: `20939fc` — `[W6-D] test isolated PostGIS backup restore`
 - TYPES/Ruff: `359f58d` — `[TYPES] ratchet mypy errors and clear active Ruff findings`
 - W3-GATE: `06be106` — `[W3-GATE] require identical held-out truth values`
+- W6-D verification docs: `7e50829` — `[W6-D] record isolated restore verification`
+- FINAL reconciliation: `e523aa5` — `[FINAL-REPORT] reconcile task evidence and resume state`
 - W6-D: `54fb51d` — `[W6-D] add hardening and operational verification`
 - FINAL-HALO: `fe4f798` — `[FINAL-HALO] verify skeleton integration boundaries`
 - The final report commit is recorded in Git history and the chat completion summary.
