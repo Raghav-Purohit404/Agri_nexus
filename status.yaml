@@ -375,7 +375,7 @@ modules:
     tested: true
     integrated: true
     validated: false
-    evidence: Synthetic fixture coverage 0.8967 and 6.37x speed ratio pass; real AquaCrop 3.1.2 benchmark measured 0.92 held-out season coverage and 147842x prediction-only ratio on 300 simulator-generated plot-seasons; no D1 promotion because calibrated multiplier comparison remains absent.
+    evidence: "Real AquaCrop 3.1.2 benchmark on 300 simulator outcomes measured 0.92 held-out season coverage; same-season calibrated multiplier comparison SS=0.78088 (paired scenario-bootstrap 95% interval 0.75094-0.81478), candidate CRPS 0.12921 vs baseline 0.87388, prediction-only ratio 153204x. NOT PROMOTED: only one held-out year and no prior promoted emulator parameter set; no field validation."
   farm_twin.coach:
     coded: true
     tested: true

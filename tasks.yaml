@@ -336,10 +336,11 @@ tasks:
   - experiments/benchmark_real_aquacrop_emulator.py
   - tests/test_real_aquacrop_emulator_benchmark.py
   - docs/benchmarks/real_aquacrop_fasttwin_50_181.json
-  pytest: 'New benchmark helper tests: 2 passed; real AquaCrop benchmark completed with 300 plot-seasons, 0.92 held-out coverage, 0.2330 t/ha RMSE, and 147842x prediction-only speed ratio. NOT PROMOTED: calibrated multiplier baseline comparison remains absent.'
+  - docs/benchmarks/d1_real_aquacrop_fasttwin_50_181.json
+  pytest: 'Benchmark helper tests: 5 passed; real AquaCrop: 300 plot-seasons, 0.92 FastTwin coverage, 0.2330 RMSE, 153204x prediction-only ratio. D1 same-season multiplier comparison: SS=0.78088 (paired scenario-bootstrap 95% interval 0.75094-0.81478), candidate CRPS=0.12921 vs baseline 0.87388. NOT PROMOTED: one held-out season and emulator prior-stability unavailable.'
   date: '2026-11-30'
-  evidence: Actual AquaCrop-OSPy 3.1.2 output; held-out year is season 5; code/data/simulator hashes and seed recorded in RESULT_W3.md and benchmark JSON.
-  next_step: 'Fair season-blocked comparison against the calibrated multiplier baseline; collect the D1 evidence needed before considering promotion.'
+  evidence: Actual AquaCrop-OSPy 3.1.2; fit seasons 0-3, calibration season 4, held-out season 5; hashes/seed in RESULT_W3.md and D1 benchmark JSON. Simulator-only and not field validated.
+  next_step: 'Collect additional independent held-out seasons and define/recover the prior promoted parameter version before reevaluating D1 promotion; preserve the calibrated-multiplier production/default.'
 - id: W4-A
   wave: WAVE_4
   title: 'DECISION & FINANCE: Payoff tables, CVaR MILP, Pyomo + HiGHS, financial metrics,

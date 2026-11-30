@@ -1,9 +1,16 @@
 # RESUME_HERE
-last_completed_task: Post-D8 payoff/E1-E4 rerun audit (commit pending): 12 payoff/CVaR fixture tests passed; E1-E4 entrypoints now explicitly report NOT RUN
-in_progress_task: Build the D1-calibrated-multiplier vs FastTwin season-blocked comparison using the real AquaCrop outcome generator; then mobile map input and broader UI workflow per latest mandate; do not implement HALO internals
-next_3_tasks: D1 fair holdout comparison; mobile map pointer/touch support; farm/plot onboarding and multi-category uploads audit
+last_completed_task: D1 calibrated-multiplier comparison on real AquaCrop outcomes (result commit pending): 300 outcomes, SS 0.78088; NOT PROMOTED due one held-out year and no prior emulator version
+in_progress_task: Implement and test mobile map pointer/touch drawing while preserving existing map interactions; then audit farm/plot onboarding and multi-category uploads; do not implement HALO internals
+next_3_tasks: mobile polygon touch/edit/cancel/delete tests; farm/plot onboarding and batch document association; shared rate limiting and durable audit/privacy review
 blockers / needs-developer-decision: no blocker for the local demo or D8. Native implementation remains experimental with 3 strict Tunis xfails; demo remains visibly labelled native engine not reference-matched. Mobile map drawing has no touch handler. Keep the local stack running.
 last_updated: 2026-11-30
+
+### D1 multiplier comparator checkpoint
+- Real AquaCrop-OSPy 3.1.2; 50 LHS parameter sets × six Tunis seasons = 300 simulator outcomes. Fit seasons 0–3, calibration season 4, held-out season 5. Generic crop baseline was simulated by the same reference engine. Calibration multiplier is least-squares `f_hat` on fit seasons; 4,000 paired scenario/season bootstrap draws, seed 182; no fabricated observation sigma or Bayesian prior.
+- Same held-out year (50 scenarios): calibrated multiplier RMSE 1.06317 t/ha, CRPS 0.87388, coverage 0.08; FastTwin RMSE 0.23296, CRPS 0.12921, coverage 0.92. SS=0.78088; paired scenario-bootstrap 95% interval 0.75094–0.81478. FastTwin benchmark coverage 0.92 and prediction-only ratio 153204x.
+- Numeric metrics pass on this one-year simulator holdout. **NOT PROMOTED**: one held-out year does not establish multi-season generalization and there is no prior promoted emulator version for stability. Bootstrap uncertainty is across scenarios, not years. No field validation/default engine change.
+- Code commit `920e4c2`; result artifact `docs/benchmarks/d1_real_aquacrop_fasttwin_50_181.json`; full results and conditions in `RESULT_W3.md`. Benchmark helper tests: 5 passed; Ruff passed.
+- Per-task status: D1 comparison PARTIAL / NOT PROMOTED; emulator remains experimental; new independent season evidence required.
 
 ### Post-D8 experiment rerun audit
 - Payoff/CVaR tests ran: `tests/test_optimization.py tests/test_p09_p16_contracts.py` — 12 passed. These use deterministic in-test arrays and are not farm economic/payoff measurements.
