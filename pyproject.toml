@@ -62,6 +62,12 @@ testpaths = ["tests"]
 [tool.ruff]
 target-version = "py311"
 line-length = 120
+extend-exclude = [
+  # Preserve old blueprint copies and the archived prototype without Ruff noise.
+  "FarmDigitalTwin_Technical_Blueprint/**",
+  "docs/blueprint/**",
+  "tests/golden/cvar_milp_prototype.py",
+]
 
 [tool.mypy]
 python_version = "3.11"

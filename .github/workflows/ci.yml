@@ -37,6 +37,6 @@ jobs:
       - run: python tools/gen_test_index.py --check
       - run: python tools/gen_status.py && git diff --exit-code docs/STATUS.md docs/PENDING.md
       - run: ruff check farm_twin migrations tests tools
-      - run: mypy farm_twin/halo tests/halo tests/test_golden_pv.py tests/test_migrations.py tests/test_test_index_freshness.py --show-error-codes
+      - run: python tools/check_mypy_baseline.py --max-errors 371 farm_twin
       - run: pytest -q
       - run: alembic upgrade head

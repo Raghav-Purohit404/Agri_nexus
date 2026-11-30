@@ -9,7 +9,6 @@ clear-sky PV estimate, and a finance scenario using only user-entered prices.
 from __future__ import annotations
 
 from datetime import date
-import math
 
 import pandas as pd
 
@@ -29,10 +28,9 @@ def build_demo_state(
     *, area_m2: float, theta: float, date_today: date, crop_name: str, latitude: float, longitude: float,
 ) -> FarmState:
     """Construct the demo FarmState with explicit ESTIMATED provenance."""
-    uncertainty = lambda sd: Uncertainty(kind="sd", sd=sd)
     def q(value: float, unit: str, sd: float) -> Quantified[float]:
         return estimated(value, unit, method="demo_scenario_input; not a farm observation",
-                         parent_ids=[], uncertainty=uncertainty(sd), model_version="demo-1")
+                         parent_ids=[], uncertainty=Uncertainty(kind="sd", sd=sd), model_version="demo-1")
 
     property_obj = Property(name="Example Rajasthan property", country_iso="IN", region_code="IN-RJ",
                             reference_point=(longitude, latitude), tz="Asia/Kolkata", currency="INR", area_m2=area_m2)
