@@ -136,6 +136,26 @@ test('opens farm setup and reads existing farms and plot associations from PostG
   await expect(page.getByRole('alert')).toHaveCount(0);
 });
 
+test('zooms and pans the plot map on touch and resets to the whole plot', async ({ page }, info) => {
+  const map = page.locator('svg.plot-svg');
+  const before = await map.getAttribute('viewBox');
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  const zoomed = await map.getAttribute('viewBox');
+  expect(zoomed).not.toBe(before);
+  await page.getByRole('button', { name: 'Reset map view' }).click();
+  expect(await map.getAttribute('viewBox')).toBe(before);
+  if (info.project.name === 'mobile') {
+    const box = await map.boundingBox();
+    expect(box).not.toBeNull();
+    for (const [type, x, y] of [['pointerdown', 360, 300], ['pointermove', 330, 280], ['pointerup', 330, 280]] as const) {
+      await map.evaluate((svg, point) => (svg as SVGSVGElement).dispatchEvent(new PointerEvent(point.type, {
+        bubbles: true, pointerId: 31, pointerType: 'touch', isPrimary: true, clientX: point.x, clientY: point.y,
+      })), { type, x: box!.x + x, y: box!.y + y });
+    }
+    expect(await map.getAttribute('viewBox')).not.toBe(before);
+  }
+});
+
 test('shows optimization as not configured when no payoff/capex inputs exist', async ({ page }) => {
   await page.getByRole('tab', { name: 'Compare' }).click();
   await expect(page.getByText(/No measured payoff matrix or capex data/)).toBeVisible();
