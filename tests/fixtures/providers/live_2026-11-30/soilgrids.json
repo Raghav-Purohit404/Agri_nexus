@@ -1,0 +1,1 @@
+{"geometry":{"coordinates":[73.0243,26.2389],"type":"Point"},"properties":{"layers":[{"depths":[{"label":"0-5cm","range":{"bottom_depth":5,"top_depth":0,"unit_depth":"cm"},"values":{"mean":null}}],"name":"clay","unit_measure":{"d_factor":10,"mapped_units":"g/kg","target_units":"%","uncertainty_unit":""}}]},"query_time_s":0.3054933547973633,"type":"Feature"}
