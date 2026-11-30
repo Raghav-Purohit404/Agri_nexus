@@ -1,9 +1,9 @@
 # RESUME_HERE
-last_completed_task: D1 calibrated-multiplier comparison on real AquaCrop outcomes (committed 51b7e98; status regenerated 9647188): 300 outcomes, SS 0.78088; NOT PROMOTED due one held-out year and no prior emulator version
-in_progress_task: Complete W5-A polygon editing/onboarding and multi-category batch uploads; then shared rate limiting/audit/privacy. Mobile touch drawing is committed and tested; preserve the API 429 full-suite finding. Do not implement HALO internals.
-next_3_tasks: W5-A polygon vertex edit and onboarding; multi-category batch document uploads; shared rate limiting with durable audit/privacy.
-blockers / needs-developer-decision: full 16-case Playwright matrix reached API HTTP 429 on final mobile axe test after 14 passes and 1 intentional skip; focused draw/cancel flows and build pass. Native implementation remains experimental with 3 strict Tunis xfails; demo remains visibly labelled native engine not reference-matched. Keep the local stack running.
-last_updated: 2026-11-30
+last_completed_task: W5-A mobile zone edit/delete and Farm setup foundation; backend document-batch persistence committed 64d7843. API migration 0004 applied; remaining onboarding and ingestion workflows stay partial.
+in_progress_task: Finish Task 4 onboarding/drafts, plot detail editing and document parser/review workflows; then Task 5 shared rate limiting, durable audit and privacy. Map pan/zoom and freeform boundary drawing remain open. Do not implement HALO internals.
+next_3_tasks: finish Task 4 onboarding edits/drafts and category-specific parsing/retry; implement Task 5 shared limiter/audit/privacy; continue Task 6 mypy and coverage.
+blockers / needs-developer-decision: full browser matrix last measured 14 passes, 1 expected desktop-only skip, 1 failure from API HTTP 429 at the final mobile axe setup. Focused draw/edit/delete, farm setup/document-list flows pass. Category-specific parsers, freeform map boundaries, pan/zoom, and privacy/hardening remain open. Keep the local stack running.
+last_updated: 2026-12-01
 
 ### D1 multiplier comparator checkpoint
 - Real AquaCrop-OSPy 3.1.2; 50 LHS parameter sets × six Tunis seasons = 300 simulator outcomes. Fit seasons 0–3, calibration season 4, held-out season 5. Generic crop baseline was simulated by the same reference engine. Calibration multiplier is least-squares `f_hat` on fit seasons; 4,000 paired scenario/season bootstrap draws, seed 182; no fabricated observation sigma or Bayesian prior.
@@ -629,3 +629,11 @@ last_updated: 2026-11-30
 - Selected zones now expose editable shell-corner handles and a delete-selected action. Pointer cancel clears both active paint and vertex gestures. Store rejects corner changes outside plot bounds and rejects degenerate or self-intersecting rings; area is recalculated from persisted geometry using the existing geometry kernel.
 - Verification: full frontend unit tests 37 passed; TypeScript/Vite production build passed; live PostGIS desktop draw/edit/delete 1 passed; mobile touch draw/edit/delete 1 passed; mobile touch cancel/degenerate 1 passed. Earlier farm setup read-only E2E 1 passed.
 - Per-task status: W5-A map tools PARTIAL/PASS for exercised zone paths. Native mobile Safari not run. Freeform farm-boundary drawing and map pan/zoom remain unimplemented; full browser matrix has the separate API 429 issue.
+
+
+### Categorized document persistence and UI checkpoint (2026-12-01)
+- Applied Alembic 0004 forward to real PostGIS; document bytes, hashes, category, optional plot association, source, dates, provenance, processing and review states persist. The batch is atomic; duplicate content is identified. Twelve categories are accepted; parsing remains pending.
+- Real DB test: `tests/test_api.py` + `tests/test_migrations.py::test_orm_schema_divergence` — 8 passed. It covers mixed category batch, property/plot association, duplicate detection, viewer rejection, invalid plot atomic rollback, list/restart visibility. Focused Ruff passed; frontend: 40 passed/build passed; live mobile Farm setup/document listing 1 passed.
+- Live API was restarted onto the updated code, then `/health` and `/ready` returned `ok`/`ready`; OpenAPI 49 operations, 40 paths, 46 JSON 200 response schemas. PostGIS and frontend remain running.
+- Task 4 status: PARTIAL — UI supports farm and plot creation from user-supplied location/GeoJSON and multi-file category selection with plot/source/date metadata. Parser execution, review/correction, resumable drafts, crop/soil/water detail forms, file history/versioning and privacy deletion remain open.
+- Task 3 status: PARTIAL — touch zone draw/edit/delete/cancel works; freeform boundary drawing and pan/zoom remain unimplemented.

@@ -1,6 +1,6 @@
 # Farm Digital Twin audit and completion report
 
-**Date:** 2026-11-30 (Asia/Kolkata; demo checkpoint appended)
+**Date:** 2026-12-01 (Asia/Kolkata; follow-up checkpoint appended)
 **Overall disposition:** PARTIAL. The audit/repair cycles, W6-D hardening, and HALO boundary verification are complete. Passing code tests do not establish field or model validation.
 
 ## Latest measured coverage
@@ -12,7 +12,8 @@ Full pinned Python 3.11 run: **201 passed, 17 skipped, 3 xfailed**; whole-packag
 | Task | Result | Evidence / remaining work |
 |---|---|---|
 | Phase A disk audit | DONE | [AUDIT_2026-11-29.md](docs/AUDIT_2026-11-29.md), task/status ledgers and test index refreshed. |
-| W5-A frontend | PASS1 | npm production build and 36 unit tests passed; live Playwright mobile draw/cancel/degenerate tests and desktop draw regression passed; existing serious/critical axe checks passed on desktop and mobile. Real backend plot edit/evaluate flow passed; optimization remains visibly NOT CONFIGURED without measured payoff/capex. |
+| W5-A frontend | PASS1 | npm production build and 40 unit tests passed; live Playwright mobile draw/cancel/degenerate tests and desktop draw regression passed; existing serious/critical axe checks passed on desktop and mobile. Real backend plot edit/evaluate flow passed; optimization remains visibly NOT CONFIGURED without measured payoff/capex. |
+| W5-A setup/documents | PARTIAL | Real PostGIS onboarding reads/writes farms and caller-supplied GeoJSON plots; 8 API/schema checks passed. 12 upload categories support atomic batch persistence, per-file plot/source/date associations, duplicate detection, and explicit parser/review-pending status; frontend unit suite 40 passed, production build passed, and live mobile farm/document-list E2E 1 passed. Category-specific parsing, resumable drafts, plot edit/removal, and validation corrections remain open. |
 | W5-B coach | PARTIAL | PostgreSQL consent, user-data, tombstone, and offline-queue repositories survive session restart. Coach runtime injection, PDF/layout acceptance, and unsourced CVaR mapping remain open. |
 | W5-C agents | PARTIAL | Governed registry and safety gates exist; checkpoint event storage survives a database-session restart. Graph-native LangGraph checkpoint/audit wiring, service workers, and full resume integration remain open. |
 | W6-A MLOps | PARTIAL | 7 focused tests passed. Stores and training/production pipeline wiring remain incomplete. |
@@ -24,7 +25,7 @@ Full pinned Python 3.11 run: **201 passed, 17 skipped, 3 xfailed**; whole-packag
 | Post-D8 payoff / E1â€“E4 audit | PARTIAL | Payoff/CVaR fixture regressions: 12 passed. E1â€“E4 rerun entrypoints now report NOT RUN instead of fixed copied metrics; blockers and individual status are in `RESULT_W0.md` and `RESULT_W2A.md`. |
 | W3-EMU real-simulator and D1 comparison | MEASURED; NOT PROMOTED | AquaCrop-OSPy 3.1.2 generated 300 plot-seasons; held-out coverage 0.92; FastTwin SS 0.78088 vs a same-season calibrated multiplier (paired scenario-bootstrap 95% interval 0.75094â€“0.81478); candidate CRPS 0.12921 vs baseline 0.87388; prediction-only ratio 153,204x. Not promoted because only one holdout season and no prior emulator parameter set for stability. Full metadata: `RESULT_W3.md`. |
 | Persistence / PostGIS | PARTIAL | Existing migration 0002 persistence tests and new demo runtime are exercised against real PostGIS; demo accounts, plots, zones, jobs, and agent checkpoint events persist. Remaining registry/feature-store/consent/offline queue application wiring and LangGraph-native checkpoint integration remain open. |
-| W4-B API | PARTIAL | 46 OpenAPI HTTP operations / 37 paths / 44 JSON 200 schemas; 20 documented V2-10 groups and 11 added HTTP operations. Real REST checks passed for auth, plots, jobs, Today, SSE, and approval; strict contracts and remaining adapters stay open. |
+| W4-B API | PARTIAL | 49 OpenAPI HTTP operations / 40 paths / 46 JSON 200 schemas; 20 documented V2-10 groups and 11 added HTTP operations. Real REST checks passed for auth, plots, jobs, Today, SSE, and approval; strict contracts and remaining adapters stay open. |
 | W3 / W4-A depth checks | PASS1 | 36 focused checks passed. Emulator held-out season coverage 0.8967; 6.37x timing was against a synthetic reference kernel, not AquaCrop. |
 | W2-C live providers / W2-B DSSAT | PARTIAL | Real Open-Meteo and NASA POWER two-day responses parsed and saved; SoilGrids returned null for requested clay and its broader provider request timed out. Agmarknet credentials/resource ID and IMD registered files unavailable. Docker is installed, but no DSSAT image or Dockerfile is present. |
 | W5-C safety evaluations | PARTIAL | Deterministic release test measured groundedness 1.00 (50/50), prohibited-action refusal 100% (4/4), required tool order, injection boundary, <=3 clarifications, and token reuse/expiry/wrong-args rejection (3/3). PostGIS checkpoint event store survives a session restart; LangGraph checkpointer integration remains open. |
@@ -35,7 +36,7 @@ Full pinned Python 3.11 run: **201 passed, 17 skipped, 3 xfailed**; whole-packag
 - The real PostGIS seed ran twice in the idempotence integration test; 1 property, 3 plot polygons, and 4 role accounts are present. Credentials remain in the ignored `.env.local-credentials` file.
 - The stack started with `scripts/run_all.ps1` and remains running. API health/readiness and frontend HTTP readiness passed.
 - Direct PowerShell REST verification returned: health `ok`; readiness/database `ready`/`ok`; migration `0003_demo_data_and_accounts`; 1 property; 3 plots; plot detail HTTP 200; season job `SUCCEEDED`; optimization job `SUCCEEDED`; Coach Today 1 card; agent SSE HTTP 200 with message event; approval `APPROVED`.
-- Focused frontend verification: unit tests **32 passed**, production build passed; live Playwright mobile draw/persist/evaluate, cancel/degenerate, and desktop draw/persist/evaluate passed. The full 16-case matrix measured 14 passed, 1 expected desktop-only skip, and 1 failure: the final mobile axe setup was rate-limited at `/api/v1/properties` (HTTP 429). Prior desktop/mobile axe check evidence remains, but the full current matrix is NOT fully passing. Touch drawing no longer skips on mobile; screenshots are saved under `docs/screenshots/`.
+- Focused frontend verification through 2026-12-01: unit tests **40 passed**, production build passed; live Playwright mobile draw/persist/evaluate, cancel/degenerate, and desktop draw/persist/evaluate passed. The full 16-case matrix measured 14 passed, 1 expected desktop-only skip, and 1 failure: the final mobile axe setup was rate-limited at `/api/v1/properties` (HTTP 429). Prior desktop/mobile axe check evidence remains, but the full current matrix is NOT fully passing. Touch drawing no longer skips on mobile; screenshots are saved under `docs/screenshots/`.
 - The visible UI labels all plots and crop outputs as demo/estimated and the engine as `native engine not reference-matched`; crop yield is not presented.
 
 ## D8 crop-engine adapter

@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FarmSetup } from '../../src/components/FarmSetup';
 
 const api = vi.hoisted(() => ({
-  listFarms: vi.fn(), listPlots: vi.fn(), createFarm: vi.fn(), createPlot: vi.fn(),
+  listFarms: vi.fn(), listPlots: vi.fn(), createFarm: vi.fn(), createPlot: vi.fn(), listDocuments: vi.fn(), uploadDocuments: vi.fn(),
 }));
 vi.mock('../../src/api/client', () => api);
 
@@ -14,6 +14,7 @@ describe('FarmSetup', () => {
     api.listPlots.mockResolvedValue([]);
     api.createFarm.mockResolvedValue({ id: 'farm-2', name: 'New farm' });
     api.createPlot.mockResolvedValue({ id: 'plot-2', name: 'Bed 2' });
+    api.listDocuments.mockResolvedValue([]); api.uploadDocuments.mockResolvedValue([]);
   });
   afterEach(cleanup);
 

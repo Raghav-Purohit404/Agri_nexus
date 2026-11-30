@@ -74,14 +74,14 @@
 ### [W4-B] API & OPERATIONS: 501 operations, RBAC, leased job queue, TS typegen, contract tests, compose
 - **Tier**: T2 | **Status**: PARTIAL
 - **Key Files**: `farm_twin/api/routers.py`, `farm_twin/api/jobs.py`, `farm_twin/api/service.py`, `farm_twin/api/README.md`, `farm_twin/db/repositories.py`
-- **Exact Next Step**: Complete remaining V2-10 science adapters, strict per-operation OpenAPI response models, service wiring, and upload/security acceptance coverage
+- **Exact Next Step**: Complete remaining V2-10 science adapters and strict response schemas; implement category-specific parsers, privacy deletion and upload retry/history acceptance
 
 ## Wave: WAVE_5
 
 ### [W5-A] FRONTEND: React production UI, demo mode banner, split tool, plant spacing & drip views, a11y
 - **Tier**: T2 | **Status**: PASS1
 - **Key Files**: `frontend/src/App.tsx`, `frontend/src/components/`, `frontend/README.md`
-- **Exact Next Step**: Add map pan/zoom and touch-drawn freeform farm/plot boundaries; complete onboarding edits/drafts and durable multi-category batch document ingestion; retain explicit NOT CONFIGURED state for optimization until measured payoff/capex inputs exist
+- **Exact Next Step**: Add map pan/zoom and touch-drawn freeform farm/plot boundaries; complete onboarding edits/drafts, category parsers, upload retries and history; retain explicit NOT CONFIGURED state for optimization until measured payoff/capex inputs exist
 
 ### [W5-B] FARM COACH: Welcome, situation questionnaire, Today screen, voice/text, PWA, PDF stake-out sheet
 - **Tier**: T2 | **Status**: PARTIAL

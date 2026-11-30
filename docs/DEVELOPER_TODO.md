@@ -51,3 +51,7 @@ When training the neural amortized posterior with PyTorch >= 2.2 / Python >= 3.1
 Node.js is present in the audit environment and W5-A frontend build, unit, browser, and accessibility checks passed. The API PostGIS service is also available; neither item is currently blocked on developer installation.
 
 - Live Playwright suite rate-limit issue (2026-11-30): current full 16-case run measured 14 passed, 1 intentional desktop-only skip, 1 failure. The final mobile axe test login succeeded but `/api/v1/properties` returned HTTP 429 after the suite's accumulated requests. Review demo/dev test rate-limit configuration before claiming full-suite pass; do not disable production rate limiting.
+
+
+- Task 4 ingestion remains partial after migration `0004_document_ingestion`: category-specific parsers, content extraction, validation/correction UI, retry history/versioning and durable privacy deletion/export need implementation. Files remain explicitly pending parser/review and supported transport formats are limited to PDF, UTF-8 text/CSV, JSON/GeoJSON, and ZIP.
+- Live full Playwright suite has a rate-limit issue: final mobile axe setup received HTTP 429 after 14 passes and one expected skip; latest focused Farm setup/document listing passed on the live API.

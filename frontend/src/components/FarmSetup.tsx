@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { createFarm, createPlot, listFarms, listPlots } from '../api/client';
+import { DocumentUploadPanel } from './DocumentUploadPanel';
 
 type Farm = Record<string, unknown>;
 type Plot = Record<string, unknown>;
@@ -75,6 +76,7 @@ export function FarmSetup({ token, onClose }: { token: string; onClose: () => vo
       </form>
     </div>
     <div className="farm-list"><h3>Saved plots</h3>{!plots.length?<p>No plots in this farm yet.</p>:<ul>{plots.map(plot=><li key={String(plot.id)}><b>{String(plot.name)}</b><span>{typeof plot.area_m2==='number'?`${plot.area_m2.toFixed(2)} m² · `:''}backend validated</span></li>)}</ul>}</div>
+    {farmId&&<DocumentUploadPanel token={token} propertyId={farmId} plots={plots.map(plot=>({id:String(plot.id),name:String(plot.name)}))}/>}
   </section>;
 }
 

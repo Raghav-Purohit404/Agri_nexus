@@ -132,6 +132,8 @@ test('opens farm setup and reads existing farms and plot associations from PostG
   await expect(page.getByRole('heading', { name: 'Set up farms and plots' })).toBeVisible();
   await expect(page.getByRole('option', { name: /Jodhpur Farm Twin/ })).toBeAttached();
   await expect(page.getByRole('heading', { name: 'Saved plots' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Documents and uploads' })).toBeVisible();
+  await expect(page.getByRole('alert')).toHaveCount(0);
 });
 
 test('shows optimization as not configured when no payoff/capex inputs exist', async ({ page }) => {

@@ -4,9 +4,10 @@ import { readApiJson } from './runtime';
 const base = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? 'http://127.0.0.1:8000/api/v1';
 
 async function request(path: string, token: string, init: RequestInit = {}) {
+  const multipart = typeof FormData !== 'undefined' && init.body instanceof FormData;
   const response = await fetch(`${base}${path}`, {
     ...init,
-    headers: { Authorization: `Bearer ${token}`, ...(init.body ? { 'Content-Type': 'application/json' } : {}), ...init.headers },
+    headers: { Authorization: `Bearer ${token}`, ...(init.body && !multipart ? { 'Content-Type': 'application/json' } : {}), ...init.headers },
   });
   if (!response.ok) {
     let detail = `API request returned ${response.status}`;
@@ -17,6 +18,27 @@ async function request(path: string, token: string, init: RequestInit = {}) {
     throw new Error(detail);
   }
   return readApiJson(response);
+}
+
+export type DocumentCategory = 'soil_report'|'weather_climate'|'crop_cultivation'|'irrigation_water'|'groundwater_quality'|'farm_gis'|'satellite_remote_sensing'|'solar_energy'|'machinery_infrastructure'|'market_economics'|'sensor_iot'|'other';
+export interface DocumentUploadInput {
+  file: File; category: DocumentCategory; property_id: string; plot_id?: string;
+  source?: string; observation_start?: string; observation_end?: string;
+}
+
+export async function uploadDocuments(token: string, entries: DocumentUploadInput[]): Promise<Record<string, unknown>[]> {
+  const form = new FormData();
+  for (const entry of entries) form.append('files', entry.file, entry.file.name);
+  form.append('metadata', JSON.stringify(entries.map(({ file: _file, ...metadata }) => metadata)));
+  const result = await request('/uploads/documents', token, { method: 'POST', body: form });
+  if (!result || Array.isArray(result) || typeof result !== 'object' || !Array.isArray(result.documents)) throw new Error('Invalid document upload response.');
+  return result.documents as Record<string, unknown>[];
+}
+
+export async function listDocuments(token: string, propertyId: string): Promise<Record<string, unknown>[]> {
+  const result = await request(`/properties/${encodeURIComponent(propertyId)}/documents`, token);
+  if (!result || Array.isArray(result) || typeof result !== 'object' || !Array.isArray(result.documents)) throw new Error('Invalid property documents response.');
+  return result.documents as Record<string, unknown>[];
 }
 
 export interface FarmCreatePayload {

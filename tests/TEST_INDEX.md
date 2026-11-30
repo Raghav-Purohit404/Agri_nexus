@@ -11,7 +11,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/halo/test_types.py`](tests/halo/test_types.py) | 4 | tests/halo/test_types.py |
 | [`tests/test_agents.py`](tests/test_agents.py) | 0 | tests/test_agents.py |
 | [`tests/test_agents_deep.py`](tests/test_agents_deep.py) | 13 | No description |
-| [`tests/test_api.py`](tests/test_api.py) | 6 | tests/test_api.py |
+| [`tests/test_api.py`](tests/test_api.py) | 7 | tests/test_api.py |
 | [`tests/test_api_entrypoints.py`](tests/test_api_entrypoints.py) | 1 | Entry-point configuration guards for the deployed API and job worker. |
 | [`tests/test_aquacrop_reference_engine.py`](tests/test_aquacrop_reference_engine.py) | 3 | Real AquaCrop-OSPy adapter regression tests against the pinned Tunis fixture. |
 | [`tests/test_assimilation.py`](tests/test_assimilation.py) | 4 | tests/test_assimilation.py |
@@ -62,7 +62,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
 **Total test files**: 55
-**Total test functions**: 216
+**Total test functions**: 217
 
 ## Detailed File Index
 
@@ -128,6 +128,7 @@ A CI test verifies that this file is kept up to date.
 ### [`tests/test_api.py`](tests/test_api.py)
 *tests/test_api.py*
 
+- **`test_batch_documents_persist_categories_and_property_associations`**: Different categories in one upload remain distinct and restart-readable in PostGIS.
 - **`test_hardening_rate_limit_returns_429`**: No description
 - **`test_hardening_upload_content_sniffing_and_text_encoding`**: No description
 - **`test_health_openapi_and_auth_rbac`**: Health & OpenAPI are public; protected routes enforce 401 and RBAC 403.

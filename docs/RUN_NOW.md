@@ -28,3 +28,9 @@ The API has working PostGIS-backed season and optimization queue handlers for ex
 ## Measured checks
 
 On 2026-11-30, `/health`, `/ready`, properties, plot detail, simulation job, optimization job, Coach Today, agent SSE, and recommendation approval were exercised with `Invoke-RestMethod`/`Invoke-WebRequest` against this stack. Both jobs returned `SUCCEEDED`; the seeded property returned 3 plots. Playwright against the same stack: 13 passed, 1 skipped (mobile drawing unsupported by the current SVG canvas); serious/critical axe checks passed on desktop and mobile. Screenshots are in `docs\screenshots\`.
+
+## Update: categorized document workflow (2026-12-01)
+
+The running API now serves Alembic head `0004_document_ingestion`; `/health` is `ok`, `/ready` is `ready`, and the document batch/list routes are present in OpenAPI. In Farm setup, upload several PDF, CSV/text, JSON/GeoJSON, or ZIP files and set each file's category, farm, optional plot, source, and observation period. Twelve categories can be recorded. The UI deliberately shows `PENDING_PARSER` / `PENDING_REVIEW`: category-specific extraction and correction tools are not configured.
+
+The real PostGIS API/schema suite measured 8 passed; frontend unit tests measured 40 passed and build passed; live mobile Farm setup/document listing measured 1 passed. Full Playwright previously had 14 passes, one expected desktop-only skip, and one API 429 failure at the final mobile axe setup. Current API logs after its code refresh are in `logs/api-20261201.log` and `logs/api-20261201.err.log`; prior `logs/api.log` is retained.
