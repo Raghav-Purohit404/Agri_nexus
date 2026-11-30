@@ -100,7 +100,7 @@ def create_app(service: Any = None):
         request_id = request.headers.get("X-Request-ID", "")
         if not re.fullmatch(r"[A-Za-z0-9._:-]{1,128}", request_id):
             request_id = str(uuid4())
-        if request.url.path == "/api/v1/health" or request.url.path.endswith("/openapi.json"):
+        if request.url.path in {"/health", "/ready", "/api/v1/health"} or request.url.path.endswith("/openapi.json"):
             response = await call_next(request)
             response.headers["X-Request-ID"] = request_id
             return response
@@ -133,6 +133,39 @@ def create_app(service: Any = None):
     @app.get("/api/v1/health")
     async def health():
         return {"status": "ok", "service": "farm-twin"}
+
+    @app.get("/health", include_in_schema=False)
+    async def root_health():
+        return {"status": "ok", "service": "farm-twin"}
+
+    @app.get("/ready", include_in_schema=False)
+    async def ready():
+        from sqlalchemy import create_engine, text
+        from farm_twin.core.config import Settings
+
+        settings = Settings()
+        engine = create_engine(settings.db.url, connect_args={"connect_timeout": 2})
+        try:
+            with engine.connect() as connection:
+                connection.execute(text("SELECT PostGIS_Version()"))
+                migration = connection.execute(text("SELECT version_num FROM alembic_version")).scalar_one()
+        except Exception as exc:
+            raise HTTPException(503, "database is unavailable or migrations have not run") from exc
+        finally:
+            engine.dispose()
+        providers = {
+            name: "configured" if os.environ.get(name, "").strip() else "not_configured"
+            for name in ("AGMARKNET_API_KEY", "AGMARKNET_RESOURCE_ID", "IMD_DATA_DIR")
+        }
+        return {
+            "status": "ready" if service is not None else "degraded",
+            "database": "ok",
+            "migration": migration,
+            "providers": providers,
+            "engine": {"id": "aquacrop_native", "must_show": "native engine not reference-matched"},
+            "model_status": {"farm_twin": "coded; validation incomplete"},
+            "application_service": service is not None,
+        }
 
     async def forwarded(request: Request):
         payload = None

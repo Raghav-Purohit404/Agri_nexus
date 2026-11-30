@@ -1,0 +1,27 @@
+from fastapi.testclient import TestClient
+from sqlalchemy import create_engine, text
+
+from farm_twin.api.routers import create_app
+from farm_twin.core.config import Settings
+
+
+def test_root_health_and_ready_report_real_postgis_state() -> None:
+    engine = create_engine(Settings().db.url)
+    with engine.connect() as connection:
+        assert connection.execute(text("SELECT PostGIS_Version()")).scalar()
+        assert connection.execute(text("SELECT version_num FROM alembic_version")).scalar()
+    engine.dispose()
+
+    client = TestClient(create_app(service=object()))
+    health = client.get("/health")
+    ready = client.get("/ready")
+    assert health.status_code == 200
+    assert health.json()["status"] == "ok"
+    assert ready.status_code == 200
+    body = ready.json()
+    assert body["database"] == "ok"
+    assert body["migration"] == "0002_mlops_consent_persistence"
+    assert body["providers"]["AGMARKNET_API_KEY"] == "not_configured"
+    assert body["engine"]["id"] == "aquacrop_native"
+    assert body["engine"]["must_show"] == "native engine not reference-matched"
+    assert body["model_status"]
