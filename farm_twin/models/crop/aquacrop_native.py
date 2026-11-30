@@ -60,6 +60,8 @@ class SeasonSummary(BaseModel):
     seasonal_irrigation_mm: float
     seasonal_transpiration_mm: float
     biomass_t_ha: float
+    engine_id: str = "aquacrop_native"
+    must_show: list[str] = Field(default_factory=lambda: ["native engine not reference-matched"])
     fidelity_status: str = "IMPLEMENTED_NOT_GOLDEN_VALIDATED"
     limitations: list[str] = Field(
         default_factory=lambda: ["salinity and nutrient coupling not active", "wheat fixture not reproduced"]
