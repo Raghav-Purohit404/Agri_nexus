@@ -1,26 +1,15 @@
 # RESUME_HERE
-last_completed_task: W10 reconciliation; latest W6-D restore evidence recorded
-in_progress_task: W2-A ENGINE golden diagnosis and correction (partial; 3 strict golden xfails remain)
-next_3_tasks: Resolve AquaCrop stress divergence beginning DAP 8 and CC tolerance failure DAP 112; integrate Postgres checkpoint with LangGraph; complete remaining V2-10 adapters/contracts
-blockers / needs-developer-decision: No approval blocker. AquaCrop mechanism remains unresolved; Agmarknet credentials/IMD files absent; local mypy extension blocked by Windows Application Control.
+last_completed_task: Phase 1 environment configuration; D8 native must_show warning; root health/readiness endpoints (commits f4871ca, 5874504, 1a75ee5)
+in_progress_task: Phase 1.2 idempotent real-PostGIS demo seed and Phase 2 runtime assembly
+next_3_tasks: finish demo property/accounts seed; add run_all/stop_all with real API runtime; make AquaCrop-OSPy 3.1.2 primary engine adapter and re-run goldens
+blockers / needs-developer-decision: none. Reference engine not wired; Tunis strict xfails remain. Do not report iteration complete until real-stack E2E and acceptance evidence exist.
 last_updated: 2026-11-30
 
-### Resume batch — W3 depth checks
-- Added exact seeded scalar EnKF equality, plot-level calibration sample/contraction gates, fair season-blocked LOSO comparison, GP LOO refits, and held-out-season emulator coverage/fallback speed measurement.
-- GP LOO no longer relies on the shortcut that assumed a fixed full-data mean; it refits the mean for each omitted point, and the new named test matches brute-force refits.
-- Verification: 36 focused tests passed across W3-ASM/CAL/GATE/GP/EMU/HYD/SHD and W4-A. W3-EMU coverage measured 0.8967; measured synthetic-reference speedup 6.37x (not a real AquaCrop benchmark). Ruff on changed code/tests passed.
-- Corrected W4 OpenAPI JSON-200-schema measured count from 46 to 44 (46 total operations remain).
-- W5-C release scorecard: groundedness 50/50 (1.00), prohibited-action refusal 4/4 (100%), token reuse/expiry/wrong-args rejected 3/3; PostGIS checkpoint restart test passes, production LangGraph integration remains open.
-- W6-D: upload sniffing/UTF-8/25 MiB request limit and HTTP 429 rate-limit tests pass; audited PostGIS append-only coverage remains; backup/restore manual evidence contains 67 tables.
-- W8: Ruff clean with archived blueprint/prototype exclusions; added CI mypy ceiling at 371 diagnostics. Local mypy NOT RUN to completion because Windows Application Control blocks its compiled extension. Coverage remeasured 56.05% (8,619 statements, 3,788 missed).
-- W6-D automated restore test: `tests/test_hardening.py::test_backup_restore_round_trip_uses_real_postgis` passed against the live container in 7.81 s; restored to a unique database and dropped it during cleanup. Full suite then passed 173, skipped 17, xfailed 3; Ruff passed.
-
-- **Timestamp**: 2026-11-30 (local time not recorded)
-- **Task IDs Touched**: W2-C, W2-B audit
-- **Files Changed**: `tests/fixtures/providers/live_2026-11-30/*`, `tests/test_live_provider_fixtures.py`, `docs/provider_verification.md`, `RESULT_W2C.md`, `docs/DEVELOPER_TODO.md`, `tasks.yaml`, generated status pages and test index.
-- **Commands Run**: direct Open-Meteo and NASA POWER HTTP requests returned 200; their adapters parsed two rows each; SoilGrids direct request returned HTTP 200 with null clay mean; broader SoilGrids provider request timed out after 20 s; W2-C fixture tests 3 passed; Docker Engine 29.9.3 found; no DSSAT image or Dockerfile found.
-- **Status**: PARTIAL. Agmarknet needs an API key and verified resource ID; IMD needs registered files; SoilGrids full-profile latency is open; DSSAT requires a licensed/reproducible container definition.
-
+### Iteration 3 checkpoint
+- `.env` and ignored `.env.local-credentials` were generated locally; `.env.example`, compose, Alembic, settings, API and DB integration tests now share `FARM_TWIN_DB__URL` / Postgres variables. `tools/check_env.py` reports variable names only. Real DB password was updated and PostGIS 3.4 confirmed; `alembic upgrade head` reached `0002_mlops_consent_persistence`.
+- Verification: runtime config + offline migration tests 5 passed; API + readiness tests 7 passed; Ruff passed for changed API/native files; `docker compose config --quiet` passed. Local role passwords remain only in ignored `.env.local-credentials`.
+- Native crop summaries now carry `must_show: native engine not reference-matched`. Verification: native warning test passed; Tunis golden suite remains 1 passed, 3 strict xfailed. No reference engine run/golden path is wired yet; readiness honestly reports `aquacrop_native`.
+- Remaining iteration acceptance has not been run: demo seed/accounts, runtime service assembly, run/stop scripts, E2E and screenshots, Docker mypy baseline/ratchet, final ledger/report reconciliation. Keep stack state as found; no claim of demo-runnable.
 # TASK LEDGER
 | ID | title | tier | status | coded | tested | integrated | validated | key files | pytest pass/fail/skip | date |
 |---|---|:---:|:---:|:---:|:---:|:---:|:---:|---|---|---|
