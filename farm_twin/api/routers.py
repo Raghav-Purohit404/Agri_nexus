@@ -42,7 +42,7 @@ def create_app(service: Any = None):
             CORSMiddleware,
             allow_origins=origins,
             allow_credentials=True,
-            allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
+            allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
             allow_headers=["Authorization", "Content-Type", "Idempotency-Key", "X-Request-ID"],
         )
     logger = logging.getLogger("farm_twin.api")
@@ -56,7 +56,7 @@ def create_app(service: Any = None):
     async def dispatch(request, operation: str, payload: dict[str, Any] | None = None):
         if service is None or not hasattr(service, "dispatch"):
             raise HTTPException(503, "application service is not configured")
-        await authorize(request, operation, request.path_params)
+        await authorize(request, operation, {**request.path_params, **(payload or {})})
         arguments = {
             "path": request.path_params,
             "query": dict(request.query_params),
@@ -100,7 +100,7 @@ def create_app(service: Any = None):
         request_id = request.headers.get("X-Request-ID", "")
         if not re.fullmatch(r"[A-Za-z0-9._:-]{1,128}", request_id):
             request_id = str(uuid4())
-        if request.url.path in {"/health", "/ready", "/api/v1/health", "/api/v1/auth/demo-login"} or request.url.path.endswith("/openapi.json"):
+        if request.method == "OPTIONS" or request.url.path in {"/health", "/ready", "/api/v1/health", "/api/v1/auth/demo-login"} or request.url.path.endswith("/openapi.json"):
             response = await call_next(request)
             response.headers["X-Request-ID"] = request_id
             return response

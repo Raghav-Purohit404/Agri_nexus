@@ -1,4 +1,92 @@
-import type { OptimizationResult } from './types';
-import { parseOptimizationResult, readApiJson } from './runtime';
-const base=(import.meta.env.VITE_API_BASE as string|undefined)??'/api/v1';
-export async function loadDemoOptimization():Promise<OptimizationResult>{const response=await fetch(`${base}/optimize`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fixture:'plot-planner-demo',horizonYears:1})});if(!response.ok)throw new Error(`Planner API returned ${response.status}`);return parseOptimizationResult(await readApiJson(response));}
+import type { Layout, PlotDTO } from './types';
+import { readApiJson } from './runtime';
+
+const base = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? 'http://127.0.0.1:8000/api/v1';
+
+async function request(path: string, token: string, init: RequestInit = {}) {
+  const response = await fetch(`${base}${path}`, {
+    ...init,
+    headers: { Authorization: `Bearer ${token}`, ...(init.body ? { 'Content-Type': 'application/json' } : {}), ...init.headers },
+  });
+  if (!response.ok) {
+    let detail = `API request returned ${response.status}`;
+    try {
+      const data = await response.json() as { detail?: string };
+      if (data.detail) detail = data.detail;
+    } catch { /* retain status message */ }
+    throw new Error(detail);
+  }
+  return readApiJson(response);
+}
+
+export async function loginDemo(username: string, password: string): Promise<string> {
+  const response = await fetch(`${base}/auth/demo-login`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username, password }),
+  });
+  if (!response.ok) throw new Error(response.status === 401 ? 'Invalid demo username or password.' : `Login failed (${response.status}).`);
+  const body = await readApiJson(response);
+  if (!body || Array.isArray(body) || typeof body !== 'object' || typeof body.access_token !== 'string') {
+    throw new Error('Login response did not include an access token.');
+  }
+  return body.access_token;
+}
+
+export function plotDto(row: Record<string, unknown>): PlotDTO {
+  const geometry = row.geometry;
+  if (!geometry || typeof geometry !== 'object' || Array.isArray(geometry) || !('coordinates' in geometry)) {
+    throw new Error('The backend plot response has no polygon geometry.');
+  }
+  const polygon = (geometry as { coordinates: number[][][] }).coordinates[0];
+  if (!polygon || polygon.length < 4 || typeof row.area_m2 !== 'number') throw new Error('The backend plot geometry is incomplete.');
+  const points = polygon.slice(0, -1).map(([longitude, latitude]) => [longitude!, latitude!] as const);
+  const origin = points.reduce(([x, y], [lon, lat]) => [x + lon / points.length, y + lat / points.length], [0, 0] as [number, number]);
+  const latitudeScale = Math.cos(origin[1] * Math.PI / 180);
+  const boundaryFt = points.map(([lon, lat]) => [
+    (lon - origin[0]) * 111_320 * latitudeScale * 3.280839895,
+    (lat - origin[1]) * 110_574 * 3.280839895,
+  ] as [number, number]);
+  const areaSqft = row.area_m2 * 10.763910416709722;
+  return {
+    id: String(row.id), name: String(row.name).replace(/^DEMO\s+/, ''), boundaryFt, areaSqft,
+    eligibleUses: ['crop', 'fallow'],
+    soilSummary: { evidence: String((row.metadata as Record<string, unknown> | undefined)?.must_show ?? 'DEMO DATA') },
+  };
+}
+
+export async function loadWorkspace(token: string): Promise<{ plots: PlotDTO[]; layouts: Record<string, Layout>; providerStatus: Record<string, string> }> {
+  const [propertiesValue, readyValue] = await Promise.all([
+    request('/properties', token),
+    fetch(base.replace(/\/api\/v1\/?$/, '') + '/ready').then(async response => {
+      if (!response.ok) throw new Error(`/ready returned ${response.status}`);
+      return readApiJson(response);
+    }),
+  ]);
+  if (!Array.isArray(propertiesValue) || propertiesValue.length === 0) throw new Error('No properties are available for this account.');
+  const propertyId = String((propertiesValue[0] as Record<string, unknown>).id);
+  const plotsValue = await request(`/properties/${encodeURIComponent(propertyId)}/plots`, token);
+  if (!Array.isArray(plotsValue)) throw new Error('The backend returned an invalid plots response.');
+  const plots = plotsValue.map((row) => plotDto(row as Record<string, unknown>));
+  const layouts: Record<string, Layout> = {};
+  await Promise.all(plots.map(async plot => {
+    const zonesValue = await request(`/plots/${encodeURIComponent(plot.id)}/zones`, token);
+    const zones = zonesValue && !Array.isArray(zonesValue) && typeof zonesValue === 'object' && Array.isArray(zonesValue.zones)
+      ? zonesValue.zones as unknown as Layout['zones'] : [];
+    layouts[plot.id] = { plotId: plot.id, zones };
+  }));
+  const providerStatus = readyValue && !Array.isArray(readyValue) && typeof readyValue === 'object' && readyValue.providers && typeof readyValue.providers === 'object'
+    ? Object.fromEntries(Object.entries(readyValue.providers).map(([key, value]) => [key, String(value)])) : {};
+  return { plots, layouts, providerStatus };
+}
+
+export async function saveZones(token: string, plotId: string, layout: Layout): Promise<void> {
+  await request(`/plots/${encodeURIComponent(plotId)}/zones`, token, {
+    method: 'PUT', body: JSON.stringify({ zones: layout.zones }),
+  });
+}
+
+export async function evaluatePlot(token: string, plotId: string): Promise<Record<string, unknown>> {
+  const result = await request('/evaluate', token, { method: 'POST', body: JSON.stringify({ plot_id: plotId }) });
+  if (!result || Array.isArray(result) || typeof result !== 'object') throw new Error('Invalid plot evaluation response.');
+  return result as Record<string, unknown>;
+}

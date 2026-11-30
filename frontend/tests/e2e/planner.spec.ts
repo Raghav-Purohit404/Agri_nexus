@@ -1,15 +1,88 @@
-import {test,expect} from '@playwright/test';
+import { mkdirSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { test, expect, type Page, type TestInfo } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-test('loads the interactive plot planner and preserves responsive canvas',async({page},testInfo)=>{await page.goto('/');await expect(page.getByRole('heading',{name:'Make room for a better season.'})).toBeVisible();await expect(page.getByRole('img',{name:'Plot A plot map'})).toBeVisible();await expect(page.getByText('Synthetic demo geometry').first()).toBeVisible();await page.screenshot({path:`artifacts/screens/planner-${testInfo.project.name}.png`,fullPage:true});});
-test('requests and displays an explicitly labeled fixture plan',async({page},testInfo)=>{await page.goto('/');await page.getByRole('button',{name:'Build sample plan'}).click();await expect(page.getByText('Illustrative sample layout')).toBeVisible();await expect(page.getByText(/not a farm model result/)).toBeVisible();await expect(page.getByText('3 zones on Plot A')).toBeVisible();await expect(page.getByRole('img',{name:'Plot A plot map'}).getByText('Wheat',{exact:true})).toBeVisible();await page.screenshot({path:`artifacts/screens/result-picture-${testInfo.project.name}.png`,fullPage:true});await page.getByRole('tab',{name:'In plain words'}).click();await expect(page.getByText(/400 sq ft/).last()).toBeVisible();await page.screenshot({path:`artifacts/screens/result-explanation-${testInfo.project.name}.png`,fullPage:true});});
-test('offers geometry, evidence and no invented economic output',async({page})=>{await page.goto('/');await page.getByRole('tab',{name:'Numbers'}).click();await expect(page.getByText('Not estimated').first()).toBeVisible();await expect(page.getByText('Soil report')).toBeVisible();});
-test('supports undo and reset controls without data claims',async({page})=>{await page.goto('/');await page.getByRole('button',{name:'Build sample plan'}).click();await page.getByRole('button',{name:'Reset plan'}).click();await expect(page.getByText('0 / 800 sq ft zoned')).toBeVisible();});
-test('switches between arbitrary plot outlines and retains their scale labels',async({page})=>{await page.goto('/');await page.getByLabel('Plot',{exact:true}).selectOption('plot-b');await expect(page.getByRole('img',{name:'Plot B plot map'})).toBeVisible();await expect(page.getByLabel('Plot',{exact:true})).toContainText('500 sq ft');await page.getByLabel('Plot',{exact:true}).selectOption('plot-c');await expect(page.getByRole('img',{name:'Plot C plot map'})).toBeVisible();await expect(page.getByLabel('Plot',{exact:true})).toContainText('1,300 sq ft');});
-test('selects and locks a demo zone',async({page})=>{await page.goto('/');await page.getByRole('button',{name:'Build sample plan'}).click();await page.locator('svg path[fill="url(#mustard)"]').click();await page.getByRole('button',{name:/Lock selected zone/}).click();await expect(page.locator('.selected-note')).toContainText('locked');});
-test('exports the current design as a JSON file',async({page})=>{await page.goto('/');const download=page.waitForEvent('download');await page.getByRole('button',{name:'Export plan'}).click();expect((await download).suggestedFilename()).toBe('farm-plan-demo.json');});
-test('loads the shareable demo-result URL with fixture disclosures',async({page})=>{await page.goto('/?demo=sample');await expect(page.getByText('Illustrative sample layout')).toBeVisible();await expect(page.getByText('3 zones on Plot A')).toBeVisible();});
-test('has no serious or critical axe violations on planner shell',async({page})=>{await page.goto('/');const scan=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();const serious=scan.violations.filter(v=>v.impact==='serious'||v.impact==='critical');console.log('AXE',JSON.stringify(serious.flatMap(v=>v.nodes.map(n=>({target:n.target,fg:n.any.find(c=>c.id==='color-contrast')?.data?.fgColor,ratio:n.any.find(c=>c.id==='color-contrast')?.data?.contrastRatio})))));expect(serious).toEqual([]);});
+const credentialText = readFileSync(resolve(process.cwd(), '..', '.env.local-credentials'), 'utf8');
+const demoPassword = credentialText.split(/\r?\n/).find(line => line.startsWith('FARM_TWIN_DEMO_FARMER_PASSWORD='))?.split('=').slice(1).join('=');
+if (!demoPassword) throw new Error('Missing ignored .env.local-credentials farmer password.');
+const screenshots = resolve(process.cwd(), '..', 'docs', 'screenshots');
+mkdirSync(screenshots, { recursive: true });
 
+async function signIn(page: Page) {
+  await page.goto('/');
+  await page.getByLabel('Demo user').selectOption('farmer');
+  await page.getByLabel('Password').fill(demoPassword!);
+  await page.getByRole('button', { name: 'Open demo workspace' }).click();
+  await expect(page.getByRole('heading', { name: 'Make room for a better season.' })).toBeVisible();
+  await expect(page.getByText('DEMO DATA', { exact: true }).first()).toBeVisible();
+  const initialSave = page.waitForResponse(response => response.url().includes('/zones') && response.request().method() === 'PUT' && response.ok());
+  await page.getByRole('button', { name: 'Reset plan' }).click();
+  await initialSave;
+}
 
+async function saveScreenshot(page: Page, name: string, info: TestInfo) {
+  await page.screenshot({ path: resolve(screenshots, `${name}-${info.project.name}.png`), fullPage: true });
+}
 
+test.describe.configure({ mode: 'serial' });
+test.beforeEach(async ({ page }) => signIn(page));
+
+test('loads plots and providers from the authenticated PostGIS API', async ({ page }, info) => {
+  await expect(page.getByRole('img', { name: /plot map/ })).toBeVisible();
+  await expect(page.getByText('2,700', { exact: false })).toBeVisible();
+  await expect(page.getByText('AGMARKNET: NOT CONFIGURED')).toBeVisible();
+  await expect(page.getByText('IMD: NOT CONFIGURED')).toBeVisible();
+  await saveScreenshot(page, 'login-dashboard', info);
+});
+
+test('draws a drip zone, persists it, and evaluates the selected plot through the API', async ({ page }, info) => {
+  await page.getByLabel('Irrigation style').selectOption('drip');
+  await page.getByRole('button', { name: /Paint a zone/ }).click();
+  const saved = page.waitForResponse(response => response.url().includes('/zones') && response.request().method() === 'PUT' && response.ok());
+  const box = await page.locator('svg.plot-svg').boundingBox();
+  expect(box).not.toBeNull();
+  await page.mouse.move(box!.x + 90, box!.y + 90);
+  await page.mouse.down();
+  await page.mouse.move(box!.x + 315, box!.y + 285, { steps: 5 });
+  await page.mouse.up();
+  await saved;
+  await expect(page.locator('.canvas-foot')).toContainText('1 zones');
+  await expect(page.getByLabel('Irrigation style')).toHaveValue('drip');
+  await saveScreenshot(page, 'plot-map-drip', info);
+  await page.getByRole('button', { name: 'Evaluate current plot' }).click();
+  await expect(page.getByText('Geometry evaluation complete')).toBeVisible();
+  await expect(page.getByText(/ESTIMATED Â· NOT_VALIDATED/)).toBeVisible();
+  await saveScreenshot(page, 'geometry-evaluation', info);
+});
+
+test('switches between the three persisted plot geometries and exact nominal areas', async ({ page }) => {
+  const plot = page.getByLabel('Plot', { exact: true });
+  await expect(plot).toContainText('800 sq ft');
+  await plot.selectOption({ label: 'DEMO Plot B · 600 sq ft' });
+  await expect(plot).toContainText('600 sq ft');
+  await plot.selectOption({ label: 'DEMO Plot C · 1,300 sq ft' });
+  await expect(plot).toContainText('1,300 sq ft');
+});
+
+test('shows optimization as not configured when no payoff/capex inputs exist', async ({ page }) => {
+  await page.getByRole('tab', { name: 'Compare' }).click();
+  await expect(page.getByText(/No measured payoff matrix or capex data/)).toBeVisible();
+  await expect(page.getByText(/NOT CONFIGURED Â· no returns fabricated/)).toBeVisible();
+});
+
+test('reports no invented water or financial estimates', async ({ page }) => {
+  await page.getByRole('tab', { name: 'Numbers' }).click();
+  await expect(page.getByText('Water supply not entered')).toBeVisible();
+  await expect(page.getByText('Prices and costs are not configured')).toBeVisible();
+});
+
+test('signs out and returns to the credential form', async ({ page }) => {
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await expect(page.getByRole('heading', { name: 'Sign in to the farm workspace' })).toBeVisible();
+});
+
+test('passes serious and critical axe checks on the live planner', async ({ page }) => {
+  const scan = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations.filter(item => item.impact === 'serious' || item.impact === 'critical')).toEqual([]);
+});

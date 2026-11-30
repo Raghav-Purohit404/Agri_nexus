@@ -152,7 +152,8 @@ class SQLApplicationService:
 
         return {"id": f"plot_{row.id}", "property_id": f"property_{row.property_id}", "name": row.name,
                 "geometry": mapping(to_shape(row.geom)), "area_m2": row.area_m2,
-                "eligible_uses": row.eligible_uses, "land_use_current": row.land_use}
+                "eligible_uses": row.eligible_uses, "land_use_current": row.land_use,
+                "metadata": row.metadata_json}
 
     def dispatch(
         self,
