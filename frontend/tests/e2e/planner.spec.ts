@@ -144,16 +144,17 @@ test('zooms and pans the plot map on touch and resets to the whole plot', async 
   expect(zoomed).not.toBe(before);
   await page.getByRole('button', { name: 'Reset map view' }).click();
   expect(await map.getAttribute('viewBox')).toBe(before);
+  await page.getByRole('button', { name: 'Select', exact: true }).click();
+  const box = await map.boundingBox();
+  expect(box).not.toBeNull();
   if (info.project.name === 'mobile') {
-    const box = await map.boundingBox();
-    expect(box).not.toBeNull();
     for (const [type, x, y] of [['pointerdown', 360, 300], ['pointermove', 330, 280], ['pointerup', 330, 280]] as const) {
       await map.evaluate((svg, point) => (svg as SVGSVGElement).dispatchEvent(new PointerEvent(point.type, {
         bubbles: true, pointerId: 31, pointerType: 'touch', isPrimary: true, clientX: point.x, clientY: point.y,
       })), { type, x: box!.x + x, y: box!.y + y });
     }
-    expect(await map.getAttribute('viewBox')).not.toBe(before);
   }
+  if (info.project.name === 'mobile') expect(await map.getAttribute('viewBox')).not.toBe(before);
 });
 
 test('shows optimization as not configured when no payoff/capex inputs exist', async ({ page }) => {

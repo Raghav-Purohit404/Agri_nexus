@@ -394,7 +394,7 @@ tasks:
   - frontend/README.md
   pytest: '40 frontend unit tests passed; TypeScript/Vite build passed; live Playwright mobile Farm setup + document list 1 passed; live draw/edit/delete tests pass on desktop and mobile; full matrix rate-limit issue remains open'
   date: '2026-12-01'
-  next_step: Add map pan/zoom and touch-drawn freeform farm/plot boundaries; complete onboarding edits/drafts, category parsers, upload retries and history; retain explicit NOT CONFIGURED state for optimization until measured payoff/capex inputs exist
+  next_step: Add touch-drawn freeform farm/plot boundaries with a valid spatial reference; complete onboarding edits and drafts, category parsers, upload retries and history; retain explicit NOT CONFIGURED state for optimization until measured payoff/capex inputs exist
 - id: W5-B
   wave: WAVE_5
   title: 'FARM COACH: Welcome, situation questionnaire, Today screen, voice/text,

@@ -81,7 +81,7 @@
 ### [W5-A] FRONTEND: React production UI, demo mode banner, split tool, plant spacing & drip views, a11y
 - **Tier**: T2 | **Status**: PASS1
 - **Key Files**: `frontend/src/App.tsx`, `frontend/src/components/`, `frontend/README.md`
-- **Exact Next Step**: Add map pan/zoom and touch-drawn freeform farm/plot boundaries; complete onboarding edits/drafts, category parsers, upload retries and history; retain explicit NOT CONFIGURED state for optimization until measured payoff/capex inputs exist
+- **Exact Next Step**: Add touch-drawn freeform farm/plot boundaries with a valid spatial reference; complete onboarding edits and drafts, category parsers, upload retries and history; retain explicit NOT CONFIGURED state for optimization until measured payoff/capex inputs exist
 
 ### [W5-B] FARM COACH: Welcome, situation questionnaire, Today screen, voice/text, PWA, PDF stake-out sheet
 - **Tier**: T2 | **Status**: PARTIAL
