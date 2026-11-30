@@ -168,4 +168,6 @@ def fair_loso_comparison(
     for season in parent:
         if len(parent[season][0]) != len(candidate[season][0]):
             raise ValueError(f"fair comparison observation count differs in season {season}")
+        if not np.array_equal(parent[season][0], candidate[season][0]):
+            raise ValueError(f"fair comparison truth values differ in season {season}")
     return leave_one_season_out_eval(parent), leave_one_season_out_eval(candidate)

@@ -110,3 +110,6 @@ def test_gate_fair_crps_uses_identical_season_blocks_and_refuses_mismatch() -> N
     assert candidate_scores["coverage90"] == parent_scores["coverage90"]
     with pytest.raises(ValueError, match="identical held-out seasons"):
         fair_loso_comparison(parent, {"2025": candidate["2025"]})
+    altered_truth = {**candidate, "2024": (truth + 1, candidate["2024"][1], candidate["2024"][2])}
+    with pytest.raises(ValueError, match="truth values differ"):
+        fair_loso_comparison(parent, altered_truth)
