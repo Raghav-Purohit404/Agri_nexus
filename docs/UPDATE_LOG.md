@@ -1,9 +1,15 @@
 # RESUME_HERE
-last_completed_task: Demo interface priority steps 1-6 (commit 49791ba) and D8 primary AquaCrop-OSPy 3.1.2 adapter/golden checks (commit 6097acc)
-in_progress_task: Measure real AquaCrop/emulator performance and rerun emulator/payoff/E1-E4 experiments; next run Docker mypy ratchet and raise coverage; do not implement HALO internals
-next_3_tasks: real AquaCrop vs emulator speedup and E1-E4 reruns; Docker mypy ratchet; coverage improvement toward 75 percent
+last_completed_task: Real AquaCrop emulator benchmark (300 plot-seasons; code commit 04919b3; results pending documentation commit)
+in_progress_task: Run Docker mypy ratchet and reduce errors; then improve measured coverage; rerun payoff/E1-E4 and resolve remaining hardening in priority order; do not implement HALO internals
+next_3_tasks: Docker mypy ratchet; coverage toward 75 percent; payoff/E1-E4 reruns and remaining hardening
 blockers / needs-developer-decision: no blocker for the local demo or D8. Native implementation remains experimental with 3 strict Tunis xfails; demo remains visibly labelled native engine not reference-matched. Mobile map drawing has no touch handler. Keep the local stack running.
 last_updated: 2026-11-30
+
+### Post-demo emulator checkpoint
+- Real benchmark used 50 LHS crop parameter sets and six complete AquaCrop-OSPy 3.1.2 Tunis seasons each (300 simulated outcomes), seed 181. Fit season blocks 0–3, calibrated on block 4, evaluated on held-out block 5.
+- Held-out: 50 outcomes, all in input range, split-conformal coverage 0.92 and RMSE 0.2329596 t/ha. Same-host simulator wall time 221.1421 s (0.7371403 s/outcome); emulator prediction-only wall time 0.0002493 s for the batch (0.000004986 s/outcome), ratio 147842x. Training/calibration excluded from emulator timing.
+- Artifact `docs/benchmarks/real_aquacrop_fasttwin_50_181.json` records data, simulator, code, and model hashes and per-scenario timings. The emulator is NOT PROMOTED: D1 calibrated multiplier comparison and stronger pooled evidence remain absent. No field validation is claimed.
+- Benchmark helper tests: 2 passed; Ruff on benchmark files passed. Commit `04919b3` contains the script and tests; this checkpoint records the measured result after that commit.
 
 ### Live demo checkpoint
 - Demo seed is idempotent against real PostGIS; 1 illustrative Jodhpur property, 3 plots, and 4 generated role accounts. Passwords are only in ignored `.env.local-credentials`.
@@ -40,7 +46,7 @@ last_updated: 2026-11-30
 | W3-CAL | CALIBRATION SEAM: CalibrationBackend Protocol, MultiplierBackend, AbcSmcBackend, HaloBackend stub | T1 | PASS1 | True | True | True | False | `farm_twin/calibration/backends.py`, `farm_twin/calibration/hierarchy.py`, `farm_twin/calibration/README.md` | 4 passed including plot n_obs and contraction rules | 2026-11-30 |
 | W3-GATE | PROMOTION GATE: Persisted promotion gate, leave-one-season-out CRPS, baseline ladder, drift monitor | T1 | PASS1 | True | True | True | False | `farm_twin/calibration/promotion_gate.py` | 4 passed including fair identical-season CRPS comparison | 2026-11-30 |
 | W3-GP | SPATIAL SOIL GP: Kriging / Gaussian Process soil property mapping with LOO CV | T2 | PASS1 | True | True | True | False | `farm_twin/gis/soil_kriging.py` | 2 passed including brute-force LOO refit agreement | 2026-11-30 |
-| W3-EMU | FASTTWIN EMULATOR: Latin hypercube/Sobol, GBDT/NN, split-conformal intervals, input-range guard | T1 | PASS1 | True | True | True | False | `farm_twin/emulator/fast_twin.py`, `farm_twin/emulator/README.md` | 3 passed including held-out season coverage 0.8967 and synthetic-reference speedup 6.37x | 2026-11-30 |
+| W3-EMU | FASTTWIN EMULATOR: Latin hypercube/Sobol, GBDT/NN, split-conformal intervals, input-range guard | T1 | PASS1 | True | True | True | False | `farm_twin/emulator/fast_twin.py`, `experiments/benchmark_real_aquacrop_emulator.py`, `docs/benchmarks/real_aquacrop_fasttwin_50_181.json` | 2 helper tests passed; real simulator 300 outcomes, 0.92 held-out coverage, 0.23296 t/ha RMSE, 147842x prediction-only ratio; no promotion | 2026-11-30 |
 | W4-A | DECISION & FINANCE: Payoff tables, CVaR MILP, Pyomo + HiGHS, financial metrics, MeasurementRanker | T2 | PASS1 | True | True | True | False | `farm_twin/optimization/milp_cvar.py`, `farm_twin/models/finance/cashflow.py`, `farm_twin/voi/value_of_information.py`, `farm_twin/optimization/README.md` | 4 passed; full specification values retained in RESULT_W3.md | 2026-11-30 |
 | W4-B | API & OPERATIONS: 501 operations, RBAC, leased job queue, TS typegen, contract tests, compose | T2 | PARTIAL | True | True | True | False | `farm_twin/api/routers.py`, `farm_twin/api/jobs.py`, `farm_twin/api/service.py`, `farm_twin/api/README.md`, `farm_twin/db/repositories.py` | 4 PostGIS integration tests passed; OpenAPI 46 operations/37 paths/44 JSON 200 schemas; 11 routes added; frontend runtime contract tests 3 passed | 2026-11-30 |
 | W5-A | FRONTEND: React production UI, demo mode banner, split tool, plant spacing & drip views, a11y | T2 | PASS1 | True | True | True | False | `frontend/src/App.tsx`, `frontend/src/components/`, `frontend/README.md` | 27 unit tests passed; build passed; Playwright 18 passed including axe desktop/mobile | 2026-11-29 |

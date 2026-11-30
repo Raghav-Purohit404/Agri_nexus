@@ -1,0 +1,403 @@
+{
+  "benchmark": "real_aquacrop_fasttwin_season_blocked",
+  "created_utc": "2026-11-30T16:47:39.819182+00:00",
+  "n_scenarios": 50,
+  "n_plot_seasons": 300,
+  "seed": 181,
+  "simulator": "AquaCrop-OSPy",
+  "simulator_version": "3.1.2",
+  "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+  "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec",
+  "data_hash": "cbd012bf15ec0cff9b40fc583293ab74f87577fdab2ecc175ab83361a2c91595",
+  "prior_hash": null,
+  "prior_hash_note": "NOT APPLICABLE: this is a deterministic simulator benchmark; no posterior prior was used",
+  "features": [
+    "CCx",
+    "WP",
+    "CGC",
+    "season_rain_mm",
+    "season_et0_mm",
+    "season_mean_temp_c"
+  ],
+  "target": "dry_yield_t_ha",
+  "split": {
+    "fit_seasons": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "calibration_seasons": [
+      4
+    ],
+    "heldout_season": 5
+  },
+  "n_fit": 200,
+  "n_calibration": 50,
+  "n_heldout": 50,
+  "heldout_in_range": true,
+  "heldout_coverage": 0.92,
+  "heldout_rmse_t_ha": 0.23295959214938944,
+  "simulator_total_seconds": 221.14209740015212,
+  "simulator_seconds_per_plot_season": 0.7371403246671737,
+  "emulator_seconds_for_heldout_batch": 0.0002493000356480479,
+  "emulator_seconds_per_plot_season": 4.986000712960958e-06,
+  "measured_speedup": 147842.00145639764,
+  "simulator_seconds_note": "Includes adapter setup and six seasons per scenario; wall-clock, same host/run.",
+  "emulator_seconds_note": "Prediction-only batch wall-clock; excludes training and calibration.",
+  "fasttwin_version_hash": "170967e220a92e39",
+  "promotion": "NOT PROMOTED: this benchmark has fewer than several hundred plot-seasons and does not compare the calibrated multiplier baseline required by D1.",
+  "field_validation": false,
+  "simulator_runs": [
+    {
+      "scenario": 0,
+      "elapsed_seconds": 3.6697955999989063,
+      "data_hash": "7c3903905586f0e0ca63276b8f5ee0cfb48e8308e8975598d6a804cc7ed79e98",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 1,
+      "elapsed_seconds": 3.369035999989137,
+      "data_hash": "9287b4bc58d88608497dc49eedd1585ddcd091c7c03f0ba1a04538b366cc5d6e",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 2,
+      "elapsed_seconds": 3.726530099986121,
+      "data_hash": "a91309a5ee2232c79bdee8e35d909e8f4d39c063ac5fe943d6db3d4f74287f3c",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 3,
+      "elapsed_seconds": 3.5671809000195935,
+      "data_hash": "6fa29f03d8792605f502e7bba9381efea2393f0e7ccbdc6ca87ac3a180da1cf0",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 4,
+      "elapsed_seconds": 3.1987379000056535,
+      "data_hash": "7cf23111c4c8778762daa1998eacc465af449d45c43459c84438f22e2730b769",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 5,
+      "elapsed_seconds": 3.3822873000754043,
+      "data_hash": "517366a73942d0e207f942142632bf66ac23a2e1e6a45237e6c7e0981669e101",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 6,
+      "elapsed_seconds": 3.525196500006132,
+      "data_hash": "fbccf8c895cbb749fb43645bd468ec55f1dbd9d3cbf1aa9c783baeb18c8a6d40",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 7,
+      "elapsed_seconds": 3.6221606999170035,
+      "data_hash": "ab526d1a05454e6d7b05e2bc50c270613601afaf2b80446052744d743ba7f6d5",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 8,
+      "elapsed_seconds": 3.7920983999501914,
+      "data_hash": "00c6c8cd7447f77b393d36dceffd1f10ff2b58a5fbd1eebbde6739acb050ce3c",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 9,
+      "elapsed_seconds": 3.735635400051251,
+      "data_hash": "8ccad118844b12fb4b273856eb2e5e367cfcb8464cfd79a9f7c937b7c33f536e",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 10,
+      "elapsed_seconds": 5.431477700010873,
+      "data_hash": "856135bb521ae22aaa621003b84b4ea8f67c05a06eda139dc1eba60ff2d6f04c",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 11,
+      "elapsed_seconds": 11.947821200010367,
+      "data_hash": "060804947ab26cb55cc467765102dd45be2250d6c2c1c26be1b86a0540662d0e",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 12,
+      "elapsed_seconds": 4.041797599988058,
+      "data_hash": "8096354afe3d8b42eea10a93d21bda3ae99d9d859e7ca08ebc7ba8183b15a36b",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 13,
+      "elapsed_seconds": 4.434068099944852,
+      "data_hash": "701962ea062b8a567f856cdecc16c48f45087a6a040c2ff5ff213dc12506e246",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 14,
+      "elapsed_seconds": 4.237780199968256,
+      "data_hash": "96d6cac595f7970704a076684bb5336048d8f1c55a8d0c8686998ca601d8a073",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 15,
+      "elapsed_seconds": 4.582231100066565,
+      "data_hash": "86718c1709ef87035352c1b9f87f0f7b94cab6e58d9f3e1da1ee373093c6bf43",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 16,
+      "elapsed_seconds": 5.059616399928927,
+      "data_hash": "5511c1dcdb3b3ff9be4cc61da1d010bb961312486e3c6ec5b2cda2f0e56e72e7",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 17,
+      "elapsed_seconds": 4.958530799951404,
+      "data_hash": "2e5fd7891852d503e1cda82170648f4529d4df6a4cc684e63127b795b38fc41d",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 18,
+      "elapsed_seconds": 4.939792999997735,
+      "data_hash": "0a1995309898a60d58b8d97a29fb96007aa6a95cb121498fc5426c719d7cd3ed",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 19,
+      "elapsed_seconds": 4.97620180004742,
+      "data_hash": "d69b3ad95fe0177244490baf316c4a0aced283df2a81c60d5d06593890d790c4",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 20,
+      "elapsed_seconds": 5.538193400017917,
+      "data_hash": "29129b42663876b1fcd082559808768ac837776705785d729f5f0ca2f5d142b0",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 21,
+      "elapsed_seconds": 8.174569899914786,
+      "data_hash": "ceec2eb9e1a068e9e1f57add7d4c76b78dec216471de809fc3b414bc09aabe50",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 22,
+      "elapsed_seconds": 8.35393360001035,
+      "data_hash": "0f931b9f564ed25f8f74373eb82dfaf221d023c01d37859a67f8828d049fd8bd",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 23,
+      "elapsed_seconds": 5.350578000070527,
+      "data_hash": "882c4829a19f5b889665db90f468010c57737ebfd67241e6e904ee91d4dcdfa7",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 24,
+      "elapsed_seconds": 3.933017599978484,
+      "data_hash": "85e37cf9fa891c85942530b321d288d334d09d7af0cac531d842c6537f561f45",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 25,
+      "elapsed_seconds": 4.268371000071056,
+      "data_hash": "3dca803646d48323097a011292d3049f8d66c4abddd47f74a15487880fbbb0a6",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 26,
+      "elapsed_seconds": 5.693685300066136,
+      "data_hash": "080a818c3ead00e69eabc234f0bc9e62dee1536daea212e9f54bd5e57f35a427",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 27,
+      "elapsed_seconds": 4.201876500039361,
+      "data_hash": "9a902832f89561d56bd33195b15220aa400a2992d9a4a313e326bce9760b3c5c",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 28,
+      "elapsed_seconds": 5.382899899967015,
+      "data_hash": "ab5fbd2ecc48f10152bf985229ec3d60dba958749af904b5ed1c12abae6fd299",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 29,
+      "elapsed_seconds": 5.444604299962521,
+      "data_hash": "a7139e844b51bf29a8a0edc797c5b34d08a7e98775caff9c25e104ce75b2de0c",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 30,
+      "elapsed_seconds": 6.8650813000276685,
+      "data_hash": "44c0513e8ee9f3511a589b6fdf8458cc4305814c67ff4abf9ba332176742fe7e",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 31,
+      "elapsed_seconds": 6.212347400025465,
+      "data_hash": "6759c51a261ad71fc705032be028622465eab614323b606b34f85f51a483c243",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 32,
+      "elapsed_seconds": 4.688250300008804,
+      "data_hash": "47493cf81473e761a115af39692a0c7fc95a027e0c33785fae973060a9c70e3a",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 33,
+      "elapsed_seconds": 4.722018699976616,
+      "data_hash": "e585f7ed26c722788cbae82d9a788df2ea442847090d6482a59e44a8a817e2fe",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 34,
+      "elapsed_seconds": 3.8556940000271425,
+      "data_hash": "460ffe4e79443b23cfce8fb67531146edb6f8b67e39a03fc3f67a9497185a191",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 35,
+      "elapsed_seconds": 3.2933966999407858,
+      "data_hash": "8310090d560919adfc4765320827724df720758c25a9cdf63dcfb3bf17dbcd33",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 36,
+      "elapsed_seconds": 3.1302349000470713,
+      "data_hash": "2c35005612f9f79f2cb6020b87d16f0cf9fabf89d70dad8defbd2e033afc5662",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 37,
+      "elapsed_seconds": 3.1581465000053868,
+      "data_hash": "59d12c73bbf902437449ad608e059e82483d7ba0ef3b803da6bec5fa0bf9986e",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 38,
+      "elapsed_seconds": 3.2169352000346407,
+      "data_hash": "980c14f0c69beaf872a276fe247afa2611e77511c15e7882fd1d74d0ac967a12",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 39,
+      "elapsed_seconds": 3.2445984000805765,
+      "data_hash": "095af00c4aa640e225820c4207bc47e270326c4e9be851a30493c402ecfae715",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 40,
+      "elapsed_seconds": 3.246076099923812,
+      "data_hash": "f7d6dd99e252593fd44da35c80740d769c7d82efed75761ec390121a576b0ac8",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 41,
+      "elapsed_seconds": 3.2408811000641435,
+      "data_hash": "dd5184737cab53d432add5acc56c5d187de579877b19b25a304592c69a4d8a95",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 42,
+      "elapsed_seconds": 3.2384311999194324,
+      "data_hash": "0ad4e2901ee6b35879c063f85a8f7cfed2ef64b7d1395b9d93d66beb612095b5",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 43,
+      "elapsed_seconds": 3.3459314999636263,
+      "data_hash": "40abe9acea86ebfc79ee5585ab576905a8f97265a871a18583b2cd24a4d521b7",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 44,
+      "elapsed_seconds": 3.117770900018513,
+      "data_hash": "573cb7fd3be4fb263466a8983d42287d9388536cce0d4d498f076245914e6d27",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 45,
+      "elapsed_seconds": 3.188116400036961,
+      "data_hash": "7fe8857910e59f16a5327786150c19ef57af087277ffb7660733af1e45525a3d",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 46,
+      "elapsed_seconds": 3.0986160000320524,
+      "data_hash": "340caa098f5743ae2b2367a12716d36e17fbf06f0be95c72846b63f6947383c6",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 47,
+      "elapsed_seconds": 3.271334500052035,
+      "data_hash": "2d22ee418007bf36eaced941e485e1b7919227b821ad3bec5f051014796f8940",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 48,
+      "elapsed_seconds": 3.2637648000381887,
+      "data_hash": "0016485bc9143ba5d1a56d11621a469564ef63f251168935b5123f676e516039",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    },
+    {
+      "scenario": 49,
+      "elapsed_seconds": 3.2047652999171987,
+      "data_hash": "8fcbb5affa9449971592bf89f36924957f9770e4f8fe354cf633e38bbb4b4654",
+      "simulator_hash": "385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955",
+      "code_commit": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec"
+    }
+  ]
+}

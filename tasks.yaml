@@ -332,9 +332,13 @@ tasks:
   key_files:
   - farm_twin/emulator/fast_twin.py
   - farm_twin/emulator/README.md
-  pytest: 3 passed including held-out season coverage 0.8967 and synthetic-reference speedup 6.37x
+  - experiments/benchmark_real_aquacrop_emulator.py
+  - tests/test_real_aquacrop_emulator_benchmark.py
+  - docs/benchmarks/real_aquacrop_fasttwin_50_181.json
+  pytest: 'New benchmark helper tests: 2 passed; real AquaCrop benchmark completed with 300 plot-seasons, 0.92 held-out coverage, 0.2330 t/ha RMSE, and 147842x prediction-only speed ratio. NOT PROMOTED: calibrated multiplier baseline comparison remains absent.'
   date: '2026-11-30'
-  next_step: 'PASS2: Train FastTwin on 1800 aqua-seasons + E1 100x speedup benchmark'
+  evidence: Actual AquaCrop-OSPy 3.1.2 output; held-out year is season 5; code/data/simulator hashes and seed recorded in RESULT_W3.md and benchmark JSON.
+  next_step: 'Fair season-blocked comparison against the calibrated multiplier baseline; collect the D1 evidence needed before considering promotion.'
 - id: W4-A
   wave: WAVE_4
   title: 'DECISION & FINANCE: Payoff tables, CVaR MILP, Pyomo + HiGHS, financial metrics,

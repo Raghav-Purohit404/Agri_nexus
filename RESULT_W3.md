@@ -28,5 +28,14 @@
 | W3-GP | LOO RMSE/MAE/coverage matches brute-force refits | `tests/test_soil_kriging.py::test_loo_formula_matches_brute_force_refits` | PASS |
 | W3-EMU | In-range emulator, out-of-range simulator fallback | `tests/test_emulator.py::test_fast_twin_conformal_in_range_fallback_and_hash` | PASS |
 | W3-EMU | Season-blocked held-out coverage 0.8967; synthetic-reference speedup measured at 6.37x | `tests/test_emulator.py::test_season_blocked_conformal_coverage_085_to_095_and_measured_speedup` | PASS (local timing; synthetic reference only) |
+| W3-EMU | Real AquaCrop 3.1.2, held-out season coverage and prediction speed | `experiments/benchmark_real_aquacrop_emulator.py` (50 scenarios; season 5 held out) | MEASURED: 300 simulated plot-seasons, 0.92 coverage, 0.2330 t/ha RMSE, 147,842x prediction-only speedup; NOT PROMOTED (no calibrated multiplier comparison) |
 | W4-A | CVaR prototype 2.98/5.379/0.581; lambda=0=EV; EVSI<=EVPI; Ishigami | `tests/test_optimization.py` (4 tests) | PASS |
 | — | `mypy` static type check | — | NOT RUN (Windows App Control blocks `.pyd`; no WSL/Docker python image) |
+
+## Real AquaCrop emulator benchmark
+
+Command: `.venv311\Scripts\python.exe experiments\benchmark_real_aquacrop_emulator.py --scenarios 50 --seed 181` — completed from code commit `04919b39fd95c7254cffc7ec81cc9f370da4c6ec`.
+
+The actual AquaCrop-OSPy 3.1.2 simulator produced 300 Tunis wheat plot-season outcomes. FastTwin fit seasons 0–3 (200 outcomes), calibrated its 90% split-conformal interval on season 4 (50 outcomes), and evaluated only on held-out season 5 (50 outcomes). All held-out points were in range; empirical coverage was 0.92 and yield RMSE was 0.2329596 t/ha. Simulator wall time was 221.1421 s overall, or 0.7371403 s per simulated plot-season. Emulator prediction-only batch time for 50 held-out outcomes was 0.0002493 s, or 0.000004986 s per outcome; measured ratio 147,842x. Training/calibration is excluded from the emulator timing, and the single-host timings are not a general performance guarantee.
+
+Reproducibility metadata and per-scenario hashes are in [`docs/benchmarks/real_aquacrop_fasttwin_50_181.json`](docs/benchmarks/real_aquacrop_fasttwin_50_181.json): Tunis weather SHA-256 `cbd012bf15ec0cff9b40fc583293ab74f87577fdab2ecc175ab83361a2c91595`; AquaCrop package tree SHA-256 `385dc43c082b603ff45f44dff94777466a48b597df8471b81ad5d63acddb6955`; FastTwin version hash `170967e220a92e39`; seed 181. No posterior prior was used. This deterministic simulator-only set is not field evidence. The emulator remains NOT PROMOTED because D1 also requires a fair season-blocked comparison against the calibrated multiplier baseline and stronger pooled evidence.

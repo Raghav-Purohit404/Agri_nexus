@@ -17,6 +17,7 @@
 | W6-D hardening | PARTIAL | 3 focused tests passed; tools, privacy/security documentation, runbooks, backup/restore, SBOM, license audit, release status, and measured API load evidence added. Durable consent/export/delete, retention policy, shared limiter, and durable audit storage remain open. |
 | FINAL-HALO conformance | PARTIAL | 2 boundary tests pass; all 77 internals remain explicit stubs, as required by R16. See [RESULT_INTEGRATION.md](RESULT_INTEGRATION.md). |
 | W2-A engine follow-up | PARTIAL | Three strict Tunis yield, SMT70 irrigation, and daily CC goldens still xfail. Date alignment shows DAP 13 CC matches; earliest measured canopy tolerance failure is DAP 112. |
+| W3-EMU real-simulator benchmark | MEASURED; NOT PROMOTED | AquaCrop-OSPy 3.1.2 generated 300 plot-seasons; held-out season coverage 0.92, RMSE 0.23296 t/ha, prediction-only speed ratio 147,842x. D1 calibrated-multiplier comparison remains outstanding. Full metadata: `RESULT_W3.md`. |
 | Persistence / PostGIS | PARTIAL | Existing migration 0002 persistence tests and new demo runtime are exercised against real PostGIS; demo accounts, plots, zones, jobs, and agent checkpoint events persist. Remaining registry/feature-store/consent/offline queue application wiring and LangGraph-native checkpoint integration remain open. |
 | W4-B API | PARTIAL | 46 OpenAPI HTTP operations / 37 paths / 44 JSON 200 schemas; 20 documented V2-10 groups and 11 added HTTP operations. Real REST checks passed for auth, plots, jobs, Today, SSE, and approval; strict contracts and remaining adapters stay open. |
 | W3 / W4-A depth checks | PASS1 | 36 focused checks passed. Emulator held-out season coverage 0.8967; 6.37x timing was against a synthetic reference kernel, not AquaCrop. |
@@ -53,7 +54,7 @@ The primary crop-engine factory now selects the pinned AquaCrop-OSPy 3.1.2 adapt
 - Live provider: Open-Meteo and NASA POWER two-day adapter checks PASS with saved raw fixtures; SoilGrids direct query returned null and full profile timed out; Agmarknet and IMD NOT RUN for missing credentials/resource ID and registered files. See `docs/provider_verification.md`.
 - Optional HALO neural training and inference: NOT RUN. The extra requires its Python 3.12+ environment, simulator inputs, and field observations. Inference internals remain intentionally unimplemented.
 - Three strict Tunis AquaCrop goldens remain xfailed; the known DAP-13 discrepancy was a calendar alignment artifact. No tolerance was loosened.
-- AquaCrop performance target (100 scenarios <1 s; 10 years x 50 x 5 plots <5 min) and post-fix emulator/payoff/E1-E4 reruns: NOT RUN because golden engine behavior remains unresolved.
+- AquaCrop performance target (100 scenarios <1 s; 10 years x 50 x 5 plots <5 min): NOT RUN. The real FastTwin timing is a prediction-only 50-outcome batch comparison and does not establish those workload targets. Payoff/E1-E4 reruns: NOT RUN after the D8 reference engine swap.
 - Agmarknet/IMD live checks: NOT RUN (missing API credentials/resource ID and registered source files). SoilGrids full profile adapter: TIMEOUT at 20 s; saved direct response contains null clay mean. DSSAT container: NOT RUN; `docker images` showed no DSSAT image and checkout contains no DSSAT Dockerfile.
 - No local field evidence supports crop/model validation. Keep `validated=false` until reviewed evidence is supplied.
 - Full Ruff scan passes after `pyproject.toml` explicitly excludes archived blueprint copies and the archived CVaR prototype; two active demo-app findings were fixed.
@@ -86,3 +87,4 @@ The primary crop-engine factory now selects the pinned AquaCrop-OSPy 3.1.2 adapt
 - W6-D: `54fb51d` — `[W6-D] add hardening and operational verification`
 - FINAL-HALO: `fe4f798` — `[FINAL-HALO] verify skeleton integration boundaries`
 - The final report commit is recorded in Git history and the chat completion summary.
+- D8 AquaCrop-OSPy 3.1.2 adapter: `6097acc`; real AquaCrop/FastTwin benchmark script and tests: `04919b3`; benchmark results are recorded in the current post-demo checkpoint commit.

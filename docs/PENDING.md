@@ -54,8 +54,8 @@
 
 ### [W3-EMU] FASTTWIN EMULATOR: Latin hypercube/Sobol, GBDT/NN, split-conformal intervals, input-range guard
 - **Tier**: T1 | **Status**: PASS1
-- **Key Files**: `farm_twin/emulator/fast_twin.py`, `farm_twin/emulator/README.md`
-- **Exact Next Step**: PASS2: Train FastTwin on 1800 aqua-seasons + E1 100x speedup benchmark
+- **Key Files**: `farm_twin/emulator/fast_twin.py`, `farm_twin/emulator/README.md`, `experiments/benchmark_real_aquacrop_emulator.py`, `tests/test_real_aquacrop_emulator_benchmark.py`, `docs/benchmarks/real_aquacrop_fasttwin_50_181.json`
+- **Exact Next Step**: Fair season-blocked comparison against the calibrated multiplier baseline; collect the D1 evidence needed before considering promotion.
 
 ## Wave: WAVE_4
 

@@ -375,7 +375,7 @@ modules:
     tested: true
     integrated: true
     validated: false
-    evidence: Season-blocked split conformal, fallback and range checks pass; held-out synthetic fixture coverage 0.8967; real AquaCrop speed target not measured.
+    evidence: Synthetic fixture coverage 0.8967 and 6.37x speed ratio pass; real AquaCrop 3.1.2 benchmark measured 0.92 held-out season coverage and 147842x prediction-only ratio on 300 simulator-generated plot-seasons; no D1 promotion because calibrated multiplier comparison remains absent.
   farm_twin.coach:
     coded: true
     tested: true
