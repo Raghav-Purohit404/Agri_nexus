@@ -17,6 +17,9 @@ from farm_twin.runtime_services import create_service
 
 @pytest.mark.skipif(not Settings().db.url, reason="database config is required")
 def test_runtime_service_authenticates_seed_user_and_reads_postgis_property() -> None:
+    from scripts.seed_demo import seed_demo
+
+    seed_demo()
     engine = create_engine(Settings().db.url, connect_args={"connect_timeout": 1})
     try:
         with engine.connect() as connection:
@@ -57,6 +60,56 @@ def test_runtime_service_authenticates_seed_user_and_reads_postgis_property() ->
             client.put("/api/v1/farmer/preferences", headers=headers, json={"risk_aversion": 2}),
         ]
         assert [response.status_code for response in requests] == [200] * 11, [response.text for response in requests]
+        assert requests[2].json()["status"] == "geometry_evaluated"
+        assert requests[2].json()["provenance"] == "ESTIMATED"
+        assert requests[3].json()["provenance"] == "MODEL_PREDICTED"
+        assert requests[4].json()["emitter_flow_lph"] == pytest.approx(10**0.5)
+        assert requests[5].json()["sunlit_fraction"] == pytest.approx(1.0)
+        assert requests[6].json()["status"] == "not_configured"
+        assert requests[0].json()["zones"] == [] and requests[1].json()["zones"] == []
+
+        quality = client.get(f"/api/v1/quality/{plot_id}", headers=headers)
+        assert quality.status_code == 200
+        assert quality.json()["completeness"] is None
+        assert quality.json()["validation_status"] == "NOT_SCIENTIFICALLY_VALIDATED"
+        assert client.get("/api/v1/calibration/status", headers=headers).json()["status"] in {
+            "no_calibration_runs", "history_available",
+        }
+        admin_password = dotenv_values(".env.local-credentials")["FARM_TWIN_DEMO_ADMIN_PASSWORD"]
+        admin_login = client.post("/api/v1/auth/demo-login", json={"username": "admin", "password": admin_password})
+        assert admin_login.status_code == 200
+        admin_headers = {"Authorization": f"Bearer {admin_login.json()['access_token']}"}
+        assert client.get("/api/v1/calibration/history", headers=admin_headers).status_code == 200
+        assert client.get("/api/v1/models", headers=headers).json() == []
+        weather_response = client.get(
+            "/api/v1/data/weather?lon=73.0243&lat=26.2389&start=2026-01-01&end=2026-01-01",
+            headers=headers,
+        )
+        assert weather_response.status_code == 503
+        assert "fabricated" in weather_response.json()["detail"]
+
+        scenario_body = {
+            "property_id": property_id, "name": f"coverage-{uuid4()}", "base_state_id": "demo-state",
+            "horizon_years": 1, "plan": {"interventions": []},
+            "weather": {"kind": "HISTORICAL_REPLAY", "n": 1}, "seed": 7,
+        }
+        created_scenario = client.post("/api/v1/scenarios", headers=headers, json=scenario_body)
+        assert created_scenario.status_code == 200, created_scenario.text
+        scenario_id = created_scenario.json()["id"]
+        fetched_scenario = client.get(f"/api/v1/scenarios/{scenario_id}", headers=headers)
+        assert fetched_scenario.status_code == 200
+        updated_scenario = client.patch(
+            f"/api/v1/scenarios/{scenario_id}", headers=headers, json={"name": "coverage-renamed"},
+        )
+        assert updated_scenario.status_code == 200
+        assert updated_scenario.json()["name"] == "coverage-renamed"
+        comparison = client.post(
+            "/api/v1/scenarios/compare", headers=headers, json={"scenario_ids": [scenario_id]},
+        )
+        assert comparison.status_code == 200, comparison.text
+        assert comparison.json()["paired"] is True
+        deleted = client.delete(f"/api/v1/scenarios/{scenario_id}", headers=headers)
+        assert deleted.status_code == 200 and deleted.json()["deleted"] is True
 
         optimization_key = f"runtime-optimize-{uuid4()}"
         optimized = client.post(

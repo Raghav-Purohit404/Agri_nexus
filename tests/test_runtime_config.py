@@ -9,6 +9,7 @@ from farm_twin.core.config import Settings, validate_startup_environment
 
 def test_settings_load_database_url_from_dotenv(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("FARM_TWIN_DB__URL", raising=False)
     (tmp_path / ".env").write_text(
         "FARM_TWIN_DB__URL=postgresql+psycopg://demo:example@localhost:5432/farm_test\n", encoding="utf-8"
     )

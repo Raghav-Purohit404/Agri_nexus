@@ -94,14 +94,14 @@ def test_v2_10_operation_adapter_is_routed_and_missing_adapter_is_not_fabricated
     )
     client = TestClient(create_app(service))
     response = client.post(
-        "/api/v1/evaluate", headers={"Authorization": "Bearer farmer-tok"}, json={"scenario_id": "test"}
+        "/api/v1/evaluate", headers={"Authorization": "Bearer farmer-tok"}, json={"probe": "test"}
     )
     assert response.status_code == 200, response.text
-    assert response.json() == {"status": "accepted", "echo": {"scenario_id": "test"}}
-    assert called == [{"scenario_id": "test"}]
+    assert response.json() == {"status": "accepted", "echo": {"probe": "test"}}
+    assert called == [{"probe": "test"}]
 
     unavailable = client.post(
-        "/api/v1/spacing/plan", headers={"Authorization": "Bearer farmer-tok"}, json={"plot_id": "missing"}
+        "/api/v1/spacing/plan", headers={"Authorization": "Bearer farmer-tok"}, json={"plot_id": str(uuid4())}
     )
     assert unavailable.status_code == 503
     assert "configured service adapter" in unavailable.json()["detail"]

@@ -12,6 +12,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_agents.py`](tests/test_agents.py) | 0 | tests/test_agents.py |
 | [`tests/test_agents_deep.py`](tests/test_agents_deep.py) | 13 | No description |
 | [`tests/test_api.py`](tests/test_api.py) | 6 | tests/test_api.py |
+| [`tests/test_api_entrypoints.py`](tests/test_api_entrypoints.py) | 1 | Entry-point configuration guards for the deployed API and job worker. |
 | [`tests/test_aquacrop_reference_engine.py`](tests/test_aquacrop_reference_engine.py) | 3 | Real AquaCrop-OSPy adapter regression tests against the pinned Tunis fixture. |
 | [`tests/test_assimilation.py`](tests/test_assimilation.py) | 4 | tests/test_assimilation.py |
 | [`tests/test_calibration_backends.py`](tests/test_calibration_backends.py) | 4 | tests/test_calibration_backends.py |
@@ -24,6 +25,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_demo_workers.py`](tests/test_demo_workers.py) | 2 | Real scientific worker handlers operate only on supplied forcings and payoffs. |
 | [`tests/test_dummy_agents.py`](tests/test_dummy_agents.py) | 1 | tests/test_dummy_agents.py |
 | [`tests/test_emulator.py`](tests/test_emulator.py) | 3 | tests/test_emulator.py |
+| [`tests/test_engine_edge_branches.py`](tests/test_engine_edge_branches.py) | 3 | Exercise FarmStateEngine scenario, intervention, and state-lineage branches. |
 | [`tests/test_evaporation_reference.py`](tests/test_evaporation_reference.py) | 2 | Daily soil evaporation comparison against the pinned AquaCrop reference. |
 | [`tests/test_golden_pv.py`](tests/test_golden_pv.py) | 3 | Solar-position regression checks against the retained Jodhpur reference fixture. |
 | [`tests/test_halo_integration.py`](tests/test_halo_integration.py) | 2 | Boundary tests for the intentionally unimplemented HALO package. |
@@ -35,6 +37,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_migrations.py`](tests/test_migrations.py) | 3 | tests/test_migrations.py |
 | [`tests/test_ml.py`](tests/test_ml.py) | 5 | No description |
 | [`tests/test_mlops.py`](tests/test_mlops.py) | 7 | No description |
+| [`tests/test_mlops_deep.py`](tests/test_mlops_deep.py) | 5 | Branch and contract coverage for MLOps pipeline routing and registry state. |
 | [`tests/test_mypy_baseline.py`](tests/test_mypy_baseline.py) | 1 | No description |
 | [`tests/test_native_engine_warning.py`](tests/test_native_engine_warning.py) | 1 | No description |
 | [`tests/test_optimization.py`](tests/test_optimization.py) | 4 | tests/test_optimization.py |
@@ -42,7 +45,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_persistence_repositories.py`](tests/test_persistence_repositories.py) | 1 | Restart-proof repositories exercised against the real PostGIS database. |
 | [`tests/test_personalization.py`](tests/test_personalization.py) | 10 | tests/test_personalization.py |
 | [`tests/test_pilot_protocol.py`](tests/test_pilot_protocol.py) | 5 | Tests for the W6-C pilot protocol MVP. |
-| [`tests/test_promotion_gate.py`](tests/test_promotion_gate.py) | 4 | tests/test_promotion_gate.py |
+| [`tests/test_promotion_gate.py`](tests/test_promotion_gate.py) | 7 | tests/test_promotion_gate.py |
 | [`tests/test_readiness.py`](tests/test_readiness.py) | 1 | No description |
 | [`tests/test_real_aquacrop_emulator_benchmark.py`](tests/test_real_aquacrop_emulator_benchmark.py) | 2 | Tests for the reproducible real AquaCrop emulator benchmark helpers. |
 | [`tests/test_root_depth_reference.py`](tests/test_root_depth_reference.py) | 2 | Root growth bounds for the crop season engine. |
@@ -57,8 +60,8 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 51
-**Total test functions**: 200
+**Total test files**: 54
+**Total test functions**: 212
 
 ## Detailed File Index
 
@@ -130,6 +133,11 @@ A CI test verifies that this file is kept up to date.
 - **`test_postgis_audit_and_job_queue`**: Append-only AuditRepo and PostgresJobQueue enqueue/claim/complete on real PostGIS.
 - **`test_postgis_property_plot_crud_and_idempotency`**: Create & list property + GeoJSON plot against real PostGIS with Idempotency-Key.
 - **`test_v2_10_operation_adapter_is_routed_and_missing_adapter_is_not_fabricated`**: No description
+
+### [`tests/test_api_entrypoints.py`](tests/test_api_entrypoints.py)
+*Entry-point configuration guards for the deployed API and job worker.*
+
+- **`test_runtime_service_factory_is_optional_only_when_unconfigured`**: No description
 
 ### [`tests/test_aquacrop_reference_engine.py`](tests/test_aquacrop_reference_engine.py)
 *Real AquaCrop-OSPy adapter regression tests against the pinned Tunis fixture.*
@@ -225,6 +233,13 @@ A CI test verifies that this file is kept up to date.
 - **`test_lhs_sampling_within_bounds`**: LHS produces stratified samples strictly inside bounds.
 - **`test_season_blocked_conformal_coverage_085_to_095_and_measured_speedup`**: Final seasons stay excluded from fitting; report held-out coverage and timing ratio.
 
+### [`tests/test_engine_edge_branches.py`](tests/test_engine_edge_branches.py)
+*Exercise FarmStateEngine scenario, intervention, and state-lineage branches.*
+
+- **`test_engine_hindcast_requires_executed_actions_and_non_dict_state_protocol`**: No description
+- **`test_engine_requires_materialized_scenario_and_matching_what_if_plan`**: No description
+- **`test_engine_updates_lineage_and_state_date_without_mutating_parent`**: No description
+
 ### [`tests/test_evaporation_reference.py`](tests/test_evaporation_reference.py)
 *Daily soil evaporation comparison against the pinned AquaCrop reference.*
 
@@ -306,6 +321,15 @@ A CI test verifies that this file is kept up to date.
 - **`test_t1_residual_pipeline_refuses_below_explicit_d1_threshold`**: No description
 - **`test_thin_pipeline_registry_calls_service`**: No description
 
+### [`tests/test_mlops_deep.py`](tests/test_mlops_deep.py)
+*Branch and contract coverage for MLOps pipeline routing and registry state.*
+
+- **`test_custom_pipeline_registration_guards_and_versioned_result`**: No description
+- **`test_mlop_hash_is_mapping_order_independent_and_array_content_sensitive`**: No description
+- **`test_named_model_pipelines_require_and_call_tested_runners`**: No description
+- **`test_registry_rejected_candidate_cannot_be_retired_or_promoted`**: No description
+- **`test_t13_pipeline_runs_emulator_and_requires_full_simulator_out_of_range`**: No description
+
 ### [`tests/test_mypy_baseline.py`](tests/test_mypy_baseline.py)
 *No description*
 
@@ -369,7 +393,10 @@ A CI test verifies that this file is kept up to date.
 
 - **`test_crps_closed_form_zero_error`**: Closed-form Gaussian CRPS at y == mu equals sigma * (2/sqrt(2*pi) - 1/sqrt(pi)) ~ 0.2337*sigma.
 - **`test_gate_fair_crps_uses_identical_season_blocks_and_refuses_mismatch`**: No description
+- **`test_gate_rejects_missing_comparison_evidence_and_failed_safety_criteria`**: No description
 - **`test_ladder_drift_rollback_and_agent_block`**: D1 baseline ladder skill score, DriftMonitor rollback, and agent promotion guard.
+- **`test_lifecycle_duplicate_rejection_and_rollback_preconditions`**: No description
+- **`test_loso_requires_two_seasons_and_fair_compare_checks_counts`**: No description
 - **`test_promotion_gate_criteria_and_loso`**: Candidate must achieve CRPS <= 0.95*parent, no RMSE > +10%, coverage in [0.80, 0.97].
 
 ### [`tests/test_readiness.py`](tests/test_readiness.py)

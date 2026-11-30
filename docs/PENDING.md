@@ -122,5 +122,5 @@
 
 ### [COVERAGE] COVERAGE: raise whole-package branch and statement evidence toward 75 percent
 - **Tier**: T2 | **Status**: PARTIAL
-- **Key Files**: `tests/`
-- **Exact Next Step**: Add branch tests in the engine, calibration, api, and mlops modules to increase coverage toward 75 percent.
+- **Key Files**: `tests/`, `tests/test_api_entrypoints.py`, `tests/test_engine_edge_branches.py`, `tests/test_mlops_deep.py`, `tests/test_promotion_gate.py`, `tests/test_runtime_services.py`
+- **Exact Next Step**: Continue adding branch tests to low-coverage active packages toward 75 percent; do not count unimplemented HALO stubs as covered behavior.

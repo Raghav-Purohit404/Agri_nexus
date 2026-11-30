@@ -597,10 +597,15 @@ tasks:
   validated: false
   key_files:
   - tests/
-  pytest: 'Full suite 173 passed, 17 skipped, 3 xfailed; whole-package coverage 56.05 percent (8619 statements, 3788 missed)'
+  - tests/test_api_entrypoints.py
+  - tests/test_engine_edge_branches.py
+  - tests/test_mlops_deep.py
+  - tests/test_promotion_gate.py
+  - tests/test_runtime_services.py
+  pytest: 'Full suite 201 passed, 17 skipped, 3 xfailed; whole-package coverage 61 percent (9069 statements, 3574 missed)'
   date: '2026-11-30'
-  evidence: Coverage is measured with the pinned Python 3.11 environment; no vacuous tests were added.
-  next_step: Add branch tests in the engine, calibration, api, and mlops modules to increase coverage toward 75 percent.
+  evidence: Pinned Python 3.11 full-suite coverage run; critical API, calibration, MLOps and state-engine targets now 71 percent combined; state engine 97 percent, API service 74 percent, calibration promotion gate 99 percent, MLOps pipelines 99 percent.
+  next_step: Continue adding branch tests to low-coverage active packages toward 75 percent; do not count unimplemented HALO stubs as covered behavior.
 - id: FINAL-REPORT
   wave: FINAL
   title: 'FINAL: phase evidence, known deviations, and developer handoff report'

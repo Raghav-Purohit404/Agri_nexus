@@ -1,9 +1,15 @@
 # RESUME_HERE
-last_completed_task: Real AquaCrop emulator benchmark (300 plot-seasons; result commit 5ee9fb0) and Docker mypy ratchet tightened to 317 diagnostics
-in_progress_task: Improve measured coverage; rerun payoff/E1-E4; resolve remaining hardening and native engine items in user priority order; do not implement HALO internals
-next_3_tasks: coverage toward 75 percent; payoff/E1-E4 reruns; remaining hardening and engine performance
+last_completed_task: Coverage improvement and full verification (201 passed, 17 skipped, 3 xfailed; 61%; coverage commit pending)
+in_progress_task: Rerun payoff/E1-E4 after D8, then complete remaining hardening and native-engine performance/diagnostics; do not implement HALO internals
+next_3_tasks: payoff/E1-E4 reruns; remaining hardening; native engine/performance and field-validation blockers
 blockers / needs-developer-decision: no blocker for the local demo or D8. Native implementation remains experimental with 3 strict Tunis xfails; demo remains visibly labelled native engine not reference-matched. Mobile map drawing has no touch handler. Keep the local stack running.
 last_updated: 2026-11-30
+
+### Post-demo coverage checkpoint
+- **COVERAGE status:** PARTIAL — full suite 201 passed, 17 skipped, 3 xfailed; whole-package 61% (9,069 statements, 3,574 missed), up from the prior measured 56.05% (8,619 / 3,788 missed).
+- Added named engine edge tests, MLOps routing/guard tests, promotion-gate failure paths, API entrypoint checks, dotenv environment isolation, and real PostGIS demo/scenario assertions. Real suite caught and fixed `/scenarios/compare` dispatch being routed as CRUD (404).
+- Selected package coverage from the same run: state engine 97%; API service 74%, routers 74%, demo adapters 93%; calibration promotion gate 99%; MLOps pipelines 99%, registry 85%. Selected group total 71% across 1,845 statements.
+- `tools/gen_test_index.py --check`, focused Ruff, and `git diff --check` passed. No HALO internals or test-only science calculations were added.
 
 ### Post-demo static type checkpoint
 - **TYPES status:** PARTIAL — Docker mypy 1.18.2 on `farm_twin` reported 317 diagnostics; the CI maximum was reduced from 371 to 317 and the checker passed at that ceiling. `tests/test_mypy_baseline.py`: 1 passed. Native Windows mypy remains blocked by Application Control; diagnostics by file were NOT MEASURED.
@@ -62,7 +68,7 @@ last_updated: 2026-11-30
 | W6-D | HARDENING: Profiling, load testing, security review, privacy consent/delete, runbooks | T3 | PARTIAL | True | True | True | False | `docs/SECURITY_CHECKLIST.md`, `docs/PRIVACY.md`, `docs/runbooks/incident-response.md`, `docs/runbooks/rollback-model.md`, `docs/runbooks/rotate-secrets.md`, `docs/runbooks/deploy.md`, `docs/runbooks/restore.md`, `scripts/backup_restore.ps1`, `scripts/backup_restore.sh`, `tools/make_sbom.py`, `tools/licence_audit.py`, `tools/load_test_api.py`, `tools/gen_release_notes.py`, `tests/test_hardening.py` | Upload sniffing/encoding/25 MiB limit and rate-limit tests pass; append-only and isolated PostGIS backup/restore tests pass; full suite 173 passed, 17 skipped, 3 xfailed | 2026-11-30 |
 | FINAL-HALO | FINAL: HALO Integration Checklist & Verification (RESULT_INTEGRATION.md) | T1 | PARTIAL | True | True | True | False | `RESULT_INTEGRATION.md`, `tests/test_halo_integration.py`, `farm_twin/halo/IMPLEMENTATION_CHECKLIST.md` | 7 passed, 17 skipped in HALO package group; 2 conformance tests passed | 2026-11-29 |
 | TYPES | TYPES AND LINT: core mypy cleanup, CI ratchet, Ruff findings | T2 | PARTIAL | True | True | True | False | `tools/check_mypy_baseline.py`, `tests/test_mypy_baseline.py`, `.github/workflows/ci.yml`, `pyproject.toml` | Mypy ratchet counter test passed; Ruff full scan passed; mypy analysis NOT RUN locally because Windows Application Control blocked its compiled extension | 2026-11-30 |
-| COVERAGE | COVERAGE: raise whole-package branch and statement evidence toward 75 percent | T2 | PARTIAL | True | True | True | False | `tests/` | Full suite 173 passed, 17 skipped, 3 xfailed; whole-package coverage 56.05 percent (8619 statements, 3788 missed) | 2026-11-30 |
+| COVERAGE | COVERAGE: raise whole-package branch and statement evidence toward 75 percent | T2 | PARTIAL | True | True | True | False | `tests/test_engine_edge_branches.py`, `tests/test_promotion_gate.py`, `tests/test_mlops_deep.py`, `tests/test_api_entrypoints.py`, `tests/test_runtime_services.py` | Full suite 201 passed, 17 skipped, 3 xfailed; whole-package coverage 61 percent (9069 statements, 3574 missed) | 2026-11-30 |
 | FINAL-REPORT | FINAL: phase evidence, known deviations, and developer handoff report | T1 | DONE | True | True | True | False | `FINAL_REPORT.md`, `docs/DEVELOPER_TODO.md` | N/A (documentation task); evidence cross-checked against recorded command results | 2026-11-30 |
 
 # SESSION JOURNAL

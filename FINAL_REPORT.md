@@ -3,6 +3,10 @@
 **Date:** 2026-11-30 (Asia/Kolkata; demo checkpoint appended)
 **Overall disposition:** PARTIAL. The audit/repair cycles, W6-D hardening, and HALO boundary verification are complete. Passing code tests do not establish field or model validation.
 
+## Latest measured coverage
+
+Full pinned Python 3.11 run: **201 passed, 17 skipped, 3 xfailed**; whole-package statement coverage **61% (9,069 statements; 3,574 missed)**. Previous measured checkpoint was 56.05% (8,619 statements; 3,788 missed). State engine measured 97%; API service 74%; calibration promotion gate 99%; MLOps pipelines 99%. Coverage remains below the 75% target. See [RESULT_W3.md](RESULT_W3.md) for separate experiment results.
+
 ## Task results
 
 | Task | Result | Evidence / remaining work |
@@ -89,3 +93,4 @@ The primary crop-engine factory now selects the pinned AquaCrop-OSPy 3.1.2 adapt
 - The final report commit is recorded in Git history and the chat completion summary.
 - D8 AquaCrop-OSPy 3.1.2 adapter: `6097acc`; real AquaCrop/FastTwin benchmark script and tests: `04919b3`; benchmark results are recorded in the current post-demo checkpoint commit.
 - CI mypy ceiling reduced to the measured Docker count of 317 in the latest checkpoint commit.
+- Coverage regression tests and `/scenarios/compare` routing fix are recorded in the latest checkpoint commit.

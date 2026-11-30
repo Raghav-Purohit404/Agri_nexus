@@ -16,6 +16,7 @@ from farm_twin.calibration.promotion_gate import (
     BASELINE_LADDER,
     DriftMonitor,
     ParameterSetLifecycle,
+    PromotionDecision,
     enforce_agent_cannot_promote,
     evaluate_candidate,
     fair_loso_comparison,
@@ -113,3 +114,45 @@ def test_gate_fair_crps_uses_identical_season_blocks_and_refuses_mismatch() -> N
     altered_truth = {**candidate, "2024": (truth + 1, candidate["2024"][1], candidate["2024"][2])}
     with pytest.raises(ValueError, match="truth values differ"):
         fair_loso_comparison(parent, altered_truth)
+
+
+def test_gate_rejects_missing_comparison_evidence_and_failed_safety_criteria() -> None:
+    no_comparison = evaluate_candidate({}, {}, {}, {}, 0.9, 2, 10, True, 0.0)
+    assert no_comparison.promote is False
+    assert "no comparable held-out CRPS" in no_comparison.reasons
+
+    rejected = evaluate_candidate(
+        {"yield": 1.0}, {"yield": 0.99}, {"yield": 1.0}, {"yield": 1.2},
+        coverage90=0.99, n_seasons=1, n_points=7, physical_sanity=False, parameter_sd_change=3.0,
+    )
+    assert rejected.promote is False
+    assert any("CRPS" in reason for reason in rejected.reasons)
+    assert any("RMSE worsened" in reason for reason in rejected.reasons)
+    assert any("coverage" in reason for reason in rejected.reasons)
+    assert any("evidence" in reason for reason in rejected.reasons)
+    assert any("physical sanity" in reason for reason in rejected.reasons)
+    assert any("stability" in reason for reason in rejected.reasons)
+
+
+def test_lifecycle_duplicate_rejection_and_rollback_preconditions() -> None:
+    lifecycle = ParameterSetLifecycle()
+    with pytest.raises(ValueError, match="no previous active"):
+        lifecycle.rollback("farm", "drift")
+    lifecycle.register_candidate("bad")
+    with pytest.raises(ValueError, match="already registered"):
+        lifecycle.register_candidate("bad")
+    assert lifecycle.apply_gate("farm", "bad", PromotionDecision(False, ("no evidence",))) == "REJECTED"
+    with pytest.raises(ValueError, match="only a registered candidate"):
+        lifecycle.apply_gate("farm", "bad", PromotionDecision(True, ()))
+    with pytest.raises(PermissionError, match="agents cannot promote"):
+        enforce_agent_cannot_promote("assistant")
+
+
+def test_loso_requires_two_seasons_and_fair_compare_checks_counts() -> None:
+    with pytest.raises(ValueError, match="requires >= 2 seasons"):
+        leave_one_season_out_eval({"2024": (np.array([1.0]), np.array([1.0]), np.array([1.0]))})
+    truth = np.array([1.0, 2.0])
+    parent = {"2024": (truth, truth, np.ones(2)), "2025": (truth, truth, np.ones(2))}
+    different_count = {"2024": (truth[:1], truth[:1], np.ones(1)), "2025": parent["2025"]}
+    with pytest.raises(ValueError, match="observation count differs"):
+        fair_loso_comparison(parent, different_count)

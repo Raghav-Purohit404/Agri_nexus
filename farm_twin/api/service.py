@@ -307,7 +307,7 @@ class SQLApplicationService:
                                       {"variable": variable, "source": source})
             return {"id": str(row["id"]), "variable": variable, "value": row["value"], "unit": row["unit"],
                     "source": source, "observed_at": observed_at.isoformat()}
-        if operation.startswith("scenarios_") or operation.startswith("scenario_"):
+        if (operation.startswith("scenarios_") and operation != "scenarios_compare") or operation.startswith("scenario_"):
             return self._scenario(session, operation, path, body, actor, idempotency_key)
         if operation == "job_status":
             from farm_twin.db.models import AsyncJobORM
