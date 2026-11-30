@@ -1,9 +1,9 @@
 # RESUME_HERE
 last_completed_task: FINAL-REPORT (DONE; residual implementation and evidence needs are documented)
 in_progress_task: W2-A ENGINE golden diagnosis and correction (partial; golden targets still fail)
-next_3_tasks: Continue W2-A by resolving the first Ks divergence at DAP 8 and full-season golden differences; then finish production persistence wiring; then proceed W4-B operation count
+next_3_tasks: Continue W2-A by aligning same-stage stress series and seasonal goldens; then finish production persistence wiring; then continue W4-B adapters and contract coverage
 blockers / needs-developer-decision: No external blocker; Ks, CC, yields, and SMT70 irrigation remain outside golden targets
-last_updated: 2026-11-29T21:32:00+05:30
+last_updated: 2026-11-30T16:45:00+05:30
 
 # TASK LEDGER
 | ID | title | tier | status | coded | tested | integrated | validated | key files | pytest pass/fail/skip | date |
@@ -37,6 +37,23 @@ last_updated: 2026-11-29T21:32:00+05:30
 | W6-D | HARDENING: Profiling, load testing, security review, privacy consent/delete, runbooks | T3 | PARTIAL | YES | NO | NO | NO | `docs/SECURITY_CHECKLIST.md`, `docs/runbooks/deploy.md`, `docs/runbooks/restore.md` | NOT RUN: no hardening test suite | 2026-11-29 |
 | FINAL-HALO | FINAL: HALO Integration Checklist & Verification (RESULT_INTEGRATION.md) | T1 | TODO | NO | NO | NO | NO | `farm_twin/halo/interfaces.py`, `tests/test_halo_integration.py` | NOT RUN: final integration conformance suite absent; HALO internals intentionally remain stubs | 2026-11-29 |
 # SESSION JOURNAL
+- **Timestamp**: 2026-11-30T16:45:00+05:30
+- **Task IDs Touched**: W4-B (partial)
+- **Files Created / Changed**:
+  - `farm_twin/api/routers.py`, `farm_twin/api/service.py` (11 OpenAPI operations for V2-10 zones/layouts, evaluate, spacing, hydraulics, shading, emulator, profile/preferences; explicit configured adapter boundary)
+  - `tools/generate_openapi_types.py`, `frontend/src/api/generated.ts`, `frontend/src/api/runtime.ts`, `frontend/src/api/client.ts`, `frontend/tests/unit/api/runtime.test.ts`
+  - `tests/test_api.py`, `tests/TEST_INDEX.md`, `RESULT_W4.md`
+- **Commands Run**:
+  - `.venv311\Scripts\python.exe tools\generate_openapi_types.py` (46 operation contracts)
+  - `.venv311\Scripts\python.exe -m pytest tests\test_api.py -q` (4 passed against PostGIS)
+  - `npm test -- --run tests/unit/api/runtime.test.ts` in `frontend/` (3 passed)
+  - `npm run build` in `frontend/` (passed)
+  - `.venv311\Scripts\python.exe -m pytest -q` (160 passed, 17 skipped, 3 xfailed)
+  - `.venv311\Scripts\ruff.exe check farm_twin\api\routers.py farm_twin\api\service.py tests\test_api.py tools\generate_openapi_types.py` (passed)
+- **Measured Findings**: V2-10 has 20 service operation groups; OpenAPI has 46 HTTP operations across 37 paths; 11 operations were added; no `501` responses remain in API source. Exact test counts are recorded in `RESULT_W4.md`.
+- **Not Run**: browser end-to-end calls against the full compose stack; adapter implementation for scientific operations without configured services.
+- **Open Issue**: The new endpoints route to explicitly injected service adapters; missing adapters return 503. Do not report science operations fully integrated until their tested services are configured.
+
 - **Timestamp**: 2026-11-29T21:32:00+05:30
 - **Task IDs Touched**: W2-A
 - **Files Created / Changed**:

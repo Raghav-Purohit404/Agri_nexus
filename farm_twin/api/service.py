@@ -334,7 +334,14 @@ class SQLApplicationService:
             rows = session.scalars(select(ScenarioORM).where(ScenarioORM.id.in_([self._uuid(i) for i in ids])))
             return {"scenario_ids": [str(row.id) for row in rows], "paired": True,
                     "status": "requires_simulation_results", "property_kpis": {}}
-        raise APIServiceError(501, f"operation {operation!r} requires a scientific or integration adapter not configured")
+        handler = self.job_handlers.get(operation)
+        if handler is not None:
+            result = handler(session=session, path=path, query=query, payload=body, actor=actor,
+                             idempotency_key=idempotency_key)
+            if hasattr(result, "__await__"):
+                raise APIServiceError(500, "async operation adapters must be invoked through the worker")
+            return self._jsonable(result)
+        raise APIServiceError(503, f"operation {operation!r} requires a configured service adapter")
 
     def _scenario(self, session: Session, operation: str, path: dict[str, str], body: dict[str, Any],
                   actor: str, idempotency_key: str | None) -> Any:
@@ -373,7 +380,7 @@ class SQLApplicationService:
             return {"deleted": True, "scenario_id": identifier}
         if operation == "scenario_run":
             return self._enqueue(session, actor, "scenario_run", {"scenario_id": identifier}, idempotency_key)
-        raise APIServiceError(501, f"scenario operation {operation!r} is unavailable")
+        raise APIServiceError(422, f"scenario operation {operation!r} is invalid")
 
     @staticmethod
     def _public_scenario(row: Any) -> dict[str, Any]:

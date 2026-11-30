@@ -173,9 +173,27 @@ def create_app(service: Any = None):
         ("/api/v1/models", "models_list", ["GET"]),
         ("/api/v1/reports/build", "report_build", ["POST"]),
         ("/api/v1/agent/threads/{thread_id}/resume", "agent_resume", ["POST"]),
+        ("/api/v1/plots/{plot_id}/zones", "zones_get", ["GET"]),
+        ("/api/v1/plots/{plot_id}/zones", "zones_replace", ["PUT"]),
+        ("/api/v1/evaluate", "evaluate", ["POST"]),
+        ("/api/v1/spacing/plan", "spacing_plan", ["POST"]),
+        ("/api/v1/hydraulics/design", "hydraulics_design", ["POST"]),
+        ("/api/v1/shading/evaluate", "shading_evaluate", ["POST"]),
+        ("/api/v1/emulator/what-if", "emulator_what_if", ["POST"]),
+        ("/api/v1/farmer/profile", "farmer_profile_get", ["GET"]),
+        ("/api/v1/farmer/profile", "farmer_profile_update", ["PUT"]),
+        ("/api/v1/farmer/preferences", "farmer_preferences_get", ["GET"]),
+        ("/api/v1/farmer/preferences", "farmer_preferences_update", ["PUT"]),
     ]
     for path, operation, methods in routes:
-        app.add_api_route(path, forwarded, methods=methods, name=operation)
+        app.add_api_route(
+            path, forwarded, methods=methods, name=operation,
+            responses={200: {"description": "JSON service response", "content": {"application/json": {
+                "schema": {"oneOf": [{"type": "object", "additionalProperties": True},
+                                     {"type": "array", "items": {}}, {"type": "string"},
+                                     {"type": "number"}, {"type": "boolean"}, {"type": "null"}]}
+            }}}},
+        )
 
     @app.post("/api/v1/agent/chat")
     async def agent_chat(request: Request, payload: dict[str, Any]):

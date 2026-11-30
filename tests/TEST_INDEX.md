@@ -11,7 +11,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/halo/test_types.py`](tests/halo/test_types.py) | 4 | tests/halo/test_types.py |
 | [`tests/test_agents.py`](tests/test_agents.py) | 0 | tests/test_agents.py |
 | [`tests/test_agents_deep.py`](tests/test_agents_deep.py) | 12 | No description |
-| [`tests/test_api.py`](tests/test_api.py) | 3 | tests/test_api.py |
+| [`tests/test_api.py`](tests/test_api.py) | 4 | tests/test_api.py |
 | [`tests/test_assimilation.py`](tests/test_assimilation.py) | 3 | tests/test_assimilation.py |
 | [`tests/test_calibration_backends.py`](tests/test_calibration_backends.py) | 3 | tests/test_calibration_backends.py |
 | [`tests/test_coach.py`](tests/test_coach.py) | 2 | Tests for the W5-B Coach MVP components. |
@@ -47,7 +47,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
 **Total test files**: 40
-**Total test functions**: 170
+**Total test functions**: 171
 
 ## Detailed File Index
 
@@ -115,6 +115,7 @@ A CI test verifies that this file is kept up to date.
 - **`test_health_openapi_and_auth_rbac`**: Health & OpenAPI are public; protected routes enforce 401 and RBAC 403.
 - **`test_postgis_audit_and_job_queue`**: Append-only AuditRepo and PostgresJobQueue enqueue/claim/complete on real PostGIS.
 - **`test_postgis_property_plot_crud_and_idempotency`**: Create & list property + GeoJSON plot against real PostGIS with Idempotency-Key.
+- **`test_v2_10_operation_adapter_is_routed_and_missing_adapter_is_not_fabricated`**: No description
 
 ### [`tests/test_assimilation.py`](tests/test_assimilation.py)
 *tests/test_assimilation.py*

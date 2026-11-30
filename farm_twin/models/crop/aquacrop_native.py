@@ -176,7 +176,9 @@ def run_season(
                 entered.theta_fc,
                 column.layers[-1].bottom_m,
             )
-            rz = root_zone_water(column.layers, root_depth)
+            # AquaCrop rounds the active root depth to centimetres before its
+            # depletion/stress calculation and soil extraction.
+            rz = root_zone_water(column.layers, round(root_depth, 2))
             dr_frac = min(1, max(0, rz.depletion_mm / max(rz.taw_mm, 1e-9)))
             ks_exp = water_stress(
                 dr_frac,

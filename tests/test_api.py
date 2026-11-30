@@ -56,6 +56,19 @@ def test_health_openapi_and_auth_rbac(api_client: TestClient) -> None:
     r_spec = api_client.get("/api/v1/openapi.json")
     assert r_spec.status_code == 200
     assert "/api/v1/properties" in r_spec.json()["paths"]
+    schema = r_spec.json()
+    operation_ids = {
+        item["operationId"]
+        for path_item in schema["paths"].values()
+        for method, item in path_item.items()
+        if method in {"get", "post", "put", "patch", "delete"}
+    }
+    assert len(operation_ids) == 46
+    assert {
+        "/api/v1/plots/{plot_id}/zones", "/api/v1/evaluate", "/api/v1/spacing/plan",
+        "/api/v1/hydraulics/design", "/api/v1/shading/evaluate", "/api/v1/emulator/what-if",
+        "/api/v1/farmer/profile", "/api/v1/farmer/preferences",
+    } <= set(schema["paths"])
 
     # Missing Bearer -> 401
     assert api_client.get("/api/v1/properties").status_code == 401
@@ -67,6 +80,35 @@ def test_health_openapi_and_auth_rbac(api_client: TestClient) -> None:
         json={"note": "test"},
     )
     assert r_rbac.status_code == 403
+
+
+def test_v2_10_operation_adapter_is_routed_and_missing_adapter_is_not_fabricated() -> None:
+    engine = create_engine(DB_URL, future=True)
+    SessionLocal = sessionmaker(bind=engine, expire_on_commit=False)
+    called = []
+
+    def adapter(**kwargs):
+        called.append(kwargs["payload"])
+        return {"status": "accepted", "echo": kwargs["payload"]}
+
+    service = SQLApplicationService(
+        SessionLocal, authenticate_token=_auth_token,
+        job_handlers={"evaluate": adapter},
+    )
+    client = TestClient(create_app(service))
+    response = client.post(
+        "/api/v1/evaluate", headers={"Authorization": "Bearer farmer-tok"}, json={"scenario_id": "test"}
+    )
+    assert response.status_code == 200, response.text
+    assert response.json() == {"status": "accepted", "echo": {"scenario_id": "test"}}
+    assert called == [{"scenario_id": "test"}]
+
+    unavailable = client.post(
+        "/api/v1/spacing/plan", headers={"Authorization": "Bearer farmer-tok"}, json={"plot_id": "missing"}
+    )
+    assert unavailable.status_code == 503
+    assert "configured service adapter" in unavailable.json()["detail"]
+    engine.dispose()
 
 
 def test_postgis_property_plot_crud_and_idempotency(api_client: TestClient) -> None:
