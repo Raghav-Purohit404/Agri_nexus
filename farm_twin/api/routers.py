@@ -100,7 +100,7 @@ def create_app(service: Any = None):
         request_id = request.headers.get("X-Request-ID", "")
         if not re.fullmatch(r"[A-Za-z0-9._:-]{1,128}", request_id):
             request_id = str(uuid4())
-        if request.url.path in {"/health", "/ready", "/api/v1/health"} or request.url.path.endswith("/openapi.json"):
+        if request.url.path in {"/health", "/ready", "/api/v1/health", "/api/v1/auth/demo-login"} or request.url.path.endswith("/openapi.json"):
             response = await call_next(request)
             response.headers["X-Request-ID"] = request_id
             return response
@@ -141,6 +141,7 @@ def create_app(service: Any = None):
     @app.get("/ready", include_in_schema=False)
     async def ready():
         from sqlalchemy import create_engine, text
+        from dotenv import dotenv_values
         from farm_twin.core.config import Settings
 
         settings = Settings()
@@ -153,9 +154,20 @@ def create_app(service: Any = None):
             raise HTTPException(503, "database is unavailable or migrations have not run") from exc
         finally:
             engine.dispose()
+        local_env = dotenv_values(".env")
+        def configured(name: str) -> bool:
+            return bool((os.environ.get(name) or local_env.get(name) or "").strip())
+
+        imd_path = os.environ.get("IMD_DATA_DIR") or local_env.get("IMD_DATA_DIR", "./data/imd")
+        imd_ready = os.path.isdir(imd_path) and any(
+            entry.is_file() and entry.name.lower() != "readme.md" for entry in os.scandir(imd_path)
+        )
         providers = {
-            name: "configured" if os.environ.get(name, "").strip() else "not_configured"
-            for name in ("AGMARKNET_API_KEY", "AGMARKNET_RESOURCE_ID", "IMD_DATA_DIR")
+            "OPEN_METEO": "configured" if configured("OPEN_METEO_BASE_URL") else "not_configured",
+            "NASA_POWER": "configured" if configured("NASA_POWER_BASE_URL") else "not_configured",
+            "SOILGRIDS": "configured" if configured("SOILGRIDS_BASE_URL") else "not_configured",
+            "AGMARKNET": "configured" if configured("AGMARKNET_API_KEY") and configured("AGMARKNET_RESOURCE_ID") else "not_configured",
+            "IMD": "configured" if imd_ready else "not_configured",
         }
         return {
             "status": "ready" if service is not None else "degraded",
@@ -166,6 +178,15 @@ def create_app(service: Any = None):
             "model_status": {"farm_twin": "coded; validation incomplete"},
             "application_service": service is not None,
         }
+
+    @app.post("/api/v1/auth/demo-login", include_in_schema=False)
+    async def demo_login(payload: dict[str, Any]):
+        if service is None or not hasattr(service, "login_demo"):
+            raise HTTPException(503, "demo authentication is not configured")
+        identity = await asyncio.to_thread(service.login_demo, str(payload.get("username", "")), str(payload.get("password", "")))
+        if identity is None:
+            raise HTTPException(401, "invalid demo credentials")
+        return identity
 
     async def forwarded(request: Request):
         payload = None

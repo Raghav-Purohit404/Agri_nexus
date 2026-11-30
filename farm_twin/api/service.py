@@ -49,6 +49,7 @@ class SQLApplicationService:
         job_handlers: dict[str, Callable[..., Any]] | None = None,
         upload_ingestor: Callable[[str | None, bytes, str], dict[str, Any]] | None = None,
         upload_scanner: Callable[[bytes, str | None, str], bool] | None = None,
+        demo_login: Callable[[str, str], dict[str, Any] | None] | None = None,
     ) -> None:
         self.session_factory = session_factory
         self.authenticate_token = authenticate_token
@@ -57,7 +58,13 @@ class SQLApplicationService:
         self.job_handlers = job_handlers or {}
         self.upload_ingestor = upload_ingestor
         self.upload_scanner = upload_scanner
+        self.demo_login_handler = demo_login
         self._principal: ContextVar[dict[str, Any] | None] = ContextVar("farm_twin_principal", default=None)
+
+    def login_demo(self, username: str, password: str) -> dict[str, Any] | None:
+        if self.demo_login_handler is None:
+            return None
+        return self.demo_login_handler(username, password)
 
     def authenticate(self, bearer_token: str) -> dict[str, Any] | None:
         if self.authenticate_token is None:

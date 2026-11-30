@@ -20,8 +20,9 @@ def test_root_health_and_ready_report_real_postgis_state() -> None:
     assert ready.status_code == 200
     body = ready.json()
     assert body["database"] == "ok"
-    assert body["migration"] == "0002_mlops_consent_persistence"
-    assert body["providers"]["AGMARKNET_API_KEY"] == "not_configured"
+    assert body["migration"] == "0003_demo_data_and_accounts"
+    assert body["providers"]["AGMARKNET"] == "not_configured"
+    assert body["providers"]["IMD"] == "not_configured"
     assert body["engine"]["id"] == "aquacrop_native"
     assert body["engine"]["must_show"] == "native engine not reference-matched"
     assert body["model_status"]
