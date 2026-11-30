@@ -39,7 +39,7 @@ When training the neural amortized posterior with PyTorch >= 2.2 / Python >= 3.1
 - [ ] **M7**: Active sensing EIG & EVSI ranking (`design.py`)
 
 ## 6. Remaining Developer/Product Inputs
-- [ ] **Live provider verification**: Open-Meteo, NASA POWER, SoilGrids, Agmarknet, and IMD. Status: NOT RUN in this audit; do not treat provider contracts as live verification. Save only actual responses as fixtures.
+- [x] **Live provider verification**: Open-Meteo and NASA POWER returned two-day HTTP 200 fixtures and parsed through adapters; SoilGrids direct HTTP 200 returned null clay mean and full profile call timed out. Evidence: `docs/provider_verification.md` and fixture manifest. Agmarknet NOT RUN (API key/resource ID absent); IMD NOT RUN (registered files absent).
 - [ ] **W4-B API acceptance**: measure the exact operation count from V2-10 and verify generated TypeScript contracts; audit found these counts unmeasured.
 - [ ] **Field-validation evidence**: plot boundaries, soil lab samples, on-site weather, and weighed harvest outcomes across seasons. Until supplied and reviewed, model `validated` flags remain false.
 - [ ] **Privacy policy and durable workflows**: choose consent record, export/delete scope, and retention schedule; then implement persistence and backup deletion behavior against those approved contracts.

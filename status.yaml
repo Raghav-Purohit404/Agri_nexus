@@ -50,17 +50,17 @@ modules:
     evidence: SQLAlchemy PostGIS models coded; upgrade/downgrade migration and ORM
       schema divergence verified on live PostGIS 16-3.4 (tests/test_migrations.py)
   farm_twin.personalization:
-    coded: false
-    tested: false
-    integrated: false
+    coded: true
+    tested: true
+    integrated: true
     validated: false
-    evidence: To be coded in Wave 1 (W1-A)
+    evidence: W1-A profile, preferences, constraints and knowledge are implemented and exercised by personalization and API contract tests; no field validation evidence.
   farm_twin.zones:
-    coded: false
-    tested: false
-    integrated: false
+    coded: true
+    tested: true
+    integrated: true
     validated: false
-    evidence: To be coded in Wave 1 (W1-A)
+    evidence: Zone layouts and coupling are implemented and covered by personalization tests; no field validation evidence.
   farm_twin.state.hierarchy:
     coded: true
     tested: true
@@ -68,11 +68,11 @@ modules:
     validated: false
     evidence: 5-level hierarchy resolution and dictionary merging tested in tests/test_personalization.py
   farm_twin.spacing:
-    coded: false
-    tested: false
-    integrated: false
+    coded: true
+    tested: true
+    integrated: true
     validated: false
-    evidence: To be coded in Wave 1 (W1-B)
+    evidence: W1-B taxonomy, density, spacing and stakeout kernels have passing tests; field stakeout accuracy not validated.
   farm_twin.db.repositories:
     coded: true
     tested: false
@@ -341,65 +341,59 @@ modules:
     milestone: M6
     evidence: Stub only (NotImplementedError)
   farm_twin.models.hydraulics:
-    coded: false
-    tested: false
-    integrated: false
+    coded: true
+    tested: true
+    integrated: true
     validated: false
-    evidence: To be coded in Wave 3 (W3-HYD)
+    evidence: Emitter, Hazen-Williams, pump energy, uniformity and partial-wetting checks pass in tests/test_hydraulics.py; no installed-system validation.
   farm_twin.models.solar.shading:
-    coded: false
-    tested: false
-    integrated: false
+    coded: true
+    tested: true
+    integrated: true
     validated: false
-    evidence: To be coded in Wave 3 (W3-SHD)
+    evidence: Shadow geometry and ray-cast oracle tests pass; field shading validation is absent.
   farm_twin.models.solar.agrivoltaics:
-    coded: false
-    tested: false
-    integrated: false
+    coded: true
+    tested: true
+    integrated: true
     validated: false
-    evidence: To be coded in Wave 3 (W3-SHD)
+    evidence: Agrivoltaic pmin/LER math tests pass; output remains must_show unvalidated and is not field validated.
   farm_twin.assimilation:
-    coded: false
-    tested: false
-    integrated: false
+    coded: true
+    tested: true
+    integrated: true
     validated: false
-    evidence: To be coded in Wave 3 (W3-ASM)
+    evidence: EnKF tests include seeded exact scalar Kalman equality; coupled daily FarmState assimilation is not implemented.
   farm_twin.calibration.backends:
-    coded: false
-    tested: false
-    integrated: false
+    coded: true
+    tested: true
+    integrated: true
     validated: false
-    evidence: To be coded in Wave 3 (W3-CAL)
+    evidence: Backend, conjugate f_hat, identifiability and plot-level sample/contraction checks pass; HALO remains a stub fallback.
   farm_twin.emulator:
-    coded: false
-    tested: false
-    integrated: false
+    coded: true
+    tested: true
+    integrated: true
     validated: false
-    evidence: To be coded in Wave 3 (W3-EMU)
+    evidence: Season-blocked split conformal, fallback and range checks pass; held-out synthetic fixture coverage 0.8967; real AquaCrop speed target not measured.
   farm_twin.coach:
     coded: true
     tested: true
     integrated: false
     validated: false
-    evidence: 11 focused tests pass; core questionnaire, Today, PDF, consent/queue,
-      contracts, confidence and explain exist; consent/queue are in-memory and CVaR
-      mapping is an explicit placeholder
+    evidence: Coach package tests pass; PostgreSQL consent, user-data tombstone and offline queue adapters survive session restart; coach runtime service wiring and CVaR source data remain incomplete.
   farm_twin.mlops:
     coded: true
     tested: true
     integrated: false
     validated: false
-    evidence: 7 focused tests pass for immutable content manifests, as-of leakage,
-      gate decisions, feedback attribution, season-blocked conformal and gated pipelines;
-      runtime stores remain in-memory
+    evidence: MLOps unit tests and PostGIS restart test pass for registry, feature store and learning ledger; application service wiring and production training pipeline remain incomplete.
   farm_twin.agents:
     coded: true
     tested: true
     integrated: false
     validated: false
-    evidence: 16 focused tests pass and the full suite passes; governed tool registry,
-      approval/gates/groundedness and optional graph fallback exist; persistent checkpoint/audit
-      and service workers remain incomplete
+    evidence: Agent safety release eval passes groundedness 50/50 and prohibitions 4/4; Postgres checkpoint event survives session restart, but graph-native checkpoint/audit and service worker integration remain incomplete.
   farm_twin.ml:
     coded: true
     tested: true

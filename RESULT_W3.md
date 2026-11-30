@@ -22,7 +22,7 @@
 | W3-CAL | Plot n_obs >= 5*n_params and >=20% posterior contraction | `tests/test_calibration_backends.py::test_plot_level_requires_five_observations_per_parameter_and_contraction_below_twenty_percent` | PASS |
 | W3-GATE | LOSO, CRPS<=0.95*parent, RMSE+10%, coverage 0.80-0.97 | `tests/test_promotion_gate.py::test_promotion_gate_criteria_and_loso` | PASS |
 | W3-GATE | Closed-form Gaussian CRPS check | `tests/test_promotion_gate.py::test_crps_closed_form_zero_error` | PASS |
-| W3-GATE | Fair CRPS on identical season blocks; mismatch rejected | `tests/test_promotion_gate.py::test_gate_fair_crps_uses_identical_season_blocks_and_refuses_mismatch` | PASS |
+| W3-GATE | Fair CRPS requires identical seasons and truth values; mismatches rejected | `tests/test_promotion_gate.py::test_gate_fair_crps_uses_identical_season_blocks_and_refuses_mismatch` | PASS |
 | W3-GATE | D1 ladder, DriftMonitor rollback, agent block | `tests/test_promotion_gate.py::test_ladder_drift_rollback_and_agent_block` | PASS |
 | W3-GP | GP fit/predict and uncertainty growth | `tests/test_soil_kriging.py::test_soil_kriging_gp_fit_predict_and_loo_cv` | PASS |
 | W3-GP | LOO RMSE/MAE/coverage matches brute-force refits | `tests/test_soil_kriging.py::test_loo_formula_matches_brute_force_refits` | PASS |

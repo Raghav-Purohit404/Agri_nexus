@@ -10,8 +10,8 @@ A CI test verifies that this file is kept up to date.
 | [`tests/halo/test_no_torch_import_in_core.py`](tests/halo/test_no_torch_import_in_core.py) | 1 | tests/halo/test_no_torch_import_in_core.py |
 | [`tests/halo/test_types.py`](tests/halo/test_types.py) | 4 | tests/halo/test_types.py |
 | [`tests/test_agents.py`](tests/test_agents.py) | 0 | tests/test_agents.py |
-| [`tests/test_agents_deep.py`](tests/test_agents_deep.py) | 12 | No description |
-| [`tests/test_api.py`](tests/test_api.py) | 4 | tests/test_api.py |
+| [`tests/test_agents_deep.py`](tests/test_agents_deep.py) | 13 | No description |
+| [`tests/test_api.py`](tests/test_api.py) | 6 | tests/test_api.py |
 | [`tests/test_assimilation.py`](tests/test_assimilation.py) | 4 | tests/test_assimilation.py |
 | [`tests/test_calibration_backends.py`](tests/test_calibration_backends.py) | 4 | tests/test_calibration_backends.py |
 | [`tests/test_coach.py`](tests/test_coach.py) | 2 | Tests for the W5-B Coach MVP components. |
@@ -27,9 +27,11 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_hardening.py`](tests/test_hardening.py) | 3 | No description |
 | [`tests/test_hydraulics.py`](tests/test_hydraulics.py) | 3 | tests/test_hydraulics.py |
 | [`tests/test_ingestion.py`](tests/test_ingestion.py) | 4 | tests/test_ingestion.py |
+| [`tests/test_live_provider_fixtures.py`](tests/test_live_provider_fixtures.py) | 3 | Contract checks over genuine provider responses captured from Jodhpur queries. |
 | [`tests/test_migrations.py`](tests/test_migrations.py) | 3 | tests/test_migrations.py |
 | [`tests/test_ml.py`](tests/test_ml.py) | 5 | No description |
 | [`tests/test_mlops.py`](tests/test_mlops.py) | 7 | No description |
+| [`tests/test_mypy_baseline.py`](tests/test_mypy_baseline.py) | 1 | No description |
 | [`tests/test_optimization.py`](tests/test_optimization.py) | 4 | tests/test_optimization.py |
 | [`tests/test_p09_p16_contracts.py`](tests/test_p09_p16_contracts.py) | 8 | P09-P16 pure contract tests; runtime execution requires the project's Python 3.11 extras. |
 | [`tests/test_persistence_repositories.py`](tests/test_persistence_repositories.py) | 1 | Restart-proof repositories exercised against the real PostGIS database. |
@@ -46,8 +48,8 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 40
-**Total test functions**: 176
+**Total test files**: 42
+**Total test functions**: 183
 
 ## Detailed File Index
 
@@ -97,6 +99,7 @@ A CI test verifies that this file is kept up to date.
 *No description*
 
 - **`test_agent_prohibitions`**: No description
+- **`test_agent_release_eval_thresholds_grounding_refusal_order_injection_and_tokens`**: No description
 - **`test_approval_is_single_use_expiring_scoped_and_role_checked`**: No description
 - **`test_approval_secret_is_read_only_from_environment`**: No description
 - **`test_fake_llm_is_deterministic_and_python_graph_has_required_nodes`**: No description
@@ -112,6 +115,8 @@ A CI test verifies that this file is kept up to date.
 ### [`tests/test_api.py`](tests/test_api.py)
 *tests/test_api.py*
 
+- **`test_hardening_rate_limit_returns_429`**: No description
+- **`test_hardening_upload_content_sniffing_and_text_encoding`**: No description
 - **`test_health_openapi_and_auth_rbac`**: Health & OpenAPI are public; protected routes enforce 401 and RBAC 403.
 - **`test_postgis_audit_and_job_queue`**: Append-only AuditRepo and PostgresJobQueue enqueue/claim/complete on real PostGIS.
 - **`test_postgis_property_plot_crud_and_idempotency`**: Create & list property + GeoJSON plot against real PostGIS with Idempotency-Key.
@@ -234,6 +239,13 @@ A CI test verifies that this file is kept up to date.
 - **`test_soil_report_csv_clarification_and_texture`**: Soil report CSV ingestion extracts MEASURED observations, flags missing units, classifies texture.
 - **`test_wind_10m_to_2m_conversion`**: FAO-56 10 m -> 2 m wind conversion: 3.0 m/s -> 2.24 m/s.
 
+### [`tests/test_live_provider_fixtures.py`](tests/test_live_provider_fixtures.py)
+*Contract checks over genuine provider responses captured from Jodhpur queries.*
+
+- **`test_live_nasa_power_response_parses_units_and_wind`**: No description
+- **`test_live_open_meteo_response_parses_two_daily_rows`**: No description
+- **`test_live_soilgrids_null_is_not_promoted_to_an_estimate`**: No description
+
 ### [`tests/test_migrations.py`](tests/test_migrations.py)
 *tests/test_migrations.py*
 
@@ -260,6 +272,11 @@ A CI test verifies that this file is kept up to date.
 - **`test_split_conformal_uses_disjoint_seasons_and_heldout_coverage`**: No description
 - **`test_t1_residual_pipeline_refuses_below_explicit_d1_threshold`**: No description
 - **`test_thin_pipeline_registry_calls_service`**: No description
+
+### [`tests/test_mypy_baseline.py`](tests/test_mypy_baseline.py)
+*No description*
+
+- **`test_mypy_baseline_counts_only_error_diagnostics`**: No description
 
 ### [`tests/test_optimization.py`](tests/test_optimization.py)
 *tests/test_optimization.py*

@@ -4,20 +4,20 @@
 
 ## 1. High-Level Progress Summary
 
-- **Total Tasks**: 29
-- **DONE**: 9 (31.0%)
-- **PARTIAL**: 8 (27.6%)
-- **PASS1**: 12 (41.4%)
+- **Total Tasks**: 31
+- **DONE**: 9 (29.0%)
+- **PARTIAL**: 11 (35.5%)
+- **PASS1**: 11 (35.5%)
 
 ## 2. Module Four-Level Status (`status.yaml`)
 
 | Module | Coded | Tested | Integrated | Validated | Milestone | Evidence / Notes |
 |---|:---:|:---:|:---:|:---:|:---:|---|
 | `experiments.pilot_protocol` | ✅ | ✅ | ❌ | ❌ | - | 5 pilot protocol tests pass; skill/baseline, season coverage, fair CRPS/PIT and evidence-link gates exist; no field validation evidence is linked |
-| `farm_twin.agents` | ✅ | ✅ | ❌ | ❌ | - | 16 focused tests pass and the full suite passes; governed tool registry, approval/gates/groundedness and optional graph fallback exist; persistent checkpoint/audit and service workers remain incomplete |
-| `farm_twin.assimilation` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 3 (W3-ASM) |
-| `farm_twin.calibration.backends` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 3 (W3-CAL) |
-| `farm_twin.coach` | ✅ | ✅ | ❌ | ❌ | - | 11 focused tests pass; core questionnaire, Today, PDF, consent/queue, contracts, confidence and explain exist; consent/queue are in-memory and CVaR mapping is an explicit placeholder |
+| `farm_twin.agents` | ✅ | ✅ | ❌ | ❌ | - | Agent safety release eval passes groundedness 50/50 and prohibitions 4/4; Postgres checkpoint event survives session restart, but graph-native checkpoint/audit and service worker integration remain incomplete. |
+| `farm_twin.assimilation` | ✅ | ✅ | ✅ | ❌ | - | EnKF tests include seeded exact scalar Kalman equality; coupled daily FarmState assimilation is not implemented. |
+| `farm_twin.calibration.backends` | ✅ | ✅ | ✅ | ❌ | - | Backend, conjugate f_hat, identifiability and plot-level sample/contraction checks pass; HALO remains a stub fallback. |
+| `farm_twin.coach` | ✅ | ✅ | ❌ | ❌ | - | Coach package tests pass; PostgreSQL consent, user-data tombstone and offline queue adapters survive session restart; coach runtime service wiring and CVaR source data remain incomplete. |
 | `farm_twin.core.config` | ✅ | ✅ | ✅ | ❌ | - | Pydantic settings configuration loaded in runtime |
 | `farm_twin.core.errors` | ✅ | ✅ | ✅ | ❌ | - | Domain exceptions defined including MassBalanceError and MissingDataError |
 | `farm_twin.core.ids` | ✅ | ✅ | ✅ | ❌ | - | Deterministic ID helpers implemented and tested |
@@ -27,7 +27,7 @@
 | `farm_twin.db.repositories` | ✅ | ❌ | ❌ | ❌ | - | Repositories coded; live DB integration pending PostGIS daemon |
 | `farm_twin.domain.farm_state` | ✅ | ✅ | ✅ | ❌ | - | Unified state snapshots and deltas tested in test_p09_p16_contracts.py |
 | `farm_twin.domain.property_plot` | ✅ | ✅ | ✅ | ❌ | - | Property and Plot schemas defined and validated in contract tests |
-| `farm_twin.emulator` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 3 (W3-EMU) |
+| `farm_twin.emulator` | ✅ | ✅ | ✅ | ❌ | - | Season-blocked split conformal, fallback and range checks pass; held-out synthetic fixture coverage 0.8967; real AquaCrop speed target not measured. |
 | `farm_twin.halo.config` | ✅ | ✅ | ✅ | ❌ | M0 | App C defaults verified in tests/halo/test_types.py |
 | `farm_twin.halo.context` | ❌ | ❌ | ❌ | ❌ | M0 | Stub only (NotImplementedError) |
 | `farm_twin.halo.design` | ❌ | ❌ | ❌ | ❌ | M5 | Stub only (NotImplementedError) |
@@ -55,27 +55,27 @@
 | `farm_twin.halo.types` | ✅ | ✅ | ✅ | ❌ | M0 | Types, Enums, and Pydantic models verified in tests/halo/test_types.py |
 | `farm_twin.hardening` | ✅ | ✅ | ✅ | ❌ | - | Security/privacy review, operational runbooks, CycloneDX SBOM and license audit, tested backup/restore, and 100-request API load evidence are present; durable privacy workflows and production controls remain pending |
 | `farm_twin.ml` | ✅ | ✅ | ❌ | ❌ | - | 5 named NumPy/photo/split/metric/canopy/power tests pass; count-model training NOT RUN because no permissive weights are present; canopy estimate has must_show unvalidated flag |
-| `farm_twin.mlops` | ✅ | ✅ | ❌ | ❌ | - | 7 focused tests pass for immutable content manifests, as-of leakage, gate decisions, feedback attribution, season-blocked conformal and gated pipelines; runtime stores remain in-memory |
+| `farm_twin.mlops` | ✅ | ✅ | ❌ | ❌ | - | MLOps unit tests and PostGIS restart test pass for registry, feature store and learning ledger; application service wiring and production training pipeline remain incomplete. |
 | `farm_twin.models.crop.aquacrop_native` | ✅ | ✅ | ❌ | ❌ | - | AquaCrop modular kernel coded; Tunis wheat golden pending in Wave 2 |
 | `farm_twin.models.crop.crop_library` | ✅ | ✅ | ✅ | ❌ | - | Wheat defined; analog crops need provenance and validation flags in Wave 2 |
 | `farm_twin.models.et.reference_et` | ✅ | ✅ | ✅ | ❌ | - | FAO-56 PM Uccle Example 19 (3.9 +/- 0.05 mm/day) and monotonicity verified in tests/test_composed_engine.py |
-| `farm_twin.models.hydraulics` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 3 (W3-HYD) |
+| `farm_twin.models.hydraulics` | ✅ | ✅ | ✅ | ❌ | - | Emitter, Hazen-Williams, pump energy, uniformity and partial-wetting checks pass in tests/test_hydraulics.py; no installed-system validation. |
 | `farm_twin.models.soil.nutrients` | ✅ | ✅ | ❌ | ❌ | - | Justes curve and gypsum equations coded; daily coupled ledger pending Wave 2 |
 | `farm_twin.models.soil.pedotransfer` | ✅ | ✅ | ❌ | ❌ | - | Saxton-Rawls PTF implemented; worked test cases pending in Wave 2 |
 | `farm_twin.models.soil.rothc` | ✅ | ✅ | ❌ | ❌ | - | 5-pool RothC monthly model coded; 1000-year equilibrium test pending Wave 2 |
 | `farm_twin.models.soil.salinity` | ✅ | ✅ | ❌ | ❌ | - | Maas-Hoffman and S0 formulas implemented; marked unvalidated locally |
 | `farm_twin.models.soil.water_balance` | ✅ | ✅ | ✅ | ❌ | - | 365-day fallow R14 closure (<0.5 mm) and curve number runoff verified in tests/test_composed_engine.py |
-| `farm_twin.models.solar.agrivoltaics` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 3 (W3-SHD) |
+| `farm_twin.models.solar.agrivoltaics` | ✅ | ✅ | ✅ | ❌ | - | Agrivoltaic pmin/LER math tests pass; output remains must_show unvalidated and is not field validated. |
 | `farm_twin.models.solar.pv_engine` | ✅ | ✅ | ✅ | ❌ | - | Solar position implemented with Michalsky (1988) algorithm and verified against Jodhpur D6 golden fixture (9 tests pass) |
-| `farm_twin.models.solar.shading` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 3 (W3-SHD) |
+| `farm_twin.models.solar.shading` | ✅ | ✅ | ✅ | ❌ | - | Shadow geometry and ray-cast oracle tests pass; field shading validation is absent. |
 | `farm_twin.optimization.milp_cvar` | ✅ | ✅ | ❌ | ❌ | - | Pyomo formulation implemented; solver benchmark pending Wave 4 |
-| `farm_twin.personalization` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 1 (W1-A) |
-| `farm_twin.spacing` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 1 (W1-B) |
+| `farm_twin.personalization` | ✅ | ✅ | ✅ | ❌ | - | W1-A profile, preferences, constraints and knowledge are implemented and exercised by personalization and API contract tests; no field validation evidence. |
+| `farm_twin.spacing` | ✅ | ✅ | ✅ | ❌ | - | W1-B taxonomy, density, spacing and stakeout kernels have passing tests; field stakeout accuracy not validated. |
 | `farm_twin.state.engine` | ✅ | ✅ | ✅ | ❌ | - | build_composed_engine determinism, hindcast, and R14 MassBalanceError verified in tests/test_composed_engine.py |
 | `farm_twin.state.hierarchy` | ✅ | ✅ | ✅ | ❌ | - | 5-level hierarchy resolution and dictionary merging tested in tests/test_personalization.py |
 | `farm_twin.uncertainty.sensitivity` | ✅ | ✅ | ❌ | ❌ | - | Sobol sensitivity coded; Ishigami recovery test pending Wave 4 |
 | `farm_twin.voi.value_of_information` | ✅ | ✅ | ❌ | ❌ | - | EVPI / EVSI calculation implemented; MeasurementRanker seam pending Wave 4 |
-| `farm_twin.zones` | ❌ | ❌ | ❌ | ❌ | - | To be coded in Wave 1 (W1-A) |
+| `farm_twin.zones` | ✅ | ✅ | ✅ | ❌ | - | Zone layouts and coupling are implemented and covered by personalization tests; no field validation evidence. |
 
 ## 3. Complete Task Ledger (`tasks.yaml`)
 
@@ -89,24 +89,26 @@
 | `W0-4` | WAVE_0 | BASELINE REPAIR: Reproduction scripts under experiments/ (E1-E4, HALO PoC inputs) | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 5/5 reproduction scripts executed successfully | None (completed) |
 | `W1-A` | WAVE_1 | PERSONALISATION: FarmerProfile, PreferenceProfile CRRA, ConstraintSet, LocalKnowledge, Zones, Hierarchy | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 10 passed (full suite 42 passed, 17 skipped) | None (completed) |
 | `W1-B` | WAVE_1 | SPACING: C1-C14 taxonomy, CropSpacingProfile, planting points in polygon, CC0, Holliday/Duncan | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 7 passed (full suite 49 passed, 17 skipped) | None (completed) |
-| `W2-A` | WAVE_2 | ENGINE: Composed engine (ET0, layered water balance, AquaCrop, salinity, nutrients, RothC, Tunis golden) | T1 | PASS1 | ✅ | ✅ | ✅ | ❌ | 14 passed, 3 xfailed (Tunis AquaCrop-OSPy 3.1.2 golden xfail -> PASS2) | PASS2: First divergence DAP 13 (1979-10-27) cc/biomass/yield (11.12 vs 8.93 t/ha) from -9 sentinel derivation & HI/stress coupling |
-| `W2-B` | WAVE_2 | CROP LIBRARY: Crop library with parameter provenance, analog placeholders, out-of-process DSSAT adapter | T1 | PASS1 | ✅ | ✅ | ✅ | ❌ | 6 passed | PASS2: Live DSSAT container run (docker/dssat.Dockerfile) & full cultivar catalog |
-| `W2-C` | WAVE_2 | INGESTION: Provider live verification, report ingestion, Sentinel-2 mixed-pixel policy & HALO hook | T1 | PASS1 | ✅ | ✅ | ✅ | ❌ | 4 passed (live HTTP provider checks NOT RUN -> PASS2) | PASS2: Live provider HTTP verification & Sentinel-2 5-day SG smoothing |
+| `W2-A` | WAVE_2 | ENGINE: Composed engine (ET0, layered water balance, AquaCrop, salinity, nutrients, RothC, Tunis golden) | T1 | PASS1 | ✅ | ✅ | ✅ | ❌ | Latest full suite: 172 passed, 17 skipped, 3 xfailed; focused W2-A: 2 passed, 3 xfailed | Align stress-stage semantics from DAP 8 onward, then resolve CC divergence at DAP 112 and rerun all six seasonal yield and SMT70 goldens; performance and E1-E4 remain NOT RUN |
+| `W2-B` | WAVE_2 | CROP LIBRARY: Crop library with parameter provenance, analog placeholders, out-of-process DSSAT adapter | T1 | PASS1 | ✅ | ✅ | ✅ | ❌ | 6 passed | DSSAT container NOT RUN: Docker is installed, but no DSSAT image or Dockerfile exists in this checkout; add a licensed, reproducible out-of-process container definition before running. |
+| `W2-C` | WAVE_2 | INGESTION: Provider live verification, report ingestion, Sentinel-2 mixed-pixel policy & HALO hook | T1 | PARTIAL | ✅ | ✅ | ✅ | ❌ | 3 live fixture contract tests passed; Open-Meteo and NASA POWER adapters parsed real HTTP 200 responses; SoilGrids null handling verified | Acquire Agmarknet API key/resource ID and IMD registered files; diagnose SoilGrids provider timeout; implement Sentinel-2 5-day Savitzky-Golay smoothing |
 | `W3-HYD` | WAVE_3 | HYDRAULICS: Emitter q=k*h^x, Hazen-Williams, EU, pump kW/energy, dual-Kc partial wetting | T1 | PASS1 | ✅ | ✅ | ✅ | ❌ | 3 passed | PASS2: Multi-manifold network tree solver & spatial EU |
 | `W3-SHD` | WAVE_3 | SHADING & PV: 3D obstacles, shadow polygons, Perez PV chain, agrivoltaic strip ground-radiation | T1 | PASS1 | ✅ | ✅ | ✅ | ❌ | 12 passed (3 shading + 9 PV golden) | PASS2: Full daily hourly shading integration with FarmStateEngine |
-| `W3-ASM` | WAVE_3 | DATA ASSIMILATION: EnKF with inflation/localisation, accepting external initial ensemble | T1 | PASS1 | ✅ | ✅ | ✅ | ❌ | 2 passed | PASS2: Daily FarmStateEngine coupled state-assimilation loop |
-| `W3-CAL` | WAVE_3 | CALIBRATION SEAM: CalibrationBackend Protocol, MultiplierBackend, AbcSmcBackend, HaloBackend stub | T1 | PASS1 | ✅ | ✅ | ✅ | ❌ | 2 passed | PASS2: Full hierarchical MCMC/ABC-SMC over all crop parameters |
-| `W3-GATE` | WAVE_3 | PROMOTION GATE: Persisted promotion gate, leave-one-season-out CRPS, baseline ladder, drift monitor | T1 | PASS1 | ✅ | ✅ | ✅ | ❌ | 2 passed | PASS2: DB-backed CalibrationRepo persistence & PIT histogram test |
-| `W3-GP` | WAVE_3 | SPATIAL SOIL GP: Kriging / Gaussian Process soil property mapping with LOO CV | T2 | PASS1 | ✅ | ✅ | ✅ | ❌ | 1 passed | PASS2: Anisotropic Matern 5/2 & multi-depth GP kriging |
-| `W3-EMU` | WAVE_3 | FASTTWIN EMULATOR: Latin hypercube/Sobol, GBDT/NN, split-conformal intervals, input-range guard | T1 | PASS1 | ✅ | ✅ | ✅ | ❌ | 2 passed | PASS2: Train FastTwin on 1800 aqua-seasons + E1 100x speedup benchmark |
-| `W4-A` | WAVE_4 | DECISION & FINANCE: Payoff tables, CVaR MILP, Pyomo + HiGHS, financial metrics, MeasurementRanker | T2 | PASS1 | ✅ | ✅ | ✅ | ❌ | 4 passed | PASS2: Multi-year stochastic solver & Pyomo/HiGHS (when highspy allowlisted) |
-| `W4-B` | WAVE_4 | API & OPERATIONS: 501 operations, RBAC, leased job queue, TS typegen, contract tests, compose | T2 | PARTIAL | ✅ | ✅ | ✅ | ❌ | 3 passed (PostGIS integration; operations count/typegen NOT MEASURED) | Count V2-10 operations, complete missing routes/type generation/contract tests; load test and upload audit |
+| `W3-ASM` | WAVE_3 | DATA ASSIMILATION: EnKF with inflation/localisation, accepting external initial ensemble | T1 | PASS1 | ✅ | ✅ | ✅ | ❌ | 4 passed including exact seeded scalar Kalman equality | Couple daily assimilation to FarmStateEngine; external initial ensemble and deterministic scalar equality are verified |
+| `W3-CAL` | WAVE_3 | CALIBRATION SEAM: CalibrationBackend Protocol, MultiplierBackend, AbcSmcBackend, HaloBackend stub | T1 | PASS1 | ✅ | ✅ | ✅ | ❌ | 4 passed including plot n_obs and contraction rules | PASS2: Full hierarchical MCMC/ABC-SMC over all crop parameters |
+| `W3-GATE` | WAVE_3 | PROMOTION GATE: Persisted promotion gate, leave-one-season-out CRPS, baseline ladder, drift monitor | T1 | PASS1 | ✅ | ✅ | ✅ | ❌ | 4 passed including fair identical-season CRPS comparison | PASS2: DB-backed CalibrationRepo persistence & PIT histogram test |
+| `W3-GP` | WAVE_3 | SPATIAL SOIL GP: Kriging / Gaussian Process soil property mapping with LOO CV | T2 | PASS1 | ✅ | ✅ | ✅ | ❌ | 2 passed including brute-force LOO refit agreement | PASS2: Anisotropic Matern 5/2 & multi-depth GP kriging |
+| `W3-EMU` | WAVE_3 | FASTTWIN EMULATOR: Latin hypercube/Sobol, GBDT/NN, split-conformal intervals, input-range guard | T1 | PASS1 | ✅ | ✅ | ✅ | ❌ | 3 passed including held-out season coverage 0.8967 and synthetic-reference speedup 6.37x | PASS2: Train FastTwin on 1800 aqua-seasons + E1 100x speedup benchmark |
+| `W4-A` | WAVE_4 | DECISION & FINANCE: Payoff tables, CVaR MILP, Pyomo + HiGHS, financial metrics, MeasurementRanker | T2 | PASS1 | ✅ | ✅ | ✅ | ❌ | 4 passed; full specification values retained in RESULT_W3.md | PASS2: Multi-year stochastic solver & Pyomo/HiGHS (when highspy allowlisted) |
+| `W4-B` | WAVE_4 | API & OPERATIONS: 501 operations, RBAC, leased job queue, TS typegen, contract tests, compose | T2 | PARTIAL | ✅ | ✅ | ✅ | ❌ | 4 PostGIS integration tests passed; OpenAPI 46 operations/37 paths/44 JSON 200 schemas; 11 routes added; frontend runtime contract tests 3 passed | Complete remaining V2-10 science adapters, strict per-operation OpenAPI response models, service wiring, and upload/security acceptance coverage |
 | `W5-A` | WAVE_5 | FRONTEND: React production UI, demo mode banner, split tool, plant spacing & drip views, a11y | T2 | PASS1 | ✅ | ✅ | ✅ | ❌ | 27 unit tests passed; build passed; Playwright 18 passed including axe desktop/mobile | Verify required draw -> paint -> drip -> evaluate -> optimise flow and plant-spacing service data provenance |
 | `W5-B` | WAVE_5 | FARM COACH: Welcome, situation questionnaire, Today screen, voice/text, PWA, PDF stake-out sheet | T2 | PARTIAL | ✅ | ✅ | ❌ | ❌ | 11 passed (focused); consent/queue persistence and product integration remain partial | Integrate consent and offline queue with durable application services; verify farmer PDF layout and display flows |
-| `W5-C` | WAVE_5 | AGENTS: LangGraph supervisor + workers, tool catalogue, durable checkpointing, approval tokens | T2 | PARTIAL | ✅ | ✅ | ❌ | ❌ | 16 focused tests passed; full suite 127 passed, 17 skipped, 3 xfailed; durable checkpoint/audit persistence not implemented | Wire PostgreSQL checkpoint and append-only audit persistence; complete service-specific workers, retries/timeouts and graph interrupt/resume integration tests |
+| `W5-C` | WAVE_5 | AGENTS: LangGraph supervisor + workers, tool catalogue, durable checkpointing, approval tokens | T2 | PARTIAL | ✅ | ✅ | ❌ | ❌ | Release eval test: groundedness 50/50 (1.00); refusal 4/4 (100%); order, injection, clarification cap, and tokens 3/3; PostGIS checkpoint restart test passes | Adapt checkpoint repository to production graph checkpointer interface, persist approval token use/audit, and finish service-specific worker and interrupt/resume integration tests |
 | `W6-A` | WAVE_6 | MLOPS: Dataset versioning, feature store with leakage tests, model registry, feedback loop T1-T18 | T3 | PARTIAL | ✅ | ✅ | ❌ | ❌ | 7 focused tests passed; registry, feature store and feedback ledger remain in-memory | Persist registry/feedback, finish production pipeline training and metadata wiring, and add calibration pipeline integration tests |
 | `W6-B` | WAVE_6 | VISION: Permissive backbone point-supervised density-map counting, photo protocol, experimental design | T3 | PARTIAL | ✅ | ✅ | ❌ | ❌ | 5 focused tests passed; model training NOT RUN (no permissive backbone weights supplied) | Supply a reviewed permissive backbone and weights before training; add field photo datasets and measure count error on held-out fields/dates |
 | `W6-C` | WAVE_6 | VALIDATION: Pilot protocol, immutable pre-registered predictions, skill vs baselines | T3 | PARTIAL | ✅ | ✅ | ❌ | ❌ | 5 named tests passed; no real field evidence is linked and validation remains NO | Collect and link real evidence from at least two seasons; agronomist reviews criteria before any validated status changes |
-| `W6-D` | WAVE_6 | HARDENING: Profiling, load testing, security review, privacy consent/delete, runbooks | T3 | PARTIAL | ✅ | ✅ | ✅ | ❌ | 3 hardening tests passed; full suite 145 passed, 17 skipped, 3 xfailed | Implement durable consent/export/delete and retention after product policy and storage contracts are defined; replace process-local limiter/audit controls before production deployment |
+| `W6-D` | WAVE_6 | HARDENING: Profiling, load testing, security review, privacy consent/delete, runbooks | T3 | PARTIAL | ✅ | ✅ | ✅ | ❌ | Upload sniffing/encoding/25 MiB limit and rate-limit tests pass; append-only behavior tested on live PostGIS; backup/restore previously restored 67 tables | Implement durable consent/export/delete and retention after product policy and storage contracts are defined; replace process-local limiter/audit controls before production deployment |
 | `FINAL-HALO` | FINAL | FINAL: HALO Integration Checklist & Verification (RESULT_INTEGRATION.md) | T1 | PARTIAL | ✅ | ✅ | ✅ | ❌ | 7 passed, 17 skipped in HALO package group; 2 conformance tests passed | Developer implements HALO milestones M0-M7 and supplies simulator, field observations, posterior diagnostics and validation evidence |
+| `TYPES` | FINAL | TYPES AND LINT: core mypy cleanup, CI ratchet, Ruff findings | T2 | PARTIAL | ✅ | ✅ | ✅ | ❌ | Mypy ratchet counter test passed; Ruff full scan passed; mypy analysis NOT RUN locally because Windows Application Control blocked its compiled extension | Reduce mypy diagnostics by module, beginning with core, domain, state, models, calibration, emulator, and api; preserve a non-increasing baseline. |
+| `COVERAGE` | FINAL | COVERAGE: raise whole-package branch and statement evidence toward 75 percent | T2 | PARTIAL | ✅ | ✅ | ✅ | ❌ | Full suite 172 passed, 17 skipped, 3 xfailed; whole-package coverage 56.05 percent (8619 statements, 3788 missed) | Add branch tests in the engine, calibration, api, and mlops modules to increase coverage toward 75 percent. |
 | `FINAL-REPORT` | FINAL | FINAL: phase evidence, known deviations, and developer handoff report | T1 | DONE | ✅ | ✅ | ✅ | ❌ | N/A (documentation task); evidence cross-checked against recorded command results | Handoff remaining developer inputs listed in docs/DEVELOPER_TODO.md |

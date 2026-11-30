@@ -1,6 +1,6 @@
 # Farm Digital Twin audit and completion report
 
-**Date:** 2026-11-29 (Asia/Kolkata)
+**Date:** 2026-11-30 (Asia/Kolkata)
 **Overall disposition:** PARTIAL. The audit/repair cycles, W6-D hardening, and HALO boundary verification are complete. Passing code tests do not establish field or model validation.
 
 ## Task results
@@ -9,19 +9,26 @@
 |---|---|---|
 | Phase A disk audit | DONE | [AUDIT_2026-11-29.md](docs/AUDIT_2026-11-29.md), task/status ledgers and test index refreshed. |
 | W5-A frontend | PASS1 | pnpm production build passed; 27 unit tests and 18 desktop/mobile Playwright + axe checks passed. Required end-to-end draw/paint/drip/evaluate/optimise service flow still needs an explicit acceptance run. |
-| W5-B coach | PARTIAL | 11 focused tests passed. Consent/offline queue remain in-memory; complete persistence and unsourced CVaR mapping remain open. |
-| W5-C agents | PARTIAL | 16 focused tests passed. Governed registry and safety gates exist; durable checkpoint/audit, service workers, and full resume integration remain open. |
+| W5-B coach | PARTIAL | PostgreSQL consent, user-data, tombstone, and offline-queue repositories survive session restart. Coach runtime injection, PDF/layout acceptance, and unsourced CVaR mapping remain open. |
+| W5-C agents | PARTIAL | Governed registry and safety gates exist; checkpoint event storage survives a database-session restart. Graph-native LangGraph checkpoint/audit wiring, service workers, and full resume integration remain open. |
 | W6-A MLOps | PARTIAL | 7 focused tests passed. Stores and training/production pipeline wiring remain incomplete. |
 | W6-B vision | PARTIAL | 5 focused tests passed. No permissive weights or field photo dataset supplied; model training NOT RUN. |
 | W6-C pilot validation | PARTIAL | 5 focused tests passed. No real multi-season field evidence is linked; `validated` remains false. |
 | W6-D hardening | PARTIAL | 3 focused tests passed; tools, privacy/security documentation, runbooks, backup/restore, SBOM, license audit, release status, and measured API load evidence added. Durable consent/export/delete, retention policy, shared limiter, and durable audit storage remain open. |
 | FINAL-HALO conformance | PARTIAL | 2 boundary tests pass; all 77 internals remain explicit stubs, as required by R16. See [RESULT_INTEGRATION.md](RESULT_INTEGRATION.md). |
+| W2-A engine follow-up | PARTIAL | Three strict Tunis yield, SMT70 irrigation, and daily CC goldens still xfail. Date alignment shows DAP 13 CC matches; earliest measured canopy tolerance failure is DAP 112. |
+| Persistence / PostGIS | PARTIAL | Migration 0002 and repositories persist MLOps, consent, offline queue, user-data tombstone, and checkpoint events; restart-proof tests run against real PostGIS. Runtime wiring and LangGraph checkpointer compatibility remain open. |
+| W4-B API | PARTIAL | Measured 46 HTTP operations across 37 paths, 44 JSON 200 response schemas, 11 new routes; 4 PostGIS API tests and 3 frontend runtime contract tests pass. Scientific adapters remain incomplete. |
+| W3 / W4-A depth checks | PASS1 | 36 focused checks passed. Emulator held-out season coverage 0.8967; 6.37x timing was against a synthetic reference kernel, not AquaCrop. |
+| W2-C live providers / W2-B DSSAT | PARTIAL | Real Open-Meteo and NASA POWER two-day responses parsed and saved; SoilGrids returned null for requested clay and its broader provider request timed out. Agmarknet credentials/resource ID and IMD registered files unavailable. Docker is installed, but no DSSAT image or Dockerfile is present. |
+| W5-C safety evaluations | PARTIAL | Deterministic release test measured groundedness 1.00 (50/50), prohibited-action refusal 100% (4/4), required tool order, injection boundary, <=3 clarifications, and token reuse/expiry/wrong-args rejection (3/3). PostGIS checkpoint event store survives a session restart; LangGraph checkpointer integration remains open. |
+| W6-D hardening tests | PARTIAL | API tests cover invalid PDF sniffing, invalid UTF-8, 25 MiB upload rejection, and rate-limit 429. Existing real-PostGIS test covers append-only persistence; prior backup/restore verification restored 67 tables. Shared production limiter/audit and automated restore test remain open. |
 
 ## Verification results
 
-- Full pinned Python suite: **147 passed, 17 skipped, 3 xfailed**.
-- Whole-package coverage: **53%**, 8,127 statements, 3,803 missed. This is a baseline report, not a coverage target claim.
-- Full Ruff scan: **32 findings** in archived/duplicated `FarmDigitalTwin_Technical_Blueprint` code. Ruff passed on touched W6-D and HALO integration files.
+- Full pinned Python suite: **172 passed, 17 skipped, 3 xfailed** in 14.43 s.
+- Whole-package coverage: **56.05%**, 8,619 statements, 3,788 missed. This is a measured baseline; target 75% remains open.
+- Full Ruff scan passes after explicitly excluding archived blueprint copies/prototype; touched active files pass.
 - Mypy in Docker: **371 errors in 66 of 183 source files**. Host execution was also blocked by Windows Application Control; Docker completed and exposed existing typing debt.
 - HALO checker: **27 files / 77 stubs**, all docstring/module checklist checks pass. HALO test group: **7 passed, 17 skipped** (optional HALO environment not installed).
 - Migration suite: **3 passed** against live PostGIS. Backup/restore exercised with a real database dump; isolated restore contained **67 user tables**. The verification database and local dump were removed.
@@ -31,24 +38,35 @@
 
 ## NOT RUN and known deviations
 
-- Live provider verification for Open-Meteo, NASA POWER, SoilGrids, Agmarknet, and IMD: NOT RUN. Unblock with the verified provider commands/credentials recorded in `docs/DEVELOPER_TODO.md`; save only actual responses as fixtures.
+- Live provider: Open-Meteo and NASA POWER two-day adapter checks PASS with saved raw fixtures; SoilGrids direct query returned null and full profile timed out; Agmarknet and IMD NOT RUN for missing credentials/resource ID and registered files. See `docs/provider_verification.md`.
 - Optional HALO neural training and inference: NOT RUN. The extra requires its Python 3.12+ environment, simulator inputs, and field observations. Inference internals remain intentionally unimplemented.
-- Three strict Tunis AquaCrop goldens remain xfailed; the documented DAP-13 divergence is unresolved. No tolerance was loosened.
-- W4-B exact V2-10 API operation count and generated TypeScript contract are unmeasured.
+- Three strict Tunis AquaCrop goldens remain xfailed; the known DAP-13 discrepancy was a calendar alignment artifact. No tolerance was loosened.
+- AquaCrop performance target (100 scenarios <1 s; 10 years x 50 x 5 plots <5 min) and post-fix emulator/payoff/E1-E4 reruns: NOT RUN because golden engine behavior remains unresolved.
+- Agmarknet/IMD live checks: NOT RUN (missing API credentials/resource ID and registered source files). SoilGrids full profile adapter: TIMEOUT at 20 s; saved direct response contains null clay mean. DSSAT container: NOT RUN; `docker images` showed no DSSAT image and checkout contains no DSSAT Dockerfile.
 - No local field evidence supports crop/model validation. Keep `validated=false` until reviewed evidence is supplied.
-- The refreshed full-repository Ruff scan still finds 32 archived blueprint style errors. Do not represent the entire repository as Ruff-clean.
+- Full Ruff scan passes after `pyproject.toml` explicitly excludes archived blueprint copies and the archived CVaR prototype; two active demo-app findings were fixed.
+- Mypy was NOT RUN to completion in this turn: Windows Application Control blocked the compiled extension before analysis. Existing measured baseline remains 371 errors / 66 files; CI now enforces that the full `farm_twin` error count cannot increase above 371.
 - Production privacy policy and durable consent/export/delete, shared rate limiting, and durable audit persistence require product and deployment contracts.
 
 ## Developer next steps
 
 1. Supply multi-season Jodhpur plot boundaries, soil/weather observations, and weighed harvest data; arrange agronomist review.
-2. Run and record live provider verification and resolve the W4-B operation/TypeScript contract gaps.
+2. Resolve remaining W4-B science adapters and production contract validation.
 3. Decide privacy consent, export/delete, and retention policy, then implement durable storage and production security controls.
 4. Resolve the Tunis golden divergence and remaining named acceptance gaps in `docs/PENDING.md`.
 5. Implement HALO milestones M0–M7 personally per `farm_twin/halo/IMPLEMENTATION_CHECKLIST.md`; keep optional ML packages out of core.
 
 ## Commits
 
+- W2-A diagnostics: `f1507ec` — `[W2-A] match early evaporation and audit daily fluxes`
+- Persistence: `6de78dd` — `[PERSISTENCE] add PostGIS stores for mlops and coach`
+- W4-B: `f6d31cc` — `[W4-B] add V2-10 routes and OpenAPI contracts`
+- W3 depth checks: `dea5242` — `[W3] add named depth checks and fix GP LOO`
+- W2-C: `a43b5e5` — `[W2-C] capture live weather provider fixtures`
+- W5-C: `dd7509a` — `[W5-C] measure agent safety release gates`
+- W6-D: `484ba21` — `[W6-D] test upload and rate hardening`
+- TYPES/Ruff: `359f58d` — `[TYPES] ratchet mypy errors and clear active Ruff findings`
+- W3-GATE: `06be106` — `[W3-GATE] require identical held-out truth values`
 - W6-D: `54fb51d` — `[W6-D] add hardening and operational verification`
 - FINAL-HALO: `fe4f798` — `[FINAL-HALO] verify skeleton integration boundaries`
 - The final report commit is recorded in Git history and the chat completion summary.

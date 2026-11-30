@@ -1,6 +1,6 @@
 # Wave 2A Verification Results (`RESULT_W2A.md`)
 
-**Date**: 2026-11-29
+**Date**: 2026-11-30
 **Status**: PASS1 (engine kernels coded; Tunis AquaCrop-OSPy 3.1.2 golden remains XFAIL)
 
 ## Golden & Unit Check Matrix
@@ -25,11 +25,10 @@
 
 ## 2026-11-29 Engine Diagnosis
 
-- AquaCrop-OSPy 3.1.2 reference run reproduces the fixture; its rainfed yields are shown above. The local golden tests remain strict xfails (yield, SMT70 irrigation, daily CC, soil evaporation); no xfail was removed.
-- Corrected the CC comparison to align the golden series beginning 1979-10-01 with crop output beginning 1979-10-15. DAP 13 agrees. The known DAP 13 discrepancy was an alignment artifact; the first CC tolerance failure is DAP 112.
+- AquaCrop-OSPy 3.1.2 reference run reproduces the fixture; its rainfed yields are shown above. The local golden tests remain strict xfails (yield, SMT70 irrigation, daily CC); no xfail was removed. Daily soil evaporation and ET0 forcing checks pass.
+- Corrected the CC comparison to align the golden series beginning 1979-10-01 with crop output beginning 1979-10-15. DAP 13 agrees. The previously reported DAP 13 discrepancy was a date-alignment artifact; the first CC tolerance failure is DAP 112.
 - Added reference tests and equations for HI start/tail, WPy, ET0-dependent water stress thresholds, cold transpiration stress, CO2 water-productivity response, and root depth. NOAA Mauna Loa annual values for 1979-1985 are stored in `tests/golden/noaa_mauna_loa_co2_annual.json` (SHA-256 `20dd8ad0a4996fe6c7e487f613f6edc6274abbaa41bfb8291f677de08e613152`).
 - The reference/native daily comparison for 1979-80 shows DAP 13 aligns for CC (0.0675), biomass (1.6872 g/m2; native stored as 0.016872 t/ha), Ks_exp/Ks_sto (1), and HI (0). After the two-stage evaporation fix, first Ks_exp difference >0.001 is DAP 8 (reference 0.998447, native 1.0); first biomass difference >0.01 g/m2 is DAP 55; first CC difference >0.001 is DAP 56 and first CC tolerance failure remains DAP 112 (0.93333 vs 0.92328); HI first differs >0.001 at DAP 194. Root depth matches at DAP 8 (0.314295 m). ET0 output equals the supplied reference ET forcing for every crop day.
 - Soil evaporation now uses the spec-digest two-stage REW formulation, subdaily steps, planting-boundary initialization, and AquaCrop's rounded Wstage2. All first seven daily crop Es values match the independently measured reference values to below 0.01 mm; this check now passes.
 - Latest measured local rainfed yields are 9.596, 8.990, 9.818, 9.316, 9.408, 9.613 t/ha versus 8.931, 8.395, 9.139, 8.783, 8.718, 8.924. Measured SMT70 irrigation is 54.772, 177.519, 89.781, 180.024, 109.853, 57.154 mm versus 36.01, 85.9, 62.2, 111.0, 50.0, 36.9. Tolerances still fail.
-- Full suite after this iteration: 159 passed, 17 skipped, 3 xfailed. Performance, emulator/payoff, and E1-E4 reruns are NOT RUN because W2-A golden behavior remains unresolved.
-- Performance targets, emulator/payoff reruns, and E1-E4 reruns are NOT RUN because the golden engine behavior remains unresolved.
+- Latest focused Tunis and evaporation run: 2 passed, 3 xfailed. Latest full suite: 172 passed, 17 skipped, 3 xfailed in 19.87s. AquaCrop performance target and E1-E4 reruns are NOT RUN because golden engine behavior remains unresolved. W4-A payoff tests were rerun separately (4 passed), not as a post-engine experiment.

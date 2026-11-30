@@ -1,24 +1,24 @@
 # Farm Digital Twin — Pending Tasks Ledger
 
 > Generated automatically by `tools/gen_status.py` from `tasks.yaml`.
-> Total Pending Tasks: 20 / 29
+> Total Pending Tasks: 22 / 31
 
 ## Wave: WAVE_2
 
 ### [W2-A] ENGINE: Composed engine (ET0, layered water balance, AquaCrop, salinity, nutrients, RothC, Tunis golden)
 - **Tier**: T1 | **Status**: PASS1
 - **Key Files**: `farm_twin/state/engine.py`, `farm_twin/models/et/reference_et.py`, `farm_twin/models/soil/water_balance.py`, `farm_twin/models/crop/aquacrop_native.py`, `farm_twin/models/soil/salinity.py`, `farm_twin/models/soil/nutrients.py`, `farm_twin/models/soil/rothc.py`, `RESULT_W2A.md`
-- **Exact Next Step**: PASS2: First divergence DAP 13 (1979-10-27) cc/biomass/yield (11.12 vs 8.93 t/ha) from -9 sentinel derivation & HI/stress coupling
+- **Exact Next Step**: Align stress-stage semantics from DAP 8 onward, then resolve CC divergence at DAP 112 and rerun all six seasonal yield and SMT70 goldens; performance and E1-E4 remain NOT RUN
 
 ### [W2-B] CROP LIBRARY: Crop library with parameter provenance, analog placeholders, out-of-process DSSAT adapter
 - **Tier**: T1 | **Status**: PASS1
 - **Key Files**: `farm_twin/models/crop/crop_library.py`, `farm_twin/models/crop/dssat_adapter.py`, `farm_twin/models/crop/README.md`
-- **Exact Next Step**: PASS2: Live DSSAT container run (docker/dssat.Dockerfile) & full cultivar catalog
+- **Exact Next Step**: DSSAT container NOT RUN: Docker is installed, but no DSSAT image or Dockerfile exists in this checkout; add a licensed, reproducible out-of-process container definition before running.
 
 ### [W2-C] INGESTION: Provider live verification, report ingestion, Sentinel-2 mixed-pixel policy & HALO hook
-- **Tier**: T1 | **Status**: PASS1
+- **Tier**: T1 | **Status**: PARTIAL
 - **Key Files**: `farm_twin/data/providers/weather_providers.py`, `farm_twin/data/providers/soil_providers.py`, `farm_twin/data/ingestion/soil_report.py`, `farm_twin/gis/sentinel.py`, `farm_twin/data/README.md`, `farm_twin/gis/README.md`
-- **Exact Next Step**: PASS2: Live provider HTTP verification & Sentinel-2 5-day SG smoothing
+- **Exact Next Step**: Acquire Agmarknet API key/resource ID and IMD registered files; diagnose SoilGrids provider timeout; implement Sentinel-2 5-day Savitzky-Golay smoothing
 
 ## Wave: WAVE_3
 
@@ -35,7 +35,7 @@
 ### [W3-ASM] DATA ASSIMILATION: EnKF with inflation/localisation, accepting external initial ensemble
 - **Tier**: T1 | **Status**: PASS1
 - **Key Files**: `farm_twin/assimilation/enkf.py`, `farm_twin/assimilation/README.md`
-- **Exact Next Step**: PASS2: Daily FarmStateEngine coupled state-assimilation loop
+- **Exact Next Step**: Couple daily assimilation to FarmStateEngine; external initial ensemble and deterministic scalar equality are verified
 
 ### [W3-CAL] CALIBRATION SEAM: CalibrationBackend Protocol, MultiplierBackend, AbcSmcBackend, HaloBackend stub
 - **Tier**: T1 | **Status**: PASS1
@@ -67,7 +67,7 @@
 ### [W4-B] API & OPERATIONS: 501 operations, RBAC, leased job queue, TS typegen, contract tests, compose
 - **Tier**: T2 | **Status**: PARTIAL
 - **Key Files**: `farm_twin/api/routers.py`, `farm_twin/api/jobs.py`, `farm_twin/api/service.py`, `farm_twin/api/README.md`, `farm_twin/db/repositories.py`
-- **Exact Next Step**: Count V2-10 operations, complete missing routes/type generation/contract tests; load test and upload audit
+- **Exact Next Step**: Complete remaining V2-10 science adapters, strict per-operation OpenAPI response models, service wiring, and upload/security acceptance coverage
 
 ## Wave: WAVE_5
 
@@ -84,7 +84,7 @@
 ### [W5-C] AGENTS: LangGraph supervisor + workers, tool catalogue, durable checkpointing, approval tokens
 - **Tier**: T2 | **Status**: PARTIAL
 - **Key Files**: `farm_twin/agents/tools/registry.py`, `farm_twin/agents/governance.py`, `farm_twin/agents/state.py`, `farm_twin/agents/gates.py`, `farm_twin/agents/eval_safety.py`, `farm_twin/agents/supervisor.py`, `farm_twin/agents/graph.py`, `farm_twin/agents/workers.py`, `farm_twin/agents/fake_llm.py`, `farm_twin/agents/evals.py`, `farm_twin/agents/plans.yaml`, `farm_twin/agents/README.md`, `tests/test_agents.py`, `tests/test_agents_deep.py`
-- **Exact Next Step**: Wire PostgreSQL checkpoint and append-only audit persistence; complete service-specific workers, retries/timeouts and graph interrupt/resume integration tests
+- **Exact Next Step**: Adapt checkpoint repository to production graph checkpointer interface, persist approval token use/audit, and finish service-specific worker and interrupt/resume integration tests
 
 ## Wave: WAVE_6
 
@@ -114,3 +114,13 @@
 - **Tier**: T1 | **Status**: PARTIAL
 - **Key Files**: `RESULT_INTEGRATION.md`, `tests/test_halo_integration.py`, `farm_twin/halo/IMPLEMENTATION_CHECKLIST.md`
 - **Exact Next Step**: Developer implements HALO milestones M0-M7 and supplies simulator, field observations, posterior diagnostics and validation evidence
+
+### [TYPES] TYPES AND LINT: core mypy cleanup, CI ratchet, Ruff findings
+- **Tier**: T2 | **Status**: PARTIAL
+- **Key Files**: `tools/check_mypy_baseline.py`, `tests/test_mypy_baseline.py`, `.github/workflows/ci.yml`, `pyproject.toml`
+- **Exact Next Step**: Reduce mypy diagnostics by module, beginning with core, domain, state, models, calibration, emulator, and api; preserve a non-increasing baseline.
+
+### [COVERAGE] COVERAGE: raise whole-package branch and statement evidence toward 75 percent
+- **Tier**: T2 | **Status**: PARTIAL
+- **Key Files**: `tests/`
+- **Exact Next Step**: Add branch tests in the engine, calibration, api, and mlops modules to increase coverage toward 75 percent.
