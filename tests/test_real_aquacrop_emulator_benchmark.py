@@ -1,9 +1,13 @@
 """Tests for the reproducible real AquaCrop emulator benchmark helpers."""
 import numpy as np
 import pandas as pd
+import pytest
 
 from experiments.benchmark_real_aquacrop_emulator import (
     build_scenario_design,
+    calibrated_multiplier_draws,
+    multiplier_predictive_summary,
+    paired_skill_score_interval,
     season_features,
 )
 
@@ -28,3 +32,33 @@ def test_season_features_use_only_the_selected_seasons_daily_forcing():
     })
     result = season_features(weather, ["2000-10-01", "2000-10-02"])
     assert result == (3.0, 7.0, 16.5)
+
+
+def test_calibrated_multiplier_prediction_interval_uses_posterior_draws():
+    result = multiplier_predictive_summary(
+        np.array([1.8, 2.0, 2.2]), baseline_yield_t_ha=4.0, n_predictions=3,
+    )
+    assert result["mean_t_ha"] == 8.0
+    assert result["sd_t_ha"] == np.std([7.2, 8.0, 8.8], ddof=1)
+    assert result["lower90_t_ha"] < result["mean_t_ha"] < result["upper90_t_ha"]
+
+
+def test_calibrated_multiplier_fit_excludes_nontraining_season():
+    seasons = np.array([0, 0, 1, 1])
+    targets = np.array([10.0, 12.0, 200.0, 220.0])
+    draws = calibrated_multiplier_draws(
+        targets, seasons, fit_seasons=(0,), generic_yields_by_season={0: 5.0}, seed=2, n_bootstrap=80,
+    )
+    assert np.all((draws >= 2.0) & (draws <= 2.4))
+
+
+def test_paired_skill_score_bootstrap_uses_matched_simulator_outcomes_and_seed():
+    observed = np.array([4.0, 5.0, 6.0, 7.0, 8.0])
+    baseline = observed + 1.0
+    candidate = observed + 0.1
+    first = paired_skill_score_interval(observed, baseline, candidate, seed=19, n_bootstrap=200)
+    second = paired_skill_score_interval(observed, baseline, candidate, seed=19, n_bootstrap=200)
+    assert first == second
+    assert first[0] > 0
+    with pytest.raises(ValueError, match="identical shape"):
+        paired_skill_score_interval(observed, baseline, candidate[:-1], seed=19, n_bootstrap=20)
