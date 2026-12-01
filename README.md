@@ -52,3 +52,7 @@ scientifically validated functionality.
 
 The new responsive browser planner is in [`frontend/`](frontend/RESULT.md). It is a React/TypeScript presentation client; the farm science and domain logic remain in the Python application. Start the synthetic development API and Vite UI in separate terminals from `frontend/` with `pnpm mock` and `pnpm dev`. The mock uses sample geometries only and does not run scientific models or optimize a real property. Open `http://localhost:5173/?demo=sample` to see the labeled sample layout. See the result report for verification and feature limits.
 
+
+## A-to-Z technical guide
+
+The 153-page [Farm Twin A-to-Z Project Guide](output/pdf/FarmTwin_A_to_Z_Project_Guide.pdf) explains the current architecture, agricultural and statistical foundations, persistence, APIs, workflows, evidence limits, HALO design boundary, and source modules. It is an explanatory map, not a validation certificate. The reproducible generator is `tools/build_project_guide.py` and needs optional `reportlab==4.4.4` in the Python 3.11 environment; run `.venv311\Scripts\python.exe tools\build_project_guide.py` from the repository root.

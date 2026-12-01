@@ -7,6 +7,8 @@
 
 Full pinned Python 3.11 run: **201 passed, 17 skipped, 3 xfailed**; whole-package statement coverage **61% (9,069 statements; 3,574 missed)**. Previous measured checkpoint was 56.05% (8,619 statements; 3,788 missed). State engine measured 97%; API service 74%; calibration promotion gate 99%; MLOps pipelines 99%. Coverage remains below the 75% target. See [RESULT_W3.md](RESULT_W3.md) for separate experiment results.
 
+| A-to-Z technical guide | GENERATED | `output/pdf/FarmTwin_A_to_Z_Project_Guide.pdf`: 153 pages; contents, architecture/class diagrams, agricultural and technical theory, HALO design with explicit stub boundary, evidence/status, and 202 Python/TypeScript source modules cataloged. Reproducible generator `tools/build_project_guide.py`; rendered sample pages visually reviewed. |
+
 ## Task results
 
 | Task | Result | Evidence / remaining work |

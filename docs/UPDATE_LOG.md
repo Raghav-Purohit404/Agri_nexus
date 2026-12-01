@@ -669,3 +669,9 @@ last_updated: 2026-12-01
 - Replaced a brittle mojibake middle-dot assertion with an ASCII-stable semantic assertion. Full suite now passes; the prior 429 is no longer an open browser-test failure under the local demo setting.
 - Six live screenshots were refreshed in `docs/screenshots/`. Stack readiness: `/health` `ok`, `/ready` `ready`, migration `0004_document_ingestion`.
 - Per-task status: W5-A browser matrix PASS for configured desktop/mobile projects (21 passed, 1 expected skip); native iOS Safari NOT RUN.
+
+### A-to-Z project guide generated (2026-12-01)
+- Generated `output/pdf/FarmTwin_A_to_Z_Project_Guide.pdf`: 153 A4 pages, 213,365 extracted text characters at generation check. Contents index 34 chapters and appendices; static source catalog covers 188 `farm_twin` Python files and 14 frontend TS/TSX files. No `TBD` markers and no AST parse-error placeholders remain.
+- Includes agricultural theory (ET0, soil water, crop growth, salinity/nutrients/carbon, PV/shading, hydraulics), statistical/decision theory (uncertainty, calibration, conformal intervals, CVaR, VOI), diagrams, API/runtime and PostGIS explanation, tested evidence, file catalog, and HALO theory with explicit stub/ownership status.
+- Visual review rendered the cover, all contents pages, runtime/domain diagrams, HALO pages, code catalog examples, and ending pages; no clipping/overlap found. Generator compiles and Ruff passes. Optional builder dependency is `reportlab==4.4.4`; project runtime dependencies were not changed.
+- Per-task status: technical reference PDF COMPLETE at 153 pages; field/model validation is not claimed by the guide.
