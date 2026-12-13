@@ -1,7 +1,7 @@
 # Farm Digital Twin — Pending Tasks Ledger
 
 > Generated automatically by `tools/gen_status.py` from `tasks.yaml`.
-> Total Pending Tasks: 24 / 32
+> Total Pending Tasks: 26 / 33
 
 ## Wave: WAVE_0
 
@@ -81,7 +81,7 @@
 ### [W5-A] FRONTEND: React production UI, demo mode banner, split tool, plant spacing & drip views, a11y
 - **Tier**: T2 | **Status**: PASS1
 - **Key Files**: `frontend/src/App.tsx`, `frontend/src/components/`, `frontend/src/api/offlineQueue.ts`, `frontend/src/i18n.ts`, `frontend/tests/unit/api/offlineQueue.test.ts`, `frontend/tests/unit/i18n.test.ts`, `frontend/README.md`
-- **Exact Next Step**: Translate remaining App/FarmSetup/document workflow strings to Hindi; rerun full 25-case Playwright matrix after that; finish upload retry/history and field usability evidence. Optimizer stays NOT CONFIGURED without measured payoff/capex inputs.
+- **Exact Next Step**: Translate remaining App/FarmSetup/document workflow strings to Hindi; finish upload retry/history and field usability evidence. Optimizer stays NOT CONFIGURED without measured payoff/capex inputs.
 
 ### [W5-B] FARM COACH: Welcome, situation questionnaire, Today screen, voice/text, PWA, PDF stake-out sheet
 - **Tier**: T2 | **Status**: PARTIAL
@@ -132,7 +132,17 @@
 - **Key Files**: `tests/`, `tests/test_api_entrypoints.py`, `tests/test_engine_edge_branches.py`, `tests/test_mlops_deep.py`, `tests/test_promotion_gate.py`, `tests/test_runtime_services.py`, `tests/test_edition_coverage_foundations.py`
 - **Exact Next Step**: Continue meaningful tests for active low-coverage API, repository, agrivoltaic and PV behavior; whole-package coverage is 70%, below 75%.
 
+### [FINAL-REPORT] FINAL: phase evidence, known deviations, and developer handoff report
+- **Tier**: T1 | **Status**: PARTIAL
+- **Key Files**: `FINAL_REPORT.md`, `docs/DEVELOPER_TODO.md`
+- **Exact Next Step**: Review blockers in docs/PENDING.md, then begin P09; retain developer-owned HALO boundary.
+
 ### [PERFORMANCE] Edition 1 scenario runtime benchmarks
 - **Tier**: T2 | **Status**: PARTIAL
 - **Key Files**: `experiments/benchmark_edition1_performance.py`, `docs/benchmarks/edition1_performance.json`
 - **Exact Next Step**: Implement an explicit vectorized/batched scenario runner and obtain a legitimate ten-year forcing dataset; profile reference and any explicitly non-promoted emulator separately.
+
+### [HALO-SEAMS] Non-HALO observation, uncertainty and resumable simulation seams
+- **Tier**: T2 | **Status**: PARTIAL
+- **Key Files**: `farm_twin/db/repositories.py`, `farm_twin/models/crop/engine.py`, `farm_twin/calibration/prior_range_job.py`, `farm_twin/gis/sentinel.py`, `farm_twin/assimilation/enkf.py`, `docs/HALO_READINESS.md`, `docs/benchmarks/prior_range_orchestration_smoke.json`
+- **Exact Next Step**: Supply accepted posterior/prior draws and ten-year weather; do not promote emulator until D1 gates pass; HALO owner implements internals.

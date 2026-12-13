@@ -1,9 +1,9 @@
 # RESUME_HERE
-last_completed_task: Item 13 benchmarked 100 reference engine calls at 200.2601 s total (2.0026 s/call); long-horizon whole-property target NOT RUN.
-in_progress_task: Item 14 verify non-HALO interfaces required for future HALO; then item 15 final full-stack and evidence reconciliation. HALO internals remain prohibited.
-next_3_tasks: Inspect/test ObservationStore, Sentinel pure-pixel cover and uncertainty seam, param_draws and external EnKF ensemble seams, checkpointed resumable prior-range job; finalize metrics and reports.
-blockers / needs-developer-decision: Coverage 70% vs 75%; 10-year weather forcing and whole-property batch runner absent; no provider credentials, field observations, DSSAT binary, malware scanning service, or production keys.
-last_updated: 2026-12-13 23:30:20 +05:30
+last_completed_task: Item 14 non-HALO seams passed focused PostGIS/AquaCrop/EnKF tests; item 15 full run completed with 258 passed, 17 skipped, 3 xfailed; frontend 46 unit passes, build passed, Playwright 25 passed/1 expected skip.
+in_progress_task: None. Edition 1 handoff is PARTIAL; stack remains running.
+next_3_tasks: Review the blockers in docs/PENDING.md before starting P09; obtain real pilot inputs and continue coverage/type ratchets. HALO internals remain owner-only.
+blockers / needs-developer-decision: Coverage 70% vs 75%; full reference 100-season target fails at 200.26 s; 10-year x 50 x 5 and 10k actual prior-range simulation NOT RUN due missing ten-year weather and accepted parameter draws. D1 emulator NOT PROMOTED. No agronomic field-validation evidence.
+last_updated: 2026-12-13 23:57:44 +05:30
 
 ### Item 10 — CI, real backup/restore and API latency sample (2026-12-13)
 - `tests/test_load_test_api.py`: 1 passed; Ruff passed; `.github/workflows/ci.yml` parsed as YAML; `docker compose config --quiet` and license audit passed. Hosted GitHub CI was NOT RUN.
@@ -762,3 +762,17 @@ last_updated: 2026-12-13 23:30:20 +05:30
 - Benchmark harness: `experiments/benchmark_edition1_performance.py`; artifact: `docs/benchmarks/edition1_performance.json`. Compiled, Ruff passed, and `--help` ran; benchmark result was measured using the same harness logic in a one-off pinned Python 3.11.7 process.
 - AquaCrop-OSPy 3.1.2, bundled wheat parameters and 243 days from the bundled 1979–1980 Tunis fixture: one warm-up excluded, then 100 repeated reference-engine calls in 200.2601 s (2.0026 s/call; 0.4994 calls/s). Emulator not used. Inputs were identical repetitions, so this is throughput only, not 100 independent scenarios.
 - 100 scenarios x one season <1 s: FAIL for the full reference engine (200.26 s). 10 years x 50 scenarios x 5 plots <5 min: NOT RUN because no bundled ten-year contiguous daily weather fixture exists and the application has no whole-property batch scenario runner. Do not repeat six years of fixture data or claim synthesized forcing as weather evidence.
+
+### Item 14 — non-HALO seams and resumable-run orchestration — 2026-12-13 23:40:23 +05:30
+- Tests-first run initially failed on missing `ObservationStore` and missing `param_draws` adapter API; implemented both outside `farm_twin/halo/`. Added typed value/sigma/modality/time/provenance records backed by the existing observation table and an append-only plot series query. Reference AquaCrop now accepts explicit parameter draws and preserves separate per-draw rows/provenance.
+- `tests/test_resumable_prior_range_job.py` tests restart after 1,024/10,000 rows, chunk size 256, canonical manifest and input hashes, chained record hashes, checkpoint verification, repeated completion, prior bounds and mismatch rejection. Synthetic deterministic callback run: 10,000 rows, 8,000/10,000 (0.80) within caller range [0.1,0.9], 0.547436 s total (0.00005474 s/record); this is orchestration throughput only, not model s/season. Artifact `docs/benchmarks/prior_range_orchestration_smoke.json`.
+- Focused suite `tests/test_resumable_prior_range_job.py tests/test_edition_halo_seams.py tests/test_assimilation.py tests/test_ingestion.py`: **13 passed** in 19.49 s, including real PostGIS observation read/write rolled back in-session and two real AquaCrop parameter draws. Ruff passed on changed Python modules/tests; compileall passed for the runner.
+- Sentinel no-pure-pixel observation sigma hook verified at 2.5x base sigma; EnKF supplied-ensemble tests passed. No HALO file changed. Actual 10,000 AquaCrop runs remain NOT RUN: no accepted posterior draw bundle; linear runtime estimate from measured reference rate is 20,026 s (~5.56 h), not an observed run. D1 heldout range flag is false and emulator NOT PROMOTED. Details in `docs/HALO_READINESS.md`.
+
+### Item 15 — whole-project verification and handoff — 2026-12-13 23:57:44 +05:30
+- `scripts/run_all.ps1` initially exposed stale API/frontend listeners; after stopping only verified project port owners and rerunning, current `/health` is `ok`, `/ready` is `ready` (PostGIS `ok`, migration `0006_privacy_tombstones`, engine `aquacrop_ospy`), frontend returns HTTP 200, and `farm_twin_postgis` is healthy. Stack left running.
+- Full Python 3.11 suite with coverage: **258 passed, 17 skipped, 3 xfailed** in 107.65 s; 9,896 statements, 2,929 missed, **70%**. Target 75% not met. Ruff, dependency consistency, test-index check and Compose config passed.
+- Frontend unit suite **46 passed**, production build passed, desktop/mobile Playwright **25 passed, 1 expected desktop-only skip**. Desktop/mobile axe scans had no serious/critical issues. The earlier mobile language assertion failure was corrected to assert the translated label on its intentionally collapsed nav element; focused and full matrix passed.
+- Heuristic secret scan clean (not a managed scanner); runtime license audit found no GPL/AGPL/EUPL in-process entries; SBOM regenerated with 131 Python components. pip-audit unavailable/not run. Hosted CI and upload malware scanner remain NOT RUN/unconfigured.
+- Local mypy runner NOT RUN because Windows Application Control blocks mypy's native extension. The mounted Docker full-package attempt produced no result before the session check and is not counted as a measurement; last measured baseline remains the pre-item-14 Docker result of 401 diagnostics. Hosted CI NOT RUN.
+- Full status, runbook and final-report reconciliation completed. Scientific field validation remains NO; reference speed target fails; long-horizon and real 10k simulator workload remain NOT RUN. HALO internals unchanged.

@@ -219,6 +219,8 @@ test('passes serious and critical axe checks on the live planner', async ({ page
 test('language switch updates planner navigation and headline in Hindi', async ({ page }) => {
   await page.getByRole('button', { name: 'Change language' }).click();
   await expect(page.getByRole('heading', { name: 'बेहतर मौसम के लिए जगह बनाएं।' })).toBeVisible();
-  await expect(page.getByText('खेत की योजना')).toBeVisible();
+  // The compact mobile header hides the desktop navigation links; verify the
+  // translated navigation label in the DOM while checking visible Hindi UI below.
+  await expect(page.locator('.topbar .nav-current')).toHaveText('खेत की योजना');
   await expect(page.getByRole('button', { name: 'Change language' })).toBeVisible();
 });

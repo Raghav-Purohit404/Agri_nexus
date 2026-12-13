@@ -455,3 +455,9 @@ modules:
     integrated: true
     validated: false
     evidence: Reference adapter is default for worker/API; experimental native requires explicit request and environment gate. 11 focused selection, golden, readiness and PostGIS runtime tests passed.
+  farm_twin.calibration.prior_range_job:
+    coded: true
+    tested: true
+    integrated: true
+    validated: false
+    evidence: 10,000 synthetic callback rows resumed with hash-verified checkpoints and 0.80 configured-range coverage; actual AquaCrop prior-range simulation NOT RUN because an accepted parameter-draw bundle is absent.

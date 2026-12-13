@@ -183,7 +183,7 @@ tasks:
   - farm_twin/models/soil/nutrients.py
   - farm_twin/models/soil/rothc.py
   - RESULT_W2A.md
-  pytest: 'Reference adapter focused checks passed; finish-all baseline full suite 214 passed, 17 skipped, 3 xfailed; engine selection and live PostGIS/API checks 11 passed; native golden cases remain 3 strict xfailed'
+  pytest: 'Final full Python suite 258 passed, 17 skipped, 3 xfailed; engine selection and real PostGIS/API checks passed. AquaCrop-OSPy reference fixture passes; native experimental golden cases retain 3 strict xfails.'
   date: '2026-12-13'
   next_step: 'Reference engine is the only default; native remains explicitly gated experimental. Field validation and performance acceptance remain open.'
 - id: W2-B
@@ -376,7 +376,7 @@ tasks:
   - farm_twin/api/service.py
   - farm_twin/api/README.md
   - farm_twin/db/repositories.py
-  pytest: 'Focused real-PostGIS document/privacy/rate-limit tests 3 passed; full suite 214 passed, 17 skipped, 3 xfailed; /health ok, /ready ready, migration 0006 active'
+  pytest: 'Focused PostGIS onboarding/privacy/rate-limit tests passed; final full suite 258 passed, 17 skipped, 3 xfailed; /health ok, /ready ready, migration 0006 active; full Playwright 25 passed, 1 expected skip.'
   date: '2026-12-13'
   next_step: 'Complete remaining V2-10 science adapters and response schemas; production authentication/provider configuration and full contract coverage remain open'
 - id: W5-A
@@ -397,9 +397,9 @@ tasks:
   - frontend/tests/unit/api/offlineQueue.test.ts
   - frontend/tests/unit/i18n.test.ts
   - frontend/README.md
-  pytest: '46 frontend unit tests passed; production TypeScript/Vite build passed; full live Playwright matrix before language case: 23 passed, 1 expected skip; serious/critical axe scan passed; added language-switch Playwright case passed separately.'
+  pytest: '46 frontend unit tests passed; production TypeScript/Vite build passed; full desktop/mobile Playwright matrix: 25 passed, 1 expected skip; serious/critical axe scans passed.'
   date: '2026-12-13'
-  next_step: 'Translate remaining App/FarmSetup/document workflow strings to Hindi; rerun full 25-case Playwright matrix after that; finish upload retry/history and field usability evidence. Optimizer stays NOT CONFIGURED without measured payoff/capex inputs.'
+  next_step: 'Translate remaining App/FarmSetup/document workflow strings to Hindi; finish upload retry/history and field usability evidence. Optimizer stays NOT CONFIGURED without measured payoff/capex inputs.'
 - id: W5-B
   wave: WAVE_5
   title: 'FARM COACH: Welcome, situation questionnaire, Today screen, voice/text,
@@ -613,15 +613,15 @@ tasks:
   - tests/test_promotion_gate.py
   - tests/test_runtime_services.py
   - tests/test_edition_coverage_foundations.py
-  pytest: 'Pinned Python 3.11.7 full run: 253 passed, 17 skipped, 3 xfailed in 182.29 s; whole-package coverage 70 percent (9734 statements, 2915 missed)'
+  pytest: 'Pinned Python 3.11.7 full run: 258 passed, 17 skipped, 3 xfailed in 107.65 s; whole-package coverage 70 percent (9896 statements, 2929 missed)'
   date: '2026-12-13'
-  evidence: 'Measured with .venv311 Python 3.11.7 and pytest-cov. Meaningful equation, state, uncertainty, weather, calibration scoring, solar layout, event ordering, finance and terrain tests raised coverage from 61% to 70%. The 75% goal remains unmet; HALO stubs stay untouched.'
+  evidence: 'Measured with .venv311 Python 3.11.7 and pytest-cov. Final suite includes new resumable prior-range and non-HALO seam tests. Coverage is 70%; the 75% goal remains unmet. HALO stubs stay untouched.'
   next_step: 'Continue meaningful tests for active low-coverage API, repository, agrivoltaic and PV behavior; whole-package coverage is 70%, below 75%.'
 - id: FINAL-REPORT
   wave: FINAL
   title: 'FINAL: phase evidence, known deviations, and developer handoff report'
   tier: T1
-  status: DONE
+  status: PARTIAL
   coded: true
   tested: true
   integrated: true
@@ -629,10 +629,10 @@ tasks:
   key_files:
   - FINAL_REPORT.md
   - docs/DEVELOPER_TODO.md
-  pytest: 'N/A (documentation task); refreshed against the measured 2026-12-13 run and live service checks'
+  pytest: 'N/A documentation; full suite: 258 passed, 17 skipped, 3 xfailed; coverage 70%; frontend unit 46 passed; Playwright 25 passed, 1 expected skip; build, Ruff, pip check, Compose, heuristic secrets and licence audit passed.'
   date: '2026-12-13'
-  evidence: 'Final report records full pytest and coverage counts, frontend unit/build/Playwright results, Docker mypy target baseline, Ruff, live PostGIS and API readiness, plus scientific limitations.'
-  next_step: 'Proceed to P09 after reviewing the partial Edition 1 acceptance work and outstanding scientific validation requirements.'
+  evidence: 'Final report records measured runs, explicit NOT RUN checks, real PostGIS readiness, and scientific/production limitations. Item remains PARTIAL because 75% coverage, fresh mypy result, field validation and performance acceptance are incomplete.'
+  next_step: 'Review blockers in docs/PENDING.md, then begin P09; retain developer-owned HALO boundary.'
 
 
 - id: PERFORMANCE
@@ -651,3 +651,25 @@ tasks:
   date: '2026-12-13'
   evidence: 'Measured inputs are the bundled wheat parameters and Tunis climate fixture, hashes recorded in artifact. The 100 calls repeat identical inputs; they are throughput, not independent scenarios. The 100 scenarios under 1 s target fails. The 10-year x 50 x 5 workload is NOT RUN because no 10-year daily fixture or whole-property batch runner exists.'
   next_step: 'Implement an explicit vectorized/batched scenario runner and obtain a legitimate ten-year forcing dataset; profile reference and any explicitly non-promoted emulator separately.'
+
+- id: HALO-SEAMS
+  wave: FINAL
+  title: Non-HALO observation, uncertainty and resumable simulation seams
+  tier: T2
+  status: PARTIAL
+  coded: true
+  tested: true
+  integrated: true
+  validated: false
+  key_files:
+  - farm_twin/db/repositories.py
+  - farm_twin/models/crop/engine.py
+  - farm_twin/calibration/prior_range_job.py
+  - farm_twin/gis/sentinel.py
+  - farm_twin/assimilation/enkf.py
+  - docs/HALO_READINESS.md
+  - docs/benchmarks/prior_range_orchestration_smoke.json
+  pytest: '13 passed across resumable runner, real PostGIS observation store, parameter-draw adapter, Sentinel hook, EnKF and ingestion; 10,000 synthetic callback records completed/resumed with 0.80 configured-range coverage.'
+  date: '2026-12-13'
+  evidence: 'Observation values retain sigma/modality/time/provenance in real PostGIS; reference engine accepts externally supplied parameter draws and preserves draw-indexed outputs. Synthetic orchestration timing is not scientific simulator performance. Actual 10k AquaCrop run NOT RUN; no accepted prior sample bundle; HALO internals untouched.'
+  next_step: 'Supply accepted posterior/prior draws and ten-year weather; do not promote emulator until D1 gates pass; HALO owner implements internals.'

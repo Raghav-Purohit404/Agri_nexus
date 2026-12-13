@@ -1,6 +1,6 @@
 # Edition 1 implementation status (P01–P16)
 
-**Last updated:** 2026-12-13 21:01:05 +05:30 (Asia/Kolkata). The timestamp reflects the measured environment time during this verification pass.
+**Last updated:** 2026-12-13 23:57:44 +05:30 (Asia/Kolkata).
 
 Status terms are distinct: **coded** means source exists; **tested** means the listed tests passed; **integrated** means a real service or application boundary was exercised; **validated** requires accepted scientific or field evidence. No scientific model is marked validated solely from software tests.
 
@@ -8,12 +8,12 @@ Status terms are distinct: **coded** means source exists; **tested** means the l
 
 | Area | Measured status |
 |---|---|
-| Python suite | 214 passed, 17 skipped, 3 xfailed; 104.67 s, Python 3.11.7 in `.venv311` |
-| Python coverage | 61%: 9,543 statements, 3,675 missed; target 75% not reached |
+| Python suite | 258 passed, 17 skipped, 3 xfailed; 107.65 s, Python 3.11.7 in `.venv311` |
+| Python coverage | 70%: 9,896 statements, 2,929 missed; target 75% not reached |
 | Ruff | `ruff check farm_twin migrations tests tools` passed |
-| Mypy | Docker mypy 1.18.2 targeted at core/domain/state/models/api: 227 diagnostics, checker passed at ceiling 227. Whole-package mypy is not claimed. |
-| Frontend | 42 unit tests passed; production build passed; live Playwright 23 passed and 1 expected desktop-only skip |
-| PostGIS/API | `scripts/run_all.ps1` passed; migration 0006 active; `/health` = `ok`, `/ready` = `ready` with database `ok`; frontend HTTP 200 |
+| Mypy | Last measured full-package Docker baseline: 401 diagnostics before item 14. Post-item-14 attempt NOT RUN to completion: local DLL blocked by Windows policy; Docker attempt stopped without result. |
+| Frontend | 46 unit tests passed; production build passed; Playwright 25 passed and 1 expected desktop-only skip; serious/critical axe findings 0 |
+| PostGIS/API | `scripts/run_all.ps1` passed after resolving stale port owners; migration 0006 active; `/health` = `ok`, `/ready` = `ready` with database `ok`; frontend HTTP 200 |
 | Current deployment | Local PostGIS, API, worker, and frontend left running. Demo seed has one illustrative property, three plots, and generated demo accounts. |
 
 See `docs/verification_log.md` and `docs/UPDATE_LOG.md` for evidence and execution details. Real PostGIS was used for database-dependent checks; it was not mocked.
@@ -45,7 +45,7 @@ See `docs/verification_log.md` and `docs/UPDATE_LOG.md` for evidence and executi
 - Onboarding includes crop, soil and water fields and explicit consent and privacy actions.
 - Boundary drawing uses a Leaflet basemap and geographic events; `pyproj` explicitly transforms EPSG:4326 to EPSG:32643. The application does not infer coordinates from screen pixels.
 - Shared rate limits are PostgreSQL-backed. Audit records are durable and append-only. Privacy deletion removes user payloads and tombstones identifying plot/property geometry while retaining append-only observations.
-- Mypy CI checks core/domain/state/models/api in Docker at the measured maximum of 227 diagnostics. Coverage work remains below the 75% target.
+- Mypy CI enforces the last measured full-package baseline of 401 diagnostics plus per-package ceilings. A fresh post-item-14 run was not obtained; coverage is 70%, below the 75% target.
 
 ## Scientific limitations and unverified components
 

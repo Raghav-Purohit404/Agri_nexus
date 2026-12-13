@@ -48,10 +48,18 @@ When training the neural amortized posterior with PyTorch >= 2.2 / Python >= 3.1
 - [ ] **Production deployment controls**: provide identity provider, secret manager, shared rate limiter, and durable append-only audit store.
 - [ ] **HALO**: implement milestones M0–M7 personally per `farm_twin/halo/IMPLEMENTATION_CHECKLIST.md`; the integration report confirms all 77 internals remain stubs.
 
-Node.js is present in the audit environment and W5-A frontend build, unit, browser, and accessibility checks passed. The API PostGIS service is also available; neither item is currently blocked on developer installation.
+## Current measured status (2026-12-13)
 
-- Live Playwright suite rate-limit issue (2026-11-30): current full 16-case run measured 14 passed, 1 intentional desktop-only skip, 1 failure. The final mobile axe test login succeeded but `/api/v1/properties` returned HTTP 429 after the suite's accumulated requests. Review demo/dev test rate-limit configuration before claiming full-suite pass; do not disable production rate limiting.
+- Full Python suite: 258 passed, 17 skipped, 3 xfailed; 70% coverage. Continue meaningful tests toward 75%.
+- Frontend: 46 unit tests, production build, and Playwright desktop/mobile matrix passed (25 passed, 1 expected desktop-only skip); serious/critical axe findings 0.
+- PostGIS/API/frontend stack is running; health and readiness return healthy and the reference AquaCrop engine is active.
+- Full mypy after the latest item is NOT RUN: local extension blocked by Windows Application Control and mounted Docker attempt ended without output. Hosted CI and `pip-audit` NOT RUN.
+- Legacy reports above are historical where dated; consult `FINAL_REPORT.md` for the current measured handoff.
 
+## Real inputs still required
 
-- Task 4 ingestion remains partial after migration `0004_document_ingestion`: category-specific parsers, content extraction, validation/correction UI, retry history/versioning and durable privacy deletion/export need implementation. Files remain explicitly pending parser/review and supported transport formats are limited to PDF, UTF-8 text/CSV, JSON/GeoJSON, and ZIP.
-- Live full Playwright suite has a rate-limit issue: final mobile axe setup received HTTP 429 after 14 passes and one expected skip; latest focused Farm setup/document listing passed on the live API.
+- Surveyed plot boundaries; plot-specific soil laboratory values; on-site weather; measured harvest yields/biomass across seasons; agronomist review of regional crop spacing, salinity thresholds and gypsum formula.
+- Sourced and versioned tariff, mandi price, input cost and subsidy assumptions before financial recommendations.
+- Agmarknet API credentials/resource ID; registered IMD files and variable map; malware scanning service; deployment identity/secrets configuration and production review.
+- Contiguous ten-year weather forcing and accepted parameter draws for long-horizon/prior-range simulator jobs.
+- HALO internals M0–M7 are developer-owned and remain stubs. No implementation was done here.
