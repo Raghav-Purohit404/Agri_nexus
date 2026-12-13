@@ -11,7 +11,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
-from typing import Any, Protocol
+from typing import Any, Mapping, Protocol, Sequence
 import importlib.metadata
 
 import pandas as pd
@@ -43,6 +43,7 @@ class CropEngine(Protocol):
         area_m2: float = 1.0,
         simulation_start_date: date | None = None,
         simulation_end_date: date | None = None,
+        param_draws: Sequence[Mapping[str, Any]] | None = None,
     ) -> CropEngineResult: ...
 
 
@@ -63,7 +64,42 @@ class AquaCropOSPyEngine:
         area_m2: float = 1.0,
         simulation_start_date: date | None = None,
         simulation_end_date: date | None = None,
+        param_draws: Sequence[Mapping[str, Any]] | None = None,
     ) -> CropEngineResult:
+        if param_draws is not None:
+            if not param_draws:
+                raise ValueError("param_draws must contain at least one parameter set")
+            draw_results = [
+                self.run_season(
+                    weather,
+                    {**crop_parameters, **draw},
+                    initial_water,
+                    planting_date,
+                    irrigation_policy=irrigation_policy,
+                    area_m2=area_m2,
+                    simulation_start_date=simulation_start_date,
+                    simulation_end_date=simulation_end_date,
+                )
+                for draw in param_draws
+            ]
+            daily = [
+                {**row, "parameter_draw_index": index}
+                for index, result in enumerate(draw_results)
+                for row in result.daily
+            ]
+            seasons = [
+                {**row, "parameter_draw_index": index}
+                for index, result in enumerate(draw_results)
+                for row in result.seasons
+            ]
+            return CropEngineResult(
+                daily=daily,
+                seasons=seasons,
+                engine_id=self.engine_id,
+                simulator_version=self.required_version,
+                provenance={"draw_count": len(draw_results), "draws": [result.provenance for result in draw_results]},
+                must_show=sorted({warning for result in draw_results for warning in result.must_show}),
+            )
         del area_m2  # AquaCrop reports area-normalized yields in t/ha.
         version = importlib.metadata.version("aquacrop")
         if version != self.required_version:

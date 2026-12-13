@@ -1,0 +1,22 @@
+{
+  "artifact": "resumable_prior_range_orchestration_seam",
+  "measured_at_local": "2026-12-13 23:32:00 +05:30",
+  "runs": 10000,
+  "completed_runs": 10000,
+  "in_range_definition": "draw lies within explicitly supplied in_range_bounds [0.1, 0.9]",
+  "in_range_count": 8000,
+  "in_range_coverage": 0.8,
+  "measured_elapsed_seconds": 0.5474362999666482,
+  "measured_seconds_per_run": 0.00005474362999666482,
+  "simulator": "labelled synthetic test callback; no scientific simulator invoked",
+  "checkpointing": "chunks of 256, atomic JSON checkpoint, append-only hash-chained JSONL result log; resume verified after 1024 completed rows",
+  "log_sha256": "cadfca71ebacf6f75a7cdca975d26f54cef329279c64eafd7df3e278675bd2f7",
+  "manifest_sha256": "7cbefe6f2da5af84d02a893f9de282e1ddfe930f19f91104b7c7c7e378346578",
+  "code_commit": "63fb9fe",
+  "working_tree_dirty_during_measurement": true,
+  "scientific_10k_prior_simulator_run": "NOT RUN",
+  "scientific_simulator_seconds_per_season": 2.0026006180001423,
+  "estimated_10k_reference_seasons_seconds": 20026.006180001423,
+  "estimate_note": "Linear estimate from measured reference-engine repeat benchmark, not measured execution time; no accepted prior draw bundle or ten-year forcing was available.",
+  "model_range_evidence": "D1 artifact heldout_in_range=false; its conformal heldout coverage is 0.7342105263157894. Emulator was not promoted."
+}

@@ -38,3 +38,8 @@
 # Unreleased
 
 - Added a responsive React/TypeScript plot planner UI with polygon editing foundations, SVG layout, zone locking, undo/redo, drip overlays, explanation panels, and fixture API boundary. The planner demo is explicitly synthetic; see `frontend/RESULT.md` for tested functionality and open items.
+
+## 2026-12-13 — Non-HALO integration seams
+- Added a provenance-preserving PostGIS observation read seam and reference crop-engine parameter-draw outputs.
+- Added a chunked, resumable, hash-chained caller-supplied simulation orchestration boundary; the 10,000-row smoke used only a labeled synthetic callback and does not claim model performance.
+- Verified Sentinel mixed-pixel sigma plumbing and external EnKF ensemble integration without modifying `farm_twin/halo/`.

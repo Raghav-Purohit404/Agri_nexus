@@ -14,6 +14,8 @@ TESTS: use testcontainers-postgis; idempotent re-import of the same soil report 
 from __future__ import annotations
 
 from collections.abc import Iterable
+from dataclasses import dataclass
+from datetime import datetime
 from typing import Any, Generic, TypeVar
 
 from sqlalchemy import select
@@ -643,3 +645,82 @@ class ObservationRepo:
             old.superseded_by = new_id
             self.session.flush()
         return inserted
+
+
+@dataclass(frozen=True)
+class ObservationDatum:
+    """Measured/imported observation with its value, sigma, modality, time and provenance."""
+
+    id: str
+    plot_id: str
+    modality: str
+    observed_at: datetime
+    value: Any
+    sigma: float | None
+
+
+class ObservationStore:
+    """Read-only PostGIS observation seam shared by calibration and satellite workflows."""
+
+    def __init__(self, session: Session, model: type[Any] | None = None) -> None:
+        if model is None:
+            from farm_twin.db.models import ObservationORM
+
+            model = ObservationORM
+        self.session, self.model = session, model
+
+    def series(
+        self,
+        plot_id: str,
+        start: datetime,
+        end: datetime,
+        modalities: Iterable[str] | None = None,
+    ) -> list[ObservationDatum]:
+        from farm_twin.core.provenance import Provenance, Quantified, Uncertainty, ValueSource
+
+        if start > end:
+            raise ValueError("observation series start must not exceed end")
+        stmt = select(self.model).where(
+            self.model.plot_id == _uuid(plot_id),
+            self.model.observed_at >= start,
+            self.model.observed_at <= end,
+            self.model.superseded_by.is_(None),
+        )
+        if modalities is not None:
+            selected = tuple(modalities)
+            if not selected:
+                return []
+            stmt = stmt.where(self.model.variable.in_(selected))
+        stmt = stmt.order_by(self.model.observed_at, self.model.id)
+        result: list[ObservationDatum] = []
+        for row in self.session.scalars(stmt):
+            try:
+                source = ValueSource(row.source)
+            except (TypeError, ValueError) as exc:
+                raise ValueError(f"observation {row.id} has no recognized provenance source") from exc
+            if source not in {ValueSource.MEASURED, ValueSource.IMPORTED}:
+                raise ValueError("ObservationStore only exposes MEASURED or IMPORTED records")
+            uncertainty = Uncertainty(kind="sd", sd=row.uncertainty_sd) if row.uncertainty_sd is not None else None
+            value = Quantified[float](
+                value=row.value,
+                unit=row.unit,
+                prov=Provenance(
+                    source=source,
+                    method=row.method,
+                    dataset_id=str(row.dataset_id) if row.dataset_id else None,
+                    observed_at=row.observed_at,
+                    uncertainty=uncertainty,
+                    quality_flags=list(row.quality_flags or []),
+                ),
+            )
+            result.append(
+                ObservationDatum(
+                    id=str(row.id),
+                    plot_id=str(row.plot_id),
+                    modality=str(row.variable),
+                    observed_at=row.observed_at,
+                    value=value,
+                    sigma=row.uncertainty_sd,
+                )
+            )
+        return result

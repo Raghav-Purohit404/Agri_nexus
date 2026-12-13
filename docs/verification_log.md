@@ -67,3 +67,8 @@ This log tracks every scientific constant, parameter, literature source, and ope
 - Frontend: 42 unit tests passed; production build passed; Playwright 23 passed and 1 expected desktop-only skip.
 - Focused PostGIS document review/privacy/rate-limit/audit checks: 3 passed; PostGIS migration upgrade/downgrade/upgrade, readiness and runtime-service checks passed.
 - Scientific validation status: no new field evidence. Native crop engine remains not reference-matched; other unvalidated models retain warnings.
+
+### Item 14 — non-HALO integration seam checks (2026-12-13)
+- Focused run: 13 passed across `tests/test_resumable_prior_range_job.py`, `tests/test_edition_halo_seams.py`, `tests/test_assimilation.py`, and `tests/test_ingestion.py`. Includes a live PostGIS observation-store round trip within a rolled-back session and real two-draw AquaCrop parameter execution.
+- Synthetic orchestration smoke: 10,000 hash-logged callback rows, 0.80 inside an explicitly selected test range, 0.547436 s. It is not scientific simulator s/season and not an actual prior-range simulation. See `docs/benchmarks/prior_range_orchestration_smoke.json`.
+- Real reference model measured 2.002601 s/243-day season; actual 10,000 run prior ensemble is NOT RUN. D1 range gate false; emulator NOT PROMOTED. No HALO internals were changed.

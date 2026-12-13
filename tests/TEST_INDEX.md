@@ -29,6 +29,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_dssat_availability.py`](tests/test_dssat_availability.py) | 1 | No description |
 | [`tests/test_dummy_agents.py`](tests/test_dummy_agents.py) | 1 | tests/test_dummy_agents.py |
 | [`tests/test_edition_coverage_foundations.py`](tests/test_edition_coverage_foundations.py) | 9 | Behavioral tests for previously unexercised finance and FarmState contracts. |
+| [`tests/test_edition_halo_seams.py`](tests/test_edition_halo_seams.py) | 3 | Tests for non-HALO integration seams; no HALO implementation is imported. |
 | [`tests/test_emulator.py`](tests/test_emulator.py) | 3 | tests/test_emulator.py |
 | [`tests/test_engine_edge_branches.py`](tests/test_engine_edge_branches.py) | 3 | Exercise FarmStateEngine scenario, intervention, and state-lineage branches. |
 | [`tests/test_evaporation_reference.py`](tests/test_evaporation_reference.py) | 2 | Daily soil evaporation comparison against the pinned AquaCrop reference. |
@@ -57,6 +58,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_provider_resilience.py`](tests/test_provider_resilience.py) | 2 | No description |
 | [`tests/test_readiness.py`](tests/test_readiness.py) | 1 | No description |
 | [`tests/test_real_aquacrop_emulator_benchmark.py`](tests/test_real_aquacrop_emulator_benchmark.py) | 7 | Tests for the reproducible real AquaCrop emulator benchmark helpers. |
+| [`tests/test_resumable_prior_range_job.py`](tests/test_resumable_prior_range_job.py) | 2 | Tests for resumable chunk orchestration outside the reserved HALO package. |
 | [`tests/test_root_depth_reference.py`](tests/test_root_depth_reference.py) | 2 | Root growth bounds for the crop season engine. |
 | [`tests/test_runtime_config.py`](tests/test_runtime_config.py) | 4 | No description |
 | [`tests/test_runtime_services.py`](tests/test_runtime_services.py) | 1 | Runtime authentication and API persistence are integration-tested with real PostGIS. |
@@ -73,8 +75,8 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 67
-**Total test functions**: 256
+**Total test files**: 69
+**Total test functions**: 261
 
 ## Detailed File Index
 
@@ -280,6 +282,13 @@ A CI test verifies that this file is kept up to date.
 - **`test_terrain_plane_recovery_and_provider_boundary`**: No description
 - **`test_uncertainty_sampling_and_weather_scenario_reproducibility`**: No description
 - **`test_unit_conversions_and_range_errors_are_explicit`**: No description
+
+### [`tests/test_edition_halo_seams.py`](tests/test_edition_halo_seams.py)
+*Tests for non-HALO integration seams; no HALO implementation is imported.*
+
+- **`test_observation_store_returns_value_sigma_modality_time_and_provenance_from_postgis`**: No description
+- **`test_reference_crop_engine_preserves_parameter_draws_without_collapsing_outputs`**: No description
+- **`test_sentinel_subpixel_hook_carries_uncertainty_into_observation_contract`**: No description
 
 ### [`tests/test_emulator.py`](tests/test_emulator.py)
 *tests/test_emulator.py*
@@ -493,6 +502,12 @@ A CI test verifies that this file is kept up to date.
 - **`test_real_benchmark_design_is_seeded_and_within_crop_bounds`**: No description
 - **`test_season_features_use_only_the_selected_seasons_daily_forcing`**: No description
 - **`test_year_blocked_skill_interval_resamples_whole_paired_year_blocks`**: No description
+
+### [`tests/test_resumable_prior_range_job.py`](tests/test_resumable_prior_range_job.py)
+*Tests for resumable chunk orchestration outside the reserved HALO package.*
+
+- **`test_resumable_prior_range_job_completes_ten_thousand_hash_logged_runs`**: No description
+- **`test_resumable_prior_range_job_rejects_manifest_mismatch_and_bad_ranges`**: No description
 
 ### [`tests/test_root_depth_reference.py`](tests/test_root_depth_reference.py)
 *Root growth bounds for the crop season engine.*
