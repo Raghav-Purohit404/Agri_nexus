@@ -136,6 +136,27 @@ test('opens farm setup and reads existing farms and plot associations from PostG
   await expect(page.getByRole('alert')).toHaveCount(0);
 });
 
+test('captures plot boundaries from basemap geographic events with explicit CRS metadata', async ({ page }) => {
+  await page.getByRole('button', { name: 'Manage farms and plots' }).click();
+  await page.getByLabel('Farm', { exact: true }).selectOption({ label: 'DEMO DATA — Jodhpur Farm Twin' });
+  await expect(page.locator('.boundary-map')).toBeVisible();
+  await expect(page.getByText(/EPSG:4326 input.*EPSG:32643/)).toBeVisible();
+  const map = page.locator('.boundary-map');
+  await expect(map.locator('.leaflet-tile').first()).toBeAttached();
+  const box = await map.boundingBox();
+  expect(box).not.toBeNull();
+  await map.click({ position: { x: box!.width * .38, y: box!.height * .40 } });
+  await map.click({ position: { x: box!.width * .62, y: box!.height * .40 } });
+  await map.click({ position: { x: box!.width * .58, y: box!.height * .63 } });
+  await expect(map.locator('.leaflet-marker-icon')).toHaveCount(3);
+  const raw = await page.getByLabel('Boundary GeoJSON').inputValue();
+  const polygon = JSON.parse(raw) as { type: string; coordinates: number[][][] };
+  expect(polygon.type).toBe('Polygon');
+  expect(polygon.coordinates[0]!.length).toBe(4);
+  expect(polygon.coordinates[0]!.every(([lon, lat]) => Math.abs(lon!) > 60 && Math.abs(lat!) > 20)).toBe(true);
+  expect(polygon.coordinates[0]![0]).toEqual(polygon.coordinates[0]![3]);
+});
+
 test('edits a saved plot through Farm setup and restores its demo name', async ({ page }) => {
   await page.getByRole('button', { name: 'Manage farms and plots' }).click();
   await page.getByLabel('Farm', { exact: true }).selectOption({ label: 'DEMO DATA — Jodhpur Farm Twin' });
