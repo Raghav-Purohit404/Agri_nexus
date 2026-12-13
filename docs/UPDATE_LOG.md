@@ -1,9 +1,15 @@
 # RESUME_HERE
-last_completed_task: W6-D privacy/rate-limit/audit controls, W5-A explicit-CRS basemap drawing, and category-specific onboarding review implemented; five item commits are being finalized.
-in_progress_task: Reconcile all status artifacts and prepare clean handoff after measured Edition 1 validation. Do not implement HALO internals.
-next_3_tasks: review P09 entry criteria and remaining Edition 1 acceptance blockers; continue coverage and targeted mypy reductions; complete field/scientific validation only when real evidence is available.
+last_completed_task: Item 0 baseline reconciliation for finish-all-except-HALO pass; initial working tree clean and five prior requested item commits present.
+in_progress_task: Item 1 crop engine default and verified reference integration. Do not implement HALO internals.
+next_3_tasks: switch public default to pinned AquaCrop-OSPy reference with explicit native experimental gate; implement reproducible real-input experiment/import/provider pipelines; complete product/security/ops/type/coverage acceptance and handoff.
 blockers / needs-developer-decision: Full-package coverage remains 61% (target 75%); targeted mypy remains 227 diagnostics; scientific field validation is unavailable; OCR is low-confidence/manual-confirmation only; external provider availability depends on credentials and provider service health. Stack remains running.
-last_updated: 2026-12-13 21:01:05 +05:30
+last_updated: 2026-12-13 21:31:58 +05:30
+
+### Finish-all baseline reconciliation — 2026-12-13 21:31:58 +05:30
+- Worktree was clean at entry; no uncommitted strays required salvage. The five previous requested item commits are in history.
+- `.\scripts\run_all.ps1`: PASS; seeded demo and migrated PostGIS. `/health` = `ok`, `/ready` = `ready` with DB `ok`, frontend HTTP 200.
+- Full pinned Python 3.11 suite: **214 passed, 17 skipped, 3 xfailed**, 132.59 s; 61% coverage (9,543 statements, 3,675 missed).
+- The existing tree has a verified AquaCrop-OSPy 3.1.2 adapter; `RESULT_W2A.md` records persistent native/reference mismatch (yield, SMT70 irrigation, daily canopy), therefore the upcoming engine item will make the reference adapter the default rather than claim native fixes.
 
 ### 2026-12-13 measured continuation
 - `scripts/run_all.ps1`: PASS; PostGIS running, migrations at `0006_privacy_tombstones`, idempotent demo seed completed.
