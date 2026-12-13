@@ -449,3 +449,9 @@ modules:
     integrated: true
     validated: false
     evidence: Explicit pyproj WGS84 to UTM 43N transformation and projected area calculations; real PostGIS geometry tests and Playwright geographic-coordinate test passed.
+  farm_twin.models.crop.selection:
+    coded: true
+    tested: true
+    integrated: true
+    validated: false
+    evidence: Reference adapter is default for worker/API; experimental native requires explicit request and environment gate. 11 focused selection, golden, readiness and PostGIS runtime tests passed.

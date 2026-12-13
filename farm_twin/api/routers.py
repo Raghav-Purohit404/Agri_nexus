@@ -145,6 +145,7 @@ def create_app(service: Any = None):
         from sqlalchemy import create_engine, text
         from dotenv import dotenv_values
         from farm_twin.core.config import Settings
+        from farm_twin.models.crop.selection import resolve_crop_engine_id
 
         settings = Settings()
         engine = create_engine(settings.db.url, connect_args={"connect_timeout": 2})
@@ -171,12 +172,20 @@ def create_app(service: Any = None):
             "AGMARKNET": "configured" if configured("AGMARKNET_API_KEY") and configured("AGMARKNET_RESOURCE_ID") else "not_configured",
             "IMD": "configured" if imd_ready else "not_configured",
         }
+        crop_engine_id = resolve_crop_engine_id()
         return {
             "status": "ready" if service is not None else "degraded",
             "database": "ok",
             "migration": migration,
             "providers": providers,
-            "engine": {"id": "aquacrop_native", "must_show": "native engine not reference-matched"},
+            "engine": {
+                "id": crop_engine_id,
+                "must_show": (
+                    "native engine not reference-matched"
+                    if crop_engine_id == "aquacrop_native"
+                    else "AquaCrop-OSPy reference fixture matched; not field-validated"
+                ),
+            },
             "model_status": {"farm_twin": "coded; validation incomplete"},
             "application_service": service is not None,
         }

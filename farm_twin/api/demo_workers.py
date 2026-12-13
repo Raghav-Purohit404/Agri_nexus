@@ -33,8 +33,8 @@ def _provenance(payload: dict[str, Any], simulator: str | None) -> dict[str, Any
 
 
 def run_simulation_job(payload: dict[str, Any]) -> dict[str, Any]:
-    """Execute native L1 from caller-supplied crop, weather, soil and management inputs."""
-    from farm_twin.models.crop.aquacrop_native import run_season
+    """Run the pinned reference engine unless native is explicitly gated experimental."""
+    from farm_twin.models.crop.selection import EXPERIMENTAL_ENGINE, resolve_crop_engine_id
     from farm_twin.models.soil.water_balance import WaterColumn, WaterLayer
 
     required = {"weather", "crop_parameters", "soil", "planting_date"}
@@ -47,20 +47,49 @@ def run_simulation_job(payload: dict[str, Any]) -> dict[str, Any]:
     layers = [WaterLayer(**layer) for layer in soil["layers"]]
     initial = WaterColumn(rew_mm=float(soil["rew_mm"]), layers=layers)
     weather = pd.DataFrame(payload["weather"])
-    result = run_season(
+    engine_id = resolve_crop_engine_id(payload.get("engine_id"))
+    planting_date = date.fromisoformat(str(payload["planting_date"]))
+    if engine_id == EXPERIMENTAL_ENGINE:
+        from farm_twin.models.crop.aquacrop_native import run_season
+
+        native_result = run_season(
+            weather,
+            dict(payload["crop_parameters"]),
+            initial,
+            planting_date,
+            irrigation_policy=payload.get("irrigation_policy"),
+            area_m2=float(payload.get("area_m2", 1.0)),
+        )
+        return {
+            "summary": native_result.summary.model_dump(mode="json"),
+            "daily_rows": len(native_result.daily),
+            "engine_id": native_result.summary.engine_id,
+            "must_show": native_result.summary.must_show,
+            "provenance": _provenance(payload, "aquacrop_native experimental"),
+        }
+
+    from farm_twin.models.crop.engine import get_primary_crop_engine
+
+    reference_result = get_primary_crop_engine().run_season(
         weather,
         dict(payload["crop_parameters"]),
         initial,
-        date.fromisoformat(str(payload["planting_date"])),
+        planting_date,
         irrigation_policy=payload.get("irrigation_policy"),
         area_m2=float(payload.get("area_m2", 1.0)),
+        simulation_start_date=(date.fromisoformat(str(payload["simulation_start_date"]))
+                               if payload.get("simulation_start_date") else date.fromisoformat(str(weather["date"].iloc[0]))),
+        simulation_end_date=(
+            date.fromisoformat(str(payload["simulation_end_date"]))
+            if payload.get("simulation_end_date") else None
+        ),
     )
     return {
-        "summary": result.summary.model_dump(mode="json"),
-        "daily_rows": len(result.daily),
-        "engine_id": result.summary.engine_id,
-        "must_show": result.summary.must_show,
-        "provenance": _provenance(payload, "aquacrop_native experimental"),
+        "summary": {"seasons": reference_result.seasons},
+        "daily_rows": len(reference_result.daily),
+        "engine_id": reference_result.engine_id,
+        "must_show": reference_result.must_show,
+        "provenance": reference_result.provenance,
     }
 
 

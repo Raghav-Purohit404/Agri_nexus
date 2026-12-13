@@ -19,10 +19,11 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_coach.py`](tests/test_coach.py) | 2 | Tests for the W5-B Coach MVP components. |
 | [`tests/test_coach_deep.py`](tests/test_coach_deep.py) | 9 | No description |
 | [`tests/test_composed_engine.py`](tests/test_composed_engine.py) | 7 | tests/test_composed_engine.py |
+| [`tests/test_crop_engine_selection.py`](tests/test_crop_engine_selection.py) | 3 | No description |
 | [`tests/test_crop_hi_reference.py`](tests/test_crop_hi_reference.py) | 4 | AquaCrop reference harvest-index equations for grain crops. |
 | [`tests/test_crop_library.py`](tests/test_crop_library.py) | 6 | tests/test_crop_library.py |
 | [`tests/test_demo_seed.py`](tests/test_demo_seed.py) | 1 | Idempotent demonstration seed integration tests; these use the real PostGIS container. |
-| [`tests/test_demo_workers.py`](tests/test_demo_workers.py) | 2 | Real scientific worker handlers operate only on supplied forcings and payoffs. |
+| [`tests/test_demo_workers.py`](tests/test_demo_workers.py) | 3 | Real scientific worker handlers operate only on supplied forcings and payoffs. |
 | [`tests/test_document_review.py`](tests/test_document_review.py) | 3 | No description |
 | [`tests/test_dummy_agents.py`](tests/test_dummy_agents.py) | 1 | tests/test_dummy_agents.py |
 | [`tests/test_emulator.py`](tests/test_emulator.py) | 3 | tests/test_emulator.py |
@@ -62,8 +63,8 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 56
-**Total test functions**: 222
+**Total test files**: 57
+**Total test functions**: 226
 
 ## Detailed File Index
 
@@ -197,6 +198,13 @@ A CI test verifies that this file is kept up to date.
 - **`test_salinity_and_nutrients_r14`**: Salinity and nitrogen transport conserve mass within R14 tolerances.
 - **`test_saxton_rawls_pedotransfer_textures`**: Saxton-Rawls produces physical theta_wp < theta_fc < theta_sat across textures.
 
+### [`tests/test_crop_engine_selection.py`](tests/test_crop_engine_selection.py)
+*No description*
+
+- **`test_native_engine_requires_explicit_experimental_gate_and_selection`**: No description
+- **`test_reference_engine_is_the_default_and_can_be_selected_explicitly`**: No description
+- **`test_unknown_engine_is_rejected_without_fallback`**: No description
+
 ### [`tests/test_crop_hi_reference.py`](tests/test_crop_hi_reference.py)
 *AquaCrop reference harvest-index equations for grain crops.*
 
@@ -223,8 +231,9 @@ A CI test verifies that this file is kept up to date.
 ### [`tests/test_demo_workers.py`](tests/test_demo_workers.py)
 *Real scientific worker handlers operate only on supplied forcings and payoffs.*
 
+- **`test_native_experimental_engine_requires_gate_before_running`**: No description
 - **`test_optimization_job_uses_supplied_payoff_and_returns_selected_option`**: No description
-- **`test_simulation_job_runs_native_engine_on_supplied_weather`**: No description
+- **`test_simulation_job_defaults_to_reference_engine_on_supplied_weather`**: No description
 
 ### [`tests/test_document_review.py`](tests/test_document_review.py)
 *No description*

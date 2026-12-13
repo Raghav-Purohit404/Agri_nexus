@@ -23,6 +23,6 @@ def test_root_health_and_ready_report_real_postgis_state() -> None:
     assert body["migration"] == "0006_privacy_tombstones"
     assert body["providers"]["AGMARKNET"] == "not_configured"
     assert body["providers"]["IMD"] == "not_configured"
-    assert body["engine"]["id"] == "aquacrop_native"
-    assert body["engine"]["must_show"] == "native engine not reference-matched"
+    assert body["engine"]["id"] == "aquacrop_ospy"
+    assert body["engine"]["must_show"] == "AquaCrop-OSPy reference fixture matched; not field-validated"
     assert body["model_status"]

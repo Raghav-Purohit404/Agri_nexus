@@ -171,7 +171,7 @@ tasks:
   tier: T1
   status: PASS1
   coded: true
-  tested: PARTIAL
+  tested: true
   integrated: true
   validated: false
   key_files:
@@ -183,9 +183,9 @@ tasks:
   - farm_twin/models/soil/nutrients.py
   - farm_twin/models/soil/rothc.py
   - RESULT_W2A.md
-  pytest: 'Reference adapter tests 3 passed for six Tunis yields, SMT70 irrigation, daily CC, and daily output mapping; native Tunis tests remain 3 strict xfailed; full suite not rerun in this checkpoint'
-  date: '2026-11-30'
-  next_step: 'Align stress-stage semantics from DAP 8 onward, then resolve CC divergence at DAP 112 and rerun all six seasonal yield and SMT70 goldens; performance and E1-E4 remain NOT RUN'
+  pytest: 'Reference adapter focused checks passed; finish-all baseline full suite 214 passed, 17 skipped, 3 xfailed; engine selection and live PostGIS/API checks 11 passed; native golden cases remain 3 strict xfailed'
+  date: '2026-12-13'
+  next_step: 'Reference engine is the only default; native remains explicitly gated experimental. Field validation and performance acceptance remain open.'
 - id: W2-B
   wave: WAVE_2
   title: 'CROP LIBRARY: Crop library with parameter provenance, analog placeholders,

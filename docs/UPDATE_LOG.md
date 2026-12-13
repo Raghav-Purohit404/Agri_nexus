@@ -1,15 +1,21 @@
 # RESUME_HERE
 last_completed_task: Item 0 baseline reconciliation for finish-all-except-HALO pass; initial working tree clean and five prior requested item commits present.
-in_progress_task: Item 1 crop engine default and verified reference integration. Do not implement HALO internals.
-next_3_tasks: switch public default to pinned AquaCrop-OSPy reference with explicit native experimental gate; implement reproducible real-input experiment/import/provider pipelines; complete product/security/ops/type/coverage acceptance and handoff.
+in_progress_task: Item 2 emulator generation and year-blocked D1 promotion audit. Do not implement HALO internals.
+next_3_tasks: generate independently sourced season blocks and rerun D1 with year-blocked uncertainty; make E1-E4 input-driven and importers/providers reproducible; close product/security/ops/type/coverage and HALO seam tests without implementing HALO.
 blockers / needs-developer-decision: Full-package coverage remains 61% (target 75%); targeted mypy remains 227 diagnostics; scientific field validation is unavailable; OCR is low-confidence/manual-confirmation only; external provider availability depends on credentials and provider service health. Stack remains running.
-last_updated: 2026-12-13 21:31:58 +05:30
+last_updated: 2026-12-13 21:39:21 +05:30
 
 ### Finish-all baseline reconciliation — 2026-12-13 21:31:58 +05:30
 - Worktree was clean at entry; no uncommitted strays required salvage. The five previous requested item commits are in history.
 - `.\scripts\run_all.ps1`: PASS; seeded demo and migrated PostGIS. `/health` = `ok`, `/ready` = `ready` with DB `ok`, frontend HTTP 200.
 - Full pinned Python 3.11 suite: **214 passed, 17 skipped, 3 xfailed**, 132.59 s; 61% coverage (9,543 statements, 3,675 missed).
 - The existing tree has a verified AquaCrop-OSPy 3.1.2 adapter; `RESULT_W2A.md` records persistent native/reference mismatch (yield, SMT70 irrigation, daily canopy), therefore the upcoming engine item will make the reference adapter the default rather than claim native fixes.
+
+### Item 1 — reference engine default (2026-12-13 21:39:03 +05:30)
+- Prior native diagnostic records three persistent golden mismatches after multiple equation/order diagnoses: yield, SMT70 seasonal irrigation and daily CC. Kept the native implementation unchanged, with its strict xfails.
+- Set the API worker default to AquaCrop-OSPy 3.1.2. No fallback occurs for unsupported crops or configurations. `aquacrop_native` requires explicit engine selection plus `FARM_TWIN_ALLOW_EXPERIMENTAL_NATIVE_ENGINE=true`; the reference match warning still says not field-validated.
+- Targeted run: `tests/test_crop_engine_selection.py tests/test_demo_workers.py tests/test_aquacrop_reference_engine.py tests/test_readiness.py tests/test_runtime_services.py` — **11 passed** in 95.55 s, including real PostGIS runtime/readiness. Ruff passed on changed Python files.
+- Full baseline before this change was 214 passed, 17 skipped, 3 xfailed. Full-suite rerun will follow after the remaining items.
 
 ### 2026-12-13 measured continuation
 - `scripts/run_all.ps1`: PASS; PostGIS running, migrations at `0006_privacy_tombstones`, idempotent demo seed completed.

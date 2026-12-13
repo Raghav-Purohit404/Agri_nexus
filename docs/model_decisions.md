@@ -81,3 +81,8 @@ This document records architectural decisions, spec conflict resolutions, overri
 - Privacy export includes the account's workspace records and uploaded source files. Deletion removes documents and user payload; if append-only observations reference a plot, its geometry and area are scrubbed and a tombstone is retained. Consent and audit history remain. Backup retention and deletion from external services require deployment policy and are not claimed as implemented.
 - Migration-cycle tests use a temporary schema on the real PostGIS database, isolating rollback from farmer data and immutable observations.
 - Docker mypy now gates the same `core`, `domain`, `state`, `models`, and `api` scope at 227 diagnostics, down from 249 measured before this type cleanup. This staged ratchet does not imply full-package typing; the wider package remains under separate cleanup.
+
+
+### D9: Default Crop Engine After Native Golden Divergence
+- **Evidence**: `RESULT_W2A.md` records native yield, SMT70 irrigation, and daily canopy-cover tolerance failures after repeated diagnoses; strict xfails remain. AquaCrop-OSPy 3.1.2 passes the bundled reference wheat fixtures.
+- **Decision**: AquaCrop-OSPy is the only default for API simulation workers. The native implementation is experimental and requires both explicit engine request and `FARM_TWIN_ALLOW_EXPERIMENTAL_NATIVE_ENGINE=true`. No automatic engine fallback. Fixture matching is not field validation.

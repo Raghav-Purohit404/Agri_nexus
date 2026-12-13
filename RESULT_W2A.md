@@ -66,3 +66,10 @@ Commands run for this adapter checkpoint: `.venv311\Scripts\python.exe -m pytest
 - Soil evaporation now uses the spec-digest two-stage REW formulation, subdaily steps, planting-boundary initialization, and AquaCrop's rounded Wstage2. All first seven daily crop Es values match the independently measured reference values to below 0.01 mm; this check now passes.
 - Latest measured local rainfed yields are 9.596, 8.990, 9.818, 9.316, 9.408, 9.613 t/ha versus 8.931, 8.395, 9.139, 8.783, 8.718, 8.924. Measured SMT70 irrigation is 54.772, 177.519, 89.781, 180.024, 109.853, 57.154 mm versus 36.01, 85.9, 62.2, 111.0, 50.0, 36.9. Tolerances still fail.
 - Latest focused Tunis and evaporation run: 2 passed, 3 xfailed. Latest full suite: 173 passed, 17 skipped, 3 xfailed in 21.91s. AquaCrop performance target and E1-E4 reruns are NOT RUN because golden engine behavior remains unresolved. W4-A payoff tests were rerun separately (4 passed), not as a post-engine experiment.
+
+
+## Finish-all engine decision (2026-12-13 21:39:21 +05:30)
+
+The reference adapter is now the only default. `FARM_TWIN_CROP_ENGINE` defaults to `aquacrop_ospy`; native selection is rejected unless the request explicitly selects `aquacrop_native` and the deployment sets `FARM_TWIN_ALLOW_EXPERIMENTAL_NATIVE_ENGINE=true`. There is no automatic fallback. API readiness identifies the active selection. The UI identifies the reference-fixture boundary and does not imply field validation. The three strict native Tunis xfails remain.
+
+Focused regression: `tests/test_crop_engine_selection.py tests/test_demo_workers.py tests/test_aquacrop_reference_engine.py tests/test_readiness.py tests/test_runtime_services.py` — 11 passed in 95.55 s; Ruff passed. Real PostGIS was exercised by readiness and runtime integration tests. Reference performance targets remain NOT RUN in this item.

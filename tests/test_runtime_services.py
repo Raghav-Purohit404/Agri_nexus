@@ -180,7 +180,7 @@ def test_runtime_service_authenticates_seed_user_and_reads_postgis_property() ->
         simulation_completed = client.get(f"/api/v1/jobs/{simulation_job_id}", headers=headers)
         assert simulation_completed.status_code == 200
         assert simulation_completed.json()["status"] == "SUCCEEDED"
-        assert simulation_completed.json()["result"]["engine_id"] == "aquacrop_native"
+        assert simulation_completed.json()["result"]["engine_id"] == "aquacrop_ospy"
 
         today = client.post("/api/v1/coach/today", headers=headers, json={})
         assert today.status_code == 200, today.text
