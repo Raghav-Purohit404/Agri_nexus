@@ -56,3 +56,14 @@ This log tracks every scientific constant, parameter, literature source, and ope
 | **Cluster Bean (Guar) Parameters** | Prior ranges | ICAR-CAZRI agronomy manuals | 2026-11-23 | UNVERIFIED LOCALLY (flagged) |
 | **Cumin Parameters** | Prior ranges | ICAR-NRCSS Ajmer manuals | 2026-11-23 | UNVERIFIED LOCALLY (flagged) |
 | **Agrivoltaic Crop Shade Exponent** | beta in [0.6, 1.4] | Literature prior; no local CAZRI trial data | 2026-11-23 | UNVERIFIED LOCALLY (flagged) |
+
+
+## Verification run — 2026-12-13 21:01:05 +05:30 (Asia/Kolkata)
+
+- `scripts/run_all.ps1`: PASS; PostGIS running, Alembic at `0006_privacy_tombstones`, demo seed completed, API/worker/frontend launched.
+- Live HTTP: `/health` returned `ok`; `/ready` returned `ready` with database `ok`; frontend returned HTTP 200.
+- Pinned Python 3.11.7 full suite with coverage: 214 passed, 17 skipped, 3 xfailed in 104.67 s; 61% statement coverage (9,543 statements; 3,675 missed).
+- Ruff on `farm_twin migrations tests tools`: PASS. Docker mypy target `core domain state models api`: 227 diagnostics; passed configured maximum 227.
+- Frontend: 42 unit tests passed; production build passed; Playwright 23 passed and 1 expected desktop-only skip.
+- Focused PostGIS document review/privacy/rate-limit/audit checks: 3 passed; PostGIS migration upgrade/downgrade/upgrade, readiness and runtime-service checks passed.
+- Scientific validation status: no new field evidence. Native crop engine remains not reference-matched; other unvalidated models retain warnings.

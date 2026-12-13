@@ -375,9 +375,9 @@ tasks:
   - farm_twin/api/service.py
   - farm_twin/api/README.md
   - farm_twin/db/repositories.py
-  pytest: 'PostGIS API and ORM schema checks 8 passed; OpenAPI 49 operations/40 paths/46 JSON 200 schemas; 11 V2-10 operations plus categorized document upload/list endpoints; frontend contract generation emitted 49 operations'
-  date: '2026-12-01'
-  next_step: 'Complete remaining V2-10 science adapters and strict response schemas; implement category-specific parsers, privacy deletion and upload retry/history acceptance'
+  pytest: 'Focused real-PostGIS document/privacy/rate-limit tests 3 passed; full suite 214 passed, 17 skipped, 3 xfailed; /health ok, /ready ready, migration 0006 active'
+  date: '2026-12-13'
+  next_step: 'Complete remaining V2-10 science adapters and response schemas; production authentication/provider configuration and full contract coverage remain open'
 - id: W5-A
   wave: WAVE_5
   title: 'FRONTEND: React production UI, demo mode banner, split tool, plant spacing
@@ -392,9 +392,9 @@ tasks:
   - frontend/src/App.tsx
   - frontend/src/components/
   - frontend/README.md
-  pytest: '40 frontend unit tests passed; TypeScript/Vite build passed; live Playwright mobile Farm setup + document list 1 passed; live draw/edit/delete tests pass on desktop and mobile; full matrix rate-limit issue remains open'
-  date: '2026-12-01'
-  next_step: Add touch-drawn freeform farm/plot boundaries with a valid spatial reference; complete onboarding edits and drafts, category parsers, upload retries and history; retain explicit NOT CONFIGURED state for optimization until measured payoff/capex inputs exist
+  pytest: '42 frontend unit tests passed; production build passed; live Playwright 23 passed, 1 expected desktop-only skip; geographic event coordinates and CRS metadata checked'
+  date: '2026-12-13'
+  next_step: 'Finish upload retry/history and accessibility acceptance beyond the executed matrix; collect field usability evidence; optimizer stays NOT CONFIGURED without measured payoff/capex inputs'
 - id: W5-B
   wave: WAVE_5
   title: 'FARM COACH: Welcome, situation questionnaire, Today screen, voice/text,
@@ -543,14 +543,10 @@ tasks:
   - tools/load_test_api.py
   - tools/gen_release_notes.py
   - tests/test_hardening.py
-  pytest: 'Upload sniffing/encoding/25 MiB limit and rate-limit tests pass; append-only and isolated PostGIS backup/restore tests pass; full suite 173 passed, 17 skipped, 3 xfailed'
-  date: '2026-11-30'
-  evidence: Backup and restore exercised against PostGIS into a fresh database (67
-    tables); API load test 100 requests at concurrency 10, 0 failures, p50 36.5 ms,
-    p95 137.2 ms, p99 143.8 ms; SBOM contains 120 components; license audit passes
-  next_step: Implement durable consent/export/delete and retention after product policy
-    and storage contracts are defined; replace process-local limiter/audit controls
-    before production deployment
+  pytest: 'Full suite 214 passed, 17 skipped, 3 xfailed; focused PostGIS privacy/export/delete and append-only audit tests passed; full Playwright 23 passed, 1 expected skip'
+  date: '2026-12-13'
+  evidence: 'PostgreSQL-backed shared request limiter, append-only durable audit, and privacy consent/export/delete with tombstoned plot deletion were exercised against real PostGIS. Security review and production deployment are not claimed.'
+  next_step: 'Complete security review, retention policy, threat-model evidence, load testing against production topology, and operational recovery acceptance'
 - id: FINAL-HALO
   wave: FINAL
   title: 'FINAL: HALO Integration Checklist & Verification (RESULT_INTEGRATION.md)'
@@ -584,10 +580,10 @@ tasks:
   - tests/test_mypy_baseline.py
   - .github/workflows/ci.yml
   - pyproject.toml
-  pytest: 'Docker mypy 1.18.2 on farm_twin: 317 diagnostics, maximum 317 (passed); tests/test_mypy_baseline.py: 1 passed. Native Windows mypy remains blocked by Application Control.'
-  date: '2026-11-30'
-  evidence: CI ceiling tightened from 371 to 317 diagnostics based on the measured Docker run. Count of files with diagnostics was not measured in this run.
-  next_step: Reduce mypy diagnostics by module, beginning with core, domain, state, models, calibration, emulator, and api; preserve a non-increasing baseline.
+  pytest: 'Docker mypy 1.18.2 on core/domain/state/models/api: 227 diagnostics; checker passed at maximum 227. Full-package mypy is not claimed. Native Windows mypy remains blocked by Application Control.'
+  date: '2026-12-13'
+  evidence: 'Targeted Docker baseline reduced from 249 to 227 diagnostics; CI ceiling set to measured 227. Ruff passed for farm_twin, migrations, tests, and tools.'
+  next_step: 'Continue reducing diagnostics within the targeted modules, then expand checked module groups and lower the CI ceiling only after a measured passing run.'
 - id: COVERAGE
   wave: FINAL
   title: 'COVERAGE: raise whole-package branch and statement evidence toward 75 percent'
@@ -604,10 +600,10 @@ tasks:
   - tests/test_mlops_deep.py
   - tests/test_promotion_gate.py
   - tests/test_runtime_services.py
-  pytest: 'Full suite 201 passed, 17 skipped, 3 xfailed; whole-package coverage 61 percent (9069 statements, 3574 missed)'
-  date: '2026-11-30'
-  evidence: Pinned Python 3.11 full-suite coverage run; critical API, calibration, MLOps and state-engine targets now 71 percent combined; state engine 97 percent, API service 74 percent, calibration promotion gate 99 percent, MLOps pipelines 99 percent.
-  next_step: Continue adding branch tests to low-coverage active packages toward 75 percent; do not count unimplemented HALO stubs as covered behavior.
+  pytest: 'Pinned Python 3.11 full run: 214 passed, 17 skipped, 3 xfailed; whole-package coverage 61 percent (9543 statements, 3675 missed)'
+  date: '2026-12-13'
+  evidence: 'Measured using .venv311 Python 3.11.7 and pytest-cov. Coverage remains below the 75 percent target; no tolerance or scientific assertion was weakened.'
+  next_step: 'Add meaningful branch tests to low-coverage active packages; exclude only behavior that is genuinely unavailable, and do not count HALO stubs as covered behavior.'
 - id: FINAL-REPORT
   wave: FINAL
   title: 'FINAL: phase evidence, known deviations, and developer handoff report'
@@ -620,9 +616,8 @@ tasks:
   key_files:
   - FINAL_REPORT.md
   - docs/DEVELOPER_TODO.md
-  pytest: N/A (documentation task); evidence cross-checked against recorded command results
-  date: '2026-11-30'
-  evidence: Final report records refreshed full-suite, coverage, Ruff, mypy, migration, frontend,
-    provider, model-validation, and HALO outcomes without claiming field validation
-  next_step: Handoff remaining developer inputs listed in docs/DEVELOPER_TODO.md
+  pytest: 'N/A (documentation task); refreshed against the measured 2026-12-13 run and live service checks'
+  date: '2026-12-13'
+  evidence: 'Final report records full pytest and coverage counts, frontend unit/build/Playwright results, Docker mypy target baseline, Ruff, live PostGIS and API readiness, plus scientific limitations.'
+  next_step: 'Proceed to P09 after reviewing the partial Edition 1 acceptance work and outstanding scientific validation requirements.'
 

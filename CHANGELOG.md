@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — onboarding, spatial privacy and measured verification (2026-12-13 21:01:05 +05:30)
+- Added category-specific document review, confirmation-gated OCR, crop/soil/water onboarding fields and consent-aware lifecycle controls.
+- Added basemap boundary drawing using geographic map events and explicit EPSG:4326 to EPSG:32643 projection.
+- Added PostgreSQL-backed shared request limiting, append-only audit, and PostGIS privacy export/delete/tombstone behavior.
+- Tightened targeted Docker mypy CI ceiling to the measured 227 diagnostics and added the mapped UI test evidence.
+- Reconciled project status from measured results: 214 passed, 17 skipped, 3 xfailed; 61% coverage. Scientific/field validation is not claimed.
+
 ## Unreleased — P09–P16 continuation
 - Added persistence adapters for simulation lifecycle, interventions, approval decisions, outcomes, calibration history, audit entries, and snapshot/delta reconstruction.
 - Tightened soil water invariants and optimizer handling of incomplete/non-contiguous choices.

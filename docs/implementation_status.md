@@ -1,46 +1,63 @@
-# Implementation status — Edition 1 (P01–P16)
+# Edition 1 implementation status (P01–P16)
 
-Status key: **coded** means source exists; **unit-tested** requires a passing executed test suite; **integration-tested** requires execution against the relevant service; **scientifically validated** requires comparison to accepted references or field data. These states are distinct.
+**Last updated:** 2026-12-13 21:01:05 +05:30 (Asia/Kolkata). The timestamp reflects the measured environment time during this verification pass.
 
-| Stage | Status | Scope present | Acceptance blockers |
-|---|---|---|---|
-| P01 Core domain | Coded; tests not run | Typed entities, IDs, provenance, Pint units, validation contracts | Python 3.11 dependencies and domain tests not executed; validate pydantic models and FarmState contracts. |
-| P02 Database | Coded; not applied | SQLAlchemy models, repository foundations, Alembic migration, PostGIS schema | No PostgreSQL 16/PostGIS or Docker available; repository coverage and migration integrity unverified. |
-| P03 GIS/providers/ingestion | Partial coded; tests not run | UTM geometry, terrain/Sentinel kernels, Open-Meteo/NASA/SoilGrids/configured market adapters, quality checks, soil report foundations | Sentinel scene download/series and robust PDF/table/unit parsing absent; live integrations and schema checks absent. |
-| P04 ET0/water | Partial coded; tests not run | FAO-56 ET0, Hargreaves fallback, PTF, daily bucket and runoff | Water balance does not yet satisfy all required process ordering and boundary behavior; no fixture executed. |
-| P05 Crop | Partial coded; tests not run | Crop library, phenology, canopy, stress, biomass/HI kernels, adapter boundary | Native engine not golden validated; derived daily wheat fixture missing; multiple crop values are placeholders; external executables absent. |
-| P06 Soil chemistry/carbon | Partial coded; tests not run | RothC, nutrient, amendment, salinity/sodicity kernels | No validated daily coupled ledger; placeholder constants and local calibration gaps remain. |
-| P07 Solar/agrivoltaics | Partial coded; golden check fails for two fixture values | Solar/PV, layout and shading/radiation/coupling foundations; solar-position fixture test for Jodhpur | At solar noon, independent pvlib and local geometry produce ~2.8° on 2026-06-21 and ~49.7° on 2026-12-21; retained fixture expects 5.39° and 50.00°. Do not change model/tolerance until reference timestamp/value is resolved. Daily energy golden not run; agrivoltaic crop response remains experimental. |
-| P08 Finance | Coded; tests not run | Water/energy cost, cashflow KPIs, scenario interfaces | No textbook or integration tests executed; explicit price/tariff scenario inputs required. |
+Status terms are distinct: **coded** means source exists; **tested** means the listed tests passed; **integrated** means a real service or application boundary was exercised; **validated** requires accepted scientific or field evidence. No scientific model is marked validated solely from software tests.
 
-## Runtime setup
+## Edition 1 verification snapshot
 
-Install CPython 3.11, then from the repository root:
+| Area | Measured status |
+|---|---|
+| Python suite | 214 passed, 17 skipped, 3 xfailed; 104.67 s, Python 3.11.7 in `.venv311` |
+| Python coverage | 61%: 9,543 statements, 3,675 missed; target 75% not reached |
+| Ruff | `ruff check farm_twin migrations tests tools` passed |
+| Mypy | Docker mypy 1.18.2 targeted at core/domain/state/models/api: 227 diagnostics, checker passed at ceiling 227. Whole-package mypy is not claimed. |
+| Frontend | 42 unit tests passed; production build passed; live Playwright 23 passed and 1 expected desktop-only skip |
+| PostGIS/API | `scripts/run_all.ps1` passed; migration 0006 active; `/health` = `ok`, `/ready` = `ready` with database `ok`; frontend HTTP 200 |
+| Current deployment | Local PostGIS, API, worker, and frontend left running. Demo seed has one illustrative property, three plots, and generated demo accounts. |
 
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-```
+See `docs/verification_log.md` and `docs/UPDATE_LOG.md` for evidence and execution details. Real PostGIS was used for database-dependent checks; it was not mocked.
 
-The command above is setup guidance only and was not executed in this coding pass. Start PostgreSQL 16/PostGIS with Docker Compose, configure trusted API and worker factories, then run `alembic upgrade head`. No migration or provider request was executed in this coding pass.
+## Stage status
 
-## Next work
+| Stage | Implementation status | Evidence and remaining acceptance work |
+|---|---|---|
+| P01 Core domain | Coded; included in passing suite | Domain contracts and provenance are exercised. Scientific validation remains separate. |
+| P02 Database | Coded and integrated | Real PostGIS migration cycle, ORM/schema and API tests passed. Production backup/restore and deployment are separate operational acceptance. |
+| P03 GIS/providers/ingestion | Coded; partially integrated | Explicit WGS84 to UTM 43N conversion and data review foundations exist. External provider use depends on service credentials/availability. |
+| P04 ET0/water | Coded; tested | Reference and water-balance tests are in the full passing suite. Farm-specific parameterization and field validation remain outstanding. |
+| P05 Crop | Coded; tested, not field validated | Wheat reference fixtures are present. The native crop engine remains labelled not reference-matched; wheat fixtures do not validate other crops. |
+| P06 Soil chemistry/carbon | Coded; tested at module level | Missing and uncertain inputs must remain explicit. Local soil calibration and experimental validation are unavailable. |
+| P07 Solar/agrivoltaics | Solar foundations tested; crop response experimental | Jodhpur solar fixture tests are included. Agrivoltaic crop response and local microclimate effects are not validated. |
+| P08 Finance | Coded; tested | Scenario inputs are explicit; no market price/tariff defaults are asserted. Locally sourced assumptions are required for decisions. |
+| P09 State engine | Partial | State/coupling foundations exist; full FarmState coupling and replay acceptance remain. |
+| P10 Uncertainty | Partial | Sampling and propagation foundations exist; calibrated joint inputs and empirical coverage remain. |
+| P11 Calibration/ML | Partial | Candidate methods and gates exist; independent season evidence and promotion criteria remain. |
+| P12 Optimization/VOI | Partial | Optimization formulations exist; solver-backed, measured decision wiring remains. |
+| P13 Feedback loop | Partial | Lifecycle foundations exist; complete persistent operational learning loop remains. |
+| P14 Tools/agents | Partial | Governance boundaries exist; complete durable workflow/evaluation acceptance remains. Agents/UI call services; they do not compute science. |
+| P15 API/UI | Partially integrated | FastAPI and React/TypeScript interface exist. This is not a claim that the entire scientific platform is production complete. |
+| P16 Hardening/evaluations | Partial | Shared DB-backed limiter, append-only audit, privacy consent/export/delete and readiness checks are implemented and exercised. Security review and production operations acceptance remain. |
 
-Before calling Edition 1 complete, resolve outstanding P01–P16 blockers and run complete Python 3.11 validation. Subsequent architecture begins after P16; P09 was implemented only as a partial foundation in this edition.
+## Recent implementation items
 
-## P09–P16 implementation status
+- Category-specific soil, water-quality and yield-history document parsing produces review candidates. OCR-derived values are low confidence and require user confirmation; uploaded values are not silently converted into observations.
+- Onboarding includes crop, soil and water fields and explicit consent and privacy actions.
+- Boundary drawing uses a Leaflet basemap and geographic events; `pyproj` explicitly transforms EPSG:4326 to EPSG:32643. The application does not infer coordinates from screen pixels.
+- Shared rate limits are PostgreSQL-backed. Audit records are durable and append-only. Privacy deletion removes user payloads and tombstones identifying plot/property geometry while retaining append-only observations.
+- Mypy CI checks core/domain/state/models/api in Docker at the measured maximum of 227 diagnostics. Coverage work remains below the 75% target.
 
-| Stage | Current status | Present in this edition | Outstanding acceptance work |
-|---|---|---|---|
-| P09 State Engine | Partial | Deterministic injected-model stepping, hindcast, state hashes/deltas, mass-balance hook, deterministic coupling order, async event bus, PostgreSQL outbox and state-history repository foundations | Composition of full scientific modules, replay/state persistence in the engine, shared-resource allocation, delivery-worker lifecycle, and acceptance tests remain. |
-| P10 Uncertainty | Partial | Historical replay, block bootstrap, climate-shift and parameterized synthetic weather, summaries, nested variance, LHS and Sobol/Jansen sensitivity kernels | No calibrated station dataset or joint simulation runner; synthetic generator parameters must be supplied and empirically fitted. Convergence and confidence intervals remain. |
-| P11 Calibration/ML | Partial | Hierarchical shrinkage, importance weights, emcee ensemble sampler, ABC quantile rejection (explicitly not full ABC-SMC), promotion gate/drift monitor, temporal holdout LightGBM residual candidate, finite-sample split-conformal intervals, text artifact/hash persistence | No identifiability analysis, automatic temporal cross-validation/promotion persistence, calibration report workflow, or empirical coverage. Models remain candidates and require independent gate and domain evidence. |
-| P12 Optimisation/VOI | Partial | Payoff builder/Pareto filtering, enumerated CVaR and minimax regret, optional Pyomo CVaR/chance-constrained formulations, multi-year cashflow selection, EVPI/EVSI | Solver-backed formulations and scientific decision wiring are unverified; no relaxations/IIS or optimizer API integration. |
-| P13 Feedback Loop | Partial | Recommendation/approval/execution/outcome lifecycle and error attribution | Ledger is in-memory; persistence, actual-weather hindcast, prediction linking, calibration-candidate review, scheduler, and reporting remain. |
-| P14 Tools/Agents | Partial | Typed tool/agent state, allowlists, HMAC approval tokens, optional LangGraph orchestration, numeric evidence matcher | Tokens/audit are process-local; timeout, supervisor-worker plan, resume/checkpoint persistence, complete tool inventory, and eval suite remain. |
-| P15 API/UI | Partial | FastAPI DB application service, idempotency storage, Postgres leased job queue/worker boundary, optional OIDC adapter, request limits and uploads; Streamlit Python client, Dockerfile and Compose service definitions | Deployment must inject trusted auth/service/worker factories; parser, scanner, scientific job handlers, complete API contracts and UI workflows are not available by default. No deployment run. |
-| P16 Hardening/Evals | Not complete | Runtime factory boundaries, non-root container, dependency inventory, limitation and evaluation documentation | No security review, threat model completion, profiling, full-edition regression, field-validation dashboard, release criteria, or actual deployment verification. |
+## Scientific limitations and unverified components
 
-P09–P16 source and contracts are still partial. The current coding pass did not execute any checks or database operations as requested. Do not mark any new stage unit-tested, integration-tested, or accepted until later validation under Python 3.11 with the corresponding extras and required services.
+- No farm field dataset or independent field-validation evidence was supplied in this run.
+- Wheat fixture success does not validate other crop parameters; several regional crop configurations remain placeholders or unverified.
+- Agrivoltaic crop response is experimental. Solar geometry and generation are distinct from crop response, microclimate and water effects.
+- Soil hydraulic, chemical, nutrient and carbon parameters are not fabricated when missing; local reports and calibration are required.
+- Provider readiness is not equivalent to successful current data retrieval. Agmarknet and IMD are not configured in this runtime; other providers remain subject to actual provider behavior.
+- OCR/scanned-document extraction remains confirmation-gated and is not a verified measurement source.
+- The API/UI and service tests do not establish security certification, production suitability, scientific validation or agronomic recommendation validity.
+- HALO internals remain unimplemented; do not modify `farm_twin/halo/` beyond its stub boundary.
+
+## Next stage
+
+**P09** is the next architecture stage after this Edition 1 foundation. Before extending, review `docs/PENDING.md`, model fidelity decisions, and the remaining evidence/validation requirements.

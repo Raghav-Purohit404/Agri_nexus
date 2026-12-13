@@ -431,3 +431,21 @@ modules:
     integrated: true
     validated: false
     evidence: Pinned AquaCrop-OSPy 3.1.2 primary adapter passes all six Tunis rainfed yields, SMT70 irrigation, and daily CC goldens; field validation is not available and the native experimental implementation retains three strict xfails.
+  farm_twin.data.ingestion.document_review:
+    coded: true
+    tested: true
+    integrated: true
+    validated: false
+    evidence: Category-specific soil, water-quality and yield-history parser; review-confirmation tests and API/PostGIS workflow passed. OCR outputs remain low-confidence and require confirmation.
+  farm_twin.api.privacy_controls:
+    coded: true
+    tested: true
+    integrated: true
+    validated: false
+    evidence: PostgreSQL-backed shared limiter, append-only audit and consent/export/delete routes exercised against PostGIS; no external security audit claimed.
+  farm_twin.gis.plot_geometry:
+    coded: true
+    tested: true
+    integrated: true
+    validated: false
+    evidence: Explicit pyproj WGS84 to UTM 43N transformation and projected area calculations; real PostGIS geometry tests and Playwright geographic-coordinate test passed.

@@ -1,9 +1,18 @@
 # RESUME_HERE
-last_completed_task: W5-A map zoom/reset/mobile touch pan, local onboarding draft recovery, PostGIS plot boundary editing, full live browser matrix; latest evidence commit d48a0ca.
-in_progress_task: Continue remaining Task 4 onboarding: category-specific parsing/review, crop/soil/water fields, and privacy-safe plot/document lifecycle; freehand WGS84 boundary capture needs a basemap and explicit projection handling. Then continue Task 5 shared limiter/audit/privacy. Do not implement HALO internals.
-next_3_tasks: complete safe document parsing/review and remaining onboarding fields; resolve geographic drawing only with a valid spatial reference; then implement shared limiter/audit/privacy.
-blockers / needs-developer-decision: geographic freehand boundaries need basemap and explicit projection; never infer WGS84 from screen pixels. Latest full live browser matrix passed 21 with 1 expected desktop-only skip under the ignored local demo rate limit of 400/minute; the service default remains 120/minute. Keep the local stack running.
-last_updated: 2026-12-01
+last_completed_task: W6-D privacy/rate-limit/audit controls, W5-A explicit-CRS basemap drawing, and category-specific onboarding review implemented; five item commits are being finalized.
+in_progress_task: Reconcile all status artifacts and prepare clean handoff after measured Edition 1 validation. Do not implement HALO internals.
+next_3_tasks: review P09 entry criteria and remaining Edition 1 acceptance blockers; continue coverage and targeted mypy reductions; complete field/scientific validation only when real evidence is available.
+blockers / needs-developer-decision: Full-package coverage remains 61% (target 75%); targeted mypy remains 227 diagnostics; scientific field validation is unavailable; OCR is low-confidence/manual-confirmation only; external provider availability depends on credentials and provider service health. Stack remains running.
+last_updated: 2026-12-13 21:01:05 +05:30
+
+### 2026-12-13 measured continuation
+- `scripts/run_all.ps1`: PASS; PostGIS running, migrations at `0006_privacy_tombstones`, idempotent demo seed completed.
+- Live checks: `/health` returned `ok`; `/ready` returned `ready` with database `ok`; frontend returned HTTP 200 and title `Fieldnote · Farm plot planner`.
+- Pinned `.venv311` full test suite: **214 passed, 17 skipped, 3 xfailed** in 104.67 s. Coverage: **61%**, 9,543 statements, 3,675 missed.
+- Ruff: `ruff check farm_twin migrations tests tools` passed. Docker mypy targeted directories: 227 diagnostics at ratchet ceiling 227. Full package typing remains unmeasured in this run.
+- Frontend: 42 unit tests passed, production build passed; live Playwright matrix 23 passed / 1 expected desktop-only skip. Real PostGIS onboarding/privacy/rate-limit/audit focused tests passed (3); migration upgrade/downgrade/upgrade and runtime/readiness focused tests also passed.
+- Scientific and field validation remain distinct from code/test status. The native crop engine is not reference-matched; non-wheat crop configurations, agrivoltaic response, local soil chemistry and field calibration are not validated.
+
 
 ### D1 multiplier comparator checkpoint
 - Real AquaCrop-OSPy 3.1.2; 50 LHS parameter sets × six Tunis seasons = 300 simulator outcomes. Fit seasons 0–3, calibration season 4, held-out season 5. Generic crop baseline was simulated by the same reference engine. Calibration multiplier is least-squares `f_hat` on fit seasons; 4,000 paired scenario/season bootstrap draws, seed 182; no fabricated observation sigma or Bayesian prior.

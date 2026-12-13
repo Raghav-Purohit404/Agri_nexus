@@ -74,14 +74,14 @@
 ### [W4-B] API & OPERATIONS: 501 operations, RBAC, leased job queue, TS typegen, contract tests, compose
 - **Tier**: T2 | **Status**: PARTIAL
 - **Key Files**: `farm_twin/api/routers.py`, `farm_twin/api/jobs.py`, `farm_twin/api/service.py`, `farm_twin/api/README.md`, `farm_twin/db/repositories.py`
-- **Exact Next Step**: Complete remaining V2-10 science adapters and strict response schemas; implement category-specific parsers, privacy deletion and upload retry/history acceptance
+- **Exact Next Step**: Complete remaining V2-10 science adapters and response schemas; production authentication/provider configuration and full contract coverage remain open
 
 ## Wave: WAVE_5
 
 ### [W5-A] FRONTEND: React production UI, demo mode banner, split tool, plant spacing & drip views, a11y
 - **Tier**: T2 | **Status**: PASS1
 - **Key Files**: `frontend/src/App.tsx`, `frontend/src/components/`, `frontend/README.md`
-- **Exact Next Step**: Add touch-drawn freeform farm/plot boundaries with a valid spatial reference; complete onboarding edits and drafts, category parsers, upload retries and history; retain explicit NOT CONFIGURED state for optimization until measured payoff/capex inputs exist
+- **Exact Next Step**: Finish upload retry/history and accessibility acceptance beyond the executed matrix; collect field usability evidence; optimizer stays NOT CONFIGURED without measured payoff/capex inputs
 
 ### [W5-B] FARM COACH: Welcome, situation questionnaire, Today screen, voice/text, PWA, PDF stake-out sheet
 - **Tier**: T2 | **Status**: PARTIAL
@@ -113,7 +113,7 @@
 ### [W6-D] HARDENING: Profiling, load testing, security review, privacy consent/delete, runbooks
 - **Tier**: T3 | **Status**: PARTIAL
 - **Key Files**: `docs/SECURITY_CHECKLIST.md`, `docs/PRIVACY.md`, `docs/runbooks/incident-response.md`, `docs/runbooks/rollback-model.md`, `docs/runbooks/rotate-secrets.md`, `docs/runbooks/deploy.md`, `docs/runbooks/restore.md`, `scripts/backup_restore.ps1`, `scripts/backup_restore.sh`, `tools/make_sbom.py`, `tools/licence_audit.py`, `tools/load_test_api.py`, `tools/gen_release_notes.py`, `tests/test_hardening.py`
-- **Exact Next Step**: Implement durable consent/export/delete and retention after product policy and storage contracts are defined; replace process-local limiter/audit controls before production deployment
+- **Exact Next Step**: Complete security review, retention policy, threat-model evidence, load testing against production topology, and operational recovery acceptance
 
 ## Wave: FINAL
 
@@ -125,9 +125,9 @@
 ### [TYPES] TYPES AND LINT: core mypy cleanup, CI ratchet, Ruff findings
 - **Tier**: T2 | **Status**: PARTIAL
 - **Key Files**: `tools/check_mypy_baseline.py`, `tests/test_mypy_baseline.py`, `.github/workflows/ci.yml`, `pyproject.toml`
-- **Exact Next Step**: Reduce mypy diagnostics by module, beginning with core, domain, state, models, calibration, emulator, and api; preserve a non-increasing baseline.
+- **Exact Next Step**: Continue reducing diagnostics within the targeted modules, then expand checked module groups and lower the CI ceiling only after a measured passing run.
 
 ### [COVERAGE] COVERAGE: raise whole-package branch and statement evidence toward 75 percent
 - **Tier**: T2 | **Status**: PARTIAL
 - **Key Files**: `tests/`, `tests/test_api_entrypoints.py`, `tests/test_engine_edge_branches.py`, `tests/test_mlops_deep.py`, `tests/test_promotion_gate.py`, `tests/test_runtime_services.py`
-- **Exact Next Step**: Continue adding branch tests to low-coverage active packages toward 75 percent; do not count unimplemented HALO stubs as covered behavior.
+- **Exact Next Step**: Add meaningful branch tests to low-coverage active packages; exclude only behavior that is genuinely unavailable, and do not count HALO stubs as covered behavior.
