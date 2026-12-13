@@ -1,9 +1,14 @@
 # RESUME_HERE
 last_completed_task: Item 0 baseline reconciliation for finish-all-except-HALO pass; initial working tree clean and five prior requested item commits present.
-in_progress_task: Item 3 E1-E4 manifest/importer/validator/runner framework. Do not implement HALO internals.
+in_progress_task: Item 4 CSV/XLSX importers, validators and data templates. Do not implement HALO internals.
 next_3_tasks: generate independently sourced season blocks and rerun D1 with year-blocked uncertainty; make E1-E4 input-driven and importers/providers reproducible; close product/security/ops/type/coverage and HALO seam tests without implementing HALO.
 blockers / needs-developer-decision: Full-package coverage remains 61% (target 75%); targeted mypy remains 227 diagnostics; scientific field validation is unavailable; OCR is low-confidence/manual-confirmation only; external provider availability depends on credentials and provider service health. Stack remains running.
-last_updated: 2026-12-13 22:10:08 +05:30
+last_updated: 2026-12-13 22:15:00 +05:30
+
+### Item 3 — E1-E4 manifest validation and execution boundary (2026-12-13)
+- Tests first: initial test collection failed because the requested module did not exist; implementation followed. `tests/test_experiment_manifests.py tests/test_experiment_reproduction_honesty.py`: 7 passed. Ruff passed.
+- Added strict Pydantic manifest schema, deterministic schema JSON, required relative input paths, SHA-256 verification, path traversal protection, and an explicit handler registry. Validated inputs without a scientific handler remain NOT RUN / NOT MEASURED. Added `data/inputs/README.md`.
+- E1-E4 remain NOT RUN: no complete real immutable input manifests/required field and economic observations exist. Labeled synthetic fixtures only test schema and integrity. Original reproduction scripts remain guarded against copied metrics.
 
 ### Item 2 — forward year-blocked emulator audit (2026-12-13)
 - `tests/test_real_aquacrop_emulator_benchmark.py tests/test_promotion_gate.py`: 15 passed. Ruff and compileall passed earlier in this item.

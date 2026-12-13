@@ -8,7 +8,7 @@
 ### [W0-4] BASELINE REPAIR: Reproduction scripts under experiments/ (E1-E4, HALO PoC inputs)
 - **Tier**: T1 | **Status**: PARTIAL
 - **Key Files**: `experiments/reproduce_e1_emulator.py`, `experiments/reproduce_e2_assimilation.py`, `experiments/reproduce_e3_hybrid_calibration.py`, `experiments/reproduce_e4_voi_sampling.py`, `experiments/reproduce_halo_poc_inputs.py`, `docs/RUNBOOK_RESUME.md`, `docs/DEVELOPER_TODO.md`, `RESULT_W0.md`
-- **Exact Next Step**: Reproduce each experiment only when its specified version, immutable data, and economic inputs are available; do not substitute synthetic outcomes or alter D1 gates.
+- **Exact Next Step**: Add verified experiment-specific handlers and real inputs; synthetic fixtures validate schemas only. Current E1-E4 outputs must remain NOT RUN.
 
 ## Wave: WAVE_2
 

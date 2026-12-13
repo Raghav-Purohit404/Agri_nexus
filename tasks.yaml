@@ -124,7 +124,7 @@ tasks:
   pytest: 'Post-D8 script audit: honesty tests 4 passed; four E1-E4 scripts run and correctly report NOT RUN. Payoff/CVaR regression tests 12 passed (deterministic fixtures only). Historical E1-E4 outputs were static values, not reproducible measurements.'
   date: '2026-11-24'
   evidence: Historical script hashes remain documented, but their previous metrics are not considered rerun evidence. D3 pinned E1 inputs/version, measured E2 observations, D1 comparable E3 holdout, and verified E4 prices/payoffs are unavailable.
-  next_step: Reproduce each experiment only when its specified version, immutable data, and economic inputs are available; do not substitute synthetic outcomes or alter D1 gates.
+  next_step: Add verified experiment-specific handlers and real inputs; synthetic fixtures validate schemas only. Current E1-E4 outputs must remain NOT RUN.
 - id: W1-A
   wave: WAVE_1
   title: 'PERSONALISATION: FarmerProfile, PreferenceProfile CRRA, ConstraintSet, LocalKnowledge,
