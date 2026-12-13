@@ -337,10 +337,11 @@ tasks:
   - tests/test_real_aquacrop_emulator_benchmark.py
   - docs/benchmarks/real_aquacrop_fasttwin_50_181.json
   - docs/benchmarks/d1_real_aquacrop_fasttwin_50_181.json
-  pytest: 'Benchmark helper tests: 5 passed; real AquaCrop: 300 plot-seasons, 0.92 FastTwin coverage, 0.2330 RMSE, 153204x prediction-only ratio. D1 same-season multiplier comparison: SS=0.78088 (paired scenario-bootstrap 95% interval 0.75094-0.81478), candidate CRPS=0.12921 vs baseline 0.87388. NOT PROMOTED: one held-out season and emulator prior-stability unavailable.'
-  date: '2026-11-30'
-  evidence: Actual AquaCrop-OSPy 3.1.2; fit seasons 0-3, calibration season 4, held-out season 5; hashes/seed in RESULT_W3.md and D1 benchmark JSON. Simulator-only and not field validated.
-  next_step: 'Collect additional independent held-out seasons and define/recover the prior promoted parameter version before reevaluating D1 promotion; preserve the calibrated-multiplier production/default.'
+  - docs/benchmarks/d1_year_blocked_aquacrop_fasttwin_20_181.json
+  pytest: '15 tests passed; AquaCrop-OSPy 3.1.2, 460 plot-seasons, 19 forward held-out year blocks. Skill 0.4596 (year-block bootstrap 95% CI 0.3516–0.5757); RMSE 0.5623 vs multiplier 1.0406 t/ha; CRPS 0.3284 vs 0.8425; 90% interval coverage 0.7342. NOT PROMOTED: coverage and physical sanity gates failed, out-of-range folds exist, no prior promoted version.'
+  date: '2026-12-13'
+  evidence: Actual AquaCrop-OSPy 3.1.2; 20 scenarios across 23 bundled Tunis climate seasons, 19 forward held-out year blocks; hashes and seed in docs/benchmarks/d1_year_blocked_aquacrop_fasttwin_20_181.json. Hindcast simulator-only, not field validated.
+  next_step: 'Resolve interval calibration, physical sanity and input-range failures; recover prior promoted parameter version; only then rerun promotion gate.'
 - id: W4-A
   wave: WAVE_4
   title: 'DECISION & FINANCE: Payoff tables, CVaR MILP, Pyomo + HiGHS, financial metrics,

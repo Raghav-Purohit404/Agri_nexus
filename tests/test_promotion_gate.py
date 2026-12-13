@@ -90,6 +90,15 @@ def test_ladder_drift_rollback_and_agent_block() -> None:
     assert lc.active_by_scope["farm:1"] == "p_v1"
 
 
+def test_candidate_without_previous_promoted_parameter_set_is_not_promoted() -> None:
+    decision = evaluate_candidate(
+        {"yield": 1.0}, {"yield": 0.9}, {"yield": 1.0}, {"yield": 0.9},
+        0.90, 12, 100, True, None,
+    )
+    assert decision.promote is False
+    assert any("stability gate not evaluable" in reason for reason in decision.reasons)
+
+
 def test_crps_closed_form_zero_error() -> None:
     """Closed-form Gaussian CRPS at y == mu equals sigma * (2/sqrt(2*pi) - 1/sqrt(pi)) ~ 0.2337*sigma."""
     import math

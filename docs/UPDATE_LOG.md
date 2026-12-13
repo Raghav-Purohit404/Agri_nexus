@@ -1,10 +1,15 @@
 # RESUME_HERE
 last_completed_task: Item 0 baseline reconciliation for finish-all-except-HALO pass; initial working tree clean and five prior requested item commits present.
-in_progress_task: Item 2 emulator generation and year-blocked D1 promotion audit. Do not implement HALO internals.
+in_progress_task: Item 3 E1-E4 manifest/importer/validator/runner framework. Do not implement HALO internals.
 next_3_tasks: generate independently sourced season blocks and rerun D1 with year-blocked uncertainty; make E1-E4 input-driven and importers/providers reproducible; close product/security/ops/type/coverage and HALO seam tests without implementing HALO.
 blockers / needs-developer-decision: Full-package coverage remains 61% (target 75%); targeted mypy remains 227 diagnostics; scientific field validation is unavailable; OCR is low-confidence/manual-confirmation only; external provider availability depends on credentials and provider service health. Stack remains running.
-last_updated: 2026-12-13 21:39:21 +05:30
+last_updated: 2026-12-13 22:10:08 +05:30
 
+### Item 2 — forward year-blocked emulator audit (2026-12-13)
+- `tests/test_real_aquacrop_emulator_benchmark.py tests/test_promotion_gate.py`: 15 passed. Ruff and compileall passed earlier in this item.
+- AquaCrop-OSPy 3.1.2 using bundled `tests/golden/tunis_climate.csv` only (no network): 20 parameter scenarios × 23 crop years = 460 plot-seasons; 19 forward held-out year blocks (1984–2002). Artifact: `docs/benchmarks/d1_year_blocked_aquacrop_fasttwin_20_181.json`; data/code/simulator/prior hashes and seeds recorded.
+- D1: SS 0.45964, year-block bootstrap 95% CI 0.35156–0.57568; emulator RMSE 0.56232 vs fold-selected generic/multiplier 1.04065 t/ha; CRPS 0.32844 vs 0.84252; 90% interval coverage 0.73421. NOT PROMOTED: interval coverage failed, physical-sanity check failed, some held-out folds were outside training ranges, and no previously promoted version exists. This is a simulator hindcast, not field evidence; weather summaries use realized season weather.
+- Do not promote on positive skill alone. Next: diagnose physical/coverage/range failures and recover a legitimate prior promoted version before a later promotion assessment.
 ### Finish-all baseline reconciliation — 2026-12-13 21:31:58 +05:30
 - Worktree was clean at entry; no uncommitted strays required salvage. The five previous requested item commits are in history.
 - `.\scripts\run_all.ps1`: PASS; seeded demo and migrated PostGIS. `/health` = `ok`, `/ready` = `ready` with DB `ok`, frontend HTTP 200.

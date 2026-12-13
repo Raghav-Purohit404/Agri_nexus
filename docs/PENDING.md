@@ -61,8 +61,8 @@
 
 ### [W3-EMU] FASTTWIN EMULATOR: Latin hypercube/Sobol, GBDT/NN, split-conformal intervals, input-range guard
 - **Tier**: T1 | **Status**: PASS1
-- **Key Files**: `farm_twin/emulator/fast_twin.py`, `farm_twin/emulator/README.md`, `experiments/benchmark_real_aquacrop_emulator.py`, `tests/test_real_aquacrop_emulator_benchmark.py`, `docs/benchmarks/real_aquacrop_fasttwin_50_181.json`, `docs/benchmarks/d1_real_aquacrop_fasttwin_50_181.json`
-- **Exact Next Step**: Collect additional independent held-out seasons and define/recover the prior promoted parameter version before reevaluating D1 promotion; preserve the calibrated-multiplier production/default.
+- **Key Files**: `farm_twin/emulator/fast_twin.py`, `farm_twin/emulator/README.md`, `experiments/benchmark_real_aquacrop_emulator.py`, `tests/test_real_aquacrop_emulator_benchmark.py`, `docs/benchmarks/real_aquacrop_fasttwin_50_181.json`, `docs/benchmarks/d1_real_aquacrop_fasttwin_50_181.json`, `docs/benchmarks/d1_year_blocked_aquacrop_fasttwin_20_181.json`
+- **Exact Next Step**: Resolve interval calibration, physical sanity and input-range failures; recover prior promoted parameter version; only then rerun promotion gate.
 
 ## Wave: WAVE_4
 

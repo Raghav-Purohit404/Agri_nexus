@@ -6,9 +6,11 @@ import pytest
 from experiments.benchmark_real_aquacrop_emulator import (
     build_scenario_design,
     calibrated_multiplier_draws,
+    forward_year_block_folds,
     multiplier_predictive_summary,
     paired_skill_score_interval,
     season_features,
+    year_blocked_skill_interval,
 )
 
 
@@ -62,3 +64,25 @@ def test_paired_skill_score_bootstrap_uses_matched_simulator_outcomes_and_seed()
     assert first[0] > 0
     with pytest.raises(ValueError, match="identical shape"):
         paired_skill_score_interval(observed, baseline, candidate[:-1], seed=19, n_bootstrap=20)
+
+
+def test_forward_year_folds_keep_future_seasons_out_of_training():
+    folds = forward_year_block_folds(list(range(2000, 2012)), min_train_years=3)
+    assert len(folds) == 8
+    first = folds[0]
+    assert first == {"fit_years": [2000, 2001, 2002], "calibration_year": 2003, "heldout_year": 2004}
+    for fold in folds:
+        assert max(fold["fit_years"]) < fold["calibration_year"] < fold["heldout_year"]
+
+
+def test_year_blocked_skill_interval_resamples_whole_paired_year_blocks():
+    years = np.repeat([2000, 2001, 2002, 2003], 3)
+    observed = np.array([1, 2, 3, 8, 9, 10, 2, 3, 4, 7, 8, 9], dtype=float)
+    baseline = observed + 1.0
+    candidate = observed + 0.1
+    first = year_blocked_skill_interval(observed, baseline, candidate, years, seed=91, n_bootstrap=300)
+    second = year_blocked_skill_interval(observed, baseline, candidate, years, seed=91, n_bootstrap=300)
+    assert first == second
+    assert 0 < first[0] < first[1]
+    with pytest.raises(ValueError, match="at least two year blocks"):
+        year_blocked_skill_interval(observed, baseline, candidate, np.ones(len(years)), seed=91)

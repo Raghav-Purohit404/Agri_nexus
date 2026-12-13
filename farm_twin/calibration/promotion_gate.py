@@ -34,7 +34,7 @@ def evaluate_candidate(
     n_seasons: int,
     n_points: int,
     physical_sanity: bool,
-    parameter_sd_change: float,
+    parameter_sd_change: float | None,
 ) -> PromotionDecision:
     reasons = []
     keys = set(parent_crps) & set(candidate_crps)
@@ -51,7 +51,11 @@ def evaluate_candidate(
         reasons.append("insufficient independent evidence")
     if not physical_sanity:
         reasons.append("physical sanity check failed")
-    if parameter_sd_change >= 3:
+    if parameter_sd_change is None:
+        reasons.append("parameter stability gate not evaluable: no previous promoted parameter set")
+    elif not np.isfinite(parameter_sd_change):
+        reasons.append("parameter stability gate has non-finite evidence")
+    elif parameter_sd_change >= 3:
         reasons.append("parameter change exceeds stability threshold")
     return PromotionDecision(not reasons, tuple(reasons))
 
