@@ -453,9 +453,10 @@ tasks:
   - farm_twin/agents/README.md
   - tests/test_agents.py
   - tests/test_agents_deep.py
-  pytest: 'Release eval test: groundedness 50/50 (1.00); refusal 4/4 (100%); order, injection, clarification cap, and tokens 3/3; PostGIS checkpoint restart test passes'
-  date: '2026-11-30'
-  next_step: 'Adapt checkpoint repository to production graph checkpointer interface, persist approval token use/audit, and finish service-specific worker and interrupt/resume integration tests'
+  - tests/test_agent_checkpoint_restart.py
+  pytest: 'Agent/deep/runtime/PostGIS restart selection: 24 passed; agent-focused rerun after lint cleanup: 23 passed; Ruff passed. Deterministic groundedness suite 50/50 (1.00), refusal 4/4 (100%), six prompt-injection variants refused unsupported claims; approval reuse/expiry/wrong-args tests passed.'
+  date: '2026-12-13'
+  next_step: 'Wire a graph-native persistent checkpointer and durable approval-token use/audit; restart test currently verifies raw PostgreSQL checkpoint row round-trip, not graph continuation. Production model groundedness/injection validation remains NOT RUN with FakeLLM only.'
 - id: W6-A
   wave: WAVE_6
   title: 'MLOPS: Dataset versioning, feature store with leakage tests, model registry,

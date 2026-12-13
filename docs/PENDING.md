@@ -90,8 +90,8 @@
 
 ### [W5-C] AGENTS: LangGraph supervisor + workers, tool catalogue, durable checkpointing, approval tokens
 - **Tier**: T2 | **Status**: PARTIAL
-- **Key Files**: `farm_twin/agents/tools/registry.py`, `farm_twin/agents/governance.py`, `farm_twin/agents/state.py`, `farm_twin/agents/gates.py`, `farm_twin/agents/eval_safety.py`, `farm_twin/agents/supervisor.py`, `farm_twin/agents/graph.py`, `farm_twin/agents/workers.py`, `farm_twin/agents/fake_llm.py`, `farm_twin/agents/evals.py`, `farm_twin/agents/plans.yaml`, `farm_twin/agents/README.md`, `tests/test_agents.py`, `tests/test_agents_deep.py`
-- **Exact Next Step**: Adapt checkpoint repository to production graph checkpointer interface, persist approval token use/audit, and finish service-specific worker and interrupt/resume integration tests
+- **Key Files**: `farm_twin/agents/tools/registry.py`, `farm_twin/agents/governance.py`, `farm_twin/agents/state.py`, `farm_twin/agents/gates.py`, `farm_twin/agents/eval_safety.py`, `farm_twin/agents/supervisor.py`, `farm_twin/agents/graph.py`, `farm_twin/agents/workers.py`, `farm_twin/agents/fake_llm.py`, `farm_twin/agents/evals.py`, `farm_twin/agents/plans.yaml`, `farm_twin/agents/README.md`, `tests/test_agents.py`, `tests/test_agents_deep.py`, `tests/test_agent_checkpoint_restart.py`
+- **Exact Next Step**: Wire a graph-native persistent checkpointer and durable approval-token use/audit; restart test currently verifies raw PostgreSQL checkpoint row round-trip, not graph continuation. Production model groundedness/injection validation remains NOT RUN with FakeLLM only.
 
 ## Wave: WAVE_6
 

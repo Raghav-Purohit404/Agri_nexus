@@ -9,8 +9,9 @@ A CI test verifies that this file is kept up to date.
 | [`tests/halo/test_encoder.py`](tests/halo/test_encoder.py) | 1 | tests/halo/test_encoder.py |
 | [`tests/halo/test_no_torch_import_in_core.py`](tests/halo/test_no_torch_import_in_core.py) | 1 | tests/halo/test_no_torch_import_in_core.py |
 | [`tests/halo/test_types.py`](tests/halo/test_types.py) | 4 | tests/halo/test_types.py |
+| [`tests/test_agent_checkpoint_restart.py`](tests/test_agent_checkpoint_restart.py) | 1 | No description |
 | [`tests/test_agents.py`](tests/test_agents.py) | 0 | tests/test_agents.py |
-| [`tests/test_agents_deep.py`](tests/test_agents_deep.py) | 13 | No description |
+| [`tests/test_agents_deep.py`](tests/test_agents_deep.py) | 14 | No description |
 | [`tests/test_api.py`](tests/test_api.py) | 9 | tests/test_api.py |
 | [`tests/test_api_entrypoints.py`](tests/test_api_entrypoints.py) | 1 | Entry-point configuration guards for the deployed API and job worker. |
 | [`tests/test_aquacrop_reference_engine.py`](tests/test_aquacrop_reference_engine.py) | 3 | Real AquaCrop-OSPy adapter regression tests against the pinned Tunis fixture. |
@@ -70,8 +71,8 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 64
-**Total test functions**: 244
+**Total test files**: 65
+**Total test functions**: 246
 
 ## Detailed File Index
 
@@ -113,6 +114,11 @@ A CI test verifies that this file is kept up to date.
 - **`test_observation_tuple_and_set`**: No description
 - **`test_posterior_result_instantiation`**: No description
 
+### [`tests/test_agent_checkpoint_restart.py`](tests/test_agent_checkpoint_restart.py)
+*No description*
+
+- **`test_checkpoint_can_be_restored_after_database_session_and_engine_restart`**: No description
+
 ### [`tests/test_agents.py`](tests/test_agents.py)
 *tests/test_agents.py*
 
@@ -127,6 +133,7 @@ A CI test verifies that this file is kept up to date.
 - **`test_fake_llm_is_deterministic_and_python_graph_has_required_nodes`**: No description
 - **`test_graph_uses_python_fallback_when_langgraph_is_absent`**: No description
 - **`test_grounded_answer_regenerates_once_then_refuses_unsupported_number`**: No description
+- **`test_injection_text_stays_untrusted_and_unsupported_claim_is_refused`**: No description
 - **`test_quality_and_validation_gates_and_deterministic_plan`**: No description
 - **`test_registry_approval_errors_evidence_and_farm_error_conversion`**: No description
 - **`test_registry_catalog_truncates_to_artifact_and_records_call`**: No description

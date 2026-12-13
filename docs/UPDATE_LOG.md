@@ -1,9 +1,15 @@
 # RESUME_HERE
 last_completed_task: Item 0 baseline reconciliation for finish-all-except-HALO pass; initial working tree clean and five prior requested item commits present.
-in_progress_task: Item 9 agent restart/safety tests. Do not implement HALO internals.
+in_progress_task: Item 10 CI, backup/restore, runbooks and measured API load. Do not implement HALO internals.
 next_3_tasks: generate independently sourced season blocks and rerun D1 with year-blocked uncertainty; make E1-E4 input-driven and importers/providers reproducible; close product/security/ops/type/coverage and HALO seam tests without implementing HALO.
 blockers / needs-developer-decision: Full-package coverage remains 61% (target 75%); targeted mypy remains 227 diagnostics; scientific field validation is unavailable; OCR is low-confidence/manual-confirmation only; external provider availability depends on credentials and provider service health. Stack remains running.
-last_updated: 2026-12-13 22:36:18 +05:30
+last_updated: 2026-12-13 22:39:01 +05:30
+
+### Item 9 — agent safety and checkpoint restart evidence (2026-12-13)
+- `tests/test_agent_checkpoint_restart.py tests/test_agents.py tests/test_agents_deep.py tests/test_runtime_services.py`: 24 passed in 59.82 s, including real PostGIS-backed runtime behavior. Follow-up focused agent tests after lint cleanup: 23 passed. Ruff passed.
+- New checkpoint test writes through PostgresCheckpointStore, disposes the original engine, creates a new engine/session, and reads the same immutable checkpoint row from real PostgreSQL. It does not prove a LangGraph execution can resume; current handler saves FakeLLM events only.
+- Six prompt-injection cases preserve untrusted text as data and reject an unsupported numeric claim. Existing deterministic groundedness result is 50/50 (1.00), refusal suite 4/4 (100%), plus token reuse, expiry, wrong arguments, role restriction, and tool order checks. These are code-level fake-evidence evaluations, not production LLM evaluation.
+- Approval token consumption remains process-local; durable approval-token reuse/expiry across workers is not implemented.
 
 ### Item 8 — security/privacy controls and supply-chain evidence (2026-12-13)
 - `tests/test_security_controls.py tests/test_secrets_scan.py tests/test_sbom.py tests/test_hardening.py`: 10 passed; focused `tests/test_api.py` selection including real PostGIS privacy export/delete, append-only audit, shared Postgres limiter and auth/RBAC: 8 passed. Ruff passed. `python -m pip check`: no broken requirements.
