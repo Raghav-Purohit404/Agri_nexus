@@ -200,9 +200,9 @@ tasks:
   - farm_twin/models/crop/crop_library.py
   - farm_twin/models/crop/dssat_adapter.py
   - farm_twin/models/crop/README.md
-  pytest: 6 passed
-  date: '2026-11-25'
-  next_step: 'DSSAT container NOT RUN: Docker is installed, but no DSSAT image or Dockerfile exists in this checkout; add a licensed, reproducible out-of-process container definition before running.'
+  pytest: 'DSSAT availability/no-autoswitch plus crop-library suite: 7 passed; Ruff and docker compose config passed. Container execution NOT RUN: binary absent.'
+  date: '2026-12-13'
+  next_step: 'DSSAT container NOT RUN: no binary or licensed install is present. Exact command after provisioning: docker compose --profile dssat run --rm dssat_smoke; exit 77 means unavailable. Input formatting is not scientific validation.'
 - id: W2-C
   wave: WAVE_2
   title: 'INGESTION: Provider live verification, report ingestion, Sentinel-2 mixed-pixel

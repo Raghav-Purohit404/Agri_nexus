@@ -20,7 +20,7 @@
 ### [W2-B] CROP LIBRARY: Crop library with parameter provenance, analog placeholders, out-of-process DSSAT adapter
 - **Tier**: T1 | **Status**: PASS1
 - **Key Files**: `farm_twin/models/crop/crop_library.py`, `farm_twin/models/crop/dssat_adapter.py`, `farm_twin/models/crop/README.md`
-- **Exact Next Step**: DSSAT container NOT RUN: Docker is installed, but no DSSAT image or Dockerfile exists in this checkout; add a licensed, reproducible out-of-process container definition before running.
+- **Exact Next Step**: DSSAT container NOT RUN: no binary or licensed install is present. Exact command after provisioning: docker compose --profile dssat run --rm dssat_smoke; exit 77 means unavailable. Input formatting is not scientific validation.
 
 ### [W2-C] INGESTION: Provider live verification, report ingestion, Sentinel-2 mixed-pixel policy & HALO hook
 - **Tier**: T1 | **Status**: PARTIAL

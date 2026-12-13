@@ -47,6 +47,14 @@ services:
     depends_on:
       postgis:
         condition: service_healthy
+  dssat_smoke:
+    profiles: ["dssat"]
+    build: .
+    environment:
+      DSSAT_EXE: ${DSSAT_EXE:-/opt/dssat/dscsm048}
+    volumes:
+      - ./data/dssat:/opt/dssat:ro
+    command: ["python", "-c", "import sys; from farm_twin.models.crop.dssat_adapter import locate_executable; status=locate_executable(); print(status.reason); sys.exit(0 if status.available else 77)"]
   worker:
     build: .
     command: ["python", "-m", "farm_twin.api.worker"]

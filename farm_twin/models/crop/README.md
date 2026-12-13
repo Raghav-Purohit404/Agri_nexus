@@ -29,3 +29,5 @@ placeholders = list_crops(status="PLACEHOLDER")  # 12 Indian pilot crops with an
 - All crop parameter sets carry `validated=False` until local field trial calibration is supplied.
 - The 12 Indian pilot crops (`pearl_millet`, `cluster_bean`, `moth_bean`, `mung_bean`, `mustard`, `chickpea`, `cumin`, `groundnut`, `sesame`, `castor`, `berseem`, `sudan_grass`) are `PLACEHOLDER` entries seeded from `wheat_params.json` with `analog_crop` metadata and wide uncertainty; production use is blocked unless `allow_placeholder=True`.
 - DSSAT cross-check (`>25%` disagreement) flags discrepancies and never auto-switches engines.
+
+Optional compose smoke: `docker compose --profile dssat run --rm dssat_smoke`. No DSSAT binary is shipped; absent binary returns exit code 77 / NOT RUN. A located binary is not evidence the adapter format is validated.
