@@ -4,10 +4,10 @@
 
 ## 1. High-Level Progress Summary
 
-- **Total Tasks**: 31
-- **DONE**: 8 (25.8%)
-- **PARTIAL**: 12 (38.7%)
-- **PASS1**: 11 (35.5%)
+- **Total Tasks**: 32
+- **DONE**: 8 (25.0%)
+- **PARTIAL**: 13 (40.6%)
+- **PASS1**: 11 (34.4%)
 
 ## 2. Module Four-Level Status (`status.yaml`)
 
@@ -118,3 +118,4 @@
 | `TYPES` | FINAL | TYPES AND LINT: core mypy cleanup, CI ratchet, Ruff findings | T2 | PARTIAL | ✅ | ✅ | ✅ | ❌ | Docker mypy 1.18.2/Python 3.11, source mounted from workspace: full package 401 diagnostics; measured package diagnostics core 0, domain 0, state 18, models 82, calibration 17, emulator 11, api 181, mlops 10, agents 10. Counts overlap through imports. | Reduce state/models/calibration/emulator/api/mlops/agents diagnostics batch by batch, lowering CI ceilings only after a measured Docker pass. |
 | `COVERAGE` | FINAL | COVERAGE: raise whole-package branch and statement evidence toward 75 percent | T2 | PARTIAL | ✅ | ✅ | ✅ | ❌ | Pinned Python 3.11.7 full run: 253 passed, 17 skipped, 3 xfailed in 182.29 s; whole-package coverage 70 percent (9734 statements, 2915 missed) | Continue meaningful tests for active low-coverage API, repository, agrivoltaic and PV behavior; whole-package coverage is 70%, below 75%. |
 | `FINAL-REPORT` | FINAL | FINAL: phase evidence, known deviations, and developer handoff report | T1 | DONE | ✅ | ✅ | ✅ | ❌ | N/A (documentation task); refreshed against the measured 2026-12-13 run and live service checks | Proceed to P09 after reviewing the partial Edition 1 acceptance work and outstanding scientific validation requirements. |
+| `PERFORMANCE` | FINAL | Edition 1 scenario runtime benchmarks | T2 | PARTIAL | ✅ | ✅ | ❌ | ❌ | Reference-engine repeat workload: 100 calls across the bundled 243-day 1979-1980 wheat season took 200.2601 s (2.0026 s/call), warm-up excluded; full reference engine used, emulator not used. | Implement an explicit vectorized/batched scenario runner and obtain a legitimate ten-year forcing dataset; profile reference and any explicitly non-promoted emulator separately. |

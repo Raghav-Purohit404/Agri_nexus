@@ -1,9 +1,9 @@
 # RESUME_HERE
-last_completed_task: Item 12 coverage tests and two defects fixed; full suite 253 passed, 17 skipped, 3 xfailed, 70% coverage.
-in_progress_task: Item 13 simulation performance measurements; then item 14 HALO seam tests and item 15 final reconciliation. Do not implement HALO internals.
-next_3_tasks: Measure 100 scenarios x 1 season and 10 years x 50 scenarios x 5 plots; verify ObservationStore/Sentinel/param_draws/EnKF and resumable simulator seams; reconcile evidence, rerun end-to-end checks, and leave stack running.
-blockers / needs-developer-decision: Coverage remains 70% versus 75% target; hosted CI, live provider credentials, real field data, DSSAT executable, malware scanner and production keys unavailable or unconfigured. D1 emulator not promoted.
-last_updated: 2026-12-13 23:23:50 +05:30
+last_completed_task: Item 13 benchmarked 100 reference engine calls at 200.2601 s total (2.0026 s/call); long-horizon whole-property target NOT RUN.
+in_progress_task: Item 14 verify non-HALO interfaces required for future HALO; then item 15 final full-stack and evidence reconciliation. HALO internals remain prohibited.
+next_3_tasks: Inspect/test ObservationStore, Sentinel pure-pixel cover and uncertainty seam, param_draws and external EnKF ensemble seams, checkpointed resumable prior-range job; finalize metrics and reports.
+blockers / needs-developer-decision: Coverage 70% vs 75%; 10-year weather forcing and whole-property batch runner absent; no provider credentials, field observations, DSSAT binary, malware scanning service, or production keys.
+last_updated: 2026-12-13 23:30:20 +05:30
 
 ### Item 10 — CI, real backup/restore and API latency sample (2026-12-13)
 - `tests/test_load_test_api.py`: 1 passed; Ruff passed; `.github/workflows/ci.yml` parsed as YAML; `docker compose config --quiet` and license audit passed. Hosted GitHub CI was NOT RUN.
@@ -757,3 +757,8 @@ last_updated: 2026-12-13 23:23:50 +05:30
 - After regenerating `tests/TEST_INDEX.md`, the full Python 3.11.7 pytest+coverage run passed: **253 passed, 17 skipped, 3 xfailed** in 182.29 s. Coverage: **9,734 statements, 2,915 missed, 70%**. The 75% target remains unmet; no tests were weakened and HALO internals remain untouched.
 - Tests exposed and fixed two defects: `cvar_lower_tail` now accepts NumPy arrays passed by `risk_metrics`; `FarmState.hash()` hashes Shapely geometry through the canonical stable string fallback instead of requesting unsupported JSON serialization.
 - Remaining low-coverage active areas include PostGIS repositories, API worker/jobs, experimental PV/agrivoltaic kernels, and calibration/model helpers; field-validation statuses remain unchanged.
+
+### Item 13 — reference engine runtime benchmark — 2026-12-13 23:30:20 +05:30
+- Benchmark harness: `experiments/benchmark_edition1_performance.py`; artifact: `docs/benchmarks/edition1_performance.json`. Compiled, Ruff passed, and `--help` ran; benchmark result was measured using the same harness logic in a one-off pinned Python 3.11.7 process.
+- AquaCrop-OSPy 3.1.2, bundled wheat parameters and 243 days from the bundled 1979–1980 Tunis fixture: one warm-up excluded, then 100 repeated reference-engine calls in 200.2601 s (2.0026 s/call; 0.4994 calls/s). Emulator not used. Inputs were identical repetitions, so this is throughput only, not 100 independent scenarios.
+- 100 scenarios x one season <1 s: FAIL for the full reference engine (200.26 s). 10 years x 50 scenarios x 5 plots <5 min: NOT RUN because no bundled ten-year contiguous daily weather fixture exists and the application has no whole-property batch scenario runner. Do not repeat six years of fixture data or claim synthesized forcing as weather evidence.

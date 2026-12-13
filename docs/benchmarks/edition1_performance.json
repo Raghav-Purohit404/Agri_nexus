@@ -1,0 +1,20 @@
+{
+  "workload": "100 repeated reference-engine calls for bundled 1979-1980 wheat season",
+  "simulator": "AquaCrop-OSPy",
+  "simulator_version": "3.1.2",
+  "repeats": 100,
+  "season_days": 243,
+  "total_seconds": 200.26006180001423,
+  "seconds_per_scenario": 2.0026006180001423,
+  "scenarios_per_second": 0.49935068980385633,
+  "warmup_runs_excluded": 1,
+  "inputs_are_identical_repeated_workload": true,
+  "weather_sha256": "cbd012bf15ec0cff9b40fc583293ab74f87577fdab2ecc175ab83361a2c91595",
+  "crop_params_sha256": "63c86a17b6f335eae450b0e1e8f8a1950a23d693c1bc83f6d9833840b1156337",
+  "code_commit": "dcdf347195641e5b24d7e74e292062ba3cc38c7e",
+  "python": "3.11.7",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "emulator_used": false,
+  "target_100_seasons_under_1s": "FAIL: measured 200.26 seconds for 100 reference calls (2.003 seconds/call). The target is not met by the full reference simulator.",
+  "target_10yr_50x5_under_5min": "NOT RUN: no bundled 10-year daily weather fixture and no whole-property batch runner; do not synthesize missing forcing."
+}

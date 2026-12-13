@@ -634,3 +634,20 @@ tasks:
   evidence: 'Final report records full pytest and coverage counts, frontend unit/build/Playwright results, Docker mypy target baseline, Ruff, live PostGIS and API readiness, plus scientific limitations.'
   next_step: 'Proceed to P09 after reviewing the partial Edition 1 acceptance work and outstanding scientific validation requirements.'
 
+
+- id: PERFORMANCE
+  wave: FINAL
+  title: Edition 1 scenario runtime benchmarks
+  tier: T2
+  status: PARTIAL
+  coded: true
+  tested: true
+  integrated: false
+  validated: false
+  key_files:
+  - experiments/benchmark_edition1_performance.py
+  - docs/benchmarks/edition1_performance.json
+  pytest: 'Reference-engine repeat workload: 100 calls across the bundled 243-day 1979-1980 wheat season took 200.2601 s (2.0026 s/call), warm-up excluded; full reference engine used, emulator not used.'
+  date: '2026-12-13'
+  evidence: 'Measured inputs are the bundled wheat parameters and Tunis climate fixture, hashes recorded in artifact. The 100 calls repeat identical inputs; they are throughput, not independent scenarios. The 100 scenarios under 1 s target fails. The 10-year x 50 x 5 workload is NOT RUN because no 10-year daily fixture or whole-property batch runner exists.'
+  next_step: 'Implement an explicit vectorized/batched scenario runner and obtain a legitimate ten-year forcing dataset; profile reference and any explicitly non-promoted emulator separately.'

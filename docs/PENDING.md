@@ -1,7 +1,7 @@
 # Farm Digital Twin — Pending Tasks Ledger
 
 > Generated automatically by `tools/gen_status.py` from `tasks.yaml`.
-> Total Pending Tasks: 23 / 31
+> Total Pending Tasks: 24 / 32
 
 ## Wave: WAVE_0
 
@@ -131,3 +131,8 @@
 - **Tier**: T2 | **Status**: PARTIAL
 - **Key Files**: `tests/`, `tests/test_api_entrypoints.py`, `tests/test_engine_edge_branches.py`, `tests/test_mlops_deep.py`, `tests/test_promotion_gate.py`, `tests/test_runtime_services.py`, `tests/test_edition_coverage_foundations.py`
 - **Exact Next Step**: Continue meaningful tests for active low-coverage API, repository, agrivoltaic and PV behavior; whole-package coverage is 70%, below 75%.
+
+### [PERFORMANCE] Edition 1 scenario runtime benchmarks
+- **Tier**: T2 | **Status**: PARTIAL
+- **Key Files**: `experiments/benchmark_edition1_performance.py`, `docs/benchmarks/edition1_performance.json`
+- **Exact Next Step**: Implement an explicit vectorized/batched scenario runner and obtain a legitimate ten-year forcing dataset; profile reference and any explicitly non-promoted emulator separately.
