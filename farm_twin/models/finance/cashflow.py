@@ -89,7 +89,7 @@ def equivalent_annual_annuity(npv_value: float, discount_rate: float, years: int
 
 def cvar_lower_tail(values: Sequence[float], alpha: float = 0.9) -> float:
     """Expected value of the worst (1-alpha) fraction, including partial discrete mass."""
-    if not 0 < alpha < 1 or not values:
+    if not 0 < alpha < 1 or len(values) == 0:
         raise ValueError("alpha must be in (0,1) and values non-empty")
     ordered = sorted(map(float, values))
     tail = (1 - alpha) * len(ordered)

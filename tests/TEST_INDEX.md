@@ -28,6 +28,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_document_review.py`](tests/test_document_review.py) | 3 | No description |
 | [`tests/test_dssat_availability.py`](tests/test_dssat_availability.py) | 1 | No description |
 | [`tests/test_dummy_agents.py`](tests/test_dummy_agents.py) | 1 | tests/test_dummy_agents.py |
+| [`tests/test_edition_coverage_foundations.py`](tests/test_edition_coverage_foundations.py) | 9 | Behavioral tests for previously unexercised finance and FarmState contracts. |
 | [`tests/test_emulator.py`](tests/test_emulator.py) | 3 | tests/test_emulator.py |
 | [`tests/test_engine_edge_branches.py`](tests/test_engine_edge_branches.py) | 3 | Exercise FarmStateEngine scenario, intervention, and state-lineage branches. |
 | [`tests/test_evaporation_reference.py`](tests/test_evaporation_reference.py) | 2 | Daily soil evaporation comparison against the pinned AquaCrop reference. |
@@ -72,8 +73,8 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 66
-**Total test functions**: 247
+**Total test files**: 67
+**Total test functions**: 256
 
 ## Detailed File Index
 
@@ -266,6 +267,19 @@ A CI test verifies that this file is kept up to date.
 *tests/test_dummy_agents.py*
 
 - **`test_import_agents`**: No description
+
+### [`tests/test_edition_coverage_foundations.py`](tests/test_edition_coverage_foundations.py)
+*Behavioral tests for previously unexercised finance and FarmState contracts.*
+
+- **`test_calibration_scores_pairwise_missing_data_and_ensemble_metrics`**: No description
+- **`test_event_bus_retries_failed_handler_and_scheduler_orders_by_plot`**: No description
+- **`test_finance_metrics_and_missing_cost_inputs`**: No description
+- **`test_net_metering_credit_expiry_and_pumping_cost_provenance_boundary`**: No description
+- **`test_soil_state_depth_accounting_and_farm_state_copy_diff_invariants`**: No description
+- **`test_solar_layout_equations_and_installer_warnings`**: No description
+- **`test_terrain_plane_recovery_and_provider_boundary`**: No description
+- **`test_uncertainty_sampling_and_weather_scenario_reproducibility`**: No description
+- **`test_unit_conversions_and_range_errors_are_explicit`**: No description
 
 ### [`tests/test_emulator.py`](tests/test_emulator.py)
 *tests/test_emulator.py*

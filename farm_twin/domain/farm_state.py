@@ -92,7 +92,9 @@ class FarmState(BaseModel):
         return changes
 
     def hash(self) -> str:
-        return input_hash(self.model_dump(mode="json"))
+        # Plot geometry is a Shapely object and intentionally has no JSON serializer here.
+        # Canonical hashing falls back to its stable WKT representation via input_hash.
+        return input_hash(self.model_dump(mode="python"))
 
     def validate_invariants(self) -> None:
         if self.property_static and self.property_static.area_m2 is not None:

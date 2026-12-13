@@ -612,10 +612,11 @@ tasks:
   - tests/test_mlops_deep.py
   - tests/test_promotion_gate.py
   - tests/test_runtime_services.py
-  pytest: 'Pinned Python 3.11 full run: 214 passed, 17 skipped, 3 xfailed; whole-package coverage 61 percent (9543 statements, 3675 missed)'
+  - tests/test_edition_coverage_foundations.py
+  pytest: 'Pinned Python 3.11.7 full run: 253 passed, 17 skipped, 3 xfailed in 182.29 s; whole-package coverage 70 percent (9734 statements, 2915 missed)'
   date: '2026-12-13'
-  evidence: 'Measured using .venv311 Python 3.11.7 and pytest-cov. Coverage remains below the 75 percent target; no tolerance or scientific assertion was weakened.'
-  next_step: 'Add meaningful branch tests to low-coverage active packages; exclude only behavior that is genuinely unavailable, and do not count HALO stubs as covered behavior.'
+  evidence: 'Measured with .venv311 Python 3.11.7 and pytest-cov. Meaningful equation, state, uncertainty, weather, calibration scoring, solar layout, event ordering, finance and terrain tests raised coverage from 61% to 70%. The 75% goal remains unmet; HALO stubs stay untouched.'
+  next_step: 'Continue meaningful tests for active low-coverage API, repository, agrivoltaic and PV behavior; whole-package coverage is 70%, below 75%.'
 - id: FINAL-REPORT
   wave: FINAL
   title: 'FINAL: phase evidence, known deviations, and developer handoff report'

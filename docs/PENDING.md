@@ -129,5 +129,5 @@
 
 ### [COVERAGE] COVERAGE: raise whole-package branch and statement evidence toward 75 percent
 - **Tier**: T2 | **Status**: PARTIAL
-- **Key Files**: `tests/`, `tests/test_api_entrypoints.py`, `tests/test_engine_edge_branches.py`, `tests/test_mlops_deep.py`, `tests/test_promotion_gate.py`, `tests/test_runtime_services.py`
-- **Exact Next Step**: Add meaningful branch tests to low-coverage active packages; exclude only behavior that is genuinely unavailable, and do not count HALO stubs as covered behavior.
+- **Key Files**: `tests/`, `tests/test_api_entrypoints.py`, `tests/test_engine_edge_branches.py`, `tests/test_mlops_deep.py`, `tests/test_promotion_gate.py`, `tests/test_runtime_services.py`, `tests/test_edition_coverage_foundations.py`
+- **Exact Next Step**: Continue meaningful tests for active low-coverage API, repository, agrivoltaic and PV behavior; whole-package coverage is 70%, below 75%.

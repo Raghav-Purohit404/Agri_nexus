@@ -1,9 +1,9 @@
 # RESUME_HERE
-last_completed_task: Item 0 baseline reconciliation for finish-all-except-HALO pass; initial working tree clean and five prior requested item commits present.
-in_progress_task: Item 11 full-package Docker mypy baseline and ratchets. Do not implement HALO internals.
-next_3_tasks: generate independently sourced season blocks and rerun D1 with year-blocked uncertainty; make E1-E4 input-driven and importers/providers reproducible; close product/security/ops/type/coverage and HALO seam tests without implementing HALO.
-blockers / needs-developer-decision: Full-package coverage remains 61% (target 75%); targeted mypy remains 227 diagnostics; scientific field validation is unavailable; OCR is low-confidence/manual-confirmation only; external provider availability depends on credentials and provider service health. Stack remains running.
-last_updated: 2026-12-13 22:45:11 +05:30
+last_completed_task: Item 12 coverage tests and two defects fixed; full suite 253 passed, 17 skipped, 3 xfailed, 70% coverage.
+in_progress_task: Item 13 simulation performance measurements; then item 14 HALO seam tests and item 15 final reconciliation. Do not implement HALO internals.
+next_3_tasks: Measure 100 scenarios x 1 season and 10 years x 50 scenarios x 5 plots; verify ObservationStore/Sentinel/param_draws/EnKF and resumable simulator seams; reconcile evidence, rerun end-to-end checks, and leave stack running.
+blockers / needs-developer-decision: Coverage remains 70% versus 75% target; hosted CI, live provider credentials, real field data, DSSAT executable, malware scanner and production keys unavailable or unconfigured. D1 emulator not promoted.
+last_updated: 2026-12-13 23:23:50 +05:30
 
 ### Item 10 — CI, real backup/restore and API latency sample (2026-12-13)
 - `tests/test_load_test_api.py`: 1 passed; Ruff passed; `.github/workflows/ci.yml` parsed as YAML; `docker compose config --quiet` and license audit passed. Hosted GitHub CI was NOT RUN.
@@ -749,6 +749,11 @@ last_updated: 2026-12-13 22:45:11 +05:30
 - Visual review rendered the cover, all contents pages, runtime/domain diagrams, HALO pages, code catalog examples, and ending pages; no clipping/overlap found. Generator compiles and Ruff passes. Optional builder dependency is `reportlab==4.4.4`; project runtime dependencies were not changed.
 - Per-task status: technical reference PDF COMPLETE at 153 pages; field/model validation is not claimed by the guide.
 ### Item 11 — Docker full-package and batch mypy ratchets — 2026-12-13 23:06:26 +05:30
-- Measured using project-api:latest (mypy 1.18.2, Python 3.11) with the current workspace mounted: full arm_twin package emitted 401 diagnostics. Per-package commands measured core 0, domain 0, state 18, models 82, calibration 17, emulator 11, api 181, mlops 10, agents 10. Counts overlap because imported dependencies are checked in each invocation; do not sum them.
+- Measured using `project-api:latest` (mypy 1.18.2, Python 3.11) with the current workspace mounted: full `farm_twin` package emitted 401 diagnostics. Per-package commands measured core 0, domain 0, state 18, models 82, calibration 17, emulator 11, api 181, mlops 10, agents 10. Counts overlap because imported dependencies are checked in each invocation; do not sum.
 - CI now enforces the full-package maximum of 401 and each measured package ceiling. Core and domain are clean. Nonzero batch ceilings are recorded for subsequent reduction; no type errors are represented as solved.
 - No Docker rebuild was completed during this pass; baseline used the existing Python 3.11 image with current source bind-mounted. Workflow syntax and CI execution remain to be checked in item 15 / hosted CI.
+### Item 12 — whole-package coverage and scientific behavior tests — 2026-12-13 23:23:50 +05:30
+- `tests/test_edition_coverage_foundations.py`: 9 focused tests cover unit conversion/ranges, cashflow/risk/net-metering, irrigation costs, layered soil accounting, FarmState invariants/hash/diff, DEM terrain/provenance, event retry/order, calibration scores, seeded uncertainty and weather ensembles, and fixed-tilt layout/electrical warnings. Focused run: 9 passed; Ruff passed.
+- After regenerating `tests/TEST_INDEX.md`, the full Python 3.11.7 pytest+coverage run passed: **253 passed, 17 skipped, 3 xfailed** in 182.29 s. Coverage: **9,734 statements, 2,915 missed, 70%**. The 75% target remains unmet; no tests were weakened and HALO internals remain untouched.
+- Tests exposed and fixed two defects: `cvar_lower_tail` now accepts NumPy arrays passed by `risk_metrics`; `FarmState.hash()` hashes Shapely geometry through the canonical stable string fallback instead of requesting unsupported JSON serialization.
+- Remaining low-coverage active areas include PostGIS repositories, API worker/jobs, experimental PV/agrivoltaic kernels, and calibration/model helpers; field-validation statuses remain unchanged.
