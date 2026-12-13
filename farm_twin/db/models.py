@@ -40,12 +40,13 @@ class PropertyORM(Base):
     country_iso: Mapped[str] = mapped_column(CHAR(2), nullable=False)
     region_code: Mapped[str | None] = mapped_column(Text)
     tz: Mapped[str] = mapped_column(Text, nullable=False, server_default="Asia/Kolkata")
-    ref_point: Mapped[Any] = mapped_column(Geometry("POINT", srid=4326, spatial_index=False), nullable=False)
+    ref_point: Mapped[Any | None] = mapped_column(Geometry("POINT", srid=4326, spatial_index=False), nullable=True)
     local_epsg: Mapped[int] = mapped_column(Integer, nullable=False)
     currency: Mapped[str] = mapped_column(CHAR(3), nullable=False, server_default="INR")
     land_unit_factors: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False, server_default=text("'{}'::jsonb"))
     metadata_json: Mapped[dict[str, Any]] = mapped_column("metadata", JSONB, nullable=False, server_default=text("'{}'::jsonb"))
     created_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), server_default=text("now()"))
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class PlotORM(Base):
@@ -53,14 +54,15 @@ class PlotORM(Base):
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True)
     property_id: Mapped[UUID | None] = mapped_column(ForeignKey("property.id", ondelete="CASCADE"))
     name: Mapped[str] = mapped_column(Text, nullable=False)
-    geom: Mapped[Any] = mapped_column(Geometry("POLYGON", srid=4326, spatial_index=False), nullable=False)
-    area_m2: Mapped[float] = mapped_column(Float, nullable=False)
+    geom: Mapped[Any | None] = mapped_column(Geometry("POLYGON", srid=4326, spatial_index=False), nullable=True)
+    area_m2: Mapped[float | None] = mapped_column(Float, nullable=True)
     eligible_uses: Mapped[list[str]] = mapped_column(ARRAY(Text), nullable=False)
     land_use: Mapped[str] = mapped_column(Text, nullable=False)
     elevation_m: Mapped[float | None] = mapped_column(Float)
     slope_deg: Mapped[float | None] = mapped_column(Float)
     aspect_deg: Mapped[float | None] = mapped_column(Float)
     metadata_json: Mapped[dict[str, Any]] = mapped_column("metadata", JSONB, nullable=False, server_default=text("'{}'::jsonb"))
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     __table_args__ = (
         UniqueConstraint("property_id", "name"),
         Index("plot_geom_gix", "geom", postgresql_using="gist"),
@@ -333,6 +335,14 @@ class AuditLogORM(Base):
     entity_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
     before: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     after: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+
+
+class RateLimitBucketORM(Base):
+    """Shared fixed-window request counters; atomically mutated by PostgreSQL."""
+    __tablename__ = "rate_limit_bucket"
+    bucket_key: Mapped[str] = mapped_column(Text, primary_key=True)
+    window_start: Mapped[datetime] = mapped_column(DateTime(timezone=True), primary_key=True)
+    count: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
 def make_engine(database_url: str, **kwargs: Any) -> Any:

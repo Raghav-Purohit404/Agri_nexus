@@ -12,11 +12,13 @@ from pathlib import Path
 import socket
 from typing import Any
 from urllib.parse import urlparse
+from uuid import uuid4
 
 from alembic import command
 from alembic.config import Config
 import pytest
 from sqlalchemy import create_engine, text
+from sqlalchemy.engine import make_url
 from farm_twin.core.config import Settings
 
 ALEMBIC_INI = Path(__file__).parent.parent / "alembic.ini"
@@ -56,7 +58,7 @@ def test_alembic_offline_sql_generation(capsys: pytest.CaptureFixture[str]) -> N
     assert "CREATE EXTENSION IF NOT EXISTS postgis;" in captured.out
 
 
-def test_alembic_upgrade_downgrade_postgis() -> None:
+def test_alembic_upgrade_downgrade_postgis(monkeypatch: pytest.MonkeyPatch) -> None:
     """Tests full upgrade -> downgrade -> upgrade migration cycle against real PostGIS."""
     if not is_postgis_available():
         pytest.skip(
@@ -64,17 +66,31 @@ def test_alembic_upgrade_downgrade_postgis() -> None:
             "To unblock: run 'docker compose up -d postgis' and set FARM_TWIN_DB__URL."
         )
 
-    cfg = Config(str(ALEMBIC_INI))
-    cfg.set_main_option("sqlalchemy.url", get_db_url())
+    base_url = get_db_url()
+    schema = f"farm_migration_{uuid4().hex}"
+    admin_engine = create_engine(base_url)
+    try:
+        with admin_engine.begin() as connection:
+            connection.execute(text(f'CREATE SCHEMA "{schema}"'))
+            connection.execute(text(
+                f'CREATE TABLE "{schema}".alembic_version (version_num VARCHAR(32) NOT NULL)'
+            ))
+        isolated_url = make_url(base_url).set(
+            query={**make_url(base_url).query, "options": f"-csearch_path={schema},public"}
+        )
+        monkeypatch.setenv("FARM_TWIN_DB__URL", isolated_url.render_as_string(hide_password=False))
+        cfg = Config(str(ALEMBIC_INI))
+        cfg.attributes["database_url"] = isolated_url.render_as_string(hide_password=False)
 
-    # 1. Upgrade to head
-    command.upgrade(cfg, "head")
-
-    # 2. Downgrade to base
-    command.downgrade(cfg, "base")
-
-    # 3. Upgrade back to head
-    command.upgrade(cfg, "head")
+        # Run the full cycle in an isolated schema on real PostGIS. This protects
+        # application data and append-only observations from destructive rollback.
+        command.upgrade(cfg, "head")
+        command.downgrade(cfg, "base")
+        command.upgrade(cfg, "head")
+    finally:
+        with admin_engine.begin() as connection:
+            connection.execute(text(f'DROP SCHEMA IF EXISTS "{schema}" CASCADE'))
+        admin_engine.dispose()
 
 
 def test_orm_schema_divergence() -> None:

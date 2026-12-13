@@ -10,16 +10,24 @@ from farm_twin.db.models import Base
 from farm_twin.core.config import Settings
 
 config = context.config
-database_url = os.environ.get("FARM_TWIN_DB__URL") or Settings().db.url
-config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
+
+
+def configured_database_url() -> str:
+    """Resolve the URL for each invocation, including isolated migration tests."""
+    database_url = config.attributes.get("database_url") or os.environ.get("FARM_TWIN_DB__URL") or Settings().db.url
+    config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
+    return database_url
+
+
 if config.config_file_name:
     fileConfig(config.config_file_name)
 target_metadata = Base.metadata
 
 
 def run_migrations_offline() -> None:
+    database_url = configured_database_url()
     context.configure(
-        url=config.get_main_option("sqlalchemy.url"),
+        url=database_url,
         target_metadata=target_metadata,
         literal_binds=True,
         dialect_opts={"paramstyle": "named"},
@@ -30,6 +38,7 @@ def run_migrations_offline() -> None:
 
 
 def run_migrations_online() -> None:
+    configured_database_url()
     connectable = engine_from_config(
         config.get_section(config.config_ini_section, {}), prefix="sqlalchemy.", poolclass=pool.NullPool
     )

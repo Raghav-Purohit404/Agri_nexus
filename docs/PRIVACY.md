@@ -4,11 +4,11 @@ This document describes the current repository behavior. It does not establish a
 
 ## Data and consent
 
-Farm, plot, questionnaire, photo, and observation inputs can contain personal or commercially sensitive information. Collect only fields needed for the requested workflow. The coach consent interface records consent state in process memory; it is not durable and must not be represented as a persistent legal record.
+Farm, plot, questionnaire, photo, and observation inputs can contain personal or commercially sensitive information. Collect only fields needed for the requested workflow. The document workflow requires explicit consent recorded in PostgreSQL before upload. Consent and withdrawal events are retained in the audit history; this is an application record, not a determination of legal sufficiency.
 
 ## Export and deletion
 
-The current repository does not provide a complete, durable user data export or deletion workflow. Operators must handle requests against the actual database, object storage, backups, and external services using approved procedures. Verify identity and scope before export or deletion, record the request, and confirm completion through the organization’s established channel.
+The authenticated API provides a durable workspace export and deletion workflow. Export includes the user's property and plot records, observations, uploaded document metadata and original bytes, consent records, and deletion state. Deletion removes documents and user payload. Properties without observations are removed; properties and plots referenced by append-only observations are retained as tombstones with location geometry and area scrubbed. Audit and consent history remain append-only. The UI explains that history remains after deletion.
 
 ## Retention and backups
 
@@ -20,6 +20,7 @@ External weather, market, and imagery providers may receive query parameters nee
 
 ## Current limitations
 
-- Consent and offline queue state are in-memory in the coach module.
-- Durable export/delete and retention enforcement are not implemented end to end.
-- Operational deployments must document their database, object storage, provider, and backup retention behavior.
+- Append-only observations, consent history, and audit events survive deletion requests; include this behavior in applicable product notices.
+- The current application stores uploaded document bytes in PostgreSQL. It does not purge backups, operating-system logs, or copies held by external providers; deployment retention and backup expiry are separate operational controls.
+- Scanned PDF rasterization is unavailable. Image OCR returns low-confidence candidates requiring confirmation. Parsed values are not observations until a separately implemented, validated import workflow accepts them.
+- Operational deployments must document their database, file storage, provider, and backup retention behavior and verify identity/scope before export or deletion.

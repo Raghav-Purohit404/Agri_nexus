@@ -4,7 +4,7 @@ This document records architectural decisions, spec conflict resolutions, overri
 
 ---
 
-## Decided Conflicts and Overrides (D1 – D7)
+## Decided Conflicts and Overrides (D1 – D8)
 
 ### D1: Residual ML Minimum Data and Promotion Gate Ladder
 - **Conflict**: V2 Table T1 ("start at >= 30 outcomes") and Master Ref 15.5 ("refuse below 30") vs. Build-Your-Own 4.3 (Experiment E3).
@@ -72,3 +72,12 @@ This document records architectural decisions, spec conflict resolutions, overri
 | Optimization | Pyomo + HiGHS exact CVaR MILP; CP-SAT labour scheduler. | Prototype verified (21 ms) | Budget, power window, and chance constraints enforced. |
 | Data Ingestion | Open-Meteo, NASA POWER, SoilGrids, Sentinel-2 mixed-pixel policy. | Provider contracts coded | Sub-pixel plots (< 100 m²) flagged with inflated variance; never reported pure. |
 - D8 (2026-11-29): D1 specifies “several hundred” pooled plot-seasons without an exact count; the T1 pipeline therefore requires an explicit `min_plot_seasons` from its evaluator and has no fabricated default. It still requires positive skill against the best simpler model.
+
+### 2026-12-12 operational decisions
+
+- Uploaded soil reports, water analyses, and yield histories use separate category parsers. Extracted values remain review candidates; parser output never creates an observation. OCR image candidates carry low confidence and require explicit human confirmation. Scanned PDF rasterization is unavailable and is reported as an ingestion limitation.
+- Plot boundaries are drawn from basemap geographic coordinates (WGS84 / EPSG:4326). The API validates/project-transforms to the local UTM zone with `pyproj` for area calculations; the client never derives coordinates from screen pixels. OpenStreetMap basemap tiles are an external service and are shown with attribution.
+- API request counters are persisted in PostgreSQL so limits are shared across processes. Audit rows are append-only at the database boundary. `/health` and `/ready` bypass application request throttling so deployment probes remain available.
+- Privacy export includes the account's workspace records and uploaded source files. Deletion removes documents and user payload; if append-only observations reference a plot, its geometry and area are scrubbed and a tombstone is retained. Consent and audit history remain. Backup retention and deletion from external services require deployment policy and are not claimed as implemented.
+- Migration-cycle tests use a temporary schema on the real PostGIS database, isolating rollback from farmer data and immutable observations.
+- Docker mypy now gates the same `core`, `domain`, `state`, `models`, and `api` scope at 227 diagnostics, down from 249 measured before this type cleanup. This staged ratchet does not imply full-package typing; the wider package remains under separate cleanup.

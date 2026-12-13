@@ -3,6 +3,7 @@ from dotenv import dotenv_values
 from datetime import date
 import json
 from pathlib import Path
+import time
 from uuid import uuid4
 
 import pandas as pd
@@ -123,15 +124,22 @@ def test_runtime_service_authenticates_seed_user_and_reads_postgis_property() ->
         from farm_twin.runtime_services import create_worker
 
         session_factory, job_handlers = create_worker()
-        with session_factory() as session, session.begin():
-            claimed = PostgresJobQueue(session).claim(
-                limit=1, kind="optimize", idempotency_key=optimization_key,
-            )
-            assert claimed and claimed[0].kind == "optimize"
-            job_id, job_payload = claimed[0].id, dict(claimed[0].payload)
-        job_result = job_handlers["optimize"](job_payload)
-        with session_factory() as session, session.begin():
-            PostgresJobQueue(session).complete(job_id, job_result)
+        job_id = optimized.json()["job_id"]
+        for _ in range(300):
+            with session_factory() as session, session.begin():
+                claimed = PostgresJobQueue(session).claim(
+                    limit=1, kind="optimize", idempotency_key=optimization_key,
+                )
+            if claimed:
+                assert claimed[0].kind == "optimize"
+                job_result = job_handlers["optimize"](dict(claimed[0].payload))
+                with session_factory() as session, session.begin():
+                    PostgresJobQueue(session).complete(claimed[0].id, job_result)
+                break
+            completed = client.get(f"/api/v1/jobs/{job_id}", headers=headers)
+            if completed.status_code == 200 and completed.json()["status"] in {"SUCCEEDED", "FAILED"}:
+                break
+            time.sleep(0.1)
         completed = client.get(f"/api/v1/jobs/{job_id}", headers=headers)
         assert completed.status_code == 200
         assert completed.json()["status"] == "SUCCEEDED"
@@ -155,15 +163,20 @@ def test_runtime_service_authenticates_seed_user_and_reads_postgis_property() ->
         )
         assert simulated.status_code == 202, simulated.text
         simulation_job_id = simulated.json()["job_id"]
-        with session_factory() as session, session.begin():
-            claimed = PostgresJobQueue(session).claim(
-                limit=1, kind="simulate_season", idempotency_key=simulation_key,
-            )
-            assert claimed
-            simulation_id, simulation_payload = claimed[0].id, dict(claimed[0].payload)
-        simulation_result = job_handlers["simulate_season"](simulation_payload)
-        with session_factory() as session, session.begin():
-            PostgresJobQueue(session).complete(simulation_id, simulation_result)
+        for _ in range(300):
+            with session_factory() as session, session.begin():
+                claimed = PostgresJobQueue(session).claim(
+                    limit=1, kind="simulate_season", idempotency_key=simulation_key,
+                )
+            if claimed:
+                simulation_result = job_handlers["simulate_season"](dict(claimed[0].payload))
+                with session_factory() as session, session.begin():
+                    PostgresJobQueue(session).complete(claimed[0].id, simulation_result)
+                break
+            simulation_completed = client.get(f"/api/v1/jobs/{simulation_job_id}", headers=headers)
+            if simulation_completed.status_code == 200 and simulation_completed.json()["status"] in {"SUCCEEDED", "FAILED"}:
+                break
+            time.sleep(0.1)
         simulation_completed = client.get(f"/api/v1/jobs/{simulation_job_id}", headers=headers)
         assert simulation_completed.status_code == 200
         assert simulation_completed.json()["status"] == "SUCCEEDED"

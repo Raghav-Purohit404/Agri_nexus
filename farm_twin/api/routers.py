@@ -19,7 +19,7 @@ import json
 import logging
 import os
 import re
-import time
+from datetime import datetime, timezone
 
 MAX_UPLOAD_BYTES = 25 * 1024 * 1024
 
@@ -51,7 +51,6 @@ def create_app(service: Any = None):
         1,
         int(os.environ.get("RATE_LIMIT_PER_MIN", os.environ.get("FARM_TWIN_RATE_LIMIT_PER_MIN", "120"))),
     )
-    request_history: dict[str, list[float]] = {}
 
     async def dispatch(request, operation: str, payload: dict[str, Any] | None = None):
         if service is None or not hasattr(service, "dispatch"):
@@ -90,18 +89,20 @@ def create_app(service: Any = None):
         content_length = request.headers.get("content-length")
         if content_length and content_length.isdigit() and int(content_length) > MAX_UPLOAD_BYTES:
             return JSONResponse(status_code=413, content={"detail": "request exceeds 25 MB"})
+        public_health_path = request.url.path in {"/health", "/ready", "/api/v1/health"}
         client_key = request.client.host if request.client else "unknown"
-        now = time.monotonic()
-        if request.method != "OPTIONS":
-            recent = [stamp for stamp in request_history.get(client_key, []) if now - stamp < rate_window_s]
-            if len(recent) >= max_requests:
+        if request.method != "OPTIONS" and not public_health_path and service is not None:
+            limiter = getattr(service, "consume_rate_limit", None)
+            if limiter is None:
+                return JSONResponse(status_code=503, content={"detail": "shared rate limiter is not configured"})
+            allowed = await asyncio.to_thread(limiter, client_key, now=datetime.now(timezone.utc),
+                                              window_seconds=int(rate_window_s), maximum=max_requests)
+            if not allowed:
                 return JSONResponse(status_code=429, content={"detail": "request rate limit exceeded"})
-            recent.append(now)
-            request_history[client_key] = recent
         request_id = request.headers.get("X-Request-ID", "")
         if not re.fullmatch(r"[A-Za-z0-9._:-]{1,128}", request_id):
             request_id = str(uuid4())
-        if request.method == "OPTIONS" or request.url.path in {"/health", "/ready", "/api/v1/health", "/api/v1/auth/demo-login"} or request.url.path.endswith("/openapi.json"):
+        if request.method == "OPTIONS" or public_health_path or request.url.path == "/api/v1/auth/demo-login" or request.url.path.endswith("/openapi.json"):
             response = await call_next(request)
             response.headers["X-Request-ID"] = request_id
             return response
@@ -205,6 +206,7 @@ def create_app(service: Any = None):
         ("/api/v1/properties/{property_id}/plots", "plots_list", ["GET"]),
         ("/api/v1/properties/{property_id}/plots", "plots_create", ["POST"]),
         ("/api/v1/plots/{plot_id}", "plot_update", ["PUT"]),
+        ("/api/v1/plots/{plot_id}", "plot_delete", ["DELETE"]),
         ("/api/v1/plots/{plot_id}/state", "plot_state", ["GET"]),
         ("/api/v1/plots/{plot_id}/observations", "observations_list", ["GET"]),
         ("/api/v1/plots/{plot_id}/observations", "observations_create", ["POST"]),
@@ -372,6 +374,11 @@ def create_app(service: Any = None):
                 raise HTTPException(413, "document batch must be between 1 byte and 25 MB")
             if content_type == "application/pdf" and not data.startswith(b"%PDF-"):
                 raise HTTPException(415, "file content does not match PDF declaration")
+            image_signatures = {"image/png": b"\x89PNG\r\n\x1a\n", "image/jpeg": b"\xff\xd8\xff"}
+            if content_type in image_signatures and not data.startswith(image_signatures[content_type]):
+                raise HTTPException(415, "file content does not match image declaration")
+            if content_type == "image/tiff" and not data.startswith((b"II*\x00", b"MM\x00*")):
+                raise HTTPException(415, "file content does not match TIFF declaration")
             if content_type in {"text/csv", "text/plain"}:
                 try:
                     data.decode("utf-8-sig")
@@ -384,7 +391,7 @@ def create_app(service: Any = None):
                     raise HTTPException(415, "JSON upload is invalid") from exc
             elif content_type == "application/zip" and not data.startswith((b"PK\x03\x04", b"PK\x05\x06", b"PK\x07\x08")):
                 raise HTTPException(415, "file content does not match ZIP declaration")
-            elif content_type not in {"application/pdf", "text/csv", "text/plain", "application/json", "application/geo+json", "application/zip"}:
+            elif content_type not in {"application/pdf", "text/csv", "text/plain", "application/json", "application/geo+json", "application/zip", "image/png", "image/jpeg", "image/tiff"}:
                 raise HTTPException(415, "unsupported document content type")
             scanner = getattr(service, "upload_scanner", None)
             if scanner is not None:
@@ -410,5 +417,53 @@ def create_app(service: Any = None):
             raise HTTPException(503, "durable document storage is not configured")
         records = await asyncio.to_thread(service.list_property_documents, property_id)
         return {"documents": records}
+
+    @app.post("/api/v1/documents/{document_id}/parse")
+    async def parse_document(request: Request, document_id: str):
+        await authorize(request, "document_review", {})
+        if service is None or not hasattr(service, "parse_stored_document"):
+            raise HTTPException(503, "category parser is not configured")
+        try:
+            return await asyncio.to_thread(service.parse_stored_document, document_id, request.state.principal)
+        except Exception as exc:
+            if getattr(exc, "status_code", None) is not None:
+                raise HTTPException(int(exc.status_code), str(exc)) from exc
+            raise
+
+    @app.post("/api/v1/documents/{document_id}/confirm")
+    async def confirm_document(request: Request, document_id: str, payload: dict[str, Any]):
+        await authorize(request, "document_review", {})
+        if service is None or not hasattr(service, "confirm_stored_document"):
+            raise HTTPException(503, "document review is not configured")
+        try:
+            return await asyncio.to_thread(service.confirm_stored_document, document_id, payload, request.state.principal)
+        except Exception as exc:
+            if getattr(exc, "status_code", None) is not None:
+                raise HTTPException(int(exc.status_code), str(exc)) from exc
+            raise
+
+    @app.delete("/api/v1/documents/{document_id}")
+    async def delete_document(request: Request, document_id: str):
+        await authorize(request, "document_delete", {})
+        return await dispatch(request, "document_delete", {"document_id": document_id})
+
+    @app.post("/api/v1/privacy/consent")
+    async def privacy_consent(request: Request, payload: dict[str, Any]):
+        await authorize(request, "privacy_consent", {})
+        purpose = str(payload.get("purpose", "")).strip()
+        granted = payload.get("granted")
+        if not purpose or len(purpose) > 120 or not isinstance(granted, bool):
+            raise HTTPException(422, "purpose and boolean granted are required")
+        return await asyncio.to_thread(service.record_privacy_consent, request.state.principal["sub"], purpose=purpose, granted=granted)
+
+    @app.get("/api/v1/privacy/export")
+    async def privacy_export(request: Request):
+        await authorize(request, "privacy_export", {})
+        return await asyncio.to_thread(service.privacy_export, request.state.principal["sub"])
+
+    @app.delete("/api/v1/privacy/data")
+    async def privacy_delete(request: Request):
+        await authorize(request, "privacy_delete", {})
+        return await asyncio.to_thread(service.privacy_delete, request.state.principal["sub"])
 
     return app

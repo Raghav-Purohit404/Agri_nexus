@@ -10,11 +10,13 @@ Integration & contract tests for Wave 4B FastAPI REST Runtime & Worker against R
 from __future__ import annotations
 
 import json
-from uuid import uuid4
+from datetime import datetime, timezone
+from uuid import UUID, uuid4
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
+from sqlalchemy.exc import DBAPIError
 from sqlalchemy.orm import sessionmaker
 
 from farm_twin.api.jobs import PostgresJobQueue
@@ -61,7 +63,7 @@ def test_health_openapi_and_auth_rbac(api_client: TestClient) -> None:
         for method, item in path_item.items()
         if method in {"get", "post", "put", "patch", "delete"}
     }
-    assert len(operation_ids) == 49
+    assert len(operation_ids) == 57
     assert {
         "/api/v1/plots/{plot_id}/zones", "/api/v1/evaluate", "/api/v1/spacing/plan",
         "/api/v1/hydraulics/design", "/api/v1/shading/evaluate", "/api/v1/emulator/what-if",
@@ -89,6 +91,9 @@ def test_batch_documents_persist_categories_and_property_associations(api_client
         files=[("files", ("soil.csv", b"ph,7.1\n", "text/csv"))],
     )
     assert denied.status_code == 403
+    consent = api_client.post("/api/v1/privacy/consent", headers={"Authorization": "Bearer admin-tok"},
+                              json={"purpose": "farm_document_processing", "granted": True})
+    assert consent.status_code == 200, consent.text
     created = api_client.post(
         "/api/v1/properties", headers={"Authorization": "Bearer admin-tok"},
         json={"name": f"upload-test-{uuid4()}", "country_iso": "IN", "reference_point": [73.0243, 26.2389]},
@@ -185,6 +190,10 @@ def test_hardening_upload_content_sniffing_and_text_encoding() -> None:
         def authorize(principal: dict, operation: str, resource: dict) -> bool:
             return True
 
+        @staticmethod
+        def consume_rate_limit(key: str, *, now, window_seconds: int, maximum: int) -> bool:
+            return True
+
     client = TestClient(create_app(AuthenticatedService()))
     headers = {"Authorization": "Bearer test-token"}
     pdf_mismatch = client.post(
@@ -210,11 +219,87 @@ def test_hardening_upload_content_sniffing_and_text_encoding() -> None:
 def test_hardening_rate_limit_returns_429(monkeypatch) -> None:
     monkeypatch.setenv("FARM_TWIN_RATE_LIMIT_PER_MIN", "2")
     monkeypatch.setenv("RATE_LIMIT_PER_MIN", "2")
-    client = TestClient(create_app())
-    assert client.get("/api/v1/health").status_code == 200
-    assert client.get("/api/v1/health").status_code == 200
-    limited = client.get("/api/v1/health")
+    service = SQLApplicationService(sessionmaker(bind=create_engine(DB_URL), expire_on_commit=False),
+                                    authenticate_token=_auth_token)
+    client = TestClient(create_app(service), client=(f"198.51.100.{uuid4().int % 200 + 1}", 9020))
+    headers = {"Authorization": "Bearer farmer-tok"}
+    assert client.get("/api/v1/properties", headers=headers).status_code == 200
+    assert client.get("/api/v1/properties", headers=headers).status_code == 200
+    limited = client.get("/api/v1/properties", headers=headers)
     assert limited.status_code == 429
+
+
+def test_privacy_consent_export_delete_round_trip_on_postgis() -> None:
+    """Real API lifecycle covers consent, category review, byte export, deletion and tombstone."""
+    engine = create_engine(DB_URL, future=True)
+    SessionLocal = sessionmaker(bind=engine, expire_on_commit=False)
+    actor = f"privacy-{uuid4()}"
+    service = SQLApplicationService(SessionLocal, authenticate_token=lambda token: {
+        "sub": actor, "roles": ["FARMER"], "property_ids": ["*"]
+    } if token == "privacy-token" else None)
+    client = TestClient(create_app(service), client=(f"203.0.113.{uuid4().int % 200 + 1}", 9021))
+    headers = {"Authorization": "Bearer privacy-token"}
+    try:
+        consent = client.post("/api/v1/privacy/consent", headers=headers,
+                              json={"purpose": "farm_document_processing", "granted": True})
+        assert consent.status_code == 200, consent.text
+        property_response = client.post("/api/v1/properties", headers=headers, json={
+            "name": f"Privacy test {uuid4()}", "country_iso": "IN", "reference_point": [73.0243, 26.2389]
+        })
+        assert property_response.status_code == 200, property_response.text
+        property_id = property_response.json()["id"]
+        plot_response = client.post(f"/api/v1/properties/{property_id}/plots", headers=headers, json={
+            "name": "Water and soil test", "geometry": {"type": "Polygon", "coordinates": [[[73.024,26.238],[73.025,26.238],[73.025,26.239],[73.024,26.239],[73.024,26.238]]]}
+        })
+        assert plot_response.status_code == 200, plot_response.text
+        upload = client.post("/api/v1/uploads/documents", headers=headers,
+            data={"metadata": json.dumps([{"category": "soil_report", "property_id": property_id,
+                                           "plot_id": plot_response.json()["id"], "source": "test lab"}])},
+            files=[("files", ("analysis.csv", b"pH,EC (dS/m)\n7.2,1.4\n", "text/csv"))])
+        assert upload.status_code == 202, upload.text
+        doc = upload.json()["documents"][0]
+        parsed = client.post(f"/api/v1/documents/{doc['id']}/parse", headers=headers)
+        assert parsed.status_code == 200, parsed.text
+        candidates = parsed.json()["candidates"]
+        assert {item["field"] for item in candidates} == {"ph", "electrical_conductivity"}
+        assert all(item["needs_confirmation"] for item in candidates)
+        denied_confirmation = client.post(f"/api/v1/documents/{doc['id']}/confirm", headers=headers,
+                                          json={"confirmations": []})
+        assert denied_confirmation.status_code == 422
+        confirmed = client.post(f"/api/v1/documents/{doc['id']}/confirm", headers=headers,
+                                json={"confirmations": [{**item, "confirmed": True} for item in candidates]})
+        assert confirmed.status_code == 200, confirmed.text
+        assert confirmed.json()["observations_created"] == 0
+        from farm_twin.db.models import ObservationORM, VariableDefORM
+        variable = f"privacy_test_{uuid4().hex}"
+        raw_plot_id = plot_response.json()["id"].removeprefix("plot_")
+        raw_property_id = property_id.removeprefix("property_")
+        with SessionLocal.begin() as session:
+            session.add(VariableDefORM(code=variable, canonical_unit="pH"))
+            session.flush()
+            session.add(ObservationORM(id=uuid4(), plot_id=UUID(raw_plot_id),
+                property_id=UUID(raw_property_id), variable=variable, observed_at=datetime.now(timezone.utc),
+                value=7.2, unit="pH", source="MEASURED", method="test-only privacy lifecycle fixture"))
+        exported = client.get("/api/v1/privacy/export", headers=headers)
+        assert exported.status_code == 200, exported.text
+        body = exported.json()
+        assert len(body["properties"]) == len(body["plots"]) == len(body["documents"]) == 1
+        assert body["documents"][0]["content_base64"]
+        deleted = client.delete("/api/v1/privacy/data", headers=headers)
+        assert deleted.status_code == 200, deleted.text
+        after = client.get("/api/v1/privacy/export", headers=headers).json()
+        assert after["properties"] == after["plots"] == after["documents"] == []
+        assert after["profile"]["tombstone"]["deleted"] is True
+        with SessionLocal() as session:
+            from farm_twin.db.models import UserDataTombstoneORM
+            assert session.get(UserDataTombstoneORM, actor) is not None
+            assert session.scalar(text("SELECT count(*) FROM audit_log WHERE actor=:actor AND action='privacy.delete'"), {"actor": actor}) == 1
+            observation = session.scalar(text("SELECT id FROM observation WHERE variable=:variable"), {"variable": variable})
+            assert observation is not None
+            assert session.scalar(text("SELECT count(*) FROM plot WHERE id=:id AND geom IS NULL AND deleted_at IS NOT NULL"), {"id": raw_plot_id}) == 1
+            assert session.scalar(text("SELECT count(*) FROM property WHERE id=:id AND ref_point IS NULL AND deleted_at IS NOT NULL"), {"id": raw_property_id}) == 1
+    finally:
+        engine.dispose()
 
 
 def test_postgis_property_plot_crud_and_idempotency(api_client: TestClient) -> None:
@@ -260,6 +345,9 @@ def test_postgis_property_plot_crud_and_idempotency(api_client: TestClient) -> N
     )
     assert rp.status_code in (200, 201), rp.text
     plot_id = rp.json()["id"]
+    assert rp.json()["geometry_crs"] == "EPSG:4326"
+    assert rp.json()["area_crs_epsg"] == 32643
+    assert 90.0 < rp.json()["area_m2"] < 125.0
     updated = api_client.put(
         f"/api/v1/plots/{plot_id}", headers={"Authorization": "Bearer admin-tok"},
         json={"name": "Plot 1 edited", "geometry": {"type": "Polygon", "coordinates": [[[73.0243, 26.2389], [73.0245, 26.2389], [73.0245, 26.2390], [73.0243, 26.2390], [73.0243, 26.2389]]]}},
@@ -267,6 +355,9 @@ def test_postgis_property_plot_crud_and_idempotency(api_client: TestClient) -> N
     assert updated.status_code == 200, updated.text
     assert updated.json()["name"] == "Plot 1 edited"
     assert updated.json()["area_m2"] > rp.json()["area_m2"]
+    deleted = api_client.delete(f"/api/v1/plots/{plot_id}", headers={"Authorization": "Bearer admin-tok"})
+    assert deleted.status_code == 200, deleted.text
+    assert deleted.json()["deleted"] is True and deleted.json()["observations_retained"] is True
 
 
 def test_postgis_audit_and_job_queue() -> None:
@@ -290,3 +381,21 @@ def test_postgis_audit_and_job_queue() -> None:
         claimed = q.claim(limit=1)
         assert len(claimed) >= 1
         session.commit()
+
+
+def test_postgis_audit_rows_are_durable_and_append_only() -> None:
+    engine = create_engine(DB_URL, future=True)
+    actor, action = f"audit-{uuid4()}", f"immutable-{uuid4()}"
+    try:
+        with engine.begin() as connection:
+            audit_id = connection.execute(text("""
+                INSERT INTO audit_log(actor, action, entity, before, after)
+                VALUES (:actor, :action, 'test', NULL, CAST(:after AS jsonb)) RETURNING id
+            """), {"actor": actor, "action": action, "after": '{"ok":true}'}).scalar_one()
+        with pytest.raises(DBAPIError):
+            with engine.begin() as connection:
+                connection.execute(text("UPDATE audit_log SET action='changed' WHERE id=:id"), {"id": audit_id})
+        with engine.connect() as connection:
+            assert connection.execute(text("SELECT action FROM audit_log WHERE id=:id"), {"id": audit_id}).scalar_one() == action
+    finally:
+        engine.dispose()
