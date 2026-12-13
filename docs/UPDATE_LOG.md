@@ -1,9 +1,15 @@
 # RESUME_HERE
 last_completed_task: Item 0 baseline reconciliation for finish-all-except-HALO pass; initial working tree clean and five prior requested item commits present.
-in_progress_task: Item 8 security acceptance and remaining controls. Do not implement HALO internals.
+in_progress_task: Item 9 agent restart/safety tests. Do not implement HALO internals.
 next_3_tasks: generate independently sourced season blocks and rerun D1 with year-blocked uncertainty; make E1-E4 input-driven and importers/providers reproducible; close product/security/ops/type/coverage and HALO seam tests without implementing HALO.
 blockers / needs-developer-decision: Full-package coverage remains 61% (target 75%); targeted mypy remains 227 diagnostics; scientific field validation is unavailable; OCR is low-confidence/manual-confirmation only; external provider availability depends on credentials and provider service health. Stack remains running.
-last_updated: 2026-12-13 22:29:04 +05:30
+last_updated: 2026-12-13 22:36:18 +05:30
+
+### Item 8 — security/privacy controls and supply-chain evidence (2026-12-13)
+- `tests/test_security_controls.py tests/test_secrets_scan.py tests/test_sbom.py tests/test_hardening.py`: 10 passed; focused `tests/test_api.py` selection including real PostGIS privacy export/delete, append-only audit, shared Postgres limiter and auth/RBAC: 8 passed. Ruff passed. `python -m pip check`: no broken requirements.
+- Added a PostGIS two-service-instance limiter test, a role/operation authorization matrix, and verified uploads fail closed when malware scanning is absent/rejects. Malware scanner itself remains unconfigured; no scanner service was supplied.
+- Runtime licence audit: no GPL/AGPL/EUPL in-process entries. Heuristic repository text scan: no common credential patterns detected; values are suppressed, but this is not a managed secrets scanner. CycloneDX SBOM `docs/sbom.cdx.json`: 131 installed Python components with package/license metadata and component digest.
+- Vulnerability audit NOT RUN: `pip-audit` is not installed/available; `pip check` only verifies dependency consistency, not CVEs. No package installation was run. Production retention/legal review and deployment threat-model signoff remain external.
 
 ### Item 7 — frontend session queue, language control and live checks (2026-12-13)
 - Frontend unit suite: 46 passed; `pnpm --dir frontend build`: TypeScript check and Vite production build passed. Full desktop/mobile Playwright matrix before adding the language case: 23 passed, 1 expected skip; both serious/critical axe scans passed. Added focused live Hindi language-switch check: 1 passed.

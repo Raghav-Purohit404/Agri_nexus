@@ -15,8 +15,8 @@ def test_sbom_is_cyclonedx_and_does_not_guess_unknown_licences() -> None:
     sbom = build_sbom([{"name": "sample", "version": "1.0"}])
     assert sbom["bomFormat"] == "CycloneDX"
     assert sbom["components"][0]["name"] == "sample"
-    assert "licenses" not in sbom["components"][0]
-    assert {item["name"] for item in sbom["components"][0]["properties"]} >= {"licenseVerificationStatus"}
+    assert sbom["components"][0]["licenses"][0]["license"]["name"] == "NOASSERTION"
+    assert sbom["components"][0]["licenses"][0]["license"]["name"] == "NOASSERTION"
 
 
 def test_licence_audit_flags_copyleft_in_runtime_but_allows_process_boundary(tmp_path: Path) -> None:

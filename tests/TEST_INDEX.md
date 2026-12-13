@@ -57,7 +57,10 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_root_depth_reference.py`](tests/test_root_depth_reference.py) | 2 | Root growth bounds for the crop season engine. |
 | [`tests/test_runtime_config.py`](tests/test_runtime_config.py) | 4 | No description |
 | [`tests/test_runtime_services.py`](tests/test_runtime_services.py) | 1 | Runtime authentication and API persistence are integration-tested with real PostGIS. |
+| [`tests/test_sbom.py`](tests/test_sbom.py) | 1 | No description |
 | [`tests/test_scientific_kernels.py`](tests/test_scientific_kernels.py) | 6 | Hand-checkable scientific and domain contract tests for P01–P08. |
+| [`tests/test_secrets_scan.py`](tests/test_secrets_scan.py) | 2 | No description |
+| [`tests/test_security_controls.py`](tests/test_security_controls.py) | 3 | No description |
 | [`tests/test_shading.py`](tests/test_shading.py) | 3 | tests/test_shading.py |
 | [`tests/test_soil_kriging.py`](tests/test_soil_kriging.py) | 2 | tests/test_soil_kriging.py |
 | [`tests/test_spacing.py`](tests/test_spacing.py) | 7 | tests/test_spacing.py |
@@ -67,8 +70,8 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 61
-**Total test functions**: 238
+**Total test files**: 64
+**Total test functions**: 244
 
 ## Detailed File Index
 
@@ -483,6 +486,11 @@ A CI test verifies that this file is kept up to date.
 
 - **`test_runtime_service_authenticates_seed_user_and_reads_postgis_property`**: No description
 
+### [`tests/test_sbom.py`](tests/test_sbom.py)
+*No description*
+
+- **`test_sbom_contains_purls_and_declares_license_metadata_or_noassertion`**: No description
+
 ### [`tests/test_scientific_kernels.py`](tests/test_scientific_kernels.py)
 *Hand-checkable scientific and domain contract tests for P01–P08.*
 
@@ -492,6 +500,19 @@ A CI test verifies that this file is kept up to date.
 - **`test_measured_observation_cannot_be_upgraded_or_replaced`**: No description
 - **`test_rothc_pool_decay_is_mass_conserving`**: No description
 - **`test_salt_mass_unit_conversion`**: No description
+
+### [`tests/test_secrets_scan.py`](tests/test_secrets_scan.py)
+*No description*
+
+- **`test_repository_scan_reports_no_common_committed_credentials`**: No description
+- **`test_scanner_finds_common_token_without_echoing_value`**: No description
+
+### [`tests/test_security_controls.py`](tests/test_security_controls.py)
+*No description*
+
+- **`test_postgres_rate_limiter_is_shared_between_service_instances`**: No description
+- **`test_rbac_role_operation_matrix_uses_least_privilege`**: No description
+- **`test_upload_scan_hook_fails_closed_when_unavailable_or_rejects_file`**: No description
 
 ### [`tests/test_shading.py`](tests/test_shading.py)
 *tests/test_shading.py*

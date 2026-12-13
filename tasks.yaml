@@ -548,10 +548,15 @@ tasks:
   - tools/load_test_api.py
   - tools/gen_release_notes.py
   - tests/test_hardening.py
-  pytest: 'Full suite 214 passed, 17 skipped, 3 xfailed; focused PostGIS privacy/export/delete and append-only audit tests passed; full Playwright 23 passed, 1 expected skip'
+  - tests/test_security_controls.py
+  - tests/test_secrets_scan.py
+  - tests/test_sbom.py
+  - tools/secrets_scan.py
+  - docs/sbom.cdx.json
+  pytest: 'Security/SBOM/hardening tests: 10 passed; focused real-PostGIS API security selection: 8 passed; Ruff passed; license audit clean; heuristic repository secret scan clean; pip check clean; 131-component SBOM generated. pip-audit NOT RUN: command absent.'
   date: '2026-12-13'
   evidence: 'PostgreSQL-backed shared request limiter, append-only durable audit, and privacy consent/export/delete with tombstoned plot deletion were exercised against real PostGIS. Security review and production deployment are not claimed.'
-  next_step: 'Complete security review, retention policy, threat-model evidence, load testing against production topology, and operational recovery acceptance'
+  next_step: 'Install/run an approved vulnerability scanner, provision operational malware scanning and retention policy, and complete threat-model and production recovery review. Current upload path fails closed without scanner.'
 - id: FINAL-HALO
   wave: FINAL
   title: 'FINAL: HALO Integration Checklist & Verification (RESULT_INTEGRATION.md)'

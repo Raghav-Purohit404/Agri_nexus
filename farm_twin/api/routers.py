@@ -331,6 +331,8 @@ def create_app(service: Any = None):
             except UnicodeDecodeError as exc:
                 raise HTTPException(415, "text upload must be valid UTF-8") from exc
         scanner = getattr(service, "scan_upload", None)
+        if scanner is None:
+            raise HTTPException(503, "malware scanning is not configured")
         if scanner is not None:
             clean = scanner(data, file.filename, file.content_type)
             if hasattr(clean, "__await__"):

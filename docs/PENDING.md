@@ -112,8 +112,8 @@
 
 ### [W6-D] HARDENING: Profiling, load testing, security review, privacy consent/delete, runbooks
 - **Tier**: T3 | **Status**: PARTIAL
-- **Key Files**: `docs/SECURITY_CHECKLIST.md`, `docs/PRIVACY.md`, `docs/runbooks/incident-response.md`, `docs/runbooks/rollback-model.md`, `docs/runbooks/rotate-secrets.md`, `docs/runbooks/deploy.md`, `docs/runbooks/restore.md`, `scripts/backup_restore.ps1`, `scripts/backup_restore.sh`, `tools/make_sbom.py`, `tools/licence_audit.py`, `tools/load_test_api.py`, `tools/gen_release_notes.py`, `tests/test_hardening.py`
-- **Exact Next Step**: Complete security review, retention policy, threat-model evidence, load testing against production topology, and operational recovery acceptance
+- **Key Files**: `docs/SECURITY_CHECKLIST.md`, `docs/PRIVACY.md`, `docs/runbooks/incident-response.md`, `docs/runbooks/rollback-model.md`, `docs/runbooks/rotate-secrets.md`, `docs/runbooks/deploy.md`, `docs/runbooks/restore.md`, `scripts/backup_restore.ps1`, `scripts/backup_restore.sh`, `tools/make_sbom.py`, `tools/licence_audit.py`, `tools/load_test_api.py`, `tools/gen_release_notes.py`, `tests/test_hardening.py`, `tests/test_security_controls.py`, `tests/test_secrets_scan.py`, `tests/test_sbom.py`, `tools/secrets_scan.py`, `docs/sbom.cdx.json`
+- **Exact Next Step**: Install/run an approved vulnerability scanner, provision operational malware scanning and retention policy, and complete threat-model and production recovery review. Current upload path fails closed without scanner.
 
 ## Wave: FINAL
 
