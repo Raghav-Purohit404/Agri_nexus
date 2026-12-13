@@ -57,7 +57,7 @@ DEFAULT_EDGES = (
 
 def topological_order(edges: Iterable[Edge], active_models: Iterable[str]) -> list[str]:
     nodes = set(active_models)
-    adj = defaultdict(set)
+    adj: dict[str, set[str]] = defaultdict(set)
     indegree = {n: 0 for n in nodes}
     for e in edges:
         if (

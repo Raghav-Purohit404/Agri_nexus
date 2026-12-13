@@ -112,7 +112,7 @@ class FarmState(BaseModel):
 
     def apply_intervention(self, value: Intervention | dict[str, Any]) -> "FarmState":
         """Apply state-owning interventions; dynamic flux interventions are delegated to model kernels."""
-        adapter = TypeAdapter(Intervention)
+        adapter: TypeAdapter[Intervention] = TypeAdapter(Intervention)
         action = adapter.validate_python(value)
         if action.plot_id is None or action.plot_id not in self.plots:
             raise ValueError("intervention must reference an existing plot")

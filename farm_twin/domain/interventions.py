@@ -17,7 +17,7 @@ from __future__ import annotations
 
 from datetime import date as Date
 from enum import Enum
-from typing import Annotated, Literal, Union
+from typing import Annotated, Any, Literal, Union
 
 from pydantic import BaseModel, Field, TypeAdapter, model_validator
 
@@ -96,7 +96,7 @@ class ChangeLandUse(InterventionBase):
 
 class InstallPV(InterventionBase):
     kind: Literal["InstallPV"] = "InstallPV"
-    config: dict
+    config: dict[str, Any]
 
 
 class Mulch(InterventionBase):
@@ -134,7 +134,7 @@ Intervention = Annotated[
     ],
     Field(discriminator="kind"),
 ]
-_adapter = TypeAdapter(Intervention)
+_adapter: TypeAdapter[Intervention] = TypeAdapter(Intervention)
 
 
 class InterventionPlan(BaseModel):

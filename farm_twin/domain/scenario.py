@@ -12,6 +12,7 @@ TESTS: two scenarios with identical plans give identical results under the same 
 from __future__ import annotations
 
 from enum import Enum
+from typing import Any
 from pydantic import BaseModel, Field
 
 from farm_twin.domain.interventions import InterventionPlan
@@ -34,7 +35,7 @@ class WeatherScenarioSpec(BaseModel):
 class PriceScenarioSpec(BaseModel):
     kind: str = "HISTORICAL_REPLAY"
     n: int = 1
-    config: dict = Field(default_factory=dict)
+    config: dict[str, Any] = Field(default_factory=dict)
 
 
 class Scenario(BaseModel):
@@ -45,7 +46,7 @@ class Scenario(BaseModel):
     horizon_years: int
     weather: WeatherScenarioSpec
     prices: PriceScenarioSpec = Field(default_factory=PriceScenarioSpec)
-    tariffs: list[dict] = Field(default_factory=list)
+    tariffs: list[dict[str, Any]] = Field(default_factory=list)
     discount_rate: float = 0.1
     seed: int
     tags: list[str] = Field(default_factory=list)
@@ -53,13 +54,13 @@ class Scenario(BaseModel):
 
 class ScenarioResult(BaseModel):
     scenario_id: str
-    plot_kpis: dict[str, dict] = Field(default_factory=dict)
-    property_kpis: dict[str, dict] = Field(default_factory=dict)
+    plot_kpis: dict[str, dict[str, Any]] = Field(default_factory=dict)
+    property_kpis: dict[str, dict[str, Any]] = Field(default_factory=dict)
     time_series_quantiles: dict[str, list[float]] = Field(default_factory=dict)
-    run_metadata: dict = Field(default_factory=dict)
+    run_metadata: dict[str, Any] = Field(default_factory=dict)
 
 
-def compare(results: list[ScenarioResult]) -> dict:
+def compare(results: list[ScenarioResult]) -> dict[str, Any]:
     return {
         "scenario_ids": [r.scenario_id for r in results],
         "paired": True,

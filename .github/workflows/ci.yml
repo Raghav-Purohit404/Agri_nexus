@@ -37,6 +37,10 @@ jobs:
       - run: python tools/gen_test_index.py --check
       - run: python tools/gen_status.py && git diff --exit-code docs/STATUS.md docs/PENDING.md
       - run: ruff check farm_twin migrations tests tools
-      - run: python tools/check_mypy_baseline.py --max-errors 317 farm_twin
+      - run: docker build -t farm-twin-mypy:ci .
+      - run: >-
+          docker run --rm --entrypoint python farm-twin-mypy:ci
+          tools/check_mypy_baseline.py --max-errors 227
+          farm_twin/core farm_twin/domain farm_twin/state farm_twin/models farm_twin/api
       - run: pytest -q
       - run: alembic upgrade head

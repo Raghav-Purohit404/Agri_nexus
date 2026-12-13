@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from datetime import date
 from enum import Enum
+from typing import Any
 from pydantic import BaseModel, Field, model_validator
 
 
@@ -58,5 +59,5 @@ class IrrigationSystem(BaseModel):
 
 class InfraState(BaseModel):
     assets: list[InfraAsset] = Field(default_factory=list)
-    maintenance_log: list[dict] = Field(default_factory=list)
+    maintenance_log: list[dict[str, Any]] = Field(default_factory=list)
     irrigation_system: IrrigationSystem | None = None

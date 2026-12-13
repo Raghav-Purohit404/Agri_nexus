@@ -15,6 +15,7 @@ TESTS: tank mass balance over a synthetic year closes within 0.1%.
 from __future__ import annotations
 
 from enum import Enum
+from typing import Any
 from pydantic import BaseModel, Field, model_validator
 
 
@@ -35,13 +36,13 @@ class WaterSource(BaseModel):
     quality: dict[str, float | None] = Field(default_factory=dict)
     cost_inr_per_m3: float | None = None
     pumping_kwh_per_m3: float | None = None
-    reliability: dict | None = None
+    reliability: dict[str, Any] | None = None
 
 
 class StorageAsset(BaseModel):
     volume_m3: float
     level_m3: float = 0
-    evap_loss_model: dict = Field(default_factory=dict)
+    evap_loss_model: dict[str, Any] = Field(default_factory=dict)
     seepage_loss_frac_per_day: float = 0
     catchment_area_m2: float = 0
     runoff_coefficient: float = 0.8

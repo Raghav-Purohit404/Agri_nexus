@@ -18,6 +18,7 @@ from __future__ import annotations
 
 from datetime import date
 from enum import Enum
+from typing import Any
 
 from pydantic import BaseModel, Field
 
@@ -79,5 +80,5 @@ class CropHistoryRecord(BaseModel):
     harvest_date: date | None = None
     yield_t_ha: object | None = None
     irrigation_mm: float | None = None
-    fertiliser_applications: list[dict] = Field(default_factory=list)
+    fertiliser_applications: list[dict[str, Any]] = Field(default_factory=list)
     notes: str | None = None

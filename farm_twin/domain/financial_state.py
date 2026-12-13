@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from datetime import date
 from enum import Enum
+from typing import Any
 from pydantic import BaseModel, Field, model_validator
 
 
@@ -45,14 +46,14 @@ class Budget(BaseModel):
 class PriceSeries(BaseModel):
     commodity: str
     unit: str
-    history: list[dict] = Field(default_factory=list)
-    forecast_distribution: dict = Field(default_factory=dict)
+    history: list[dict[str, Any]] = Field(default_factory=list)
+    forecast_distribution: dict[str, Any] = Field(default_factory=dict)
 
 
 class InputCostCatalog(BaseModel):
     costs: dict[str, float] = Field(default_factory=dict)
     effective_date: date | None = None
-    provenance: dict[str, dict] = Field(default_factory=dict)
+    provenance: dict[str, dict[str, Any]] = Field(default_factory=dict)
 
 
 class CashflowEntry(BaseModel):

@@ -13,6 +13,7 @@ TESTS: GCR == collector_width_slant / pitch for fixed-tilt rows (GCR uses the SL
 from __future__ import annotations
 
 from enum import Enum
+from typing import Any
 from pydantic import BaseModel, Field, model_validator
 
 
@@ -59,6 +60,6 @@ class PVConfig(BaseModel):
 
 class SolarState(BaseModel):
     configs: dict[str, PVConfig] = Field(default_factory=dict)
-    hourly_generation: list[dict] = Field(default_factory=list)
+    hourly_generation: list[dict[str, Any]] = Field(default_factory=list)
     soiling_state: float = 0
     degradation_age_years: float = 0

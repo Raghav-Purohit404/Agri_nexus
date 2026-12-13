@@ -111,8 +111,27 @@ class Quantified(BaseModel, Generic[T]):
         return self
 
 
-def _q(value: T | None, unit: str, source: ValueSource, **kwargs: object) -> Quantified[T]:
-    return Quantified(value=value, unit=unit, prov=Provenance(source=source, **kwargs))
+def _q(
+    value: T | None,
+    unit: str,
+    source: ValueSource,
+    *,
+    method: str | None = None,
+    dataset_id: str | None = None,
+    observed_at: datetime | None = None,
+    retrieved_at: datetime | None = None,
+    uncertainty: Uncertainty | None = None,
+    parent_ids: list[str] | None = None,
+    model_version: str | None = None,
+    parameter_set_id: str | None = None,
+    quality_flags: list[str] | None = None,
+) -> Quantified[T]:
+    provenance = Provenance(
+        source=source, method=method, dataset_id=dataset_id, observed_at=observed_at,
+        retrieved_at=retrieved_at, uncertainty=uncertainty, parent_ids=parent_ids or [],
+        model_version=model_version, parameter_set_id=parameter_set_id, quality_flags=quality_flags or [],
+    )
+    return Quantified(value=value, unit=unit, prov=provenance)
 
 
 def measured(

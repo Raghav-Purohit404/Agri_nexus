@@ -11,7 +11,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/halo/test_types.py`](tests/halo/test_types.py) | 4 | tests/halo/test_types.py |
 | [`tests/test_agents.py`](tests/test_agents.py) | 0 | tests/test_agents.py |
 | [`tests/test_agents_deep.py`](tests/test_agents_deep.py) | 13 | No description |
-| [`tests/test_api.py`](tests/test_api.py) | 7 | tests/test_api.py |
+| [`tests/test_api.py`](tests/test_api.py) | 9 | tests/test_api.py |
 | [`tests/test_api_entrypoints.py`](tests/test_api_entrypoints.py) | 1 | Entry-point configuration guards for the deployed API and job worker. |
 | [`tests/test_aquacrop_reference_engine.py`](tests/test_aquacrop_reference_engine.py) | 3 | Real AquaCrop-OSPy adapter regression tests against the pinned Tunis fixture. |
 | [`tests/test_assimilation.py`](tests/test_assimilation.py) | 4 | tests/test_assimilation.py |
@@ -23,6 +23,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_crop_library.py`](tests/test_crop_library.py) | 6 | tests/test_crop_library.py |
 | [`tests/test_demo_seed.py`](tests/test_demo_seed.py) | 1 | Idempotent demonstration seed integration tests; these use the real PostGIS container. |
 | [`tests/test_demo_workers.py`](tests/test_demo_workers.py) | 2 | Real scientific worker handlers operate only on supplied forcings and payoffs. |
+| [`tests/test_document_review.py`](tests/test_document_review.py) | 3 | No description |
 | [`tests/test_dummy_agents.py`](tests/test_dummy_agents.py) | 1 | tests/test_dummy_agents.py |
 | [`tests/test_emulator.py`](tests/test_emulator.py) | 3 | tests/test_emulator.py |
 | [`tests/test_engine_edge_branches.py`](tests/test_engine_edge_branches.py) | 3 | Exercise FarmStateEngine scenario, intervention, and state-lineage branches. |
@@ -61,8 +62,8 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 55
-**Total test functions**: 217
+**Total test files**: 56
+**Total test functions**: 222
 
 ## Detailed File Index
 
@@ -133,7 +134,9 @@ A CI test verifies that this file is kept up to date.
 - **`test_hardening_upload_content_sniffing_and_text_encoding`**: No description
 - **`test_health_openapi_and_auth_rbac`**: Health & OpenAPI are public; protected routes enforce 401 and RBAC 403.
 - **`test_postgis_audit_and_job_queue`**: Append-only AuditRepo and PostgresJobQueue enqueue/claim/complete on real PostGIS.
+- **`test_postgis_audit_rows_are_durable_and_append_only`**: No description
 - **`test_postgis_property_plot_crud_and_idempotency`**: Create & list property + GeoJSON plot against real PostGIS with Idempotency-Key.
+- **`test_privacy_consent_export_delete_round_trip_on_postgis`**: Real API lifecycle covers consent, category review, byte export, deletion and tombstone.
 - **`test_v2_10_operation_adapter_is_routed_and_missing_adapter_is_not_fabricated`**: No description
 
 ### [`tests/test_api_entrypoints.py`](tests/test_api_entrypoints.py)
@@ -222,6 +225,13 @@ A CI test verifies that this file is kept up to date.
 
 - **`test_optimization_job_uses_supplied_payoff_and_returns_selected_option`**: No description
 - **`test_simulation_job_runs_native_engine_on_supplied_weather`**: No description
+
+### [`tests/test_document_review.py`](tests/test_document_review.py)
+*No description*
+
+- **`test_ocr_candidates_are_low_confidence_and_never_auto_confirmed`**: No description
+- **`test_soil_csv_uses_soil_fields_and_requires_confirmation`**: No description
+- **`test_water_and_yield_history_have_distinct_category_mappings`**: No description
 
 ### [`tests/test_dummy_agents.py`](tests/test_dummy_agents.py)
 *tests/test_dummy_agents.py*
