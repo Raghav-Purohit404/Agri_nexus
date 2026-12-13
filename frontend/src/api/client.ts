@@ -41,6 +41,31 @@ export async function listDocuments(token: string, propertyId: string): Promise<
   return result.documents as Record<string, unknown>[];
 }
 
+export async function parseDocument(token: string, documentId: string): Promise<Record<string, unknown>> {
+  const result = await request(`/documents/${encodeURIComponent(documentId)}/parse`, token, { method: 'POST', body: '{}' });
+  if (!result || Array.isArray(result) || typeof result !== 'object') throw new Error('Invalid document parser response.');
+  return result as Record<string, unknown>;
+}
+export async function confirmDocument(token: string, documentId: string, confirmations: Record<string, unknown>[]): Promise<Record<string, unknown>> {
+  const result = await request(`/documents/${encodeURIComponent(documentId)}/confirm`, token, { method: 'POST', body: JSON.stringify({ confirmations }) });
+  if (!result || Array.isArray(result) || typeof result !== 'object') throw new Error('Invalid document confirmation response.');
+  return result as Record<string, unknown>;
+}
+export async function deleteDocument(token: string, documentId: string): Promise<void> {
+  await request(`/documents/${encodeURIComponent(documentId)}`, token, { method: 'DELETE' });
+}
+export async function recordPrivacyConsent(token: string, purpose: string, granted: boolean): Promise<void> {
+  await request('/privacy/consent', token, { method: 'POST', body: JSON.stringify({ purpose, granted }) });
+}
+export async function exportPrivacyData(token: string): Promise<Record<string, unknown>> {
+  const result = await request('/privacy/export', token);
+  if (!result || Array.isArray(result) || typeof result !== 'object') throw new Error('Invalid privacy export.');
+  return result as Record<string, unknown>;
+}
+export async function deletePrivacyData(token: string): Promise<void> {
+  await request('/privacy/data', token, { method: 'DELETE' });
+}
+
 export interface FarmCreatePayload {
   name: string;
   country_iso: string;
