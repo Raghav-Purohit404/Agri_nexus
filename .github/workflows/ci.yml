@@ -46,11 +46,21 @@ jobs:
           echo "FARM_TWIN_RATE_LIMIT_PER_MIN=1000" >> "$GITHUB_ENV"
           echo "RATE_LIMIT_PER_MIN=1000" >> "$GITHUB_ENV"
       - run: docker build -t farm-twin-mypy:ci .
-      - run: >-
+      - name: Enforce measured full-package mypy ceiling
+        run: >-
           docker run --rm --entrypoint python farm-twin-mypy:ci
-          tools/check_mypy_baseline.py --max-errors 227
-          farm_twin/core farm_twin/domain farm_twin/state farm_twin/models farm_twin/api
-      - run: alembic upgrade head
+          tools/check_mypy_baseline.py --max-errors 401 farm_twin
+      - name: Enforce per-package mypy ratchets
+        run: |
+          docker run --rm --entrypoint python farm-twin-mypy:ci tools/check_mypy_baseline.py --max-errors 0 farm_twin/core
+          docker run --rm --entrypoint python farm-twin-mypy:ci tools/check_mypy_baseline.py --max-errors 0 farm_twin/domain
+          docker run --rm --entrypoint python farm-twin-mypy:ci tools/check_mypy_baseline.py --max-errors 18 farm_twin/state
+          docker run --rm --entrypoint python farm-twin-mypy:ci tools/check_mypy_baseline.py --max-errors 82 farm_twin/models
+          docker run --rm --entrypoint python farm-twin-mypy:ci tools/check_mypy_baseline.py --max-errors 17 farm_twin/calibration
+          docker run --rm --entrypoint python farm-twin-mypy:ci tools/check_mypy_baseline.py --max-errors 11 farm_twin/emulator
+          docker run --rm --entrypoint python farm-twin-mypy:ci tools/check_mypy_baseline.py --max-errors 181 farm_twin/api
+          docker run --rm --entrypoint python farm-twin-mypy:ci tools/check_mypy_baseline.py --max-errors 10 farm_twin/mlops
+          docker run --rm --entrypoint python farm-twin-mypy:ci tools/check_mypy_baseline.py --max-errors 10 farm_twin/agents      - run: alembic upgrade head
       - run: pytest -q
       - uses: actions/setup-node@v4
         with:

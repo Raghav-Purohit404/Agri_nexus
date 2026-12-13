@@ -125,7 +125,7 @@
 ### [TYPES] TYPES AND LINT: core mypy cleanup, CI ratchet, Ruff findings
 - **Tier**: T2 | **Status**: PARTIAL
 - **Key Files**: `tools/check_mypy_baseline.py`, `tests/test_mypy_baseline.py`, `.github/workflows/ci.yml`, `pyproject.toml`
-- **Exact Next Step**: Continue reducing diagnostics within the targeted modules, then expand checked module groups and lower the CI ceiling only after a measured passing run.
+- **Exact Next Step**: Reduce state/models/calibration/emulator/api/mlops/agents diagnostics batch by batch, lowering CI ceilings only after a measured Docker pass.
 
 ### [COVERAGE] COVERAGE: raise whole-package branch and statement evidence toward 75 percent
 - **Tier**: T2 | **Status**: PARTIAL

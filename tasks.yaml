@@ -592,10 +592,10 @@ tasks:
   - tests/test_mypy_baseline.py
   - .github/workflows/ci.yml
   - pyproject.toml
-  pytest: 'Docker mypy 1.18.2 on core/domain/state/models/api: 227 diagnostics; checker passed at maximum 227. Full-package mypy is not claimed. Native Windows mypy remains blocked by Application Control.'
+  pytest: 'Docker mypy 1.18.2/Python 3.11, source mounted from workspace: full package 401 diagnostics; measured package diagnostics core 0, domain 0, state 18, models 82, calibration 17, emulator 11, api 181, mlops 10, agents 10. Counts overlap through imports.'
   date: '2026-12-13'
-  evidence: 'Targeted Docker baseline reduced from 249 to 227 diagnostics; CI ceiling set to measured 227. Ruff passed for farm_twin, migrations, tests, and tools.'
-  next_step: 'Continue reducing diagnostics within the targeted modules, then expand checked module groups and lower the CI ceiling only after a measured passing run.'
+  evidence: 'Full package baseline measured at 401; CI full-package ceiling set to 401 and per-package ceilings set to measured counts. Core/domain are already zero. Native Windows mypy remains blocked by Application Control; batch counts include imported dependencies.'
+  next_step: 'Reduce state/models/calibration/emulator/api/mlops/agents diagnostics batch by batch, lowering CI ceilings only after a measured Docker pass.'
 - id: COVERAGE
   wave: FINAL
   title: 'COVERAGE: raise whole-package branch and statement evidence toward 75 percent'
