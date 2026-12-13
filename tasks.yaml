@@ -210,7 +210,7 @@ tasks:
   tier: T1
   status: PARTIAL
   coded: true
-  tested: PARTIAL
+  tested: true
   integrated: true
   validated: false
   key_files:
@@ -220,9 +220,9 @@ tasks:
   - farm_twin/gis/sentinel.py
   - farm_twin/data/README.md
   - farm_twin/gis/README.md
-  pytest: '3 live fixture contract tests passed; Open-Meteo and NASA POWER adapters parsed real HTTP 200 responses; SoilGrids null handling verified'
-  date: '2026-11-30'
-  next_step: 'Acquire Agmarknet API key/resource ID and IMD registered files; diagnose SoilGrids provider timeout; implement Sentinel-2 5-day Savitzky-Golay smoothing'
+  pytest: 'Provider resilience, recorded response fixtures, NASA missing sentinel, ingestion and live readiness/PostGIS: 10 passed; Ruff passed. Existing Open-Meteo/NASA live capture is separately recorded; no live requests in this item.'
+  date: '2026-12-13'
+  next_step: 'Complete direct operational verification when provider availability and credentials permit; obtain Agmarknet API key/resource id and registered IMD NetCDF files/variable mapping.'
 - id: W3-HYD
   wave: WAVE_3
   title: 'HYDRAULICS: Emitter q=k*h^x, Hazen-Williams, EU, pump kW/energy, dual-Kc

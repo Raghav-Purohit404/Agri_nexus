@@ -22,14 +22,17 @@ TESTS: recorded-fixture tests; -999 -> MISSING; blender picks station over gridd
 
 from __future__ import annotations
 
+import hashlib
+import json
 import math
 from datetime import date
 from typing import Any
 
-import httpx
+import httpx  # noqa: F401 - keeps provider transport patchable for adapter contract tests
 
+from farm_twin.core.errors import MissingDataError
 from farm_twin.core.provenance import imported, missing
-from farm_twin.data.providers.base import ProviderKind, ProviderMeta, WeatherFrame
+from farm_twin.data.providers.base import ProviderKind, ProviderMeta, WeatherFrame, request_json
 
 
 def wind_10m_to_2m(u10_ms: float) -> float:
@@ -66,12 +69,11 @@ class OpenMeteoProvider:
         self.timeout_s = timeout_s
 
     def _request(self, url: str, params: dict[str, Any]) -> dict[str, Any]:
-        response = httpx.get(url, params=params, timeout=self.timeout_s)
-        response.raise_for_status()
-        return response.json()
+        return request_json(url, params=params, timeout_s=self.timeout_s)
 
     def _frame(self, payload: dict[str, Any]) -> WeatherFrame:
         daily = payload.get("daily", {})
+        dataset_id = hashlib.sha256(json.dumps(payload, sort_keys=True, default=str).encode()).hexdigest()
         times = daily.get("time", [])
         rows = []
         provenance = {}
@@ -102,7 +104,7 @@ class OpenMeteoProvider:
                         if name == "rh_mean_pct"
                         else "m/s",
                         method="open-meteo-reanalysis" if "generationtime_ms" in payload else "open-meteo",
-                        quality_flags=["gridded_reanalysis"],
+                        dataset_id=dataset_id, quality_flags=["gridded_reanalysis"],
                     )
                 ) if value is not None else provenance.setdefault(name, []).append(
                     missing("unknown", "provider value missing")
@@ -110,7 +112,7 @@ class OpenMeteoProvider:
             if row.get("u10_ms") is not None:
                 row["u2_ms"] = row["u10_ms"] * 4.87 / __import__("math").log(67.8 * 10 - 5.42)
             rows.append(row)
-        return WeatherFrame(rows=rows, provenance=provenance, quality_flags=["gridded_reanalysis"])
+        return WeatherFrame(rows=rows, provenance=provenance, quality_flags=["gridded_reanalysis"], dataset_id=dataset_id)
 
     def fetch_daily(
         self, lon: float, lat: float, start: date, end: date, *, variables: list[str] | None = None
@@ -171,7 +173,7 @@ class NasaPowerProvider:
     def fetch_daily(
         self, lon: float, lat: float, start: date, end: date, *, variables: list[str] | None = None
     ) -> WeatherFrame:
-        response = httpx.get(
+        payload = request_json(
             self.url,
             params={
                 "parameters": ",".join(self.parameters),
@@ -183,10 +185,9 @@ class NasaPowerProvider:
                 "format": "JSON",
                 "time-standard": "UTC",
             },
-            timeout=self.timeout_s,
+            timeout_s=self.timeout_s,
         )
-        response.raise_for_status()
-        payload = response.json()
+        dataset_id = hashlib.sha256(json.dumps(payload, sort_keys=True, default=str).encode()).hexdigest()
         block = payload.get("properties", {}).get("parameter", {})
         units = payload.get("parameters", {})
         rows_by_day: dict[str, dict[str, Any]] = {}
@@ -213,7 +214,7 @@ class NasaPowerProvider:
                         if name == "rh_mean_pct"
                         else "m/s",
                         method="nasa-power-daily",
-                        quality_flags=["gridded_reanalysis", f"provider_unit:{unit or 'unknown'}"],
+                        dataset_id=dataset_id, quality_flags=["gridded_reanalysis", f"provider_unit:{unit or 'unknown'}"],
                     )
                     if val is not None
                     else missing("unknown", "NASA POWER missing sentinel")
@@ -226,8 +227,59 @@ class NasaPowerProvider:
             rows=sorted(rows_by_day.values(), key=lambda r: r["date"]),
             provenance=prov,
             quality_flags=["gridded_reanalysis"],
-            dataset_id=None,
+            dataset_id=dataset_id,
         )
 
     def fetch_forecast(self, *args: Any, **kwargs: Any) -> WeatherFrame:
         raise NotImplementedError("NASA POWER does not expose the forecast provider contract")
+
+
+class ImdFileProvider:
+    """Explicitly mapped local IMD NetCDF adapter; no files means NOT_CONFIGURED.
+
+    Variable names are supplied by configuration and coordinates must be named
+    `lat` and `lon`; this avoids guessing among IMD release-specific formats.
+    """
+
+    def __init__(self, data_dir: str, variable_map: dict[str, str] | None = None, timeout_s: float = 30):
+        from pathlib import Path
+
+        self.data_dir = Path(data_dir)
+        self.variable_map = variable_map or {}
+        self.timeout_s = timeout_s
+        self.meta = ProviderMeta(name="imd_files", kind=ProviderKind.WEATHER, license="IMD terms apply", temporal_res="daily", suitable_for_calibration=False, suitable_for_validation=False, notes="Registered user-provided gridded files; mapping and licence review required")
+
+    @property
+    def status(self) -> str:
+        if not self.data_dir.is_dir() or not any(self.data_dir.glob("*.nc")) or not self.variable_map:
+            return "NOT_CONFIGURED"
+        return "CONFIGURED"
+
+    def fetch_daily(self, lon: float, lat: float, start: date, end: date, *, variables: list[str] | None = None) -> WeatherFrame:
+        if self.status != "CONFIGURED":
+            raise MissingDataError("IMD is NOT_CONFIGURED: registered NetCDF files and an explicit variable map are required")
+        import xarray as xr
+
+        files = sorted(self.data_dir.glob("*.nc"))
+        rows_by_date: dict[str, dict[str, Any]] = {}
+        provenance: dict[str, list[Any]] = {}
+        for file_path in files:
+            with xr.open_dataset(file_path) as dataset:
+                if not {"lat", "lon"}.issubset(dataset.coords) or "time" not in dataset.coords:
+                    raise ValueError("IMD NetCDF requires explicit lat, lon, and time coordinates")
+                cell = dataset.sel(lat=lat, lon=lon, method="nearest")
+                for canonical, source_variable in self.variable_map.items():
+                    if source_variable not in cell:
+                        continue
+                    series = cell[source_variable]
+                    for stamp, raw_value in zip(series.time.values, series.values):
+                        day = str(stamp)[:10]
+                        obs_date = date.fromisoformat(day)
+                        if start <= obs_date <= end:
+                            value = None if not math.isfinite(float(raw_value)) else float(raw_value)
+                            rows_by_date.setdefault(day, {"date": obs_date})[canonical] = value
+                            provenance.setdefault(canonical, []).append(imported(value, "mm" if canonical == "rain_mm" else "degC", method=f"imd_file:{file_path.name}", dataset_id=None, quality_flags=["gridded_imd"]) if value is not None else missing("unknown", "IMD grid value missing"))
+        return WeatherFrame(rows=sorted(rows_by_date.values(), key=lambda row: row["date"]), provenance=provenance, quality_flags=["gridded_imd"])
+
+    def fetch_forecast(self, *args: Any, **kwargs: Any) -> WeatherFrame:
+        raise NotImplementedError("IMD file adapter exposes historical gridded observations only")

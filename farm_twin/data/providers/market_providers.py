@@ -15,15 +15,17 @@ TESTS: unit conversion; AR(1) simulation reproduces the sample mean/variance wit
 from __future__ import annotations
 
 import os
+import hashlib
+import json
 from datetime import date
 from pathlib import Path
 from typing import Any
 
 import pandas as pd
-import httpx
+import httpx  # noqa: F401 - keeps provider transport patchable for adapter contract tests
 
 from farm_twin.core.errors import MissingDataError
-from farm_twin.data.providers.base import ProviderKind, ProviderMeta
+from farm_twin.data.providers.base import ProviderKind, ProviderMeta, request_json
 
 
 class AgmarknetProvider:
@@ -36,14 +38,18 @@ class AgmarknetProvider:
         notes="API resource identifier and schema require current data.gov.in confirmation",
     )
 
-    def __init__(self, resource_id: str | None = None, api_key_env: str = "DATA_GOV_IN_API_KEY"):
+    def __init__(self, resource_id: str | None = None, api_key_env: str = "AGMARKNET_API_KEY"):
         self.resource_id = resource_id or os.getenv("AGMARKNET_RESOURCE_ID")
         self.api_key = os.getenv(api_key_env)
 
+    @property
+    def configured(self) -> bool:
+        return bool(self.resource_id and self.api_key)
+
     def fetch_prices(self, commodity: str, market: str, start: date, end: date) -> list[dict[str, Any]]:
-        if not self.resource_id or not self.api_key:
+        if not self.configured:
             raise MissingDataError("Agmarknet requires a verified resource ID and data.gov.in API key")
-        response = httpx.get(
+        payload = request_json(
             f"https://api.data.gov.in/resource/{self.resource_id}",
             params={
                 "api-key": self.api_key,
@@ -53,14 +59,15 @@ class AgmarknetProvider:
                 "filters[arrival_date]": f"{start:%d/%m/%Y}-{end:%d/%m/%Y}",
                 "limit": 1000,
             },
-            timeout=30,
+            timeout_s=30,
         )
-        response.raise_for_status()
-        records = response.json().get("records", [])
+        records = payload.get("records", [])
+        dataset_id = hashlib.sha256(json.dumps(payload, sort_keys=True, default=str).encode()).hexdigest()
         for row in records:
             for key in ("modal_price", "min_price", "max_price"):
                 if key in row and row[key] not in (None, ""):
                     row[key + "_inr_per_tonne"] = float(row[key]) * 10
+            row["_provenance"] = {"source": "IMPORTED", "method": "agmarknet_api", "dataset_id": dataset_id}
         return records
 
 

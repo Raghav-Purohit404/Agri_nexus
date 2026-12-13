@@ -15,10 +15,13 @@ from __future__ import annotations
 
 from typing import Any
 
-import httpx
+import hashlib
+import json
+
+import httpx  # noqa: F401 - keeps provider transport patchable for adapter contract tests
 
 from farm_twin.core.provenance import Uncertainty, estimated, missing
-from farm_twin.data.providers.base import ProviderKind, ProviderMeta
+from farm_twin.data.providers.base import ProviderKind, ProviderMeta, request_json
 
 
 class SoilGridsProvider:
@@ -85,11 +88,18 @@ class SoilGridsProvider:
             + [("depth", d) for d in self.depths]
             + [("value", v) for v in ("mean", "Q0.05", "Q0.95")]
         )
-        response = httpx.get(self.url, params=params, timeout=self.timeout_s)
-        response.raise_for_status()
+        payload = request_json(self.url, params=dict(params), timeout_s=self.timeout_s)
+        dataset_id = hashlib.sha256(json.dumps(payload, sort_keys=True, default=str).encode()).hexdigest()
+        estimates = self.parse(payload)
+        for rows in estimates.values():
+            for row in rows:
+                quantified = row.get("value")
+                if quantified is not None:
+                    quantified.prov.dataset_id = dataset_id
         return {
-            "raw": response.json(),
-            "estimates": self.parse(response.json()),
+            "raw": payload,
+            "estimates": estimates,
+            "dataset_id": dataset_id,
             "quality_flags": ["regional_prior_low_confidence_arid"],
         }
 

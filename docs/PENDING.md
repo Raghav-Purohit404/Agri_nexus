@@ -25,7 +25,7 @@
 ### [W2-C] INGESTION: Provider live verification, report ingestion, Sentinel-2 mixed-pixel policy & HALO hook
 - **Tier**: T1 | **Status**: PARTIAL
 - **Key Files**: `farm_twin/data/providers/weather_providers.py`, `farm_twin/data/providers/soil_providers.py`, `farm_twin/data/ingestion/soil_report.py`, `farm_twin/gis/sentinel.py`, `farm_twin/data/README.md`, `farm_twin/gis/README.md`
-- **Exact Next Step**: Acquire Agmarknet API key/resource ID and IMD registered files; diagnose SoilGrids provider timeout; implement Sentinel-2 5-day Savitzky-Golay smoothing
+- **Exact Next Step**: Complete direct operational verification when provider availability and credentials permit; obtain Agmarknet API key/resource id and registered IMD NetCDF files/variable mapping.
 
 ## Wave: WAVE_3
 

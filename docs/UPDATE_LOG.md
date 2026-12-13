@@ -1,9 +1,15 @@
 # RESUME_HERE
 last_completed_task: Item 0 baseline reconciliation for finish-all-except-HALO pass; initial working tree clean and five prior requested item commits present.
-in_progress_task: Item 5 external provider adapters. Do not implement HALO internals.
+in_progress_task: Item 6 DSSAT adapter/container boundary. Do not implement HALO internals.
 next_3_tasks: generate independently sourced season blocks and rerun D1 with year-blocked uncertainty; make E1-E4 input-driven and importers/providers reproducible; close product/security/ops/type/coverage and HALO seam tests without implementing HALO.
 blockers / needs-developer-decision: Full-package coverage remains 61% (target 75%); targeted mypy remains 227 diagnostics; scientific field validation is unavailable; OCR is low-confidence/manual-confirmation only; external provider availability depends on credentials and provider service health. Stack remains running.
-last_updated: 2026-12-13 22:25:00 +05:30
+last_updated: 2026-12-13 22:20:24 +05:30
+
+### Item 5 — provider retry, provenance and unavailable states (2026-12-13)
+- `tests/test_provider_resilience.py tests/test_live_provider_fixtures.py tests/test_ingestion.py tests/test_readiness.py`: 10 passed; provider Ruff check passed; provider package compileall passed. Tests include real PostGIS readiness.
+- Added bounded three-attempt retry for transient HTTP/network failures across Open-Meteo, NASA POWER, SoilGrids and Agmarknet. Missing/null values remain MISSING; weather/soil raw response hashes now anchor provenance. Added explicit IMD local NetCDF adapter requiring configured files and a supplied variable map, and Agmarknet configured state now matches `.env.example` key names.
+- Agmarknet and IMD are NOT CONFIGURED without credentials/files. No live calls in this item. Existing captured Open-Meteo/NASA/SoilGrids results are in `docs/provider_verification.md`; they do not establish current live availability.
+- Remaining real inputs: Agmarknet API key/resource ID and registered IMD files plus variable definitions.
 
 ### Item 4 — review-first tabular importers and templates (2026-12-13)
 - `tests/test_tabular_import.py tests/test_document_review.py tests/test_ingestion.py`: 10 passed; Ruff passed.

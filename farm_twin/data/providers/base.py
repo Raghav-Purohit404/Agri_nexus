@@ -25,6 +25,8 @@ from datetime import date
 from enum import Enum
 import json
 import time
+
+import httpx
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -152,3 +154,31 @@ class CircuitBreaker:
         self.failures += 1
         if self.failures >= self.failure_threshold:
             self.opened_at = time.time()
+
+
+def request_json(url: str, *, params: dict[str, Any], timeout_s: float, attempts: int = 3) -> dict[str, Any]:
+    """GET JSON with bounded retries for timeouts, network and transient HTTP failures."""
+    if attempts < 1:
+        raise ValueError("attempts must be positive")
+    last_error: Exception | None = None
+    for attempt in range(attempts):
+        try:
+            response = httpx.get(url, params=params, timeout=timeout_s)
+            try:
+                response.raise_for_status()
+            except httpx.HTTPStatusError as exc:
+                if exc.response.status_code not in {408, 425, 429} and exc.response.status_code < 500:
+                    raise
+                last_error = exc
+            else:
+                payload = response.json()
+                if not isinstance(payload, dict):
+                    raise ValueError("provider response must be a JSON object")
+                return payload
+        except (httpx.TimeoutException, httpx.NetworkError) as exc:
+            last_error = exc
+        if attempt + 1 < attempts:
+            time.sleep(min(0.25 * (2**attempt), 2.0))
+    if last_error is not None:
+        raise last_error
+    raise RuntimeError("provider request failed without a response")
