@@ -1,9 +1,15 @@
 # RESUME_HERE
 last_completed_task: Item 0 baseline reconciliation for finish-all-except-HALO pass; initial working tree clean and five prior requested item commits present.
-in_progress_task: Item 7 product mobile/desktop, offline queue, i18n and accessibility gaps. Do not implement HALO internals.
+in_progress_task: Item 8 security acceptance and remaining controls. Do not implement HALO internals.
 next_3_tasks: generate independently sourced season blocks and rerun D1 with year-blocked uncertainty; make E1-E4 input-driven and importers/providers reproducible; close product/security/ops/type/coverage and HALO seam tests without implementing HALO.
 blockers / needs-developer-decision: Full-package coverage remains 61% (target 75%); targeted mypy remains 227 diagnostics; scientific field validation is unavailable; OCR is low-confidence/manual-confirmation only; external provider availability depends on credentials and provider service health. Stack remains running.
-last_updated: 2026-12-13 22:20:24 +05:30
+last_updated: 2026-12-13 22:29:04 +05:30
+
+### Item 7 — frontend session queue, language control and live checks (2026-12-13)
+- Frontend unit suite: 46 passed; `pnpm --dir frontend build`: TypeScript check and Vite production build passed. Full desktop/mobile Playwright matrix before adding the language case: 23 passed, 1 expected skip; both serious/critical axe scans passed. Added focused live Hindi language-switch check: 1 passed.
+- Added offline zone-save queue using browser sessionStorage only, without credentials; newest edit replaces older unsent update per plot; online replay removes only successful updates. Unit tests exercise queuing, replay, preservation of failed records and no token persistence.
+- Added paired English/Hindi message keys and a working language preference toggle for planner headline/navigation/primary actions. i18n remains PARTIAL: other App, FarmSetup and document review text is still English. Mobile and desktop geometry work covered by existing matrix; optimizer continues to show NOT CONFIGURED without evidence-backed inputs.
+- Accessibility: existing live axe run reported no serious/critical violations. Final full Playwright rerun remains for item 15 after subsequent UI changes.
 
 ### Item 6 — optional DSSAT availability smoke boundary (2026-12-13)
 - `tests/test_dssat_availability.py tests/test_crop_library.py`: 7 passed; Ruff passed; `docker compose config --quiet`: passed.

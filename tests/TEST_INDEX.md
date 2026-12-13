@@ -25,10 +25,12 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_demo_seed.py`](tests/test_demo_seed.py) | 1 | Idempotent demonstration seed integration tests; these use the real PostGIS container. |
 | [`tests/test_demo_workers.py`](tests/test_demo_workers.py) | 3 | Real scientific worker handlers operate only on supplied forcings and payoffs. |
 | [`tests/test_document_review.py`](tests/test_document_review.py) | 3 | No description |
+| [`tests/test_dssat_availability.py`](tests/test_dssat_availability.py) | 1 | No description |
 | [`tests/test_dummy_agents.py`](tests/test_dummy_agents.py) | 1 | tests/test_dummy_agents.py |
 | [`tests/test_emulator.py`](tests/test_emulator.py) | 3 | tests/test_emulator.py |
 | [`tests/test_engine_edge_branches.py`](tests/test_engine_edge_branches.py) | 3 | Exercise FarmStateEngine scenario, intervention, and state-lineage branches. |
 | [`tests/test_evaporation_reference.py`](tests/test_evaporation_reference.py) | 2 | Daily soil evaporation comparison against the pinned AquaCrop reference. |
+| [`tests/test_experiment_manifests.py`](tests/test_experiment_manifests.py) | 3 | No description |
 | [`tests/test_experiment_reproduction_honesty.py`](tests/test_experiment_reproduction_honesty.py) | 1 | Historical E1-E4 scripts must never emit their former fabricated metrics. |
 | [`tests/test_golden_pv.py`](tests/test_golden_pv.py) | 3 | Solar-position regression checks against the retained Jodhpur reference fixture. |
 | [`tests/test_halo_integration.py`](tests/test_halo_integration.py) | 2 | Boundary tests for the intentionally unimplemented HALO package. |
@@ -48,9 +50,10 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_persistence_repositories.py`](tests/test_persistence_repositories.py) | 1 | Restart-proof repositories exercised against the real PostGIS database. |
 | [`tests/test_personalization.py`](tests/test_personalization.py) | 10 | tests/test_personalization.py |
 | [`tests/test_pilot_protocol.py`](tests/test_pilot_protocol.py) | 5 | Tests for the W6-C pilot protocol MVP. |
-| [`tests/test_promotion_gate.py`](tests/test_promotion_gate.py) | 7 | tests/test_promotion_gate.py |
+| [`tests/test_promotion_gate.py`](tests/test_promotion_gate.py) | 8 | tests/test_promotion_gate.py |
+| [`tests/test_provider_resilience.py`](tests/test_provider_resilience.py) | 2 | No description |
 | [`tests/test_readiness.py`](tests/test_readiness.py) | 1 | No description |
-| [`tests/test_real_aquacrop_emulator_benchmark.py`](tests/test_real_aquacrop_emulator_benchmark.py) | 5 | Tests for the reproducible real AquaCrop emulator benchmark helpers. |
+| [`tests/test_real_aquacrop_emulator_benchmark.py`](tests/test_real_aquacrop_emulator_benchmark.py) | 7 | Tests for the reproducible real AquaCrop emulator benchmark helpers. |
 | [`tests/test_root_depth_reference.py`](tests/test_root_depth_reference.py) | 2 | Root growth bounds for the crop season engine. |
 | [`tests/test_runtime_config.py`](tests/test_runtime_config.py) | 4 | No description |
 | [`tests/test_runtime_services.py`](tests/test_runtime_services.py) | 1 | Runtime authentication and API persistence are integration-tested with real PostGIS. |
@@ -59,12 +62,13 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_soil_kriging.py`](tests/test_soil_kriging.py) | 2 | tests/test_soil_kriging.py |
 | [`tests/test_spacing.py`](tests/test_spacing.py) | 7 | tests/test_spacing.py |
 | [`tests/test_stress_reference.py`](tests/test_stress_reference.py) | 3 | Water stress threshold adjustment tests against AquaCrop-OSPy. |
+| [`tests/test_tabular_import.py`](tests/test_tabular_import.py) | 3 | No description |
 | [`tests/test_test_index_freshness.py`](tests/test_test_index_freshness.py) | 1 | tests/test_test_index_freshness.py |
 | [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 57
-**Total test functions**: 226
+**Total test files**: 61
+**Total test functions**: 238
 
 ## Detailed File Index
 
@@ -242,6 +246,11 @@ A CI test verifies that this file is kept up to date.
 - **`test_soil_csv_uses_soil_fields_and_requires_confirmation`**: No description
 - **`test_water_and_yield_history_have_distinct_category_mappings`**: No description
 
+### [`tests/test_dssat_availability.py`](tests/test_dssat_availability.py)
+*No description*
+
+- **`test_dssat_smoke_is_not_run_without_binary_and_never_autoswitches`**: No description
+
 ### [`tests/test_dummy_agents.py`](tests/test_dummy_agents.py)
 *tests/test_dummy_agents.py*
 
@@ -266,6 +275,13 @@ A CI test verifies that this file is kept up to date.
 
 - **`test_native_daily_et0_is_the_reference_et_forcing`**: No description
 - **`test_tunis_wheat_initial_daily_evaporation_matches_reference`**: No description
+
+### [`tests/test_experiment_manifests.py`](tests/test_experiment_manifests.py)
+*No description*
+
+- **`test_manifest_hashes_labeled_synthetic_inputs_and_resolves_paths`**: No description
+- **`test_manifest_rejects_hash_mismatch_and_path_escape`**: No description
+- **`test_missing_manifest_runners_do_not_emit_metrics`**: No description
 
 ### [`tests/test_experiment_reproduction_honesty.py`](tests/test_experiment_reproduction_honesty.py)
 *Historical E1-E4 scripts must never emit their former fabricated metrics.*
@@ -417,6 +433,7 @@ A CI test verifies that this file is kept up to date.
 ### [`tests/test_promotion_gate.py`](tests/test_promotion_gate.py)
 *tests/test_promotion_gate.py*
 
+- **`test_candidate_without_previous_promoted_parameter_set_is_not_promoted`**: No description
 - **`test_crps_closed_form_zero_error`**: Closed-form Gaussian CRPS at y == mu equals sigma * (2/sqrt(2*pi) - 1/sqrt(pi)) ~ 0.2337*sigma.
 - **`test_gate_fair_crps_uses_identical_season_blocks_and_refuses_mismatch`**: No description
 - **`test_gate_rejects_missing_comparison_evidence_and_failed_safety_criteria`**: No description
@@ -424,6 +441,12 @@ A CI test verifies that this file is kept up to date.
 - **`test_lifecycle_duplicate_rejection_and_rollback_preconditions`**: No description
 - **`test_loso_requires_two_seasons_and_fair_compare_checks_counts`**: No description
 - **`test_promotion_gate_criteria_and_loso`**: Candidate must achieve CRPS <= 0.95*parent, no RMSE > +10%, coverage in [0.80, 0.97].
+
+### [`tests/test_provider_resilience.py`](tests/test_provider_resilience.py)
+*No description*
+
+- **`test_agmarknet_and_imd_are_explicitly_not_configured_without_inputs`**: No description
+- **`test_open_meteo_retries_transient_network_errors_and_preserves_missing`**: No description
 
 ### [`tests/test_readiness.py`](tests/test_readiness.py)
 *No description*
@@ -435,9 +458,11 @@ A CI test verifies that this file is kept up to date.
 
 - **`test_calibrated_multiplier_fit_excludes_nontraining_season`**: No description
 - **`test_calibrated_multiplier_prediction_interval_uses_posterior_draws`**: No description
+- **`test_forward_year_folds_keep_future_seasons_out_of_training`**: No description
 - **`test_paired_skill_score_bootstrap_uses_matched_simulator_outcomes_and_seed`**: No description
 - **`test_real_benchmark_design_is_seeded_and_within_crop_bounds`**: No description
 - **`test_season_features_use_only_the_selected_seasons_daily_forcing`**: No description
+- **`test_year_blocked_skill_interval_resamples_whole_paired_year_blocks`**: No description
 
 ### [`tests/test_root_depth_reference.py`](tests/test_root_depth_reference.py)
 *Root growth bounds for the crop season engine.*
@@ -498,6 +523,13 @@ A CI test verifies that this file is kept up to date.
 - **`test_cold_transpiration_stress_is_bounded_and_matches_reference_curve`**: No description
 - **`test_et0_adjustment_changes_stress_threshold_at_high_et0`**: No description
 - **`test_et0_adjustment_preserves_no_stress_threshold_at_low_et0`**: No description
+
+### [`tests/test_tabular_import.py`](tests/test_tabular_import.py)
+*No description*
+
+- **`test_csv_import_is_review_only_and_hashes_source`**: No description
+- **`test_out_of_range_and_missing_required_units_are_rejected`**: No description
+- **`test_price_and_tariff_are_required_configurable_values_with_review_provenance`**: No description
 
 ### [`tests/test_test_index_freshness.py`](tests/test_test_index_freshness.py)
 *tests/test_test_index_freshness.py*

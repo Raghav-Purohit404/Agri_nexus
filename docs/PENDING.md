@@ -80,8 +80,8 @@
 
 ### [W5-A] FRONTEND: React production UI, demo mode banner, split tool, plant spacing & drip views, a11y
 - **Tier**: T2 | **Status**: PASS1
-- **Key Files**: `frontend/src/App.tsx`, `frontend/src/components/`, `frontend/README.md`
-- **Exact Next Step**: Finish upload retry/history and accessibility acceptance beyond the executed matrix; collect field usability evidence; optimizer stays NOT CONFIGURED without measured payoff/capex inputs
+- **Key Files**: `frontend/src/App.tsx`, `frontend/src/components/`, `frontend/src/api/offlineQueue.ts`, `frontend/src/i18n.ts`, `frontend/tests/unit/api/offlineQueue.test.ts`, `frontend/tests/unit/i18n.test.ts`, `frontend/README.md`
+- **Exact Next Step**: Translate remaining App/FarmSetup/document workflow strings to Hindi; rerun full 25-case Playwright matrix after that; finish upload retry/history and field usability evidence. Optimizer stays NOT CONFIGURED without measured payoff/capex inputs.
 
 ### [W5-B] FARM COACH: Welcome, situation questionnaire, Today screen, voice/text, PWA, PDF stake-out sheet
 - **Tier**: T2 | **Status**: PARTIAL

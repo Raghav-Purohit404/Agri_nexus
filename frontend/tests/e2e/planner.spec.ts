@@ -216,3 +216,9 @@ test('passes serious and critical axe checks on the live planner', async ({ page
   const scan = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(scan.violations.filter(item => item.impact === 'serious' || item.impact === 'critical')).toEqual([]);
 });
+test('language switch updates planner navigation and headline in Hindi', async ({ page }) => {
+  await page.getByRole('button', { name: 'Change language' }).click();
+  await expect(page.getByRole('heading', { name: 'बेहतर मौसम के लिए जगह बनाएं।' })).toBeVisible();
+  await expect(page.getByText('खेत की योजना')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Change language' })).toBeVisible();
+});

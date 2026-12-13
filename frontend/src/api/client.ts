@@ -1,5 +1,6 @@
 import type { Layout, PlotDTO } from './types';
 import { readApiJson } from './runtime';
+import { enqueueZoneSave, replayZoneSaveQueue } from './offlineQueue';
 
 const base = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? 'http://127.0.0.1:8000/api/v1';
 
@@ -163,10 +164,28 @@ export async function loadWorkspace(token: string): Promise<{ plots: PlotDTO[]; 
   return { plots, layouts, providerStatus };
 }
 
-export async function saveZones(token: string, plotId: string, layout: Layout): Promise<void> {
+async function putZones(token: string, plotId: string, zones: Layout['zones']): Promise<void> {
   await request(`/plots/${encodeURIComponent(plotId)}/zones`, token, {
-    method: 'PUT', body: JSON.stringify({ zones: layout.zones }),
+    method: 'PUT', body: JSON.stringify({ zones }),
   });
+}
+
+export async function saveZones(token: string, plotId: string, layout: Layout): Promise<'saved' | 'queued'> {
+  try {
+    await putZones(token, plotId, layout.zones);
+    return 'saved';
+  } catch (error) {
+    const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+    if (offline || error instanceof TypeError) {
+      enqueueZoneSave({ plotId, zones: layout.zones });
+      return 'queued';
+    }
+    throw error;
+  }
+}
+
+export async function flushZoneSaveQueue(token: string): Promise<void> {
+  await replayZoneSaveQueue((plotId, zones) => putZones(token, plotId, zones));
 }
 
 export async function evaluatePlot(token: string, plotId: string): Promise<Record<string, unknown>> {
