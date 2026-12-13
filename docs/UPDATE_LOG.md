@@ -1,9 +1,15 @@
 # RESUME_HERE
 last_completed_task: Item 0 baseline reconciliation for finish-all-except-HALO pass; initial working tree clean and five prior requested item commits present.
-in_progress_task: Item 4 CSV/XLSX importers, validators and data templates. Do not implement HALO internals.
+in_progress_task: Item 5 external provider adapters. Do not implement HALO internals.
 next_3_tasks: generate independently sourced season blocks and rerun D1 with year-blocked uncertainty; make E1-E4 input-driven and importers/providers reproducible; close product/security/ops/type/coverage and HALO seam tests without implementing HALO.
 blockers / needs-developer-decision: Full-package coverage remains 61% (target 75%); targeted mypy remains 227 diagnostics; scientific field validation is unavailable; OCR is low-confidence/manual-confirmation only; external provider availability depends on credentials and provider service health. Stack remains running.
-last_updated: 2026-12-13 22:15:00 +05:30
+last_updated: 2026-12-13 22:25:00 +05:30
+
+### Item 4 — review-first tabular importers and templates (2026-12-13)
+- `tests/test_tabular_import.py tests/test_document_review.py tests/test_ingestion.py`: 10 passed; Ruff passed.
+- Added CSV and XLSX/XLSM parsing for soil report, water analysis, yield history, tariffs, mandi prices, PAR, canopy and soil-moisture series. Validation includes required fields, physical ranges, ISO dates, texture sum and depth ordering; all rows retain source hash, `IMPORTED` provenance and `PENDING_CONFIRMATION`. Missing price/tariff values remain null/NOT MEASURED. Header templates are under `docs/data_templates/`.
+- Pinned `openpyxl==3.1.5` for XLSX. XLSX execution NOT RUN: `ImportError: No module named 'openpyxl'` in `.venv311`; exact future command after dependency setup: `python -m pytest tests/test_tabular_import.py -q` (CSV tests ran).
+- No imported value is automatically committed as an observation. OCR is still low-confidence/manual confirmation per existing tests.
 
 ### Item 3 — E1-E4 manifest validation and execution boundary (2026-12-13)
 - Tests first: initial test collection failed because the requested module did not exist; implementation followed. `tests/test_experiment_manifests.py tests/test_experiment_reproduction_honesty.py`: 7 passed. Ruff passed.
