@@ -1,11 +1,14 @@
 {
   "base_url": "http://127.0.0.1:8000",
   "concurrency": 10,
+  "duration_seconds": 2.3273559999652207,
   "failure_count": 0,
   "failures": [],
-  "p50_ms": 36.473600019235164,
-  "p95_ms": 137.1689600200625,
-  "p99_ms": 143.82711995043798,
+  "measured_finished_at_utc": "2026-12-13T17:14:25.612111+00:00",
+  "measured_started_at_utc": "2026-12-13T17:14:23.284490+00:00",
+  "p50_ms": 221.82815009728074,
+  "p95_ms": 354.3345299549401,
+  "p99_ms": 371.8958560400644,
   "paths": [
     "/api/v1/health",
     "/api/v1/openapi.json"

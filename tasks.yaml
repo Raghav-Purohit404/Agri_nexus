@@ -549,6 +549,7 @@ tasks:
   - tools/load_test_api.py
   - tools/gen_release_notes.py
   - tests/test_hardening.py
+  - tests/test_load_test_api.py
   - tests/test_security_controls.py
   - tests/test_secrets_scan.py
   - tests/test_sbom.py
@@ -556,7 +557,7 @@ tasks:
   - docs/sbom.cdx.json
   pytest: 'Security/SBOM/hardening tests: 10 passed; focused real-PostGIS API security selection: 8 passed; Ruff passed; license audit clean; heuristic repository secret scan clean; pip check clean; 131-component SBOM generated. pip-audit NOT RUN: command absent.'
   date: '2026-12-13'
-  evidence: 'PostgreSQL-backed shared request limiter, append-only durable audit, and privacy consent/export/delete with tombstoned plot deletion were exercised against real PostGIS. Security review and production deployment are not claimed.'
+  evidence: 'PostgreSQL shared limiter, durable append-only audit and privacy lifecycle tested on PostGIS; verified custom-format backup/restore to isolated DB with 76 tables; local health/OpenAPI p95 measured at 354.33 ms with 100/100 success. CI includes frontend build/unit/browser matrix; hosted workflow not run. Security review and production deployment are not claimed.'
   next_step: 'Install/run an approved vulnerability scanner, provision operational malware scanning and retention policy, and complete threat-model and production recovery review. Current upload path fails closed without scanner.'
 - id: FINAL-HALO
   wave: FINAL

@@ -1,9 +1,16 @@
 # RESUME_HERE
 last_completed_task: Item 0 baseline reconciliation for finish-all-except-HALO pass; initial working tree clean and five prior requested item commits present.
-in_progress_task: Item 10 CI, backup/restore, runbooks and measured API load. Do not implement HALO internals.
+in_progress_task: Item 11 full-package Docker mypy baseline and ratchets. Do not implement HALO internals.
 next_3_tasks: generate independently sourced season blocks and rerun D1 with year-blocked uncertainty; make E1-E4 input-driven and importers/providers reproducible; close product/security/ops/type/coverage and HALO seam tests without implementing HALO.
 blockers / needs-developer-decision: Full-package coverage remains 61% (target 75%); targeted mypy remains 227 diagnostics; scientific field validation is unavailable; OCR is low-confidence/manual-confirmation only; external provider availability depends on credentials and provider service health. Stack remains running.
-last_updated: 2026-12-13 22:39:01 +05:30
+last_updated: 2026-12-13 22:45:11 +05:30
+
+### Item 10 — CI, real backup/restore and API latency sample (2026-12-13)
+- `tests/test_load_test_api.py`: 1 passed; Ruff passed; `.github/workflows/ci.yml` parsed as YAML; `docker compose config --quiet` and license audit passed. Hosted GitHub CI was NOT RUN.
+- CI now upgrades PostGIS before Python tests, creates process-only ephemeral test secrets, installs the pinned frontend toolchain, runs frontend unit/build, installs Chromium and executes desktop/mobile Playwright against the authenticated PostGIS API. Workflow syntax is locally checked only.
+- Windows `scripts/backup_restore.ps1` performed a real backup/restore round trip against the running PostGIS 16 container; isolated restore had 76 tables, PostGIS 3.4 and migration `0006_privacy_tombstones`. Test-only restore database and dump were removed afterward; source DB and stack remain running.
+- Load artifact `docs/load_test_result.json`: 100 requests to health/OpenAPI, concurrency 10, 100/100 success, duration 2.33 s; p50 221.83 ms, p95 354.33 ms, p99 371.90 ms. This is not representative of authenticated writes, simulation load or production topology.
+- Runbooks `docs/runbooks/restore.md` and `docs/runbooks/deploy.md` now state the measured recovery and request scope.
 
 ### Item 9 — agent safety and checkpoint restart evidence (2026-12-13)
 - `tests/test_agent_checkpoint_restart.py tests/test_agents.py tests/test_agents_deep.py tests/test_runtime_services.py`: 24 passed in 59.82 s, including real PostGIS-backed runtime behavior. Follow-up focused agent tests after lint cleanup: 23 passed. Ruff passed.

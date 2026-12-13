@@ -18,3 +18,14 @@
 7. Observe errors, latency, database health, and model identity during rollout. Halt promotion and follow the rollback runbook if gates fail.
 
 The API defaults do not supply a production identity provider or durable rate limiter. Confirm those controls before public exposure.
+
+
+## Measured local API latency sample
+
+On 2026-12-13, `tools/load_test_api.py` sent 100 requests (50 each to `/api/v1/health`
+and `/api/v1/openapi.json`) at concurrency 10 against the local API. All 100 requests
+succeeded; measured p50 was 221.83 ms, p95 354.33 ms, p99 371.90 ms, total request
+batch duration 2.33 s. Raw measurements and UTC start/finish are in
+`docs/load_test_result.json`. This endpoint mix excludes authenticated writes, database
+contention, scientific simulations and production topology; do not treat it as a
+production capacity result.

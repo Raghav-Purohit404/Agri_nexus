@@ -8,6 +8,7 @@ import json
 import os
 import statistics
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
@@ -17,6 +18,8 @@ from urllib.request import urlopen
 def measure_api(base_url: str, paths: list[str], *, requests_per_path: int = 50, concurrency: int = 10) -> dict[str, Any]:
     if requests_per_path <= 0 or concurrency <= 0 or not paths:
         raise ValueError("paths, request count, and concurrency must be positive")
+    measured_started_at = datetime.now(timezone.utc)
+    started_perf = time.perf_counter()
     latencies: list[float] = []
     failures: list[dict[str, Any]] = []
 
@@ -36,6 +39,8 @@ def measure_api(base_url: str, paths: list[str], *, requests_per_path: int = 50,
     work = (path for path in paths for _ in range(requests_per_path))
     with concurrent.futures.ThreadPoolExecutor(max_workers=concurrency) as pool:
         list(pool.map(request, work))
+    duration_seconds = time.perf_counter() - started_perf
+    measured_finished_at = datetime.now(timezone.utc)
     ordered = sorted(latencies)
 
     def percentile(value: float) -> float | None:
@@ -48,6 +53,9 @@ def measure_api(base_url: str, paths: list[str], *, requests_per_path: int = 50,
 
     return {
         "base_url": base_url,
+        "measured_started_at_utc": measured_started_at.isoformat(),
+        "measured_finished_at_utc": measured_finished_at.isoformat(),
+        "duration_seconds": duration_seconds,
         "paths": paths,
         "requests_per_path": requests_per_path,
         "concurrency": concurrency,

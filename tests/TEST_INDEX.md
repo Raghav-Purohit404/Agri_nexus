@@ -40,6 +40,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_ingestion.py`](tests/test_ingestion.py) | 4 | tests/test_ingestion.py |
 | [`tests/test_job_worker_postgis.py`](tests/test_job_worker_postgis.py) | 1 | PostgreSQL-backed worker loop integration checks. |
 | [`tests/test_live_provider_fixtures.py`](tests/test_live_provider_fixtures.py) | 3 | Contract checks over genuine provider responses captured from Jodhpur queries. |
+| [`tests/test_load_test_api.py`](tests/test_load_test_api.py) | 1 | No description |
 | [`tests/test_migrations.py`](tests/test_migrations.py) | 3 | tests/test_migrations.py |
 | [`tests/test_ml.py`](tests/test_ml.py) | 5 | No description |
 | [`tests/test_mlops.py`](tests/test_mlops.py) | 7 | No description |
@@ -71,8 +72,8 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 65
-**Total test functions**: 246
+**Total test files**: 66
+**Total test functions**: 247
 
 ## Detailed File Index
 
@@ -345,6 +346,11 @@ A CI test verifies that this file is kept up to date.
 - **`test_live_nasa_power_response_parses_units_and_wind`**: No description
 - **`test_live_open_meteo_response_parses_two_daily_rows`**: No description
 - **`test_live_soilgrids_null_is_not_promoted_to_an_estimate`**: No description
+
+### [`tests/test_load_test_api.py`](tests/test_load_test_api.py)
+*No description*
+
+- **`test_load_measure_reports_success_percentiles`**: No description
 
 ### [`tests/test_migrations.py`](tests/test_migrations.py)
 *tests/test_migrations.py*

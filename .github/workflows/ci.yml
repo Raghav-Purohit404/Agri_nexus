@@ -31,16 +31,55 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: python -m pip install --upgrade pip
-      - run: python -m pip install -e ".[dev,validation,app,agents,planning]"
+      - run: python -m pip install -e ".[dev,validation,app,agents,planning,learning]"
       - run: python -m pip check
       - run: python tools/check_halo_docstrings.py
       - run: python tools/gen_test_index.py --check
       - run: python tools/gen_status.py && git diff --exit-code docs/STATUS.md docs/PENDING.md
       - run: ruff check farm_twin migrations tests tools
+      - name: Create ephemeral test secrets
+        run: |
+          echo "FARM_TWIN_JWT_SECRET=$(python -c 'import secrets; print(secrets.token_urlsafe(48))')" >> "$GITHUB_ENV"
+          echo "FARMTWIN_APPROVAL_SECRET=$(python -c 'import secrets; print(secrets.token_urlsafe(48))')" >> "$GITHUB_ENV"
+          echo "FARM_TWIN_AUDIT_KEY=$(python -c 'import secrets; print(secrets.token_urlsafe(48))')" >> "$GITHUB_ENV"
+          echo "FARM_TWIN_SESSION_SECRET=$(python -c 'import secrets; print(secrets.token_urlsafe(48))')" >> "$GITHUB_ENV"
+          echo "FARM_TWIN_RATE_LIMIT_PER_MIN=1000" >> "$GITHUB_ENV"
+          echo "RATE_LIMIT_PER_MIN=1000" >> "$GITHUB_ENV"
       - run: docker build -t farm-twin-mypy:ci .
       - run: >-
           docker run --rm --entrypoint python farm-twin-mypy:ci
           tools/check_mypy_baseline.py --max-errors 227
           farm_twin/core farm_twin/domain farm_twin/state farm_twin/models farm_twin/api
-      - run: pytest -q
       - run: alembic upgrade head
+      - run: pytest -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install pinned pnpm and frontend dependencies
+        run: |
+          corepack enable
+          corepack prepare pnpm@11.25.0 --activate
+          pnpm --dir frontend install --frozen-lockfile
+      - run: pnpm --dir frontend test
+      - run: pnpm --dir frontend build
+      - run: pnpm --dir frontend exec playwright install --with-deps chromium
+      - name: Seed demo and start authenticated API
+        run: |
+          export FARM_TWIN_DB__URL=postgresql+psycopg://farm_twin:farm_twin_local_dev@localhost:5432/farm_twin
+          export FARM_TWIN_JWT_SECRET="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
+          export FARMTWIN_APPROVAL_SECRET="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
+          export FARM_TWIN_AUDIT_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
+          export FARM_TWIN_SESSION_SECRET="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
+          export FARM_TWIN_RATE_LIMIT_PER_MIN=1000
+          export RATE_LIMIT_PER_MIN=1000
+          export LLM_PROVIDER=fake
+          python scripts/seed_demo.py
+          nohup python -m uvicorn farm_twin.api.runtime:app --host 127.0.0.1 --port 8000 >/tmp/farm-twin-api.log 2>&1 &
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:8000/ready >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/farm-twin-api.log
+          exit 1
+      - name: Run desktop and mobile Playwright matrix
+        run: pnpm --dir frontend test:e2e
