@@ -1,0 +1,67 @@
+{
+  "pdf": "docs\\book\\Farm_Twin_Vol1_System.pdf",
+  "page_count": 127,
+  "sample_seed": 20261214,
+  "sample_pages": [
+    119,
+    120,
+    121,
+    123,
+    125,
+    127
+  ],
+  "rendered_page_pngs": [
+    "docs/book/qa/ch12/page-0005-005.png",
+    "docs/book/qa/ch12/page-0010-010.png",
+    "docs/book/qa/ch12/page-0012-012.png",
+    "docs/book/qa/ch12/page-0040-040.png",
+    "docs/book/qa/ch12/page-0044-044.png",
+    "docs/book/qa/ch12/page-0113-113.png",
+    "docs/book/qa/ch12/page-0119-119.png",
+    "docs/book/qa/ch12/page-0120-120.png",
+    "docs/book/qa/ch12/page-0121-121.png",
+    "docs/book/qa/ch12/page-0123-123.png",
+    "docs/book/qa/ch12/page-0125-125.png",
+    "docs/book/qa/ch12/page-0127-127.png"
+  ],
+  "sample_ink_density": {
+    "page-0005-005.png": 14.53,
+    "page-0010-010.png": 11.88,
+    "page-0012-012.png": 12.92,
+    "page-0040-040.png": 11.78,
+    "page-0044-044.png": 10.32,
+    "page-0113-113.png": 13.32,
+    "page-0119-119.png": 12.31,
+    "page-0120-120.png": 13.79,
+    "page-0121-121.png": 11.99,
+    "page-0123-123.png": 12.14,
+    "page-0125-125.png": 10.95,
+    "page-0127-127.png": 10.64
+  },
+  "font_names": [
+    "/AAAAAA+DejaVuSans",
+    "/BAAAAA+DejaVuSerif",
+    "/CAAAAA+DejaVuSansMono",
+    "/DAAAAA+ArialMT",
+    "/EAAAAA+KaTeX_Main-Regular",
+    "/F151",
+    "/F30",
+    "/F31",
+    "/F46",
+    "/F49",
+    "/F6",
+    "/F7",
+    "/FAAAAA+KaTeX_Math-Italic",
+    "/GAAAAA+KaTeX_Size2-Regular",
+    "/HAAAAA+KaTeX_AMS-Regular",
+    "/IAAAAA+KaTeX_Caligraphic-Regular",
+    "/JAAAAA+KaTeX_Size1-Regular"
+  ],
+  "fonts_missing_embedded_program": [],
+  "pdf_outline_present": true,
+  "checks": {
+    "page_floor": "NOT CHECKED HERE; see volume acceptance ledger",
+    "visual_inspection": "manual image review required",
+    "overflows": "NOT AUTOMATICALLY MEASURED"
+  }
+}
