@@ -16,9 +16,9 @@ Last updated: 2026-12-14 Asia/Kolkata
 |---|---|---:|---|---|
 | ch01 | PASS | 14 | book lint pass; `python -m pytest -q tests/test_book_tools.py`: 6 passed; PDF visual QA 6/14 selected pages; embedded-font check 0 missing | `5e4cc1465b8f654a3b178cc56d1c45689b29f522` |
 | ch02 | PASS | 12 (volume pages 15–26) | book lint pass; `python -m pytest -q tests/test_book_tools.py`: 6 passed; PDF visual QA 6 pages; embedded-font check 0 missing | `ff8e86cbddce558c9b65ae260b2b8849b8baa316` |
-| ch03 | PASS | 10 (volume pages 27–36) | book lint pass; `python -m pytest -q tests/test_book_tools.py`: 7 passed; PDF visual QA 6 pages; embedded-font check 0 missing | pending this commit |
+| ch03 | PASS | 10 (volume pages 27–36) | book lint pass; `python -m pytest -q tests/test_book_tools.py`: 7 passed; PDF visual QA 6 pages; embedded-font check 0 missing | `39fcca10f06edc5c3b64c46e261ce4a9d529f75b` |
 | ch04 | PASS | 10 (volume pages 37–46) | book lint pass; `python -m pytest -q tests/test_book_tools.py`: 7 passed; PDF visual QA 6 pages; embedded-font check 0 missing | `09686add2166dc3e32286a4091fc8ff09c38109f` |
-| ch05 | PASS | 10 (volume pages 47–56) | book lint pass; `python -m pytest -q tests/test_book_tools.py`: 7 passed; PDF visual QA 6 pages; embedded-font check 0 missing | pending this commit |
+| ch05 | PASS | 10 (volume pages 47–56) | book lint pass; `python -m pytest -q tests/test_book_tools.py`: 7 passed; PDF visual QA 6 pages; embedded-font check 0 missing | `39fcca10f06edc5c3b64c46e261ce4a9d529f75b` |
 | ch06–ch25 | NOT STARTED | NOT MEASURED | NOT RUN | — |
 
 ## RESUME_HERE

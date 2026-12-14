@@ -1,0 +1,39 @@
+{
+  "pdf": "docs\\book\\smoke\\book_pipeline_smoke.pdf",
+  "page_count": 3,
+  "sample_seed": 20261214,
+  "sample_pages": [
+    1,
+    2,
+    3
+  ],
+  "rendered_page_pngs": [
+    "docs/book/qa/book_pipeline_smoke/page-0001-1.png",
+    "docs/book/qa/book_pipeline_smoke/page-0002-2.png",
+    "docs/book/qa/book_pipeline_smoke/page-0003-3.png",
+    "docs/book/qa/book_pipeline_smoke/page-0004-4.png"
+  ],
+  "sample_ink_density": {
+    "page-0001-1.png": 11.33,
+    "page-0002-2.png": 11.87,
+    "page-0003-3.png": 7.97,
+    "page-0004-4.png": 3.56
+  },
+  "font_names": [
+    "/AAAAAA+DejaVuSans",
+    "/BAAAAA+DejaVuSerif",
+    "/CAAAAA+DejaVuSansMono",
+    "/F12",
+    "/F15",
+    "/F16",
+    "/F6",
+    "/F7"
+  ],
+  "fonts_missing_embedded_program": [],
+  "pdf_outline_present": true,
+  "checks": {
+    "page_floor": "NOT CHECKED HERE; see volume acceptance ledger",
+    "visual_inspection": "manual image review required",
+    "overflows": "NOT AUTOMATICALLY MEASURED"
+  }
+}
