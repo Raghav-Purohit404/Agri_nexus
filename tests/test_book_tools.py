@@ -87,3 +87,11 @@ def test_history_table_can_preserve_exact_commit_subjects() -> None:
 
     chapter = ROOT / "docs/book/chapters/17_history.md"
     assert not any("unresolved placeholder marker" in issue for issue in lint([chapter]))
+
+
+def test_volume_builder_includes_lab_contract_and_hints() -> None:
+    from tools.build_book import make_volume_html
+
+    html, _ = make_volume_html(2)
+    assert "Lab 18.1 — Change of variables" in html
+    assert "Graded hints" in html

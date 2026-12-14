@@ -206,6 +206,19 @@ def make_volume_html(volume: int) -> tuple[str, int]:
         opener_html = render_markdown(opener, chapter.parent, number)
         rendered = render_markdown(content, chapter.parent, number)
         body.append(f'<article id="{chapter.stem}" class="chapter-opener" data-title="{html.escape(title_ch)}"><div class="chapter-number">{number}</div><h1>{html.escape(title_ch)}</h1>{opener_html}</article><article class="chapter-body">{rendered}</article>')
+        if number:
+            lab_prefix = f"lab{int(number)}_"
+            for lab_dir in sorted((BOOK / "labs").glob(f"{lab_prefix}*")):
+                readme = lab_dir / "README.md"
+                if not readme.is_file():
+                    continue
+                lab_text = readme.read_text(encoding="utf-8")
+                lab_html = render_markdown(lab_text, lab_dir, number)
+                hint_path = lab_dir / "hints.md"
+                hint_html = ""
+                if hint_path.is_file():
+                    hint_html = '<section class="callout hint"><h4>Graded hints</h4>' + render_markdown(hint_path.read_text(encoding="utf-8"), lab_dir, number) + '</section>'
+                body.append(f'<article class="lab" id="{lab_dir.name}">{lab_html}{hint_html}</article>')
     for appendix in appendix_paths:
         content = appendix.read_text(encoding="utf-8")
         content = re.sub(r"^# .*$", "", content, count=1, flags=re.M)
