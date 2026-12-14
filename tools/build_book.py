@@ -185,7 +185,7 @@ def extract_opener(text: str) -> tuple[str, str]:
 def wrap_document(title: str, body: str) -> str:
     css = CSS.read_text(encoding="utf-8")
     css += "\n" + HtmlFormatter(style="friendly").get_style_defs(".highlight")
-    css += "\n.gutter{display:inline-grid;color:#819087;text-align:right;margin-right:10px;user-select:none}.ln{display:block}.highlight{display:inline}.code-card .highlight span{white-space:pre-wrap}.code-card pre{padding-right:7pt}"
+    css += "\n.gutter{display:none}.ln{display:block}.highlight{display:inline-block;vertical-align:top}.code-card .highlight span{white-space:pre-wrap}.code-card pre{padding-right:7pt}"
     return f"<!doctype html><html><head><meta charset='utf-8'><title>{html.escape(title)}</title><link rel='stylesheet' href='theme/katex/katex.min.css'><style>{css}</style><script defer src='theme/katex/katex.min.js'></script><script defer src='theme/katex/contrib/auto-render.min.js'></script><script defer>window.__BOOK_MATH_READY=new Promise((resolve,reject)=>{{document.addEventListener('DOMContentLoaded',()=>{{try{{renderMathInElement(document.body,{{delimiters:[{{left:'$$',right:'$$',display:true}},{{left:'\\\\[',right:'\\\\]',display:true}},{{left:'\\\\(',right:'\\\\)',display:false}}],throwOnError:true}});resolve()}}catch(error){{reject(error)}}}})}})</script></head><body>{body}</body></html>"
 
 
@@ -263,3 +263,5 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+

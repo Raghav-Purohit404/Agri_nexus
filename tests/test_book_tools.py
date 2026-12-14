@@ -73,3 +73,10 @@ def test_only_sample_lab_is_currently_catalogued_and_complete() -> None:
     for name in ("README.md", "starter.py", "test_lab.py", "hints.md"):
         assert (lab / name).is_file()
 
+
+
+def test_code_listing_uses_source_range_without_misaligned_gutter() -> None:
+    from tools.build_book import wrap_document
+
+    rendered = wrap_document("listing test", "<pre>source</pre>")
+    assert ".gutter{display:none}" in rendered
