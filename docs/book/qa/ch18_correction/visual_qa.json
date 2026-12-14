@@ -1,0 +1,55 @@
+{
+  "pdf": "docs\\book\\Farm_Twin_Vol2_HALO.pdf",
+  "page_count": 149,
+  "sample_seed": 20261214,
+  "sample_pages": [
+    4,
+    10,
+    18,
+    19,
+    22,
+    27
+  ],
+  "rendered_page_pngs": [
+    "docs/book/qa/ch18_correction/page-0004-004.png",
+    "docs/book/qa/ch18_correction/page-0010-010.png",
+    "docs/book/qa/ch18_correction/page-0018-018.png",
+    "docs/book/qa/ch18_correction/page-0019-019.png",
+    "docs/book/qa/ch18_correction/page-0022-022.png",
+    "docs/book/qa/ch18_correction/page-0027-027.png"
+  ],
+  "sample_ink_density": {
+    "page-0004-004.png": 13.23,
+    "page-0010-010.png": 13.17,
+    "page-0018-018.png": 9.07,
+    "page-0019-019.png": 13.53,
+    "page-0022-022.png": 9.69,
+    "page-0027-027.png": 9.75
+  },
+  "font_names": [
+    "/AAAAAA+DejaVuSans",
+    "/BAAAAA+DejaVuSerif",
+    "/CAAAAA+DejaVuSansMono",
+    "/DAAAAA+KaTeX_Math-Italic",
+    "/EAAAAA+KaTeX_Main-Regular",
+    "/F138",
+    "/F23",
+    "/F24",
+    "/F26",
+    "/F291",
+    "/F32",
+    "/F6",
+    "/F7",
+    "/FAAAAA+KaTeX_Size1-Regular",
+    "/GAAAAA+KaTeX_Caligraphic-Regular",
+    "/HAAAAA+KaTeX_Size3-Regular",
+    "/IAAAAA+KaTeX_AMS-Regular"
+  ],
+  "fonts_missing_embedded_program": [],
+  "pdf_outline_present": true,
+  "checks": {
+    "page_floor": "NOT CHECKED HERE; see volume acceptance ledger",
+    "visual_inspection": "manual image review required",
+    "overflows": "NOT AUTOMATICALLY MEASURED"
+  }
+}
