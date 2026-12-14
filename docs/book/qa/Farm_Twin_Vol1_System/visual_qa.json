@@ -1,14 +1,14 @@
 {
   "pdf": "docs\\book\\Farm_Twin_Vol1_System.pdf",
-  "page_count": 67,
+  "page_count": 77,
   "sample_seed": 20261214,
   "sample_pages": [
-    57,
-    59,
-    61,
-    63,
-    65,
-    67
+    68,
+    70,
+    71,
+    73,
+    75,
+    77
   ],
   "rendered_page_pngs": [
     "docs/book/qa/Farm_Twin_Vol1_System/page-0004-04.png",
@@ -48,7 +48,13 @@
     "docs/book/qa/Farm_Twin_Vol1_System/page-0061-61.png",
     "docs/book/qa/Farm_Twin_Vol1_System/page-0063-63.png",
     "docs/book/qa/Farm_Twin_Vol1_System/page-0065-65.png",
-    "docs/book/qa/Farm_Twin_Vol1_System/page-0067-67.png"
+    "docs/book/qa/Farm_Twin_Vol1_System/page-0067-67.png",
+    "docs/book/qa/Farm_Twin_Vol1_System/page-0068-68.png",
+    "docs/book/qa/Farm_Twin_Vol1_System/page-0070-70.png",
+    "docs/book/qa/Farm_Twin_Vol1_System/page-0071-71.png",
+    "docs/book/qa/Farm_Twin_Vol1_System/page-0073-73.png",
+    "docs/book/qa/Farm_Twin_Vol1_System/page-0075-75.png",
+    "docs/book/qa/Farm_Twin_Vol1_System/page-0077-77.png"
   ],
   "sample_ink_density": {
     "page-0004-04.png": 12.73,
@@ -88,7 +94,13 @@
     "page-0061-61.png": 11.88,
     "page-0063-63.png": 13.63,
     "page-0065-65.png": 9.91,
-    "page-0067-67.png": 0.96
+    "page-0067-67.png": 0.96,
+    "page-0068-68.png": 14.1,
+    "page-0070-70.png": 9.33,
+    "page-0071-71.png": 13.48,
+    "page-0073-73.png": 11.7,
+    "page-0075-75.png": 10.16,
+    "page-0077-77.png": 7.24
   },
   "font_names": [
     "/AAAAAA+DejaVuSans",
@@ -96,11 +108,11 @@
     "/CAAAAA+DejaVuSansMono",
     "/DAAAAA+ArialMT",
     "/EAAAAA+KaTeX_Main-Regular",
-    "/F145",
-    "/F24",
+    "/F146",
     "/F25",
-    "/F40",
-    "/F43",
+    "/F26",
+    "/F41",
+    "/F44",
     "/F6",
     "/F7",
     "/FAAAAA+KaTeX_Math-Italic",
