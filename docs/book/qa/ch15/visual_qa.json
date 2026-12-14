@@ -1,0 +1,55 @@
+{
+  "pdf": "docs\\book\\Farm_Twin_Vol1_System.pdf",
+  "page_count": 154,
+  "sample_seed": 20261214,
+  "sample_pages": [
+    145,
+    146,
+    147,
+    149,
+    151,
+    154
+  ],
+  "rendered_page_pngs": [
+    "docs/book/qa/ch15/page-0145-145.png",
+    "docs/book/qa/ch15/page-0146-146.png",
+    "docs/book/qa/ch15/page-0147-147.png",
+    "docs/book/qa/ch15/page-0149-149.png",
+    "docs/book/qa/ch15/page-0151-151.png",
+    "docs/book/qa/ch15/page-0154-154.png"
+  ],
+  "sample_ink_density": {
+    "page-0145-145.png": 12.16,
+    "page-0146-146.png": 13.27,
+    "page-0147-147.png": 13.19,
+    "page-0149-149.png": 14.19,
+    "page-0151-151.png": 12.67,
+    "page-0154-154.png": 6.63
+  },
+  "font_names": [
+    "/AAAAAA+DejaVuSans",
+    "/BAAAAA+DejaVuSerif",
+    "/CAAAAA+DejaVuSansMono",
+    "/DAAAAA+ArialMT",
+    "/EAAAAA+KaTeX_Main-Regular",
+    "/F152",
+    "/F33",
+    "/F34",
+    "/F49",
+    "/F52",
+    "/F6",
+    "/F7",
+    "/FAAAAA+KaTeX_Math-Italic",
+    "/GAAAAA+KaTeX_Size2-Regular",
+    "/HAAAAA+KaTeX_AMS-Regular",
+    "/IAAAAA+KaTeX_Caligraphic-Regular",
+    "/JAAAAA+KaTeX_Size1-Regular"
+  ],
+  "fonts_missing_embedded_program": [],
+  "pdf_outline_present": true,
+  "checks": {
+    "page_floor": "NOT CHECKED HERE; see volume acceptance ledger",
+    "visual_inspection": "manual image review required",
+    "overflows": "NOT AUTOMATICALLY MEASURED"
+  }
+}
