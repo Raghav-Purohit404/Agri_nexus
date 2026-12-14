@@ -1,9 +1,9 @@
 # RESUME_HERE
-last_completed_task: Item 14 non-HALO seams passed focused PostGIS/AquaCrop/EnKF tests; item 15 full run completed with 258 passed, 17 skipped, 3 xfailed; frontend 46 unit passes, build passed, Playwright 25 passed/1 expected skip.
+last_completed_task: Item 15 application handoff remains PARTIAL as recorded below; separate textbook deliverable completed 2026-12-14 with 25 chapters, two rendered PDFs (180 and 197 pages), 39 lab gates, 12 book tests, and final PDF visual/font QA. No application implementation status changed.
 in_progress_task: None. Edition 1 handoff is PARTIAL; stack remains running.
 next_3_tasks: Review the blockers in docs/PENDING.md before starting P09; obtain real pilot inputs and continue coverage/type ratchets. HALO internals remain owner-only.
 blockers / needs-developer-decision: Coverage 70% vs 75%; full reference 100-season target fails at 200.26 s; 10-year x 50 x 5 and 10k actual prior-range simulation NOT RUN due missing ten-year weather and accepted parameter draws. D1 emulator NOT PROMOTED. No agronomic field-validation evidence.
-last_updated: 2026-12-13 23:57:44 +05:30
+last_updated: 2026-12-14 15:53:24 +05:30
 
 ### Item 10 — CI, real backup/restore and API latency sample (2026-12-13)
 - `tests/test_load_test_api.py`: 1 passed; Ruff passed; `.github/workflows/ci.yml` parsed as YAML; `docker compose config --quiet` and license audit passed. Hosted GitHub CI was NOT RUN.

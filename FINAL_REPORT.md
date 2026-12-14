@@ -77,6 +77,20 @@ Items 0–15 were processed in order. Items 0–10 are recorded in the earlier d
 
 These inputs and pending scientific decisions are tracked in `docs/DEVELOPER_TODO.md`, `docs/PENDING.md`, and `docs/HALO_READINESS.md`.
 
+## Textbook deliverable update — 2026-12-14 15:51 Asia/Kolkata
+
+The two-volume textbook requested in the Codex session is complete and rendered:
+
+- `docs/book/Farm_Twin_Vol1_System.pdf`: 180 pages (minimum 180).
+- `docs/book/Farm_Twin_Vol2_HALO.pdf`: 197 pages (minimum 150).
+- Total: 377 pages (minimum 330).
+- Book lint passed on 25 chapters; 12 book tooling/signature tests passed; all 39 lab gates passed.
+- Both PDFs have outlines and embedded fonts. A 25-page visual sample per volume was rendered; each QA report lists zero unembedded font programs. Final PDF QA artifacts and checksums are recorded under `docs/book/qa/`.
+- SHA-256 — Volume 1: `b27d7f976ce8766c848b01dd27c564194e5cee07c0807f17fd504ffb554fb9f6`; Volume 2: `cbf3a71c1d25b9dfc57e9a7912bb7d7988c17fa3d4452ceaa41043107d1826a9`.
+- HALO internals remain untouched. The book's inference, quantum and agrivoltaics discussions do not claim operational or experimental validation beyond the evidence stated in `docs/book/BOOK_LEDGER.md` and `docs/book/OPEN_QUESTIONS.md`.
+
+This publishing update does not change the PARTIAL disposition of the Farm Twin application engineering report above.
+
 ## Item commit hashes
 
 The one-commit-per-item hashes are recorded in the chat item lines and git history. This report and the final ledger reconciliation are committed as item 15. Next implementation stage is **P09 — State Engine**, subject to the outstanding acceptance blockers and the developer-owned HALO boundary.

@@ -212,7 +212,12 @@ def make_volume_html(volume: int) -> tuple[str, int]:
                 readme = lab_dir / "README.md"
                 if not readme.is_file():
                     continue
-                lab_text = readme.read_text(encoding="utf-8")
+                # Two historical lab READMEs use CP-1252 punctuation. Decode the
+                # legacy encoding accurately instead of inserting replacement glyphs.
+                try:
+                    lab_text = readme.read_text(encoding="utf-8")
+                except UnicodeDecodeError:
+                    lab_text = readme.read_text(encoding="cp1252")
                 lab_html = render_markdown(lab_text, lab_dir, number)
                 hint_path = lab_dir / "hints.md"
                 hint_html = ""
