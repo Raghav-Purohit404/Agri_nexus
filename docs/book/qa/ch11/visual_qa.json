@@ -1,0 +1,57 @@
+{
+  "pdf": "docs\\book\\Farm_Twin_Vol1_System.pdf",
+  "page_count": 118,
+  "sample_seed": 20261214,
+  "sample_pages": [
+    108,
+    109,
+    110,
+    112,
+    114,
+    118
+  ],
+  "rendered_page_pngs": [
+    "docs/book/qa/ch11/page-0108-108.png",
+    "docs/book/qa/ch11/page-0109-109.png",
+    "docs/book/qa/ch11/page-0110-110.png",
+    "docs/book/qa/ch11/page-0112-112.png",
+    "docs/book/qa/ch11/page-0114-114.png",
+    "docs/book/qa/ch11/page-0117-117.png",
+    "docs/book/qa/ch11/page-0118-118.png"
+  ],
+  "sample_ink_density": {
+    "page-0108-108.png": 13.13,
+    "page-0109-109.png": 12.01,
+    "page-0110-110.png": 12.52,
+    "page-0112-112.png": 13.37,
+    "page-0114-114.png": 11.85,
+    "page-0117-117.png": 4.22,
+    "page-0118-118.png": 2.87
+  },
+  "font_names": [
+    "/AAAAAA+DejaVuSans",
+    "/BAAAAA+DejaVuSerif",
+    "/CAAAAA+DejaVuSansMono",
+    "/DAAAAA+ArialMT",
+    "/EAAAAA+KaTeX_Main-Regular",
+    "/F150",
+    "/F29",
+    "/F30",
+    "/F45",
+    "/F48",
+    "/F6",
+    "/F7",
+    "/FAAAAA+KaTeX_Math-Italic",
+    "/GAAAAA+KaTeX_Size2-Regular",
+    "/HAAAAA+KaTeX_AMS-Regular",
+    "/IAAAAA+KaTeX_Caligraphic-Regular",
+    "/JAAAAA+KaTeX_Size1-Regular"
+  ],
+  "fonts_missing_embedded_program": [],
+  "pdf_outline_present": true,
+  "checks": {
+    "page_floor": "NOT CHECKED HERE; see volume acceptance ledger",
+    "visual_inspection": "manual image review required",
+    "overflows": "NOT AUTOMATICALLY MEASURED"
+  }
+}
