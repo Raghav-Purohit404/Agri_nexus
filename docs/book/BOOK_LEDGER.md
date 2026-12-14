@@ -13,7 +13,7 @@ Last updated: 2026-12-14 11:29 Asia/Kolkata
 
 | ID | Status | Pages | Tests / QA | Commit |
 |---|---|---:|---|---|
-| ch01 | PASS | 14 | book lint pass; book-tool tests 6 passed; visual QA 6 pages; 0 missing embedded fonts | `5e4cc1465b8f654a3b178cc56d1c45689b29f522` |
+| ch01 | PASS | 11 (volume pages 4–14; pages 1–3 are front matter) | book lint pass; book-tool tests 6 passed; visual QA 6 pages; 0 missing embedded fonts | `5e4cc1465b8f654a3b178cc56d1c45689b29f522` |
 | ch02 | PASS | 12 (volume pages 15–26) | book lint pass; book-tool tests 6 passed; visual QA 6 pages; 0 missing embedded fonts | `ff8e86cbddce558c9b65ae260b2b8849b8baa316` |
 | ch03 | PASS | 10 (volume pages 27–36) | book lint pass; book-tool tests 7 passed; visual QA 6 pages; 0 missing embedded fonts | `12bf175c0bdad17cb4833d128b14b64cb6c7e36b` |
 | ch04 | PASS | 10 (volume pages 37–46) | book lint pass; book-tool tests 7 passed; visual QA 6 pages; 0 missing embedded fonts | `09686add2166dc3e32286a4091fc8ff09c38109f` |
