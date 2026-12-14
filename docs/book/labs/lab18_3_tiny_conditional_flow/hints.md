@@ -1,0 +1,1 @@
+Hint 1: context predicts the conditional center. Hint 2: `coef=lstsq([1,context],theta)` and `theta=mu(context)+scale*z`. Hint 3 (outline): `design=column_stack([ones,x]); coef=lstsq(design,y); residual=y-design@coef` (outline only).

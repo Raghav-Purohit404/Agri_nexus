@@ -1,0 +1,1 @@
+Hint 1: CRPS rewards closeness and penalizes spread. Hint 2: use an `(m,m)` pairwise difference matrix; diagonal contributes zero. Hint 3 (outline): `first=mean(abs(samples-y)); pair=sum(abs(x[:,None]-x[None,:])); return first-pair/(2*m*(m-1))` (outline only).

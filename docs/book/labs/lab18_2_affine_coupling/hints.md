@@ -1,0 +1,1 @@
+Hint 1: keep one partition fixed. Hint 2: `y=x*exp(s)+t`, inverse `(y-t)*exp(-s)`. Hint 3 (outline): `active=~mask; y=where(active,transformed,x); logdet=sum(where(active,s,0),axis=-1)` (outline only).

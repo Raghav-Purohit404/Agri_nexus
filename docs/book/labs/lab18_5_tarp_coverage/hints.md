@@ -1,0 +1,1 @@
+Hint 1: coverage is a proportion of true values inside intervals. Hint 2: equal-tail bounds use `(1-level)/2`; distance rank uses `mean(draw_distance <= truth_distance)`. Hint 3 (outline): `lo,hi=quantile(draws,[q,1-q],axis=sample_axis); coverage=mean((truth>=lo)&(truth<=hi))` (outline only).

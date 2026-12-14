@@ -1,0 +1,1 @@
+Hint 1: one rank per replicate and parameter. Hint 2: count draws below truth; ties need an explicit rule. Hint 3 (outline): `less=(draws<truth[:,None,:]).sum(axis=1); equal=...; rank=less+equal//2` (outline only).
