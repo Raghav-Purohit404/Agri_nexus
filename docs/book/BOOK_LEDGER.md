@@ -19,7 +19,9 @@ Last updated: 2026-12-14 11:29 Asia/Kolkata
 | ch04 | PASS | 10 (volume pages 37–46) | book lint pass; book-tool tests 7 passed; visual QA 6 pages; 0 missing embedded fonts | `09686add2166dc3e32286a4091fc8ff09c38109f` |
 | ch05 | PASS | 10 (volume pages 47–56) | book lint pass; book-tool tests 7 passed; visual QA 6 pages; 0 missing embedded fonts | `39fcca10f06edc5c3b64c46e261ce4a9d529f75b` |
 | ch06 | PASS | 11 (volume pages 57–67) | chapter lint pass; book-tool tests 7 passed; both labs: starter fail/reference pass/mutant caught; visual QA 6 pages; 0 missing embedded fonts | pending this commit |
-| ch07–ch25 | NOT STARTED | NOT MEASURED | NOT RUN | — |
+| ch07 | PASS | 10 (volume pages 68–77) | lint passed; book-tool tests 7 passed; lab 7.1 starter fail/reference pass/mutant caught; visual QA 6 pages; 0 missing embedded fonts | `44da9db7879e3616feea3c740f9a782262926a0e` |
+| ch08 | PASS | 10 (volume pages 78–87) | lint passed; book-tool tests 7 passed; both labs starter fail/reference pass/mutant caught; visual QA 6 pages; 0 missing embedded fonts | pending this commit |
+| ch09–ch25 | NOT STARTED | NOT MEASURED | NOT RUN | — |
 
 ## RESUME_HERE
 
