@@ -47,14 +47,14 @@ def inline(text: str) -> str:
     return text
 
 
-def render_markdown(text: str, source_dir: Path) -> str:
+def render_markdown(text: str, source_dir: Path, equation_prefix: str | None = None) -> str:
     text = re.sub(r"\{\{include:([^}]+)}}", lambda m: render_markdown((ROOT / m.group(1)).read_text(encoding="utf-8"), (ROOT / m.group(1)).parent), text)
     lines = text.splitlines()
     out: list[str] = []
     i = 0
     equation = 0
     chapter = re.match(r"(\d+)_", source_dir.name)
-    equation_prefix = chapter.group(1) if chapter else "A"
+    equation_prefix = equation_prefix or (chapter.group(1) if chapter else "A")
     while i < len(lines):
         line = lines[i]
         if not line.strip():
@@ -203,13 +203,13 @@ def make_volume_html(volume: int) -> tuple[str, int]:
         number = match.group(1) if match else ""
         content = re.sub(r"^# .*$", "", content, count=1, flags=re.M)
         opener, content = extract_opener(content)
-        opener_html = render_markdown(opener, chapter.parent)
-        rendered = render_markdown(content, chapter.parent)
+        opener_html = render_markdown(opener, chapter.parent, number)
+        rendered = render_markdown(content, chapter.parent, number)
         body.append(f'<article id="{chapter.stem}" class="chapter-opener" data-title="{html.escape(title_ch)}"><div class="chapter-number">{number}</div><h1>{html.escape(title_ch)}</h1>{opener_html}</article><article class="chapter-body">{rendered}</article>')
     for appendix in appendix_paths:
         content = appendix.read_text(encoding="utf-8")
         content = re.sub(r"^# .*$", "", content, count=1, flags=re.M)
-        body.append(f'<article id="{appendix.stem}" class="part-opener"><h1>{html.escape(title_of(appendix))}</h1>{render_markdown(content, appendix.parent)}</article>')
+        body.append(f'<article id="{appendix.stem}" class="part-opener"><h1>{html.escape(title_of(appendix))}</h1>{render_markdown(content, appendix.parent, appendix.stem[-1])}</article>')
     return wrap_document(title, "\n".join(body)), len(chapters)
 
 

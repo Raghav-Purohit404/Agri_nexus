@@ -31,6 +31,13 @@ def test_halo_ast_inventory_reads_real_stubs_without_editing_them() -> None:
     assert all("parameters" in item and "return" in item and "docstring" in item for item in entries)
 
 
+def test_equations_use_the_chapter_number_not_the_source_folder() -> None:
+    from tools.build_book import render_markdown
+
+    rendered = render_markdown("$$x = 1$$", ROOT / "docs/book/chapters", "03")
+    assert "(03.1)" in rendered
+
+
 def test_sample_lab_fails_passes_and_mutant_is_caught() -> None:
     result = subprocess.run([sys.executable, "tools/book_labs_check.py", "lab19_1_scaled_attention"], cwd=ROOT, capture_output=True, text=True, timeout=40)
     assert result.returncode == 0, result.stdout + result.stderr

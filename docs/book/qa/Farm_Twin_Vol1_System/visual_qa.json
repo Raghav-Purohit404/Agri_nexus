@@ -1,14 +1,14 @@
 {
   "pdf": "docs\\book\\Farm_Twin_Vol1_System.pdf",
-  "page_count": 26,
+  "page_count": 36,
   "sample_seed": 20261214,
   "sample_pages": [
-    15,
-    16,
-    17,
-    18,
-    19,
-    20
+    27,
+    29,
+    30,
+    32,
+    35,
+    36
   ],
   "rendered_page_pngs": [
     "docs/book/qa/Farm_Twin_Vol1_System/page-0004-04.png",
@@ -22,7 +22,15 @@
     "docs/book/qa/Farm_Twin_Vol1_System/page-0017-17.png",
     "docs/book/qa/Farm_Twin_Vol1_System/page-0018-18.png",
     "docs/book/qa/Farm_Twin_Vol1_System/page-0019-19.png",
-    "docs/book/qa/Farm_Twin_Vol1_System/page-0020-20.png"
+    "docs/book/qa/Farm_Twin_Vol1_System/page-0020-20.png",
+    "docs/book/qa/Farm_Twin_Vol1_System/page-0027-27.png",
+    "docs/book/qa/Farm_Twin_Vol1_System/page-0028-28.png",
+    "docs/book/qa/Farm_Twin_Vol1_System/page-0029-29.png",
+    "docs/book/qa/Farm_Twin_Vol1_System/page-0030-30.png",
+    "docs/book/qa/Farm_Twin_Vol1_System/page-0031-31.png",
+    "docs/book/qa/Farm_Twin_Vol1_System/page-0032-32.png",
+    "docs/book/qa/Farm_Twin_Vol1_System/page-0035-35.png",
+    "docs/book/qa/Farm_Twin_Vol1_System/page-0036-36.png"
   ],
   "sample_ink_density": {
     "page-0004-04.png": 12.73,
@@ -36,7 +44,15 @@
     "page-0017-17.png": 7.99,
     "page-0018-18.png": 11.04,
     "page-0019-19.png": 13.36,
-    "page-0020-20.png": 14.29
+    "page-0020-20.png": 14.29,
+    "page-0027-27.png": 13.46,
+    "page-0028-28.png": 13.58,
+    "page-0029-29.png": 13.48,
+    "page-0030-30.png": 11.68,
+    "page-0031-31.png": 12.74,
+    "page-0032-32.png": 14.41,
+    "page-0035-35.png": 9.56,
+    "page-0036-36.png": 12.55
   },
   "font_names": [
     "/AAAAAA+DejaVuSans",
@@ -44,12 +60,14 @@
     "/CAAAAA+DejaVuSansMono",
     "/DAAAAA+ArialMT",
     "/EAAAAA+KaTeX_Main-Regular",
-    "/F20",
     "/F21",
-    "/F36",
-    "/F39",
+    "/F22",
+    "/F37",
+    "/F40",
     "/F6",
-    "/F7"
+    "/F7",
+    "/FAAAAA+KaTeX_Math-Italic",
+    "/GAAAAA+KaTeX_Size2-Regular"
   ],
   "fonts_missing_embedded_program": [],
   "pdf_outline_present": true,
