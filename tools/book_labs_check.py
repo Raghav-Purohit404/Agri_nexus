@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -27,6 +28,11 @@ def check_lab(lab: Path, reference: Path, mutant: Path, python: str = sys.execut
             passed = run.returncode == 0
             if passed != expected_pass:
                 raise RuntimeError(f"{lab.name} {case} had unexpected pytest exit {run.returncode}\n{run.stdout}\n{run.stderr}")
+            summary = f"{run.stdout}\n{run.stderr}"
+            if expected_pass and not re.search(r"\b\d+ passed\b", summary):
+                raise RuntimeError(f"{lab.name} {case} did not report passing tests\n{summary}")
+            if not expected_pass and not re.search(r"\b\d+ failed\b", summary):
+                raise RuntimeError(f"{lab.name} {case} did not fail an assertion (collection errors do not count)\n{summary}")
             results[case] = run.returncode
     return results
 
