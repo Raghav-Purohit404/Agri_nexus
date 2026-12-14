@@ -60,6 +60,7 @@ include = ["farm_twin*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+norecursedirs = ["docs/book/labs", "docs/book/labs/_reference"]
 
 [tool.ruff]
 target-version = "py311"

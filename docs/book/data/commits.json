@@ -1,0 +1,4089 @@
+{
+  "freeze_hash": "06d521fe11468ec0ab78cbdd6dbf0fdfd64acfc0",
+  "commit_count": 122,
+  "commits": [
+    {
+      "hash": "2b48ca2",
+      "full_hash": "2b48ca21b29de6fbad586bca9cabd2a853a7434b",
+      "date": "2026-11-10T17:38:15+05:30",
+      "subject": "Initial commit",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "README.md"
+      ],
+      "file_count": 1,
+      "insertions": 1,
+      "deletions": 0,
+      "top_level_paths": [],
+      "test_files": []
+    },
+    {
+      "hash": "0fcaff3",
+      "full_hash": "0fcaff3d4337a23f9ef675db6d268451e4714695",
+      "date": "2026-11-10T17:48:07+05:30",
+      "subject": "Initial commit: Agri Nexus Farm Digital Twin",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        ".env.example",
+        ".github/workflows/ci.yml",
+        ".gitignore",
+        "CHANGELOG.md",
+        "Dockerfile",
+        "FarmDigitalTwin_Technical_Blueprint/01_Project_Definition/Project_Definition.md",
+        "FarmDigitalTwin_Technical_Blueprint/01_Project_Definition/Requirements.md",
+        "FarmDigitalTwin_Technical_Blueprint/02_Architecture/Data_Flow.md",
+        "FarmDigitalTwin_Technical_Blueprint/02_Architecture/Diagrams/agent_graph.mmd",
+        "FarmDigitalTwin_Technical_Blueprint/02_Architecture/Diagrams/architecture.mmd",
+        "FarmDigitalTwin_Technical_Blueprint/02_Architecture/Diagrams/daily_step.mmd",
+        "FarmDigitalTwin_Technical_Blueprint/02_Architecture/Diagrams/learning_loop.mmd",
+        "FarmDigitalTwin_Technical_Blueprint/02_Architecture/Domain_And_Provenance.md",
+        "FarmDigitalTwin_Technical_Blueprint/02_Architecture/System_Architecture.md",
+        "FarmDigitalTwin_Technical_Blueprint/03_Open_Source_Research/Integration_Registry.md",
+        "FarmDigitalTwin_Technical_Blueprint/03_Open_Source_Research/License_Analysis.md",
+        "FarmDigitalTwin_Technical_Blueprint/03_Open_Source_Research/Repository_Analysis/agrivoltaics_and_others.md",
+        "FarmDigitalTwin_Technical_Blueprint/03_Open_Source_Research/Repository_Analysis/aquacrop.md",
+        "FarmDigitalTwin_Technical_Blueprint/03_Open_Source_Research/Repository_Analysis/dssat.md",
+        "FarmDigitalTwin_Technical_Blueprint/03_Open_Source_Research/Repository_Analysis/farmos.md",
+        "FarmDigitalTwin_Technical_Blueprint/03_Open_Source_Research/Repository_Analysis/langgraph.md",
+        "FarmDigitalTwin_Technical_Blueprint/03_Open_Source_Research/Repository_Analysis/pvlib.md",
+        "FarmDigitalTwin_Technical_Blueprint/03_Open_Source_Research/Repository_Analysis/rothc.md",
+        "FarmDigitalTwin_Technical_Blueprint/03_Open_Source_Research/Source_Code_Inspection/golden_values.md",
+        "FarmDigitalTwin_Technical_Blueprint/03_Open_Source_Research/Source_Code_Inspection/inspection_log.md",
+        "FarmDigitalTwin_Technical_Blueprint/03_Open_Source_Research/Technology_Selection.md",
+        "FarmDigitalTwin_Technical_Blueprint/04_Scientific_Models/MODEL_FIDELITY_MATRIX.md",
+        "FarmDigitalTwin_Technical_Blueprint/04_Scientific_Models/Model_Notes.md",
+        "FarmDigitalTwin_Technical_Blueprint/05_Data_Infrastructure/Data_Collection_Checklist.md",
+        "FarmDigitalTwin_Technical_Blueprint/05_Data_Infrastructure/Data_Sources.md",
+        "FarmDigitalTwin_Technical_Blueprint/06_Agentic_AI/Agentic_Design.md",
+        "FarmDigitalTwin_Technical_Blueprint/06_Agentic_AI/Safety_And_Governance.md",
+        "FarmDigitalTwin_Technical_Blueprint/07_Optimization_And_Finance/Decision_Layer.md",
+        "FarmDigitalTwin_Technical_Blueprint/08_Implementation/00_BUILD_ORDER.md",
+        "FarmDigitalTwin_Technical_Blueprint/08_Implementation/Acceptance_Criteria.md",
+        "FarmDigitalTwin_Technical_Blueprint/08_Implementation/Risks_And_Open_Decisions.md",
+        "FarmDigitalTwin_Technical_Blueprint/08_Implementation/Testing_Validation_Plan.md",
+        "FarmDigitalTwin_Technical_Blueprint/09_Codex_Prompts/00_README.md",
+        "FarmDigitalTwin_Technical_Blueprint/09_Codex_Prompts/P00_Scaffold_CI.md",
+        "FarmDigitalTwin_Technical_Blueprint/09_Codex_Prompts/P01_Core_Domain.md",
+        "FarmDigitalTwin_Technical_Blueprint/09_Codex_Prompts/P02_Database.md",
+        "FarmDigitalTwin_Technical_Blueprint/09_Codex_Prompts/P03_GIS_Data_Ingestion.md",
+        "FarmDigitalTwin_Technical_Blueprint/09_Codex_Prompts/P04_ET0_Soil_Water.md",
+        "FarmDigitalTwin_Technical_Blueprint/09_Codex_Prompts/P05_Crop_Engine.md",
+        "FarmDigitalTwin_Technical_Blueprint/09_Codex_Prompts/P06_Soil_Chemistry_Carbon.md",
+        "FarmDigitalTwin_Technical_Blueprint/09_Codex_Prompts/P07_Solar_Agrivoltaic.md",
+        "FarmDigitalTwin_Technical_Blueprint/09_Codex_Prompts/P08_Finance.md",
+        "FarmDigitalTwin_Technical_Blueprint/09_Codex_Prompts/P09_State_Engine.md",
+        "FarmDigitalTwin_Technical_Blueprint/09_Codex_Prompts/P10_Uncertainty.md",
+        "FarmDigitalTwin_Technical_Blueprint/09_Codex_Prompts/P11_Calibration_ML.md",
+        "FarmDigitalTwin_Technical_Blueprint/09_Codex_Prompts/P12_Optimisation_VOI.md",
+        "FarmDigitalTwin_Technical_Blueprint/09_Codex_Prompts/P13_Feedback_Loop.md",
+        "FarmDigitalTwin_Technical_Blueprint/09_Codex_Prompts/P14_Tools_Agents.md",
+        "FarmDigitalTwin_Technical_Blueprint/09_Codex_Prompts/P15_API_UI.md",
+        "FarmDigitalTwin_Technical_Blueprint/09_Codex_Prompts/P16_Hardening_Evals.md",
+        "FarmDigitalTwin_Technical_Blueprint/10_References/References.md",
+        "FarmDigitalTwin_Technical_Blueprint/FarmDigitalTwin_Master_Technical_Reference.pdf",
+        "FarmDigitalTwin_Technical_Blueprint/README.md",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/.env.example",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/CONVENTIONS.md",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/docker-compose.yml",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/__init__.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/agents/__init__.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/agents/evals.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/agents/governance.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/agents/graph.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/agents/state.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/agents/tools/__init__.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/agents/tools/registry.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/agents/workers.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/api/__init__.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/api/routers.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/calibration/__init__.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/calibration/bayes.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/calibration/hierarchy.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/calibration/metrics.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/calibration/promotion_gate.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/core/__init__.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/core/config.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/core/errors.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/core/ids.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/core/provenance.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/core/units.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/data/__init__.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/data/ingestion/__init__.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/data/ingestion/quality.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/data/ingestion/soil_report.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/data/providers/__init__.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/data/providers/base.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/data/providers/market_providers.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/data/providers/soil_providers.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/data/providers/weather_providers.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/db/__init__.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/db/repositories.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/db/schema.sql",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/domain/__init__.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/domain/crop_state.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/domain/farm_state.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/domain/financial_state.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/domain/infrastructure_state.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/domain/interventions.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/domain/property_plot.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/domain/scenario.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/domain/soil_state.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/domain/solar_state.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/domain/water_state.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/gis/__init__.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/gis/plot_geometry.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/gis/sentinel.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/gis/terrain.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/loop/__init__.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/loop/feedback.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/ml/__init__.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/ml/residual.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/models/__init__.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/models/agrivoltaic/__init__.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/models/agrivoltaic/crop_coupling.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/models/agrivoltaic/ground_radiation.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/models/base.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/models/crop/__init__.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/models/crop/aquacrop_native.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/models/crop/canopy.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/models/crop/crop_library.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/models/crop/dssat_adapter.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/models/crop/phenology_roots.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/models/crop/stress.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/models/crop/transpiration_biomass_hi.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/models/et/__init__.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/models/et/reference_et.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/models/finance/__init__.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/models/finance/cashflow.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/models/finance/water_energy_costs.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/models/soil/__init__.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/models/soil/amendments.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/models/soil/nutrients.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/models/soil/pedotransfer.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/models/soil/rothc.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/models/soil/salinity.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/models/soil/water_balance.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/models/solar/__init__.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/models/solar/layout_sizing.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/models/solar/pv_engine.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/optimization/__init__.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/optimization/milp_cvar.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/optimization/multi_year.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/optimization/problem.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/state/__init__.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/state/coupling.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/state/engine.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/state/events.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/ui/__init__.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/ui/app_spec.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/uncertainty/__init__.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/uncertainty/propagation.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/uncertainty/sensitivity.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/uncertainty/weather_scenarios.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/voi/__init__.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/farm_twin/voi/value_of_information.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/pyproject.toml",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/tests/TEST_INDEX.md",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/tests/golden/aquacrop_tunis_wheat.json",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/tests/golden/cvar_milp_prototype.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/tests/golden/pvlib_jodhpur_clearsky.json",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/tests/golden/reference_crop_list.json",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/tests/golden/wheat_params.json",
+        "README.md",
+        "alembic.ini",
+        "docker-compose.yml",
+        "docs/architecture_decisions/README.md",
+        "docs/blueprint/01_Project_Definition/Project_Definition.md",
+        "docs/blueprint/01_Project_Definition/Requirements.md",
+        "docs/blueprint/02_Architecture/Data_Flow.md",
+        "docs/blueprint/02_Architecture/Diagrams/agent_graph.mmd",
+        "docs/blueprint/02_Architecture/Diagrams/architecture.mmd",
+        "docs/blueprint/02_Architecture/Diagrams/daily_step.mmd",
+        "docs/blueprint/02_Architecture/Diagrams/learning_loop.mmd",
+        "docs/blueprint/02_Architecture/Domain_And_Provenance.md",
+        "docs/blueprint/02_Architecture/System_Architecture.md",
+        "docs/blueprint/03_Open_Source_Research/Integration_Registry.md",
+        "docs/blueprint/03_Open_Source_Research/License_Analysis.md",
+        "docs/blueprint/03_Open_Source_Research/Repository_Analysis/agrivoltaics_and_others.md",
+        "docs/blueprint/03_Open_Source_Research/Repository_Analysis/aquacrop.md",
+        "docs/blueprint/03_Open_Source_Research/Repository_Analysis/dssat.md",
+        "docs/blueprint/03_Open_Source_Research/Repository_Analysis/farmos.md",
+        "docs/blueprint/03_Open_Source_Research/Repository_Analysis/langgraph.md",
+        "docs/blueprint/03_Open_Source_Research/Repository_Analysis/pvlib.md",
+        "docs/blueprint/03_Open_Source_Research/Repository_Analysis/rothc.md",
+        "docs/blueprint/03_Open_Source_Research/Source_Code_Inspection/golden_values.md",
+        "docs/blueprint/03_Open_Source_Research/Source_Code_Inspection/inspection_log.md",
+        "docs/blueprint/03_Open_Source_Research/Technology_Selection.md",
+        "docs/blueprint/04_Scientific_Models/MODEL_FIDELITY_MATRIX.md",
+        "docs/blueprint/04_Scientific_Models/Model_Notes.md",
+        "docs/blueprint/05_Data_Infrastructure/Data_Collection_Checklist.md",
+        "docs/blueprint/05_Data_Infrastructure/Data_Sources.md",
+        "docs/blueprint/06_Agentic_AI/Agentic_Design.md",
+        "docs/blueprint/06_Agentic_AI/Safety_And_Governance.md",
+        "docs/blueprint/07_Optimization_And_Finance/Decision_Layer.md",
+        "docs/blueprint/08_Implementation/00_BUILD_ORDER.md",
+        "docs/blueprint/08_Implementation/Acceptance_Criteria.md",
+        "docs/blueprint/08_Implementation/Risks_And_Open_Decisions.md",
+        "docs/blueprint/08_Implementation/Testing_Validation_Plan.md",
+        "docs/blueprint/09_Codex_Prompts/00_README.md",
+        "docs/blueprint/09_Codex_Prompts/P00_Scaffold_CI.md",
+        "docs/blueprint/09_Codex_Prompts/P01_Core_Domain.md",
+        "docs/blueprint/09_Codex_Prompts/P02_Database.md",
+        "docs/blueprint/09_Codex_Prompts/P03_GIS_Data_Ingestion.md",
+        "docs/blueprint/09_Codex_Prompts/P04_ET0_Soil_Water.md",
+        "docs/blueprint/09_Codex_Prompts/P05_Crop_Engine.md",
+        "docs/blueprint/09_Codex_Prompts/P06_Soil_Chemistry_Carbon.md",
+        "docs/blueprint/09_Codex_Prompts/P07_Solar_Agrivoltaic.md",
+        "docs/blueprint/09_Codex_Prompts/P08_Finance.md",
+        "docs/blueprint/09_Codex_Prompts/P09_State_Engine.md",
+        "docs/blueprint/09_Codex_Prompts/P10_Uncertainty.md",
+        "docs/blueprint/09_Codex_Prompts/P11_Calibration_ML.md",
+        "docs/blueprint/09_Codex_Prompts/P12_Optimisation_VOI.md",
+        "docs/blueprint/09_Codex_Prompts/P13_Feedback_Loop.md",
+        "docs/blueprint/09_Codex_Prompts/P14_Tools_Agents.md",
+        "docs/blueprint/09_Codex_Prompts/P15_API_UI.md",
+        "docs/blueprint/09_Codex_Prompts/P16_Hardening_Evals.md",
+        "docs/blueprint/10_References/References.md",
+        "docs/blueprint/FarmDigitalTwin_Master_Technical_Reference.pdf",
+        "docs/blueprint/README.md",
+        "docs/blueprint/code_skeleton/.env.example",
+        "docs/blueprint/code_skeleton/CONVENTIONS.md",
+        "docs/blueprint/code_skeleton/docker-compose.yml",
+        "docs/blueprint/code_skeleton/farm_twin/__init__.py",
+        "docs/blueprint/code_skeleton/farm_twin/agents/__init__.py",
+        "docs/blueprint/code_skeleton/farm_twin/agents/evals.py",
+        "docs/blueprint/code_skeleton/farm_twin/agents/governance.py",
+        "docs/blueprint/code_skeleton/farm_twin/agents/graph.py",
+        "docs/blueprint/code_skeleton/farm_twin/agents/state.py",
+        "docs/blueprint/code_skeleton/farm_twin/agents/tools/__init__.py",
+        "docs/blueprint/code_skeleton/farm_twin/agents/tools/registry.py",
+        "docs/blueprint/code_skeleton/farm_twin/agents/workers.py",
+        "docs/blueprint/code_skeleton/farm_twin/api/__init__.py",
+        "docs/blueprint/code_skeleton/farm_twin/api/routers.py",
+        "docs/blueprint/code_skeleton/farm_twin/calibration/__init__.py",
+        "docs/blueprint/code_skeleton/farm_twin/calibration/bayes.py",
+        "docs/blueprint/code_skeleton/farm_twin/calibration/hierarchy.py",
+        "docs/blueprint/code_skeleton/farm_twin/calibration/metrics.py",
+        "docs/blueprint/code_skeleton/farm_twin/calibration/promotion_gate.py",
+        "docs/blueprint/code_skeleton/farm_twin/core/__init__.py",
+        "docs/blueprint/code_skeleton/farm_twin/core/config.py",
+        "docs/blueprint/code_skeleton/farm_twin/core/errors.py",
+        "docs/blueprint/code_skeleton/farm_twin/core/ids.py",
+        "docs/blueprint/code_skeleton/farm_twin/core/provenance.py",
+        "docs/blueprint/code_skeleton/farm_twin/core/units.py",
+        "docs/blueprint/code_skeleton/farm_twin/data/__init__.py",
+        "docs/blueprint/code_skeleton/farm_twin/data/ingestion/__init__.py",
+        "docs/blueprint/code_skeleton/farm_twin/data/ingestion/quality.py",
+        "docs/blueprint/code_skeleton/farm_twin/data/ingestion/soil_report.py",
+        "docs/blueprint/code_skeleton/farm_twin/data/providers/__init__.py",
+        "docs/blueprint/code_skeleton/farm_twin/data/providers/base.py",
+        "docs/blueprint/code_skeleton/farm_twin/data/providers/market_providers.py",
+        "docs/blueprint/code_skeleton/farm_twin/data/providers/soil_providers.py",
+        "docs/blueprint/code_skeleton/farm_twin/data/providers/weather_providers.py",
+        "docs/blueprint/code_skeleton/farm_twin/db/__init__.py",
+        "docs/blueprint/code_skeleton/farm_twin/db/repositories.py",
+        "docs/blueprint/code_skeleton/farm_twin/db/schema.sql",
+        "docs/blueprint/code_skeleton/farm_twin/domain/__init__.py",
+        "docs/blueprint/code_skeleton/farm_twin/domain/crop_state.py",
+        "docs/blueprint/code_skeleton/farm_twin/domain/farm_state.py",
+        "docs/blueprint/code_skeleton/farm_twin/domain/financial_state.py",
+        "docs/blueprint/code_skeleton/farm_twin/domain/infrastructure_state.py",
+        "docs/blueprint/code_skeleton/farm_twin/domain/interventions.py",
+        "docs/blueprint/code_skeleton/farm_twin/domain/property_plot.py",
+        "docs/blueprint/code_skeleton/farm_twin/domain/scenario.py",
+        "docs/blueprint/code_skeleton/farm_twin/domain/soil_state.py",
+        "docs/blueprint/code_skeleton/farm_twin/domain/solar_state.py",
+        "docs/blueprint/code_skeleton/farm_twin/domain/water_state.py",
+        "docs/blueprint/code_skeleton/farm_twin/gis/__init__.py",
+        "docs/blueprint/code_skeleton/farm_twin/gis/plot_geometry.py",
+        "docs/blueprint/code_skeleton/farm_twin/gis/sentinel.py",
+        "docs/blueprint/code_skeleton/farm_twin/gis/terrain.py",
+        "docs/blueprint/code_skeleton/farm_twin/loop/__init__.py",
+        "docs/blueprint/code_skeleton/farm_twin/loop/feedback.py",
+        "docs/blueprint/code_skeleton/farm_twin/ml/__init__.py",
+        "docs/blueprint/code_skeleton/farm_twin/ml/residual.py",
+        "docs/blueprint/code_skeleton/farm_twin/models/__init__.py",
+        "docs/blueprint/code_skeleton/farm_twin/models/agrivoltaic/__init__.py",
+        "docs/blueprint/code_skeleton/farm_twin/models/agrivoltaic/crop_coupling.py",
+        "docs/blueprint/code_skeleton/farm_twin/models/agrivoltaic/ground_radiation.py",
+        "docs/blueprint/code_skeleton/farm_twin/models/base.py",
+        "docs/blueprint/code_skeleton/farm_twin/models/crop/__init__.py",
+        "docs/blueprint/code_skeleton/farm_twin/models/crop/aquacrop_native.py",
+        "docs/blueprint/code_skeleton/farm_twin/models/crop/canopy.py",
+        "docs/blueprint/code_skeleton/farm_twin/models/crop/crop_library.py",
+        "docs/blueprint/code_skeleton/farm_twin/models/crop/dssat_adapter.py",
+        "docs/blueprint/code_skeleton/farm_twin/models/crop/phenology_roots.py",
+        "docs/blueprint/code_skeleton/farm_twin/models/crop/stress.py",
+        "docs/blueprint/code_skeleton/farm_twin/models/crop/transpiration_biomass_hi.py",
+        "docs/blueprint/code_skeleton/farm_twin/models/et/__init__.py",
+        "docs/blueprint/code_skeleton/farm_twin/models/et/reference_et.py",
+        "docs/blueprint/code_skeleton/farm_twin/models/finance/__init__.py",
+        "docs/blueprint/code_skeleton/farm_twin/models/finance/cashflow.py",
+        "docs/blueprint/code_skeleton/farm_twin/models/finance/water_energy_costs.py",
+        "docs/blueprint/code_skeleton/farm_twin/models/soil/__init__.py",
+        "docs/blueprint/code_skeleton/farm_twin/models/soil/amendments.py",
+        "docs/blueprint/code_skeleton/farm_twin/models/soil/nutrients.py",
+        "docs/blueprint/code_skeleton/farm_twin/models/soil/pedotransfer.py",
+        "docs/blueprint/code_skeleton/farm_twin/models/soil/rothc.py",
+        "docs/blueprint/code_skeleton/farm_twin/models/soil/salinity.py",
+        "docs/blueprint/code_skeleton/farm_twin/models/soil/water_balance.py",
+        "docs/blueprint/code_skeleton/farm_twin/models/solar/__init__.py",
+        "docs/blueprint/code_skeleton/farm_twin/models/solar/layout_sizing.py",
+        "docs/blueprint/code_skeleton/farm_twin/models/solar/pv_engine.py",
+        "docs/blueprint/code_skeleton/farm_twin/optimization/__init__.py",
+        "docs/blueprint/code_skeleton/farm_twin/optimization/milp_cvar.py",
+        "docs/blueprint/code_skeleton/farm_twin/optimization/multi_year.py",
+        "docs/blueprint/code_skeleton/farm_twin/optimization/problem.py",
+        "docs/blueprint/code_skeleton/farm_twin/state/__init__.py",
+        "docs/blueprint/code_skeleton/farm_twin/state/coupling.py",
+        "docs/blueprint/code_skeleton/farm_twin/state/engine.py",
+        "docs/blueprint/code_skeleton/farm_twin/state/events.py",
+        "docs/blueprint/code_skeleton/farm_twin/ui/__init__.py",
+        "docs/blueprint/code_skeleton/farm_twin/ui/app_spec.py",
+        "docs/blueprint/code_skeleton/farm_twin/uncertainty/__init__.py",
+        "docs/blueprint/code_skeleton/farm_twin/uncertainty/propagation.py",
+        "docs/blueprint/code_skeleton/farm_twin/uncertainty/sensitivity.py",
+        "docs/blueprint/code_skeleton/farm_twin/uncertainty/weather_scenarios.py",
+        "docs/blueprint/code_skeleton/farm_twin/voi/__init__.py",
+        "docs/blueprint/code_skeleton/farm_twin/voi/value_of_information.py",
+        "docs/blueprint/code_skeleton/pyproject.toml",
+        "docs/blueprint/code_skeleton/tests/TEST_INDEX.md",
+        "docs/blueprint/code_skeleton/tests/golden/aquacrop_tunis_wheat.json",
+        "docs/blueprint/code_skeleton/tests/golden/cvar_milp_prototype.py",
+        "docs/blueprint/code_skeleton/tests/golden/pvlib_jodhpur_clearsky.json",
+        "docs/blueprint/code_skeleton/tests/golden/reference_crop_list.json",
+        "docs/blueprint/code_skeleton/tests/golden/wheat_params.json",
+        "docs/dependency_inventory.md",
+        "docs/first_edition_validation.md",
+        "docs/implementation_status.md",
+        "docs/model_decisions.md",
+        "docs/verification_log.md",
+        "farm_twin/__init__.py",
+        "farm_twin/agents/__init__.py",
+        "farm_twin/agents/evals.py",
+        "farm_twin/agents/governance.py",
+        "farm_twin/agents/graph.py",
+        "farm_twin/agents/state.py",
+        "farm_twin/agents/tools/__init__.py",
+        "farm_twin/agents/tools/registry.py",
+        "farm_twin/agents/workers.py",
+        "farm_twin/api/__init__.py",
+        "farm_twin/api/jobs.py",
+        "farm_twin/api/routers.py",
+        "farm_twin/api/runtime.py",
+        "farm_twin/api/service.py",
+        "farm_twin/api/worker.py",
+        "farm_twin/calibration/__init__.py",
+        "farm_twin/calibration/bayes.py",
+        "farm_twin/calibration/hierarchy.py",
+        "farm_twin/calibration/metrics.py",
+        "farm_twin/calibration/promotion_gate.py",
+        "farm_twin/core/__init__.py",
+        "farm_twin/core/config.py",
+        "farm_twin/core/errors.py",
+        "farm_twin/core/ids.py",
+        "farm_twin/core/provenance.py",
+        "farm_twin/core/units.py",
+        "farm_twin/data/__init__.py",
+        "farm_twin/data/ingestion/__init__.py",
+        "farm_twin/data/ingestion/quality.py",
+        "farm_twin/data/ingestion/soil_report.py",
+        "farm_twin/data/providers/__init__.py",
+        "farm_twin/data/providers/base.py",
+        "farm_twin/data/providers/market_providers.py",
+        "farm_twin/data/providers/soil_providers.py",
+        "farm_twin/data/providers/weather_providers.py",
+        "farm_twin/db/__init__.py",
+        "farm_twin/db/models.py",
+        "farm_twin/db/repositories.py",
+        "farm_twin/db/schema.sql",
+        "farm_twin/domain/__init__.py",
+        "farm_twin/domain/crop_state.py",
+        "farm_twin/domain/farm_state.py",
+        "farm_twin/domain/financial_state.py",
+        "farm_twin/domain/infrastructure_state.py",
+        "farm_twin/domain/interventions.py",
+        "farm_twin/domain/property_plot.py",
+        "farm_twin/domain/scenario.py",
+        "farm_twin/domain/soil_state.py",
+        "farm_twin/domain/solar_state.py",
+        "farm_twin/domain/water_state.py",
+        "farm_twin/gis/__init__.py",
+        "farm_twin/gis/plot_geometry.py",
+        "farm_twin/gis/sentinel.py",
+        "farm_twin/gis/terrain.py",
+        "farm_twin/loop/__init__.py",
+        "farm_twin/loop/feedback.py",
+        "farm_twin/ml/__init__.py",
+        "farm_twin/ml/conformal.py",
+        "farm_twin/ml/forecasting.py",
+        "farm_twin/ml/residual.py",
+        "farm_twin/models/__init__.py",
+        "farm_twin/models/agrivoltaic/__init__.py",
+        "farm_twin/models/agrivoltaic/crop_coupling.py",
+        "farm_twin/models/agrivoltaic/ground_radiation.py",
+        "farm_twin/models/base.py",
+        "farm_twin/models/crop/__init__.py",
+        "farm_twin/models/crop/aquacrop_native.py",
+        "farm_twin/models/crop/canopy.py",
+        "farm_twin/models/crop/crop_library.py",
+        "farm_twin/models/crop/dssat_adapter.py",
+        "farm_twin/models/crop/phenology_roots.py",
+        "farm_twin/models/crop/stress.py",
+        "farm_twin/models/crop/transpiration_biomass_hi.py",
+        "farm_twin/models/et/__init__.py",
+        "farm_twin/models/et/reference_et.py",
+        "farm_twin/models/finance/__init__.py",
+        "farm_twin/models/finance/cashflow.py",
+        "farm_twin/models/finance/water_energy_costs.py",
+        "farm_twin/models/soil/__init__.py",
+        "farm_twin/models/soil/amendments.py",
+        "farm_twin/models/soil/nutrients.py",
+        "farm_twin/models/soil/pedotransfer.py",
+        "farm_twin/models/soil/rothc.py",
+        "farm_twin/models/soil/salinity.py",
+        "farm_twin/models/soil/water_balance.py",
+        "farm_twin/models/solar/__init__.py",
+        "farm_twin/models/solar/layout_sizing.py",
+        "farm_twin/models/solar/pv_engine.py",
+        "farm_twin/optimization/__init__.py",
+        "farm_twin/optimization/milp_cvar.py",
+        "farm_twin/optimization/multi_year.py",
+        "farm_twin/optimization/problem.py",
+        "farm_twin/state/__init__.py",
+        "farm_twin/state/coupling.py",
+        "farm_twin/state/engine.py",
+        "farm_twin/state/events.py",
+        "farm_twin/ui/__init__.py",
+        "farm_twin/ui/app_spec.py",
+        "farm_twin/ui/client.py",
+        "farm_twin/ui/demo_app.py",
+        "farm_twin/uncertainty/__init__.py",
+        "farm_twin/uncertainty/propagation.py",
+        "farm_twin/uncertainty/sensitivity.py",
+        "farm_twin/uncertainty/weather_scenarios.py",
+        "farm_twin/voi/__init__.py",
+        "farm_twin/voi/value_of_information.py",
+        "migrations/env.py",
+        "migrations/versions/0001_initial_schema.py",
+        "pyproject.toml",
+        "requirements.txt",
+        "tests/TEST_INDEX.md",
+        "tests/golden/aquacrop_tunis_wheat.json",
+        "tests/golden/cvar_milp_prototype.py",
+        "tests/golden/pvlib_jodhpur_clearsky.json",
+        "tests/golden/reference_crop_list.json",
+        "tests/golden/wheat_params.json",
+        "tests/test_golden_pv.py",
+        "tests/test_p09_p16_contracts.py",
+        "tests/test_scientific_kernels.py"
+      ],
+      "file_count": 453,
+      "insertions": 26303,
+      "deletions": 0,
+      "top_level_paths": [
+        ".github",
+        "FarmDigitalTwin_Technical_Blueprint",
+        "docs",
+        "farm_twin",
+        "migrations",
+        "tests"
+      ],
+      "test_files": [
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/tests/TEST_INDEX.md",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/tests/golden/aquacrop_tunis_wheat.json",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/tests/golden/cvar_milp_prototype.py",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/tests/golden/pvlib_jodhpur_clearsky.json",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/tests/golden/reference_crop_list.json",
+        "FarmDigitalTwin_Technical_Blueprint/code_skeleton/tests/golden/wheat_params.json",
+        "docs/blueprint/code_skeleton/tests/TEST_INDEX.md",
+        "docs/blueprint/code_skeleton/tests/golden/aquacrop_tunis_wheat.json",
+        "docs/blueprint/code_skeleton/tests/golden/cvar_milp_prototype.py",
+        "docs/blueprint/code_skeleton/tests/golden/pvlib_jodhpur_clearsky.json",
+        "docs/blueprint/code_skeleton/tests/golden/reference_crop_list.json",
+        "docs/blueprint/code_skeleton/tests/golden/wheat_params.json",
+        "tests/TEST_INDEX.md",
+        "tests/golden/aquacrop_tunis_wheat.json",
+        "tests/golden/cvar_milp_prototype.py",
+        "tests/golden/pvlib_jodhpur_clearsky.json",
+        "tests/golden/reference_crop_list.json",
+        "tests/golden/wheat_params.json",
+        "tests/test_golden_pv.py",
+        "tests/test_p09_p16_contracts.py",
+        "tests/test_scientific_kernels.py"
+      ]
+    },
+    {
+      "hash": "d28edc8",
+      "full_hash": "d28edc8d7f606b319da4f9774d7b8c2b9a20150c",
+      "date": "2026-11-10T17:53:30+05:30",
+      "subject": "Merge remote GitHub initialization",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "README.md"
+      ],
+      "file_count": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "top_level_paths": [],
+      "test_files": []
+    },
+    {
+      "hash": "2e88d76",
+      "full_hash": "2e88d76ec1ca0faa6961d3960327f226bcf6f60f",
+      "date": "2026-11-11T10:12:51+05:30",
+      "subject": "updated UI",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        ".gitignore",
+        "CHANGELOG.md",
+        "README.md",
+        "docs/dependency_inventory.md",
+        "frontend/RESULT.md",
+        "frontend/index.html",
+        "frontend/mock/server.ts",
+        "frontend/package.json",
+        "frontend/playwright.config.ts",
+        "frontend/pnpm-lock.yaml",
+        "frontend/pnpm-workspace.yaml",
+        "frontend/src/App.tsx",
+        "frontend/src/api/client.ts",
+        "frontend/src/api/fixtures.ts",
+        "frontend/src/api/types.ts",
+        "frontend/src/components/PlotCanvas.tsx",
+        "frontend/src/explain/explain.ts",
+        "frontend/src/geometry/geom.ts",
+        "frontend/src/geometry/layout.ts",
+        "frontend/src/main.tsx",
+        "frontend/src/state/store.ts",
+        "frontend/src/styles.css",
+        "frontend/tests/e2e/planner.spec.ts",
+        "frontend/tests/setup.ts",
+        "frontend/tests/unit/explain.test.ts",
+        "frontend/tests/unit/geom.test.ts",
+        "frontend/tsconfig.json",
+        "frontend/vite.config.ts"
+      ],
+      "file_count": 28,
+      "insertions": 2885,
+      "deletions": 7,
+      "top_level_paths": [
+        "docs",
+        "frontend"
+      ],
+      "test_files": [
+        "frontend/tests/e2e/planner.spec.ts",
+        "frontend/tests/setup.ts",
+        "frontend/tests/unit/explain.test.ts",
+        "frontend/tests/unit/geom.test.ts"
+      ]
+    },
+    {
+      "hash": "9bd3e87",
+      "full_hash": "9bd3e876a04b1750f4ad0664a2b6719a65cccb84",
+      "date": "2026-11-23T23:03:19+05:30",
+      "subject": "[T00] Setup project mapping, spec digest, ledgers, and status tools",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        ".gitignore",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "docs/licence_register.csv",
+        "docs/model_decisions.md",
+        "docs/spec_digest.md",
+        "docs/spec_to_repo_map.md",
+        "docs/specs/Build_Your_Own_Farm_Brain.pdf",
+        "docs/specs/FarmDigitalTwin_Master_Technical_Reference.pdf",
+        "docs/specs/FarmTwin_V2_Prompt_Series.pdf",
+        "docs/specs/HALO_Technical_Model_Specification.pdf",
+        "docs/verification_log.md",
+        "status.yaml",
+        "tasks.yaml",
+        "tools/gen_status.py"
+      ],
+      "file_count": 16,
+      "insertions": 14031,
+      "deletions": 89,
+      "top_level_paths": [
+        "docs",
+        "tools"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "8e737c8",
+      "full_hash": "8e737c818d336a948c640cc82d575f952ee67da6",
+      "date": "2026-11-23T23:29:54+05:30",
+      "subject": "[WH-SKELETON] Implement empty HALO skeleton, types, protocols, config, and benchmarks",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "RESULT_HALO_SKELETON.md",
+        "docker-compose.yml",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/halo/IMPLEMENTATION_CHECKLIST.md",
+        "farm_twin/halo/README_HALO.md",
+        "farm_twin/halo/__init__.py",
+        "farm_twin/halo/config.py",
+        "farm_twin/halo/context.py",
+        "farm_twin/halo/design.py",
+        "farm_twin/halo/diagnostics.py",
+        "farm_twin/halo/discrepancy.py",
+        "farm_twin/halo/encoder.py",
+        "farm_twin/halo/flows.py",
+        "farm_twin/halo/hierarchy.py",
+        "farm_twin/halo/infer.py",
+        "farm_twin/halo/interfaces.py",
+        "farm_twin/halo/obs_process.py",
+        "farm_twin/halo/plotpure/__init__.py",
+        "farm_twin/halo/plotpure/baseline_naive.py",
+        "farm_twin/halo/plotpure/geometry.py",
+        "farm_twin/halo/plotpure/operator.py",
+        "farm_twin/halo/plotpure/synth_mixtures.py",
+        "farm_twin/halo/plotpure/temporal_prior.py",
+        "farm_twin/halo/plotpure/unmixing.py",
+        "farm_twin/halo/poc_baseline.py",
+        "farm_twin/halo/prior.py",
+        "farm_twin/halo/registry.py",
+        "farm_twin/halo/sim/aquacrop_wrapper.py",
+        "farm_twin/halo/sim/external_audit.py",
+        "farm_twin/halo/tokenizer.py",
+        "farm_twin/halo/train.py",
+        "farm_twin/halo/types.py",
+        "pyproject.toml",
+        "scripts/halo/gen_audit_sets.py",
+        "scripts/halo/gen_tuples_fasttwin.py",
+        "scripts/halo/gen_tuples_true_sim.py",
+        "scripts/halo/run_c2st_vs_mcmc.py",
+        "scripts/halo/run_sbc.py",
+        "status.yaml",
+        "tasks.yaml",
+        "tests/halo/test_benchmarks.py",
+        "tests/halo/test_encoder.py",
+        "tests/halo/test_no_torch_import_in_core.py",
+        "tests/halo/test_types.py",
+        "tests/test_golden_pv.py"
+      ],
+      "file_count": 47,
+      "insertions": 4549,
+      "deletions": 125,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "scripts",
+        "tests"
+      ],
+      "test_files": [
+        "tests/halo/test_benchmarks.py",
+        "tests/halo/test_encoder.py",
+        "tests/halo/test_no_torch_import_in_core.py",
+        "tests/halo/test_types.py",
+        "tests/test_golden_pv.py"
+      ]
+    },
+    {
+      "hash": "c1f6130",
+      "full_hash": "c1f61305522482852a0ceb8bbee66cdf0e738b4d",
+      "date": "2026-11-24T14:32:25+05:30",
+      "subject": "[W0-1] Fix Jodhpur solar golden fixture and implementation per D6",
+      "task_id": "W0-1",
+      "author_label": "developer",
+      "files": [
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/models/solar/pv_engine.py",
+        "status.yaml",
+        "tasks.yaml",
+        "tests/golden/pvlib_jodhpur_clearsky.json",
+        "tests/test_golden_pv.py"
+      ],
+      "file_count": 8,
+      "insertions": 195,
+      "deletions": 81,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/golden/pvlib_jodhpur_clearsky.json",
+        "tests/test_golden_pv.py"
+      ]
+    },
+    {
+      "hash": "06eac11",
+      "full_hash": "06eac118565cb66f2d7c32fc9643a40813632071",
+      "date": "2026-11-24T14:39:29+05:30",
+      "subject": "[WH-SKELETON] Enforce HALO stub docstrings and WHAT TO CODE checklists",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "farm_twin/halo/design.py",
+        "farm_twin/halo/diagnostics.py",
+        "farm_twin/halo/discrepancy.py",
+        "farm_twin/halo/encoder.py",
+        "farm_twin/halo/flows.py",
+        "farm_twin/halo/hierarchy.py",
+        "farm_twin/halo/infer.py",
+        "farm_twin/halo/plotpure/baseline_naive.py",
+        "farm_twin/halo/plotpure/geometry.py",
+        "farm_twin/halo/plotpure/operator.py",
+        "farm_twin/halo/plotpure/synth_mixtures.py",
+        "farm_twin/halo/plotpure/temporal_prior.py",
+        "farm_twin/halo/plotpure/unmixing.py",
+        "farm_twin/halo/poc_baseline.py",
+        "farm_twin/halo/registry.py",
+        "farm_twin/halo/sim/aquacrop_wrapper.py",
+        "farm_twin/halo/sim/external_audit.py",
+        "farm_twin/halo/train.py",
+        "tools/auto_fill_halo_docstrings.py",
+        "tools/check_halo_docstrings.py"
+      ],
+      "file_count": 20,
+      "insertions": 1054,
+      "deletions": 2,
+      "top_level_paths": [
+        "farm_twin",
+        "tools"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "0e885bd",
+      "full_hash": "0e885bd6f4af18d74d510d94c42f7e5e654f3f14",
+      "date": "2026-11-24T14:48:46+05:30",
+      "subject": "[W0-2] Add Alembic offline/online migration tests and record PostGIS block",
+      "task_id": "W0-2",
+      "author_label": "developer",
+      "files": [
+        "alembic.ini",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/db/models.py",
+        "migrations/versions/0001_initial_schema.py",
+        "status.yaml",
+        "tasks.yaml",
+        "tests/test_migrations.py"
+      ],
+      "file_count": 9,
+      "insertions": 156,
+      "deletions": 25,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "migrations",
+        "tests"
+      ],
+      "test_files": [
+        "tests/test_migrations.py"
+      ]
+    },
+    {
+      "hash": "c8bd2a4",
+      "full_hash": "c8bd2a4fabd59dd6d8b572e1913313be17746bd7",
+      "date": "2026-11-24T14:59:50+05:30",
+      "subject": "[W0-3] Add ADR 0002 React frontend, auto-generated TEST_INDEX, freshness test, tasks.ps1, Makefile, and CI workflow",
+      "task_id": "W0-3",
+      "author_label": "developer",
+      "files": [
+        ".github/workflows/ci.yml",
+        "Makefile",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "docs/architecture_decisions/ADR_002_react_frontend.md",
+        "tasks.ps1",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/test_test_index_freshness.py",
+        "tools/gen_test_index.py"
+      ],
+      "file_count": 11,
+      "insertions": 358,
+      "deletions": 30,
+      "top_level_paths": [
+        ".github",
+        "docs",
+        "tests",
+        "tools"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_test_index_freshness.py"
+      ]
+    },
+    {
+      "hash": "529cc24",
+      "full_hash": "529cc24f16350b03f94cd55153cda0f76817a3ef",
+      "date": "2026-11-24T15:14:19+05:30",
+      "subject": "[W0-4] Add experiment reproduction scripts E1-E4, HALO PoC inputs, runbooks, and Wave 0 acceptance results",
+      "task_id": "W0-4",
+      "author_label": "developer",
+      "files": [
+        "RESULT_W0.md",
+        "docs/DEVELOPER_TODO.md",
+        "docs/PENDING.md",
+        "docs/RUNBOOK_RESUME.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "experiments/reproduce_e1_emulator.py",
+        "experiments/reproduce_e2_assimilation.py",
+        "experiments/reproduce_e3_hybrid_calibration.py",
+        "experiments/reproduce_e4_voi_sampling.py",
+        "experiments/reproduce_halo_poc_inputs.py",
+        "tasks.yaml"
+      ],
+      "file_count": 12,
+      "insertions": 501,
+      "deletions": 24,
+      "top_level_paths": [
+        "docs",
+        "experiments"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "b384f77",
+      "full_hash": "b384f7715b635bf3fa673210b1a40322f791eb2b",
+      "date": "2026-11-24T19:30:13+05:30",
+      "subject": "[W0-2] Verify Alembic migrations and ORM divergence against live PostGIS",
+      "task_id": "W0-2",
+      "author_label": "developer",
+      "files": [
+        ".env.example",
+        "RESULT_W0.md",
+        "alembic.ini",
+        "docs/HOW_TO_RUN.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/TROUBLESHOOTING.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/db/models.py",
+        "migrations/versions/0001_initial_schema.py",
+        "status.yaml",
+        "tasks.yaml",
+        "tests/test_migrations.py"
+      ],
+      "file_count": 13,
+      "insertions": 449,
+      "deletions": 98,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "migrations",
+        "tests"
+      ],
+      "test_files": [
+        "tests/test_migrations.py"
+      ]
+    },
+    {
+      "hash": "e26572f",
+      "full_hash": "e26572fb6d18d0cd81570ae9d5846c931c70b117",
+      "date": "2026-11-24T19:47:10+05:30",
+      "subject": "[W1-A] Personalisation domain models, zone layouts, hierarchy resolution, and coupling edges",
+      "task_id": "W1-A",
+      "author_label": "developer",
+      "files": [
+        "docs/HOW_TO_RUN.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/personalization/README.md",
+        "farm_twin/personalization/__init__.py",
+        "farm_twin/personalization/constraints.py",
+        "farm_twin/personalization/knowledge.py",
+        "farm_twin/personalization/profile.py",
+        "farm_twin/state/coupling.py",
+        "farm_twin/state/hierarchy.py",
+        "farm_twin/zones/README.md",
+        "farm_twin/zones/__init__.py",
+        "farm_twin/zones/layout.py",
+        "status.yaml",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/test_personalization.py"
+      ],
+      "file_count": 18,
+      "insertions": 838,
+      "deletions": 25,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_personalization.py"
+      ]
+    },
+    {
+      "hash": "a3a0337",
+      "full_hash": "a3a03372b74bd22a3d2bbb5fe7122ba7bb819bfe",
+      "date": "2026-11-24T19:59:24+05:30",
+      "subject": "[W1-B] C1-C14 crop spacing taxonomy, profile library, planting grid generator, Holliday/Duncan models, and stakeout sheet",
+      "task_id": "W1-B",
+      "author_label": "developer",
+      "files": [
+        "RESULT_W1.md",
+        "docs/HOW_TO_RUN.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/spacing/README.md",
+        "farm_twin/spacing/__init__.py",
+        "farm_twin/spacing/density.py",
+        "farm_twin/spacing/engine.py",
+        "farm_twin/spacing/profile.py",
+        "farm_twin/spacing/stakeout.py",
+        "farm_twin/spacing/taxonomy.py",
+        "status.yaml",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/test_spacing.py"
+      ],
+      "file_count": 16,
+      "insertions": 972,
+      "deletions": 27,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_spacing.py"
+      ]
+    },
+    {
+      "hash": "e7279de",
+      "full_hash": "e7279de8f7fc10da0ac5b3cbbab0455dd59839ac",
+      "date": "2026-11-24T23:01:14+05:30",
+      "subject": "[W2-A] Composed FarmStateEngine with R14 mass-balance ledgers and kernel verification",
+      "task_id": "W2-A",
+      "author_label": "developer",
+      "files": [
+        "docs/HOW_TO_RUN.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/models/crop/aquacrop_native.py",
+        "farm_twin/state/README.md",
+        "farm_twin/state/engine.py",
+        "status.yaml",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/test_composed_engine.py"
+      ],
+      "file_count": 11,
+      "insertions": 490,
+      "deletions": 34,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_composed_engine.py"
+      ]
+    },
+    {
+      "hash": "1c00192",
+      "full_hash": "1c0019273342f647c08e31f69eed6dd32e531848",
+      "date": "2026-11-25T23:33:10+05:30",
+      "subject": "[W2-A] Close W2-A golden/unit gaps (PASS1, Tunis xfail -> PASS2)",
+      "task_id": "W2-A",
+      "author_label": "developer",
+      "files": [
+        "RESULT_W2A.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/golden/aquacrop_tunis_wheat_full.json",
+        "tests/golden/tunis_climate.csv",
+        "tests/test_tunis_wheat_golden.py",
+        "tests/test_w2a_goldens.py"
+      ],
+      "file_count": 10,
+      "insertions": 8977,
+      "deletions": 15,
+      "top_level_paths": [
+        "docs",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/golden/aquacrop_tunis_wheat_full.json",
+        "tests/golden/tunis_climate.csv",
+        "tests/test_tunis_wheat_golden.py",
+        "tests/test_w2a_goldens.py"
+      ]
+    },
+    {
+      "hash": "f9c8976",
+      "full_hash": "f9c8976d5335447ac93abbd2cda35be61ae28c46",
+      "date": "2026-11-25T23:34:52+05:30",
+      "subject": "[W2-B] Crop library provenance, 12 analog placeholders, DSSAT writers/cross-check (PASS1)",
+      "task_id": "W2-B",
+      "author_label": "developer",
+      "files": [
+        "docs/HOW_TO_RUN.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/models/crop/README.md",
+        "farm_twin/models/crop/crop_library.py",
+        "farm_twin/models/crop/dssat_adapter.py",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/test_crop_library.py"
+      ],
+      "file_count": 10,
+      "insertions": 398,
+      "deletions": 72,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_crop_library.py"
+      ]
+    },
+    {
+      "hash": "8e9a6f7",
+      "full_hash": "8e9a6f730944a6081ea24f683f303f112646e2c9",
+      "date": "2026-11-25T23:39:29+05:30",
+      "subject": "[W2-C] Weather wind/missing, soil report texture, Sentinel-2 sub-pixel hook (PASS1)",
+      "task_id": "W2-C",
+      "author_label": "developer",
+      "files": [
+        "docs/HOW_TO_RUN.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/data/README.md",
+        "farm_twin/data/ingestion/soil_report.py",
+        "farm_twin/data/providers/weather_providers.py",
+        "farm_twin/gis/README.md",
+        "farm_twin/gis/sentinel.py",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/test_ingestion.py"
+      ],
+      "file_count": 12,
+      "insertions": 273,
+      "deletions": 22,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_ingestion.py"
+      ]
+    },
+    {
+      "hash": "efdbaa1",
+      "full_hash": "efdbaa18359c211687db71276634d343514a8e28",
+      "date": "2026-11-25T23:42:13+05:30",
+      "subject": "[W3-HYD] Drip hydraulics: Hazen-Williams, pump kW/energy, EU/CU, power windows, dual-Kc (PASS1)",
+      "task_id": "W3-HYD",
+      "author_label": "developer",
+      "files": [
+        "docs/HOW_TO_RUN.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/models/hydraulics/README.md",
+        "farm_twin/models/hydraulics/__init__.py",
+        "farm_twin/models/hydraulics/drip.py",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/test_hydraulics.py"
+      ],
+      "file_count": 10,
+      "insertions": 238,
+      "deletions": 20,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_hydraulics.py"
+      ]
+    },
+    {
+      "hash": "03bec1c",
+      "full_hash": "03bec1cc8e222a0a2cab0d17066eadc87b89666b",
+      "date": "2026-11-25T23:44:30+05:30",
+      "subject": "[W3-SHD] 3D shading, ray-cast oracle, Pmin=3.35m, agrivoltaic strip (PASS1)",
+      "task_id": "W3-SHD",
+      "author_label": "developer",
+      "files": [
+        "docs/HOW_TO_RUN.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/models/solar/README.md",
+        "farm_twin/models/solar/agrivoltaics.py",
+        "farm_twin/models/solar/shading.py",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/test_shading.py"
+      ],
+      "file_count": 10,
+      "insertions": 280,
+      "deletions": 22,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_shading.py"
+      ]
+    },
+    {
+      "hash": "f754142",
+      "full_hash": "f75414208647e9ef9bf986578dedea6c87373bc3",
+      "date": "2026-11-25T23:46:09+05:30",
+      "subject": "[W3-ASM] EnKF with inflation, Gaspari-Cohn localisation, external ensemble (PASS1)",
+      "task_id": "W3-ASM",
+      "author_label": "developer",
+      "files": [
+        "docs/HOW_TO_RUN.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/assimilation/README.md",
+        "farm_twin/assimilation/__init__.py",
+        "farm_twin/assimilation/enkf.py",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/test_assimilation.py"
+      ],
+      "file_count": 10,
+      "insertions": 225,
+      "deletions": 21,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_assimilation.py"
+      ]
+    },
+    {
+      "hash": "bbf77d1",
+      "full_hash": "bbf77d1112c52e6edb012b1d9a931c6a5a14e22a",
+      "date": "2026-11-25T23:48:52+05:30",
+      "subject": "[W3-CAL] CalibrationBackend Protocol, Multiplier, AbcSmc, HaloBackend fallback (PASS1)",
+      "task_id": "W3-CAL",
+      "author_label": "developer",
+      "files": [
+        "docs/HOW_TO_RUN.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/calibration/README.md",
+        "farm_twin/calibration/backends.py",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/test_calibration_backends.py"
+      ],
+      "file_count": 9,
+      "insertions": 303,
+      "deletions": 22,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_calibration_backends.py"
+      ]
+    },
+    {
+      "hash": "36cf26f",
+      "full_hash": "36cf26f6ecb5992498de7ded6545ba9d7cb8e7ff",
+      "date": "2026-11-25T23:50:22+05:30",
+      "subject": "[W3-GATE] Promotion gate LOSO, CRPS/RMSE/coverage, D1 ladder, drift rollback (PASS1)",
+      "task_id": "W3-GATE",
+      "author_label": "developer",
+      "files": [
+        "docs/HOW_TO_RUN.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/calibration/promotion_gate.py",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/test_promotion_gate.py"
+      ],
+      "file_count": 8,
+      "insertions": 170,
+      "deletions": 21,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_promotion_gate.py"
+      ]
+    },
+    {
+      "hash": "c32fccb",
+      "full_hash": "c32fccb370caf3365defb5a985a6435394d3de0b",
+      "date": "2026-11-25T23:51:41+05:30",
+      "subject": "[W3-GP] Spatial soil GP/kriging with closed-form LOO-CV (PASS1)",
+      "task_id": "W3-GP",
+      "author_label": "developer",
+      "files": [
+        "docs/HOW_TO_RUN.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/gis/README.md",
+        "farm_twin/gis/soil_kriging.py",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/test_soil_kriging.py"
+      ],
+      "file_count": 9,
+      "insertions": 134,
+      "deletions": 21,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_soil_kriging.py"
+      ]
+    },
+    {
+      "hash": "468b604",
+      "full_hash": "468b6045ca0ddfec4221758192bf6068b73232fd",
+      "date": "2026-11-27T11:03:08+05:30",
+      "subject": "[STEP0] W2-A pre-emergence fix, W3 closed-form named tests, RESULT_W3.md",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "RESULT_W3.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/models/crop/aquacrop_native.py",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/test_assimilation.py",
+        "tests/test_calibration_backends.py",
+        "tests/test_promotion_gate.py"
+      ],
+      "file_count": 10,
+      "insertions": 89,
+      "deletions": 8,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_assimilation.py",
+        "tests/test_calibration_backends.py",
+        "tests/test_promotion_gate.py"
+      ]
+    },
+    {
+      "hash": "92aabcd",
+      "full_hash": "92aabcd71af4c1a836222446fc50c131b2434c71",
+      "date": "2026-11-27T11:05:12+05:30",
+      "subject": "[W3-EMU] FastTwin LHS/GBDT conformal emulator, in_range guard + fallback (PASS1)",
+      "task_id": "W3-EMU",
+      "author_label": "developer",
+      "files": [
+        "docs/HOW_TO_RUN.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/emulator/README.md",
+        "farm_twin/emulator/__init__.py",
+        "farm_twin/emulator/fast_twin.py",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/test_emulator.py"
+      ],
+      "file_count": 10,
+      "insertions": 261,
+      "deletions": 23,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_emulator.py"
+      ]
+    },
+    {
+      "hash": "549b602",
+      "full_hash": "549b60222aee48e5445210fd69430d69900eeb58",
+      "date": "2026-11-27T11:07:27+05:30",
+      "subject": "[W4-A] CVaR MILP golden, NPV/IRR/EMI, VOI, SobolMeasurementRanker, Ishigami (PASS1)",
+      "task_id": "W4-A",
+      "author_label": "developer",
+      "files": [
+        "docs/HOW_TO_RUN.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/models/finance/README.md",
+        "farm_twin/optimization/README.md",
+        "farm_twin/voi/README.md",
+        "farm_twin/voi/value_of_information.py",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/test_optimization.py"
+      ],
+      "file_count": 11,
+      "insertions": 178,
+      "deletions": 23,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_optimization.py"
+      ]
+    },
+    {
+      "hash": "97bafb6",
+      "full_hash": "97bafb6416e2ce216f3bfa34ff309a0e80f2fc5d",
+      "date": "2026-11-27T11:10:07+05:30",
+      "subject": "[W4-B] FastAPI RBAC, PostGIS Property/Plot CRUD, AuditRepo, PostgresJobQueue (PASS1)",
+      "task_id": "W4-B",
+      "author_label": "developer",
+      "files": [
+        "docs/HOW_TO_RUN.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/api/README.md",
+        "farm_twin/db/repositories.py",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/test_api.py"
+      ],
+      "file_count": 9,
+      "insertions": 199,
+      "deletions": 23,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_api.py"
+      ]
+    },
+    {
+      "hash": "6185bf6",
+      "full_hash": "6185bf69e3eaac299415b65f28d7211452eb040a",
+      "date": "2026-11-27T11:11:04+05:30",
+      "subject": "[W5-A] Frontend README & PASS1 ledger (build/Playwright NOT RUN: no Node)",
+      "task_id": "W5-A",
+      "author_label": "developer",
+      "files": [
+        "docs/HOW_TO_RUN.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "frontend/README.md",
+        "tasks.yaml"
+      ],
+      "file_count": 6,
+      "insertions": 45,
+      "deletions": 21,
+      "top_level_paths": [
+        "docs",
+        "frontend"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "d38edf9",
+      "full_hash": "d38edf9c6e6f30d7d9d12d665c686c9b48b0a809",
+      "date": "2026-11-27T15:35:15+05:30",
+      "subject": "[W5-B] Farm Coach MVP",
+      "task_id": "W5-B",
+      "author_label": "developer",
+      "files": [
+        "RESULT_W4.md",
+        "farm_twin/coach/README.md",
+        "farm_twin/coach/__init__.py",
+        "farm_twin/coach/service.py",
+        "tests/test_coach.py"
+      ],
+      "file_count": 5,
+      "insertions": 212,
+      "deletions": 0,
+      "top_level_paths": [
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/test_coach.py"
+      ]
+    },
+    {
+      "hash": "d89eb33",
+      "full_hash": "d89eb33b9c623aed6ffd577848235da32e2ea19c",
+      "date": "2026-11-29T18:07:44+05:30",
+      "subject": "[AUDIT] reconcile log with disk",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "AGENTS.md",
+        "docs/AUDIT_2026-11-29.md",
+        "docs/PENDING.md",
+        "docs/SECURITY_CHECKLIST.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "docs/runbooks/deploy.md",
+        "docs/runbooks/restore.md",
+        "experiments/pilot_protocol.py",
+        "farm_twin/agents/__init__.py",
+        "farm_twin/agents/tools.py",
+        "farm_twin/coach/data/cvar_table.csv",
+        "farm_twin/coach/i18n.py",
+        "farm_twin/coach/questionnaire.py",
+        "farm_twin/coach/today.py",
+        "farm_twin/ml/counting.py",
+        "farm_twin/mlops/__init__.py",
+        "farm_twin/mlops/datasets.py",
+        "farm_twin/mlops/feature_store.py",
+        "farm_twin/mlops/registry.py",
+        "status.yaml",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/test_agents.py",
+        "tests/test_coach.py",
+        "tests/test_dummy_agents.py",
+        "tests/test_pilot_protocol.py",
+        "tools/generate_summary_pdf.py"
+      ],
+      "file_count": 28,
+      "insertions": 1248,
+      "deletions": 171,
+      "top_level_paths": [
+        "docs",
+        "experiments",
+        "farm_twin",
+        "tests",
+        "tools"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_agents.py",
+        "tests/test_coach.py",
+        "tests/test_dummy_agents.py",
+        "tests/test_pilot_protocol.py"
+      ]
+    },
+    {
+      "hash": "0c3914e",
+      "full_hash": "0c3914ef1a428b1c5e66f296001f5b45a86f4702",
+      "date": "2026-11-29T18:15:23+05:30",
+      "subject": "[W5-B] expand coach data contracts and utilities",
+      "task_id": "W5-B",
+      "author_label": "developer",
+      "files": [
+        "docs/HOW_TO_RUN.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/coach/README.md",
+        "farm_twin/coach/__init__.py",
+        "farm_twin/coach/confidence.py",
+        "farm_twin/coach/consent.py",
+        "farm_twin/coach/contracts.py",
+        "farm_twin/coach/data/cvar_table.csv",
+        "farm_twin/coach/explain.py",
+        "farm_twin/coach/i18n.py",
+        "farm_twin/coach/offline_queue.py",
+        "farm_twin/coach/questionnaire.py",
+        "farm_twin/coach/stakeout_pdf.py",
+        "farm_twin/coach/today.py",
+        "status.yaml",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/test_coach_deep.py"
+      ],
+      "file_count": 20,
+      "insertions": 649,
+      "deletions": 271,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_coach_deep.py"
+      ]
+    },
+    {
+      "hash": "a5d524a",
+      "full_hash": "a5d524a59ffa55fe155be4d7126a55c871775a64",
+      "date": "2026-11-29T18:26:22+05:30",
+      "subject": "[W5-C] add governed agent orchestration core",
+      "task_id": "W5-C",
+      "author_label": "Antigravity agent",
+      "files": [
+        "docs/HOW_TO_RUN.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/agents/README.md",
+        "farm_twin/agents/__init__.py",
+        "farm_twin/agents/eval_safety.py",
+        "farm_twin/agents/evals.py",
+        "farm_twin/agents/fake_llm.py",
+        "farm_twin/agents/gates.py",
+        "farm_twin/agents/governance.py",
+        "farm_twin/agents/graph.py",
+        "farm_twin/agents/plans.yaml",
+        "farm_twin/agents/supervisor.py",
+        "farm_twin/agents/tools.py",
+        "farm_twin/agents/tools/__init__.py",
+        "farm_twin/agents/tools/registry.py",
+        "farm_twin/agents/workers.py",
+        "status.yaml",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/test_agents_deep.py"
+      ],
+      "file_count": 22,
+      "insertions": 788,
+      "deletions": 194,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_agents_deep.py"
+      ]
+    },
+    {
+      "hash": "da112da",
+      "full_hash": "da112dac44fcf777459ed011ee9a5550d50b3050",
+      "date": "2026-11-29T18:32:31+05:30",
+      "subject": "[W6-A] add MLOps tracking and calibration gates",
+      "task_id": "W6-A",
+      "author_label": "developer",
+      "files": [
+        "docs/HOW_TO_RUN.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "docs/model_decisions.md",
+        "farm_twin/mlops/README.md",
+        "farm_twin/mlops/__init__.py",
+        "farm_twin/mlops/conformal.py",
+        "farm_twin/mlops/datasets.py",
+        "farm_twin/mlops/feature_store.py",
+        "farm_twin/mlops/feedback.py",
+        "farm_twin/mlops/pipelines.py",
+        "farm_twin/mlops/registry.py",
+        "status.yaml",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/test_mlops.py"
+      ],
+      "file_count": 17,
+      "insertions": 550,
+      "deletions": 88,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_mlops.py"
+      ]
+    },
+    {
+      "hash": "f90678e",
+      "full_hash": "f90678ec9d9235f2ce63f68f3844634ec9411156",
+      "date": "2026-11-29T18:36:58+05:30",
+      "subject": "[W6-B] add field vision measurement foundations",
+      "task_id": "W6-B",
+      "author_label": "developer",
+      "files": [
+        "docs/HOW_TO_RUN.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/ml/README.md",
+        "farm_twin/ml/__init__.py",
+        "farm_twin/ml/canopy.py",
+        "farm_twin/ml/counting.py",
+        "farm_twin/ml/design_power.py",
+        "farm_twin/ml/metrics.py",
+        "farm_twin/ml/photo_protocol.py",
+        "farm_twin/ml/splits.py",
+        "status.yaml",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/test_ml.py"
+      ],
+      "file_count": 16,
+      "insertions": 429,
+      "deletions": 46,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_ml.py"
+      ]
+    },
+    {
+      "hash": "c645d1c",
+      "full_hash": "c645d1cff7cf8e9a93372b0a1bf5db58408b977a",
+      "date": "2026-11-29T18:41:02+05:30",
+      "subject": "[W6-C] add season-heldout pilot validation",
+      "task_id": "W6-C",
+      "author_label": "developer",
+      "files": [
+        "docs/HOW_TO_RUN.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "experiments/README.md",
+        "experiments/pilot_protocol.py",
+        "status.yaml",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/test_pilot_protocol.py"
+      ],
+      "file_count": 10,
+      "insertions": 231,
+      "deletions": 54,
+      "top_level_paths": [
+        "docs",
+        "experiments",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_pilot_protocol.py"
+      ]
+    },
+    {
+      "hash": "54fb51d",
+      "full_hash": "54fb51d8494713d8a039f2c6bedec704c7bd4739",
+      "date": "2026-11-29T18:58:36+05:30",
+      "subject": "[W6-D] add hardening and operational verification",
+      "task_id": "W6-D",
+      "author_label": "developer",
+      "files": [
+        ".env.example",
+        "docs/HOW_TO_RUN.md",
+        "docs/PENDING.md",
+        "docs/PRIVACY.md",
+        "docs/RELEASE_NOTES.md",
+        "docs/SECURITY_CHECKLIST.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "docs/load_test_result.json",
+        "docs/runbooks/deploy.md",
+        "docs/runbooks/incident-response.md",
+        "docs/runbooks/restore.md",
+        "docs/runbooks/rollback-model.md",
+        "docs/runbooks/rotate-secrets.md",
+        "sbom.cdx.json",
+        "scripts/backup_restore.ps1",
+        "scripts/backup_restore.sh",
+        "status.yaml",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/test_hardening.py",
+        "tools/__init__.py",
+        "tools/gen_release_notes.py",
+        "tools/gen_test_index.py",
+        "tools/licence_audit.py",
+        "tools/load_test_api.py",
+        "tools/make_sbom.py"
+      ],
+      "file_count": 27,
+      "insertions": 2062,
+      "deletions": 36,
+      "top_level_paths": [
+        "docs",
+        "scripts",
+        "tests",
+        "tools"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_hardening.py"
+      ]
+    },
+    {
+      "hash": "fe4f798",
+      "full_hash": "fe4f7982c497073280b9fc58289908150ad18ab9",
+      "date": "2026-11-29T19:08:12+05:30",
+      "subject": "[FINAL-HALO] verify skeleton integration boundaries",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "RESULT_INTEGRATION.md",
+        "docs/AUDIT_2026-11-29.md",
+        "docs/DEVELOPER_TODO.md",
+        "docs/HOW_TO_RUN.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/test_halo_integration.py"
+      ],
+      "file_count": 10,
+      "insertions": 129,
+      "deletions": 23,
+      "top_level_paths": [
+        "docs",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_halo_integration.py"
+      ]
+    },
+    {
+      "hash": "5c879b2",
+      "full_hash": "5c879b217ce6ef13b13d892a822f248e383d3eb9",
+      "date": "2026-11-29T19:09:31+05:30",
+      "subject": "[FINAL-REPORT] summarize audit evidence and handoff",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "FINAL_REPORT.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "tasks.yaml"
+      ],
+      "file_count": 5,
+      "insertions": 89,
+      "deletions": 10,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "b6b7cda",
+      "full_hash": "b6b7cdadde691581c671a2785e10389fb4568a7b",
+      "date": "2026-11-29T19:38:15+05:30",
+      "subject": "[W2-A] align HI equations and golden calendar",
+      "task_id": "W2-A",
+      "author_label": "developer",
+      "files": [
+        "RESULT_W2A.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/models/crop/aquacrop_native.py",
+        "farm_twin/models/crop/transpiration_biomass_hi.py",
+        "tests/test_crop_hi_reference.py",
+        "tests/test_tunis_wheat_golden.py"
+      ],
+      "file_count": 6,
+      "insertions": 175,
+      "deletions": 28,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/test_crop_hi_reference.py",
+        "tests/test_tunis_wheat_golden.py"
+      ]
+    },
+    {
+      "hash": "fd4e996",
+      "full_hash": "fd4e996f653b67ced1c48dbc7739d113b239a507",
+      "date": "2026-11-29T20:00:44+05:30",
+      "subject": "[W2-A] trace water stress and crop reference gaps",
+      "task_id": "W2-A",
+      "author_label": "developer",
+      "files": [
+        "RESULT_W2A.md",
+        "docs/UPDATE_LOG.md",
+        "docs/licence_register.csv",
+        "docs/verification_log.md",
+        "farm_twin/models/crop/aquacrop_native.py",
+        "farm_twin/models/crop/phenology_roots.py",
+        "farm_twin/models/crop/stress.py",
+        "farm_twin/models/crop/transpiration_biomass_hi.py",
+        "tests/TEST_INDEX.md",
+        "tests/golden/noaa_mauna_loa_co2_annual.json",
+        "tests/golden/wheat_params.json",
+        "tests/test_crop_hi_reference.py",
+        "tests/test_root_depth_reference.py",
+        "tests/test_stress_reference.py",
+        "tests/test_tunis_wheat_golden.py"
+      ],
+      "file_count": 15,
+      "insertions": 250,
+      "deletions": 26,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/golden/noaa_mauna_loa_co2_annual.json",
+        "tests/golden/wheat_params.json",
+        "tests/test_crop_hi_reference.py",
+        "tests/test_root_depth_reference.py",
+        "tests/test_stress_reference.py",
+        "tests/test_tunis_wheat_golden.py"
+      ]
+    },
+    {
+      "hash": "887ab92",
+      "full_hash": "887ab9264381b6ed0b3f7f4ad726ac3c73f5bd99",
+      "date": "2026-11-29T20:16:45+05:30",
+      "subject": "[W2-A] add staged evaporation and fallow trace",
+      "task_id": "W2-A",
+      "author_label": "developer",
+      "files": [
+        "RESULT_W2A.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/models/crop/aquacrop_native.py",
+        "farm_twin/models/soil/water_balance.py",
+        "tests/TEST_INDEX.md",
+        "tests/golden/aquacrop_tunis_wheat_evap_initial.json",
+        "tests/test_evaporation_reference.py",
+        "tests/test_tunis_wheat_golden.py"
+      ],
+      "file_count": 8,
+      "insertions": 271,
+      "deletions": 59,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/golden/aquacrop_tunis_wheat_evap_initial.json",
+        "tests/test_evaporation_reference.py",
+        "tests/test_tunis_wheat_golden.py"
+      ]
+    },
+    {
+      "hash": "6de78dd",
+      "full_hash": "6de78dd1882bd2a6e2ac7157415e15f4212f8fae",
+      "date": "2026-11-29T20:24:30+05:30",
+      "subject": "[PERSISTENCE] add PostGIS stores for mlops and coach",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "docs/ERD.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/coach/README.md",
+        "farm_twin/coach/consent.py",
+        "farm_twin/coach/offline_queue.py",
+        "farm_twin/db/mlops_repositories.py",
+        "farm_twin/db/models.py",
+        "farm_twin/mlops/README.md",
+        "farm_twin/mlops/feature_store.py",
+        "farm_twin/mlops/feedback.py",
+        "farm_twin/mlops/registry.py",
+        "migrations/versions/0002_mlops_and_consent_persistence.py",
+        "tests/TEST_INDEX.md",
+        "tests/test_persistence_repositories.py"
+      ],
+      "file_count": 14,
+      "insertions": 702,
+      "deletions": 15,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "migrations",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_persistence_repositories.py"
+      ]
+    },
+    {
+      "hash": "f1507ec",
+      "full_hash": "f1507ec91fec330776508866316bab8342a5c225",
+      "date": "2026-11-29T20:32:50+05:30",
+      "subject": "[W2-A] match early evaporation and audit daily fluxes",
+      "task_id": "W2-A",
+      "author_label": "developer",
+      "files": [
+        "RESULT_W2A.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/models/crop/aquacrop_native.py",
+        "farm_twin/models/soil/water_balance.py",
+        "tests/TEST_INDEX.md",
+        "tests/test_evaporation_reference.py",
+        "tests/test_tunis_wheat_golden.py"
+      ],
+      "file_count": 7,
+      "insertions": 50,
+      "deletions": 20,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_evaporation_reference.py",
+        "tests/test_tunis_wheat_golden.py"
+      ]
+    },
+    {
+      "hash": "f6d31cc",
+      "full_hash": "f6d31cc8a04522c62f70e67d8f77586081e886ed",
+      "date": "2026-11-30T16:44:50+05:30",
+      "subject": "[W4-B] add V2-10 routes and OpenAPI contracts",
+      "task_id": "W4-B",
+      "author_label": "developer",
+      "files": [
+        "RESULT_W4.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/api/routers.py",
+        "farm_twin/api/service.py",
+        "farm_twin/models/crop/aquacrop_native.py",
+        "frontend/src/api/client.ts",
+        "frontend/src/api/generated.ts",
+        "frontend/src/api/runtime.ts",
+        "frontend/tests/unit/api/runtime.test.ts",
+        "tests/TEST_INDEX.md",
+        "tests/test_api.py",
+        "tools/generate_openapi_types.py"
+      ],
+      "file_count": 12,
+      "insertions": 270,
+      "deletions": 41,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "frontend",
+        "tests",
+        "tools"
+      ],
+      "test_files": [
+        "frontend/tests/unit/api/runtime.test.ts",
+        "tests/TEST_INDEX.md",
+        "tests/test_api.py"
+      ]
+    },
+    {
+      "hash": "dea5242",
+      "full_hash": "dea5242947817cd35343d18464f90a2f6b0ffb8a",
+      "date": "2026-11-30T16:50:47+05:30",
+      "subject": "[W3] add named depth checks and fix GP LOO",
+      "task_id": "W3",
+      "author_label": "developer",
+      "files": [
+        "RESULT_W3.md",
+        "RESULT_W4.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/calibration/backends.py",
+        "farm_twin/calibration/promotion_gate.py",
+        "farm_twin/gis/soil_kriging.py",
+        "tests/TEST_INDEX.md",
+        "tests/test_assimilation.py",
+        "tests/test_calibration_backends.py",
+        "tests/test_emulator.py",
+        "tests/test_promotion_gate.py",
+        "tests/test_soil_kriging.py"
+      ],
+      "file_count": 12,
+      "insertions": 190,
+      "deletions": 22,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_assimilation.py",
+        "tests/test_calibration_backends.py",
+        "tests/test_emulator.py",
+        "tests/test_promotion_gate.py",
+        "tests/test_soil_kriging.py"
+      ]
+    },
+    {
+      "hash": "a43b5e5",
+      "full_hash": "a43b5e53372f7c28635613a37f2aaecf5fa5fcde",
+      "date": "2026-11-30T17:01:49+05:30",
+      "subject": "[W2-C] capture live weather provider fixtures",
+      "task_id": "W2-C",
+      "author_label": "developer",
+      "files": [
+        "RESULT_W2C.md",
+        "docs/provider_verification.md",
+        "tests/fixtures/providers/live_2026-11-30/manifest.json",
+        "tests/fixtures/providers/live_2026-11-30/nasa_power.json",
+        "tests/fixtures/providers/live_2026-11-30/open_meteo.json",
+        "tests/fixtures/providers/live_2026-11-30/soilgrids.json",
+        "tests/test_live_provider_fixtures.py"
+      ],
+      "file_count": 7,
+      "insertions": 115,
+      "deletions": 0,
+      "top_level_paths": [
+        "docs",
+        "tests"
+      ],
+      "test_files": [
+        "tests/fixtures/providers/live_2026-11-30/manifest.json",
+        "tests/fixtures/providers/live_2026-11-30/nasa_power.json",
+        "tests/fixtures/providers/live_2026-11-30/open_meteo.json",
+        "tests/fixtures/providers/live_2026-11-30/soilgrids.json",
+        "tests/test_live_provider_fixtures.py"
+      ]
+    },
+    {
+      "hash": "dd7509a",
+      "full_hash": "dd7509a398ddff553280a7d26c3e7b66517b3e3e",
+      "date": "2026-11-30T17:06:09+05:30",
+      "subject": "[W5-C] measure agent safety release gates",
+      "task_id": "W5-C",
+      "author_label": "Antigravity agent",
+      "files": [
+        "RESULT_W5C.md",
+        "tests/test_agents_deep.py"
+      ],
+      "file_count": 2,
+      "insertions": 61,
+      "deletions": 0,
+      "top_level_paths": [
+        "tests"
+      ],
+      "test_files": [
+        "tests/test_agents_deep.py"
+      ]
+    },
+    {
+      "hash": "484ba21",
+      "full_hash": "484ba21cfeb0ee4ad109d0c0a3a94019148b1d7f",
+      "date": "2026-11-30T17:06:14+05:30",
+      "subject": "[W6-D] test upload and rate hardening",
+      "task_id": "W6-D",
+      "author_label": "developer",
+      "files": [
+        "tests/test_api.py"
+      ],
+      "file_count": 1,
+      "insertions": 41,
+      "deletions": 0,
+      "top_level_paths": [
+        "tests"
+      ],
+      "test_files": [
+        "tests/test_api.py"
+      ]
+    },
+    {
+      "hash": "359f58d",
+      "full_hash": "359f58dfdc6120a75b46e0ecc512f4149f7124aa",
+      "date": "2026-11-30T17:07:11+05:30",
+      "subject": "[TYPES] ratchet mypy errors and clear active Ruff findings",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        ".github/workflows/ci.yml",
+        "farm_twin/ui/demo_app.py",
+        "pyproject.toml",
+        "tests/test_mypy_baseline.py",
+        "tools/check_mypy_baseline.py"
+      ],
+      "file_count": 5,
+      "insertions": 56,
+      "deletions": 4,
+      "top_level_paths": [
+        ".github",
+        "farm_twin",
+        "tests",
+        "tools"
+      ],
+      "test_files": [
+        "tests/test_mypy_baseline.py"
+      ]
+    },
+    {
+      "hash": "06be106",
+      "full_hash": "06be1067941290cb8d3f96921eb8c1c8a59245fc",
+      "date": "2026-11-30T17:12:53+05:30",
+      "subject": "[W3-GATE] require identical held-out truth values",
+      "task_id": "W3-GATE",
+      "author_label": "developer",
+      "files": [
+        "farm_twin/calibration/promotion_gate.py",
+        "tests/test_promotion_gate.py"
+      ],
+      "file_count": 2,
+      "insertions": 5,
+      "deletions": 0,
+      "top_level_paths": [
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/test_promotion_gate.py"
+      ]
+    },
+    {
+      "hash": "e523aa5",
+      "full_hash": "e523aa567156666fd3fc60fb16d20ca89fd05ea7",
+      "date": "2026-11-30T17:15:05+05:30",
+      "subject": "[FINAL-REPORT] reconcile task evidence and resume state",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "FINAL_REPORT.md",
+        "RESULT_W2A.md",
+        "RESULT_W3.md",
+        "docs/DEVELOPER_TODO.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "status.yaml",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md"
+      ],
+      "file_count": 10,
+      "insertions": 253,
+      "deletions": 173,
+      "top_level_paths": [
+        "docs",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md"
+      ]
+    },
+    {
+      "hash": "20939fc",
+      "full_hash": "20939fc6ac43e626aa78793555882c54153d6f6d",
+      "date": "2026-11-30T17:16:06+05:30",
+      "subject": "[W6-D] test isolated PostGIS backup restore",
+      "task_id": "W6-D",
+      "author_label": "developer",
+      "files": [
+        "tests/test_hardening.py"
+      ],
+      "file_count": 1,
+      "insertions": 44,
+      "deletions": 0,
+      "top_level_paths": [
+        "tests"
+      ],
+      "test_files": [
+        "tests/test_hardening.py"
+      ]
+    },
+    {
+      "hash": "7e50829",
+      "full_hash": "7e50829790b5005304dcf2aa29a837973ce32361",
+      "date": "2026-11-30T17:18:16+05:30",
+      "subject": "[W6-D] record isolated restore verification",
+      "task_id": "W6-D",
+      "author_label": "developer",
+      "files": [
+        "FINAL_REPORT.md",
+        "RESULT_W2A.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md"
+      ],
+      "file_count": 6,
+      "insertions": 18,
+      "deletions": 15,
+      "top_level_paths": [
+        "docs",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md"
+      ]
+    },
+    {
+      "hash": "89a9d5f",
+      "full_hash": "89a9d5fb6e7b45a6dfd61dc0c43412980b9cb0e5",
+      "date": "2026-11-30T17:18:56+05:30",
+      "subject": "[W6-D] refresh final restore evidence",
+      "task_id": "W6-D",
+      "author_label": "developer",
+      "files": [
+        "FINAL_REPORT.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "tasks.yaml"
+      ],
+      "file_count": 4,
+      "insertions": 5,
+      "deletions": 3,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "ce92999",
+      "full_hash": "ce92999fcae846784f5ab17316a8158f87af8b06",
+      "date": "2026-11-30T17:19:33+05:30",
+      "subject": "[FINAL-REPORT] mark W10 ledger resume complete",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "FINAL_REPORT.md",
+        "docs/UPDATE_LOG.md"
+      ],
+      "file_count": 2,
+      "insertions": 2,
+      "deletions": 1,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "f4871ca",
+      "full_hash": "f4871ca9da5a69ed58fc94ddd83598d3d1c0677b",
+      "date": "2026-11-30T19:55:52+05:30",
+      "subject": "Configure local runtime and PostGIS environment",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        ".env.example",
+        ".gitignore",
+        "alembic.ini",
+        "data/imd/README.md",
+        "docker-compose.yml",
+        "docs/model_decisions.md",
+        "farm_twin/api/routers.py",
+        "farm_twin/api/runtime.py",
+        "farm_twin/core/config.py",
+        "migrations/env.py",
+        "tests/test_api.py",
+        "tests/test_migrations.py",
+        "tests/test_persistence_repositories.py",
+        "tests/test_runtime_config.py",
+        "tools/check_env.py"
+      ],
+      "file_count": 15,
+      "insertions": 214,
+      "deletions": 60,
+      "top_level_paths": [
+        "data",
+        "docs",
+        "farm_twin",
+        "migrations",
+        "tests",
+        "tools"
+      ],
+      "test_files": [
+        "tests/test_api.py",
+        "tests/test_migrations.py",
+        "tests/test_persistence_repositories.py",
+        "tests/test_runtime_config.py"
+      ]
+    },
+    {
+      "hash": "5874504",
+      "full_hash": "5874504ca95d3d7ab2ff4c3cfcbed9e5863923bb",
+      "date": "2026-11-30T19:58:09+05:30",
+      "subject": "Mark native crop engine as experimental",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "farm_twin/models/crop/aquacrop_native.py",
+        "tests/test_native_engine_warning.py"
+      ],
+      "file_count": 2,
+      "insertions": 26,
+      "deletions": 0,
+      "top_level_paths": [
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/test_native_engine_warning.py"
+      ]
+    },
+    {
+      "hash": "1a75ee5",
+      "full_hash": "1a75ee50f7e87fceabc2fdb7ef591908bfceb0ec",
+      "date": "2026-11-30T19:59:49+05:30",
+      "subject": "Add database readiness endpoint",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "farm_twin/api/routers.py",
+        "tests/test_readiness.py"
+      ],
+      "file_count": 2,
+      "insertions": 61,
+      "deletions": 1,
+      "top_level_paths": [
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/test_readiness.py"
+      ]
+    },
+    {
+      "hash": "ced7013",
+      "full_hash": "ced70130e20266fae04efba2acb21ff841b5c957",
+      "date": "2026-11-30T20:00:32+05:30",
+      "subject": "Record Iteration 3 resume checkpoint",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "docs/UPDATE_LOG.md"
+      ],
+      "file_count": 1,
+      "insertions": 9,
+      "deletions": 20,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "3d1ef3a",
+      "full_hash": "3d1ef3a8227d89962c6d6481d8a49d98add19ba9",
+      "date": "2026-11-30T20:32:58+05:30",
+      "subject": "Seed labeled demo farm in PostGIS",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "farm_twin/db/models.py",
+        "migrations/versions/0003_demo_data_and_accounts.py",
+        "scripts/seed_demo.py",
+        "tests/test_demo_seed.py"
+      ],
+      "file_count": 4,
+      "insertions": 222,
+      "deletions": 0,
+      "top_level_paths": [
+        "farm_twin",
+        "migrations",
+        "scripts",
+        "tests"
+      ],
+      "test_files": [
+        "tests/test_demo_seed.py"
+      ]
+    },
+    {
+      "hash": "6fa291d",
+      "full_hash": "6fa291d2f8ebfd0375f90202ea92e566feffce2a",
+      "date": "2026-11-30T20:37:39+05:30",
+      "subject": "Assemble database-backed demo API runtime",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "farm_twin/api/routers.py",
+        "farm_twin/api/service.py",
+        "farm_twin/runtime_services.py",
+        "tests/test_readiness.py",
+        "tests/test_runtime_services.py"
+      ],
+      "file_count": 5,
+      "insertions": 146,
+      "deletions": 5,
+      "top_level_paths": [
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/test_readiness.py",
+        "tests/test_runtime_services.py"
+      ]
+    },
+    {
+      "hash": "e97635f",
+      "full_hash": "e97635f0557c13af2b92f3b7ae6b5122e24e55eb",
+      "date": "2026-11-30T20:47:25+05:30",
+      "subject": "Wire demo API operations and PostGIS workers",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        ".env.example",
+        "farm_twin/api/demo_adapters.py",
+        "farm_twin/api/demo_workers.py",
+        "farm_twin/api/jobs.py",
+        "farm_twin/api/routers.py",
+        "farm_twin/api/service.py",
+        "farm_twin/api/worker.py",
+        "farm_twin/runtime_services.py",
+        "scripts/seed_demo.py",
+        "tests/test_api.py",
+        "tests/test_demo_workers.py",
+        "tests/test_runtime_services.py"
+      ],
+      "file_count": 12,
+      "insertions": 450,
+      "deletions": 9,
+      "top_level_paths": [
+        "farm_twin",
+        "scripts",
+        "tests"
+      ],
+      "test_files": [
+        "tests/test_api.py",
+        "tests/test_demo_workers.py",
+        "tests/test_runtime_services.py"
+      ]
+    },
+    {
+      "hash": "447bc02",
+      "full_hash": "447bc0295e2b872a4c6663d9b8299b7da5d708a7",
+      "date": "2026-11-30T20:49:50+05:30",
+      "subject": "Add local stack run and stop scripts",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        ".gitignore",
+        "farm_twin/api/runtime.py",
+        "scripts/run_all.ps1",
+        "scripts/stop_all.ps1"
+      ],
+      "file_count": 4,
+      "insertions": 119,
+      "deletions": 0,
+      "top_level_paths": [
+        "farm_twin",
+        "scripts"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "6e1e888",
+      "full_hash": "6e1e8889d357e51267f5332541e5988c3eb8cf14",
+      "date": "2026-11-30T21:01:19+05:30",
+      "subject": "Connect planner frontend to live demo API",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "farm_twin/api/routers.py",
+        "farm_twin/api/service.py",
+        "frontend/playwright.config.ts",
+        "frontend/src/App.tsx",
+        "frontend/src/api/client.ts",
+        "frontend/src/state/store.ts",
+        "frontend/src/styles.css",
+        "frontend/tests/e2e/planner.spec.ts",
+        "frontend/tests/unit/api/client.test.ts"
+      ],
+      "file_count": 9,
+      "insertions": 251,
+      "deletions": 44,
+      "top_level_paths": [
+        "farm_twin",
+        "frontend"
+      ],
+      "test_files": [
+        "frontend/tests/e2e/planner.spec.ts",
+        "frontend/tests/unit/api/client.test.ts"
+      ]
+    },
+    {
+      "hash": "3c0f820",
+      "full_hash": "3c0f820a6674f24feeef6824f24a90325f1fe534",
+      "date": "2026-11-30T21:06:35+05:30",
+      "subject": "Avoid redundant zone writes and fix browser rate handling",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "farm_twin/api/routers.py",
+        "frontend/src/App.tsx",
+        "frontend/tests/e2e/planner.spec.ts"
+      ],
+      "file_count": 3,
+      "insertions": 13,
+      "deletions": 9,
+      "top_level_paths": [
+        "farm_twin",
+        "frontend"
+      ],
+      "test_files": [
+        "frontend/tests/e2e/planner.spec.ts"
+      ]
+    },
+    {
+      "hash": "3cfed75",
+      "full_hash": "3cfed75fb5056be0de6427cbf51fa8b12b3de0d7",
+      "date": "2026-11-30T21:10:03+05:30",
+      "subject": "Complete live planner browser checks",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "frontend/tests/e2e/planner.spec.ts"
+      ],
+      "file_count": 1,
+      "insertions": 4,
+      "deletions": 3,
+      "top_level_paths": [
+        "frontend"
+      ],
+      "test_files": [
+        "frontend/tests/e2e/planner.spec.ts"
+      ]
+    },
+    {
+      "hash": "a9ce0cb",
+      "full_hash": "a9ce0cb4fd2eabb3ced7b00defcfbe412c79e239",
+      "date": "2026-11-30T21:32:51+05:30",
+      "subject": "Serve persisted plot detail and support Windows worker",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "farm_twin/api/service.py",
+        "farm_twin/api/worker.py",
+        "tests/test_runtime_services.py"
+      ],
+      "file_count": 3,
+      "insertions": 24,
+      "deletions": 1,
+      "top_level_paths": [
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/test_runtime_services.py"
+      ]
+    },
+    {
+      "hash": "c29e2d6",
+      "full_hash": "c29e2d64627eb7e00562aa3dd24d78d7d9e331b5",
+      "date": "2026-11-30T21:35:59+05:30",
+      "subject": "Fix live PostGIS worker job completion",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "farm_twin/api/jobs.py",
+        "tests/test_job_worker_postgis.py"
+      ],
+      "file_count": 2,
+      "insertions": 51,
+      "deletions": 1,
+      "top_level_paths": [
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/test_job_worker_postgis.py"
+      ]
+    },
+    {
+      "hash": "da27139",
+      "full_hash": "da27139918415c4b1cfcd5d6a26176e5367d2d4c",
+      "date": "2026-11-30T21:36:06+05:30",
+      "subject": "Clean PostGIS worker test imports",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "tests/test_job_worker_postgis.py"
+      ],
+      "file_count": 1,
+      "insertions": 1,
+      "deletions": 1,
+      "top_level_paths": [
+        "tests"
+      ],
+      "test_files": [
+        "tests/test_job_worker_postgis.py"
+      ]
+    },
+    {
+      "hash": "49791ba",
+      "full_hash": "49791ba7134c04646c0440fa212ff5517785aa52",
+      "date": "2026-11-30T21:39:41+05:30",
+      "subject": "Document and verify local demo stack",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "FINAL_REPORT.md",
+        "docs/DEVELOPER_TODO.md",
+        "docs/HOW_TO_RUN.md",
+        "docs/PENDING.md",
+        "docs/RUN_NOW.md",
+        "docs/STATUS.md",
+        "docs/TROUBLESHOOTING.md",
+        "docs/UPDATE_LOG.md",
+        "status.yaml",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md"
+      ],
+      "file_count": 11,
+      "insertions": 168,
+      "deletions": 19,
+      "top_level_paths": [
+        "docs",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md"
+      ]
+    },
+    {
+      "hash": "6097acc",
+      "full_hash": "6097acce3723e5f518db3f147bff6a79d90fb41e",
+      "date": "2026-11-30T22:00:52+05:30",
+      "subject": "Add pinned AquaCrop reference engine adapter",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "FINAL_REPORT.md",
+        "RESULT_W2A.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/models/crop/README.md",
+        "farm_twin/models/crop/__init__.py",
+        "farm_twin/models/crop/engine.py",
+        "pyproject.toml",
+        "status.yaml",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/test_aquacrop_reference_engine.py"
+      ],
+      "file_count": 12,
+      "insertions": 375,
+      "deletions": 7,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_aquacrop_reference_engine.py"
+      ]
+    },
+    {
+      "hash": "d100e3d",
+      "full_hash": "d100e3d850c2678550fb737d590eb229e57ce61f",
+      "date": "2026-11-30T22:01:48+05:30",
+      "subject": "Refresh resume checkpoint after D8 adapter",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "docs/UPDATE_LOG.md"
+      ],
+      "file_count": 1,
+      "insertions": 17,
+      "deletions": 22,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "04919b3",
+      "full_hash": "04919b39fd95c7254cffc7ec81cc9f370da4c6ec",
+      "date": "2026-11-30T22:13:42+05:30",
+      "subject": "Add real AquaCrop emulator benchmark",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "experiments/benchmark_real_aquacrop_emulator.py",
+        "tests/TEST_INDEX.md",
+        "tests/test_real_aquacrop_emulator_benchmark.py"
+      ],
+      "file_count": 3,
+      "insertions": 204,
+      "deletions": 2,
+      "top_level_paths": [
+        "experiments",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_real_aquacrop_emulator_benchmark.py"
+      ]
+    },
+    {
+      "hash": "5ee9fb0",
+      "full_hash": "5ee9fb0a0fc3a0bc4551b0d45918fb7b03220946",
+      "date": "2026-11-30T22:19:40+05:30",
+      "subject": "Record real AquaCrop emulator benchmark",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "FINAL_REPORT.md",
+        "RESULT_W3.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "docs/benchmarks/real_aquacrop_fasttwin_50_181.json",
+        "status.yaml",
+        "tasks.yaml"
+      ],
+      "file_count": 8,
+      "insertions": 436,
+      "deletions": 12,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "340f9fb",
+      "full_hash": "340f9fb175fde8539d371815293cbfe884fc21b0",
+      "date": "2026-11-30T22:26:47+05:30",
+      "subject": "Tighten Docker mypy ratchet to 317",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        ".github/workflows/ci.yml",
+        "FINAL_REPORT.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "tasks.yaml"
+      ],
+      "file_count": 5,
+      "insertions": 14,
+      "deletions": 9,
+      "top_level_paths": [
+        ".github",
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "0484a22",
+      "full_hash": "0484a22e0e0798c59a5546b811d6fc27ec21bded",
+      "date": "2026-11-30T22:47:56+05:30",
+      "subject": "Raise core package coverage and fix scenario compare",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "FINAL_REPORT.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/api/service.py",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/test_api.py",
+        "tests/test_api_entrypoints.py",
+        "tests/test_engine_edge_branches.py",
+        "tests/test_mlops_deep.py",
+        "tests/test_promotion_gate.py",
+        "tests/test_runtime_config.py",
+        "tests/test_runtime_services.py"
+      ],
+      "file_count": 14,
+      "insertions": 336,
+      "deletions": 18,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_api.py",
+        "tests/test_api_entrypoints.py",
+        "tests/test_engine_edge_branches.py",
+        "tests/test_mlops_deep.py",
+        "tests/test_promotion_gate.py",
+        "tests/test_runtime_config.py",
+        "tests/test_runtime_services.py"
+      ]
+    },
+    {
+      "hash": "09c7ad0",
+      "full_hash": "09c7ad0b5e9e46c08b0667f7367b9db7f20eab2a",
+      "date": "2026-11-30T23:03:19+05:30",
+      "subject": "Mark unreproducible E1-E4 results not run",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "FINAL_REPORT.md",
+        "RESULT_W0.md",
+        "RESULT_W2A.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "experiments/reproduce_e1_emulator.py",
+        "experiments/reproduce_e2_assimilation.py",
+        "experiments/reproduce_e3_hybrid_calibration.py",
+        "experiments/reproduce_e4_voi_sampling.py",
+        "experiments/rerun_status.py",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/test_experiment_reproduction_honesty.py"
+      ],
+      "file_count": 14,
+      "insertions": 153,
+      "deletions": 139,
+      "top_level_paths": [
+        "docs",
+        "experiments",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_experiment_reproduction_honesty.py"
+      ]
+    },
+    {
+      "hash": "920e4c2",
+      "full_hash": "920e4c2d3dbc257c76bcb103d8512229d28de862",
+      "date": "2026-11-30T23:08:46+05:30",
+      "subject": "Compare emulator to calibrated multiplier on real seasons",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "experiments/benchmark_real_aquacrop_emulator.py",
+        "tests/TEST_INDEX.md",
+        "tests/test_real_aquacrop_emulator_benchmark.py"
+      ],
+      "file_count": 3,
+      "insertions": 231,
+      "deletions": 12,
+      "top_level_paths": [
+        "experiments",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_real_aquacrop_emulator_benchmark.py"
+      ]
+    },
+    {
+      "hash": "51b7e98",
+      "full_hash": "51b7e981cc0df8c20fb54ae1f13a9ca8bfd1b91b",
+      "date": "2026-11-30T23:16:23+05:30",
+      "subject": "Record calibrated multiplier emulator comparison",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "FINAL_REPORT.md",
+        "RESULT_W3.md",
+        "docs/UPDATE_LOG.md",
+        "docs/benchmarks/d1_real_aquacrop_fasttwin_50_181.json",
+        "status.yaml",
+        "tasks.yaml"
+      ],
+      "file_count": 6,
+      "insertions": 4511,
+      "deletions": 9,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "9647188",
+      "full_hash": "964718816a150d307fe84b4e7906835a289c40bf",
+      "date": "2026-11-30T23:16:34+05:30",
+      "subject": "Regenerate emulator status after D1 comparison",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "docs/PENDING.md",
+        "docs/STATUS.md"
+      ],
+      "file_count": 2,
+      "insertions": 4,
+      "deletions": 4,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "2357503",
+      "full_hash": "2357503384bfdfb343bc168248b543938fa02a2a",
+      "date": "2026-11-30T23:26:53+05:30",
+      "subject": "Enable mobile touch drawing on plot maps",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "FINAL_REPORT.md",
+        "docs/DEVELOPER_TODO.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "frontend/src/components/PlotCanvas.tsx",
+        "frontend/tests/e2e/planner.spec.ts",
+        "tasks.yaml"
+      ],
+      "file_count": 8,
+      "insertions": 83,
+      "deletions": 42,
+      "top_level_paths": [
+        "docs",
+        "frontend"
+      ],
+      "test_files": [
+        "frontend/tests/e2e/planner.spec.ts"
+      ]
+    },
+    {
+      "hash": "bcbfc88",
+      "full_hash": "bcbfc8863f5a85e9f1279da9a16f6289a0f249f1",
+      "date": "2026-11-30T23:27:07+05:30",
+      "subject": "Checkpoint mobile map drawing progress",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "docs/UPDATE_LOG.md"
+      ],
+      "file_count": 1,
+      "insertions": 5,
+      "deletions": 4,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "5302f65",
+      "full_hash": "5302f658a4e20c43e0aedbc2fcb0e8003730edec",
+      "date": "2026-11-30T23:33:23+05:30",
+      "subject": "Add guided farm and plot setup workflow",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "FINAL_REPORT.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "frontend/src/App.tsx",
+        "frontend/src/api/client.ts",
+        "frontend/src/components/FarmSetup.tsx",
+        "frontend/src/styles.css",
+        "frontend/tests/e2e/planner.spec.ts",
+        "frontend/tests/unit/api-onboarding.test.ts",
+        "frontend/tests/unit/farm-setup.test.tsx",
+        "tasks.yaml"
+      ],
+      "file_count": 12,
+      "insertions": 206,
+      "deletions": 8,
+      "top_level_paths": [
+        "docs",
+        "frontend"
+      ],
+      "test_files": [
+        "frontend/tests/e2e/planner.spec.ts",
+        "frontend/tests/unit/api-onboarding.test.ts",
+        "frontend/tests/unit/farm-setup.test.tsx"
+      ]
+    },
+    {
+      "hash": "ec0086d",
+      "full_hash": "ec0086df6104a58f95ca4c897b52afbad67817c7",
+      "date": "2026-11-30T23:43:25+05:30",
+      "subject": "Add plot zone vertex editing and deletion",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "FINAL_REPORT.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "frontend/src/components/PlotCanvas.tsx",
+        "frontend/src/geometry/geom.ts",
+        "frontend/src/state/store.ts",
+        "frontend/tests/e2e/planner.spec.ts",
+        "frontend/tests/unit/geom.test.ts",
+        "tasks.yaml"
+      ],
+      "file_count": 10,
+      "insertions": 59,
+      "deletions": 15,
+      "top_level_paths": [
+        "docs",
+        "frontend"
+      ],
+      "test_files": [
+        "frontend/tests/e2e/planner.spec.ts",
+        "frontend/tests/unit/geom.test.ts"
+      ]
+    },
+    {
+      "hash": "a1f2911",
+      "full_hash": "a1f29110c324f8573b53e6a5ce8fc3b2486f6c45",
+      "date": "2026-11-30T23:43:35+05:30",
+      "subject": "Refresh plot editing browser evidence",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [],
+      "file_count": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "top_level_paths": [],
+      "test_files": []
+    },
+    {
+      "hash": "64d7843",
+      "full_hash": "64d7843540820b9083c12870831caa863228e745",
+      "date": "2026-12-01T00:10:44+05:30",
+      "subject": "Persist categorized farm document batches",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "farm_twin/api/routers.py",
+        "farm_twin/api/service.py",
+        "farm_twin/db/models.py",
+        "farm_twin/db/repositories.py",
+        "frontend/src/api/generated.ts",
+        "migrations/versions/0004_document_ingestion.py",
+        "tests/test_api.py"
+      ],
+      "file_count": 7,
+      "insertions": 333,
+      "deletions": 4,
+      "top_level_paths": [
+        "farm_twin",
+        "frontend",
+        "migrations",
+        "tests"
+      ],
+      "test_files": [
+        "tests/test_api.py"
+      ]
+    },
+    {
+      "hash": "df68066",
+      "full_hash": "df6806698815bb71585cd1762d99dfbfb670af9d",
+      "date": "2026-12-01T00:15:17+05:30",
+      "subject": "Add farm document batch UI and status docs",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "FINAL_REPORT.md",
+        "RESULT_W4.md",
+        "docs/DEVELOPER_TODO.md",
+        "docs/ERD.md",
+        "docs/PENDING.md",
+        "docs/RUN_NOW.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/api/README.md",
+        "frontend/src/api/client.ts",
+        "frontend/src/components/DocumentUploadPanel.tsx",
+        "frontend/src/components/FarmSetup.tsx",
+        "frontend/src/styles.css",
+        "frontend/tests/e2e/planner.spec.ts",
+        "frontend/tests/unit/api-onboarding.test.ts",
+        "frontend/tests/unit/document-upload.test.tsx",
+        "frontend/tests/unit/farm-setup.test.tsx",
+        "frontend/tests/unit/geom.test.ts",
+        "status.yaml",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md"
+      ],
+      "file_count": 21,
+      "insertions": 263,
+      "deletions": 33,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "frontend",
+        "tests"
+      ],
+      "test_files": [
+        "frontend/tests/e2e/planner.spec.ts",
+        "frontend/tests/unit/api-onboarding.test.ts",
+        "frontend/tests/unit/document-upload.test.tsx",
+        "frontend/tests/unit/farm-setup.test.tsx",
+        "frontend/tests/unit/geom.test.ts",
+        "tests/TEST_INDEX.md"
+      ]
+    },
+    {
+      "hash": "8292fff",
+      "full_hash": "8292fffdb1f6f928e75c14d285526335c22a4a81",
+      "date": "2026-12-01T00:18:21+05:30",
+      "subject": "Add plot map zoom and pan controls",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "frontend/src/components/PlotCanvas.tsx",
+        "frontend/tests/e2e/planner.spec.ts"
+      ],
+      "file_count": 2,
+      "insertions": 27,
+      "deletions": 6,
+      "top_level_paths": [
+        "frontend"
+      ],
+      "test_files": [
+        "frontend/tests/e2e/planner.spec.ts"
+      ]
+    },
+    {
+      "hash": "aab5fad",
+      "full_hash": "aab5fad5c43bf7067104d40aebfd398ce1291823",
+      "date": "2026-12-01T00:20:35+05:30",
+      "subject": "Add map navigation and farm setup drafts",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "docs/UPDATE_LOG.md",
+        "frontend/src/components/FarmSetup.tsx",
+        "frontend/tests/unit/farm-setup.test.tsx"
+      ],
+      "file_count": 3,
+      "insertions": 38,
+      "deletions": 17,
+      "top_level_paths": [
+        "docs",
+        "frontend"
+      ],
+      "test_files": [
+        "frontend/tests/unit/farm-setup.test.tsx"
+      ]
+    },
+    {
+      "hash": "6cbfcf8",
+      "full_hash": "6cbfcf8b17141c2e5fb813138a6e2996caa6afc9",
+      "date": "2026-12-01T00:22:25+05:30",
+      "subject": "Update map status and navigation browser check",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "frontend/tests/e2e/planner.spec.ts",
+        "tasks.yaml"
+      ],
+      "file_count": 4,
+      "insertions": 7,
+      "deletions": 6,
+      "top_level_paths": [
+        "docs",
+        "frontend"
+      ],
+      "test_files": [
+        "frontend/tests/e2e/planner.spec.ts"
+      ]
+    },
+    {
+      "hash": "edd61cb",
+      "full_hash": "edd61cb0e572df6a3199686011efae31d3867a88",
+      "date": "2026-12-01T00:22:49+05:30",
+      "subject": "Record frontend regression results",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "docs/UPDATE_LOG.md"
+      ],
+      "file_count": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "fe38fd7",
+      "full_hash": "fe38fd72ada8c9b6c7c7db25393fb8326b7d4522",
+      "date": "2026-12-01T00:26:21+05:30",
+      "subject": "Add persisted farm plot boundary editing",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "docs/UPDATE_LOG.md",
+        "farm_twin/api/routers.py",
+        "farm_twin/api/service.py",
+        "frontend/src/api/client.ts",
+        "frontend/src/components/FarmSetup.tsx",
+        "frontend/tests/unit/farm-setup.test.tsx",
+        "tests/test_api.py"
+      ],
+      "file_count": 7,
+      "insertions": 76,
+      "deletions": 8,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "frontend",
+        "tests"
+      ],
+      "test_files": [
+        "frontend/tests/unit/farm-setup.test.tsx",
+        "tests/test_api.py"
+      ]
+    },
+    {
+      "hash": "359cb88",
+      "full_hash": "359cb888b0e7fc8241dc4a1520c2370c8d0d3554",
+      "date": "2026-12-01T00:27:50+05:30",
+      "subject": "Generate plot edit API contract",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "docs/UPDATE_LOG.md",
+        "frontend/src/api/generated.ts"
+      ],
+      "file_count": 2,
+      "insertions": 2,
+      "deletions": 0,
+      "top_level_paths": [
+        "docs",
+        "frontend"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "8e84906",
+      "full_hash": "8e84906972324c7238ca1783fd9a3293f23610cc",
+      "date": "2026-12-01T00:29:35+05:30",
+      "subject": "Checkpoint map and plot onboarding progress",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "FINAL_REPORT.md",
+        "docs/UPDATE_LOG.md"
+      ],
+      "file_count": 2,
+      "insertions": 6,
+      "deletions": 6,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "0a5771c",
+      "full_hash": "0a5771c5b001ad99a3461df2ff4c5cc8ffd62662",
+      "date": "2026-12-01T00:30:39+05:30",
+      "subject": "Verify plot editing against live demo stack",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "docs/UPDATE_LOG.md",
+        "frontend/tests/e2e/planner.spec.ts"
+      ],
+      "file_count": 2,
+      "insertions": 18,
+      "deletions": 0,
+      "top_level_paths": [
+        "docs",
+        "frontend"
+      ],
+      "test_files": [
+        "frontend/tests/e2e/planner.spec.ts"
+      ]
+    },
+    {
+      "hash": "1bbf445",
+      "full_hash": "1bbf445d3a0b77199086849259b9749ad246f312",
+      "date": "2026-12-01T00:31:01+05:30",
+      "subject": "Record live plot editing evidence",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "FINAL_REPORT.md",
+        "docs/UPDATE_LOG.md"
+      ],
+      "file_count": 2,
+      "insertions": 5,
+      "deletions": 1,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "e3fa935",
+      "full_hash": "e3fa935a30cee79c1f8d3908b9e77ae96a239e49",
+      "date": "2026-12-01T00:33:17+05:30",
+      "subject": "Preserve zone selection while panning map",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "docs/UPDATE_LOG.md",
+        "frontend/src/components/PlotCanvas.tsx"
+      ],
+      "file_count": 2,
+      "insertions": 6,
+      "deletions": 2,
+      "top_level_paths": [
+        "docs",
+        "frontend"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "d48a0ca",
+      "full_hash": "d48a0ca35afc7859e08b1771463724d7d64f3e4a",
+      "date": "2026-12-01T00:37:09+05:30",
+      "subject": "Record full live browser verification",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "FINAL_REPORT.md",
+        "docs/UPDATE_LOG.md",
+        "frontend/tests/e2e/planner.spec.ts"
+      ],
+      "file_count": 3,
+      "insertions": 9,
+      "deletions": 2,
+      "top_level_paths": [
+        "docs",
+        "frontend"
+      ],
+      "test_files": [
+        "frontend/tests/e2e/planner.spec.ts"
+      ]
+    },
+    {
+      "hash": "c157186",
+      "full_hash": "c15718602aa4a9032b22c820055d6783b540c4ab",
+      "date": "2026-12-01T00:37:43+05:30",
+      "subject": "Refresh resume checkpoint after live E2E",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "FINAL_REPORT.md",
+        "docs/UPDATE_LOG.md"
+      ],
+      "file_count": 2,
+      "insertions": 5,
+      "deletions": 5,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "e72fba1",
+      "full_hash": "e72fba1fb38fc27097a940e23c3ef2d180b4cca0",
+      "date": "2026-12-01T06:35:00+05:30",
+      "subject": "docs: add FarmTwin A-to-Z project guide",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "FINAL_REPORT.md",
+        "README.md",
+        "docs/UPDATE_LOG.md",
+        "output/pdf/FarmTwin_A_to_Z_Project_Guide.pdf",
+        "tools/build_project_guide.py"
+      ],
+      "file_count": 5,
+      "insertions": 5672,
+      "deletions": 0,
+      "top_level_paths": [
+        "docs",
+        "output",
+        "tools"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "da1b3b1",
+      "full_hash": "da1b3b10d793a92cea9b5a2be0236e74f5873877",
+      "date": "2026-12-13T20:56:45+05:30",
+      "subject": "feat(onboarding): parse and review farm documents",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "farm_twin/data/ingestion/document_review.py",
+        "frontend/src/api/client.ts",
+        "frontend/src/components/DocumentUploadPanel.tsx",
+        "frontend/tests/unit/document-upload.test.tsx",
+        "tests/test_document_review.py"
+      ],
+      "file_count": 5,
+      "insertions": 235,
+      "deletions": 7,
+      "top_level_paths": [
+        "farm_twin",
+        "frontend",
+        "tests"
+      ],
+      "test_files": [
+        "frontend/tests/unit/document-upload.test.tsx",
+        "tests/test_document_review.py"
+      ]
+    },
+    {
+      "hash": "94aa67b",
+      "full_hash": "94aa67bb58bdb3a071013c0911a37c7b4266bfa7",
+      "date": "2026-12-13T20:56:52+05:30",
+      "subject": "feat(map): capture plot boundaries with explicit CRS",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "docs/licence_register.csv",
+        "frontend/package.json",
+        "frontend/pnpm-lock.yaml",
+        "frontend/src/components/BoundaryMap.tsx",
+        "frontend/src/components/FarmSetup.tsx",
+        "frontend/src/styles.css",
+        "frontend/tests/e2e/planner.spec.ts"
+      ],
+      "file_count": 7,
+      "insertions": 129,
+      "deletions": 8,
+      "top_level_paths": [
+        "docs",
+        "frontend"
+      ],
+      "test_files": [
+        "frontend/tests/e2e/planner.spec.ts"
+      ]
+    },
+    {
+      "hash": "b4f0f05",
+      "full_hash": "b4f0f05cef0868039fb67c40146905e4953caf02",
+      "date": "2026-12-13T20:56:59+05:30",
+      "subject": "feat(privacy): persist rate limits audit and deletion controls",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "docs/PRIVACY.md",
+        "docs/architecture_decisions/ADR_003_onboarding_spatial_privacy.md",
+        "docs/model_decisions.md",
+        "farm_twin/api/routers.py",
+        "farm_twin/api/service.py",
+        "farm_twin/db/models.py",
+        "migrations/env.py",
+        "migrations/versions/0005_shared_rate_limit.py",
+        "migrations/versions/0006_privacy_tombstones.py",
+        "tests/test_api.py",
+        "tests/test_migrations.py",
+        "tests/test_readiness.py",
+        "tests/test_runtime_services.py"
+      ],
+      "file_count": 13,
+      "insertions": 622,
+      "deletions": 114,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "migrations",
+        "tests"
+      ],
+      "test_files": [
+        "tests/test_api.py",
+        "tests/test_migrations.py",
+        "tests/test_readiness.py",
+        "tests/test_runtime_services.py"
+      ]
+    },
+    {
+      "hash": "4b0225c",
+      "full_hash": "4b0225cf3ddd0ddc48c8fd44e93a02238746d1fa",
+      "date": "2026-12-13T20:57:07+05:30",
+      "subject": "chore(quality): tighten Docker mypy ratchet and test budget",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        ".github/workflows/ci.yml",
+        "Dockerfile",
+        "farm_twin/core/provenance.py",
+        "farm_twin/domain/crop_state.py",
+        "farm_twin/domain/farm_state.py",
+        "farm_twin/domain/financial_state.py",
+        "farm_twin/domain/infrastructure_state.py",
+        "farm_twin/domain/interventions.py",
+        "farm_twin/domain/scenario.py",
+        "farm_twin/domain/solar_state.py",
+        "farm_twin/domain/water_state.py",
+        "farm_twin/state/coupling.py",
+        "frontend/tests/unit/geom.test.ts",
+        "frontend/vite.config.ts",
+        "tests/TEST_INDEX.md"
+      ],
+      "file_count": 15,
+      "insertions": 67,
+      "deletions": 27,
+      "top_level_paths": [
+        ".github",
+        "farm_twin",
+        "frontend",
+        "tests"
+      ],
+      "test_files": [
+        "frontend/tests/unit/geom.test.ts",
+        "tests/TEST_INDEX.md"
+      ]
+    },
+    {
+      "hash": "7baabec",
+      "full_hash": "7baabec4cc24a621e96732198e661cae064912fb",
+      "date": "2026-12-13T21:00:50+05:30",
+      "subject": "docs(status): reconcile measured edition one verification",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "CHANGELOG.md",
+        "FINAL_REPORT.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "docs/implementation_status.md",
+        "docs/verification_log.md",
+        "status.yaml",
+        "tasks.yaml"
+      ],
+      "file_count": 9,
+      "insertions": 192,
+      "deletions": 176,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "350175d",
+      "full_hash": "350175d8ddb2ba5696f1467a64b0a8b618968af7",
+      "date": "2026-12-13T21:31:58+05:30",
+      "subject": "docs(status): record finish-all baseline reconciliation",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "docs/UPDATE_LOG.md"
+      ],
+      "file_count": 1,
+      "insertions": 10,
+      "deletions": 4,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "b47f8e9",
+      "full_hash": "b47f8e9e9c5ad76a19ae9169563f3ff53629fea8",
+      "date": "2026-12-13T21:39:28+05:30",
+      "subject": "fix(engine): default to reference adapter and gate native model",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        ".env.example",
+        "RESULT_W2A.md",
+        "docker-compose.yml",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "docs/model_decisions.md",
+        "farm_twin/api/demo_workers.py",
+        "farm_twin/api/routers.py",
+        "farm_twin/models/crop/selection.py",
+        "frontend/src/App.tsx",
+        "status.yaml",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/test_crop_engine_selection.py",
+        "tests/test_demo_workers.py",
+        "tests/test_readiness.py",
+        "tests/test_runtime_services.py"
+      ],
+      "file_count": 18,
+      "insertions": 178,
+      "deletions": 32,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "frontend",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_crop_engine_selection.py",
+        "tests/test_demo_workers.py",
+        "tests/test_readiness.py",
+        "tests/test_runtime_services.py"
+      ]
+    },
+    {
+      "hash": "5591296",
+      "full_hash": "5591296cb467713ed8e695850d356b2455008b82",
+      "date": "2026-12-13T22:11:10+05:30",
+      "subject": "feat(emulator): add year-blocked D1 promotion audit",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "docs/benchmarks/d1_year_blocked_aquacrop_fasttwin_20_181.json",
+        "experiments/benchmark_real_aquacrop_emulator.py",
+        "farm_twin/calibration/promotion_gate.py",
+        "tasks.yaml",
+        "tests/test_promotion_gate.py",
+        "tests/test_real_aquacrop_emulator_benchmark.py"
+      ],
+      "file_count": 9,
+      "insertions": 1773,
+      "deletions": 107,
+      "top_level_paths": [
+        "docs",
+        "experiments",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/test_promotion_gate.py",
+        "tests/test_real_aquacrop_emulator_benchmark.py"
+      ]
+    },
+    {
+      "hash": "ddc0970",
+      "full_hash": "ddc097085485cdf9a49352379a835ab0c2c9c644",
+      "date": "2026-12-13T22:13:26+05:30",
+      "subject": "feat(experiments): add hash-verified input manifests",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "data/inputs/README.md",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "experiments/manifest.schema.json",
+        "experiments/manifests.py",
+        "tasks.yaml",
+        "tests/test_experiment_manifests.py"
+      ],
+      "file_count": 8,
+      "insertions": 266,
+      "deletions": 5,
+      "top_level_paths": [
+        "data",
+        "docs",
+        "experiments",
+        "tests"
+      ],
+      "test_files": [
+        "tests/test_experiment_manifests.py"
+      ]
+    },
+    {
+      "hash": "6258688",
+      "full_hash": "6258688c313ae17f858614235e0b5de042facc95",
+      "date": "2026-12-13T22:16:52+05:30",
+      "subject": "feat(ingestion): add review-first tabular importers",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "docs/UPDATE_LOG.md",
+        "docs/data_templates/README.md",
+        "docs/data_templates/canopy.csv",
+        "docs/data_templates/mandi_prices.csv",
+        "docs/data_templates/par.csv",
+        "docs/data_templates/soil_moisture.csv",
+        "docs/data_templates/soil_report.csv",
+        "docs/data_templates/tariff.csv",
+        "docs/data_templates/water_analysis.csv",
+        "docs/data_templates/yield_history.csv",
+        "farm_twin/data/ingestion/tabular_import.py",
+        "pyproject.toml",
+        "tests/test_tabular_import.py"
+      ],
+      "file_count": 13,
+      "insertions": 184,
+      "deletions": 2,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/test_tabular_import.py"
+      ]
+    },
+    {
+      "hash": "0a47e73",
+      "full_hash": "0a47e7334789b75d4daf1a2cbca4741e91e450fe",
+      "date": "2026-12-13T22:20:24+05:30",
+      "subject": "feat(providers): add retry provenance and IMD adapter",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/data/providers/base.py",
+        "farm_twin/data/providers/market_providers.py",
+        "farm_twin/data/providers/soil_providers.py",
+        "farm_twin/data/providers/weather_providers.py",
+        "tasks.yaml",
+        "tests/test_provider_resilience.py"
+      ],
+      "file_count": 9,
+      "insertions": 184,
+      "deletions": 35,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/test_provider_resilience.py"
+      ]
+    },
+    {
+      "hash": "643ff48",
+      "full_hash": "643ff48630b9af8ac0b426302a30e11ecd3ac5be",
+      "date": "2026-12-13T22:22:08+05:30",
+      "subject": "feat(dssat): add opt-in availability smoke profile",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "data/dssat/README.md",
+        "docker-compose.yml",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/models/crop/README.md",
+        "tasks.yaml",
+        "tests/test_dssat_availability.py"
+      ],
+      "file_count": 8,
+      "insertions": 47,
+      "deletions": 6,
+      "top_level_paths": [
+        "data",
+        "docs",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/test_dssat_availability.py"
+      ]
+    },
+    {
+      "hash": "140182e",
+      "full_hash": "140182e53b09a206ffe11f05775a9869895609a0",
+      "date": "2026-12-13T22:29:42+05:30",
+      "subject": "feat(frontend): add session offline queue and Hindi toggle",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "frontend/src/App.tsx",
+        "frontend/src/api/client.ts",
+        "frontend/src/api/offlineQueue.ts",
+        "frontend/src/i18n.ts",
+        "frontend/tests/e2e/planner.spec.ts",
+        "frontend/tests/unit/api/offlineQueue.test.ts",
+        "frontend/tests/unit/i18n.test.ts",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md"
+      ],
+      "file_count": 12,
+      "insertions": 188,
+      "deletions": 18,
+      "top_level_paths": [
+        "docs",
+        "frontend",
+        "tests"
+      ],
+      "test_files": [
+        "frontend/tests/e2e/planner.spec.ts",
+        "frontend/tests/unit/api/offlineQueue.test.ts",
+        "frontend/tests/unit/i18n.test.ts",
+        "tests/TEST_INDEX.md"
+      ]
+    },
+    {
+      "hash": "941d733",
+      "full_hash": "941d733a374ce4394505c2533bea2464564e27c5",
+      "date": "2026-12-13T22:36:41+05:30",
+      "subject": "feat(security): fail closed on scans and record supply chain",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "docs/sbom.cdx.json",
+        "farm_twin/api/routers.py",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/test_hardening.py",
+        "tests/test_sbom.py",
+        "tests/test_secrets_scan.py",
+        "tests/test_security_controls.py",
+        "tools/make_sbom.py",
+        "tools/secrets_scan.py"
+      ],
+      "file_count": 13,
+      "insertions": 1967,
+      "deletions": 16,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "tests",
+        "tools"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_hardening.py",
+        "tests/test_sbom.py",
+        "tests/test_secrets_scan.py",
+        "tests/test_security_controls.py"
+      ]
+    },
+    {
+      "hash": "8593e4e",
+      "full_hash": "8593e4eee1f60ee33b0ecd1d8bad22a183c85914",
+      "date": "2026-12-13T22:40:09+05:30",
+      "subject": "test(agents): verify checkpoint restart and injection refusal",
+      "task_id": null,
+      "author_label": "Antigravity agent",
+      "files": [
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/test_agent_checkpoint_restart.py",
+        "tests/test_agents_deep.py"
+      ],
+      "file_count": 7,
+      "insertions": 83,
+      "deletions": 11,
+      "top_level_paths": [
+        "docs",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_agent_checkpoint_restart.py",
+        "tests/test_agents_deep.py"
+      ]
+    },
+    {
+      "hash": "3d21c50",
+      "full_hash": "3d21c5037b56e22f53b2edeaa1f7276d50faf4d6",
+      "date": "2026-12-13T22:45:41+05:30",
+      "subject": "ops(ci): add browser checks and verify backup recovery",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        ".github/workflows/ci.yml",
+        "docs/PENDING.md",
+        "docs/UPDATE_LOG.md",
+        "docs/load_test_result.json",
+        "docs/runbooks/deploy.md",
+        "docs/runbooks/restore.md",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/test_load_test_api.py",
+        "tools/load_test_api.py"
+      ],
+      "file_count": 10,
+      "insertions": 110,
+      "deletions": 11,
+      "top_level_paths": [
+        ".github",
+        "docs",
+        "tests",
+        "tools"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_load_test_api.py"
+      ]
+    },
+    {
+      "hash": "0e5ffb3",
+      "full_hash": "0e5ffb3f576494ff76049900e4d3c713f94ab3b9",
+      "date": "2026-12-13T23:09:44+05:30",
+      "subject": "chore(types): ratchet measured mypy baselines",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        ".github/workflows/ci.yml",
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "tasks.yaml"
+      ],
+      "file_count": 5,
+      "insertions": 23,
+      "deletions": 9,
+      "top_level_paths": [
+        ".github",
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "dcdf347",
+      "full_hash": "dcdf347195641e5b24d7e74e292062ba3cc38c7e",
+      "date": "2026-12-13T23:24:23+05:30",
+      "subject": "test(coverage): exercise finance state and uncertainty seams",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "farm_twin/domain/farm_state.py",
+        "farm_twin/models/finance/cashflow.py",
+        "tasks.yaml",
+        "tests/TEST_INDEX.md",
+        "tests/test_edition_coverage_foundations.py"
+      ],
+      "file_count": 8,
+      "insertions": 308,
+      "deletions": 16,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_edition_coverage_foundations.py"
+      ]
+    },
+    {
+      "hash": "63fb9fe",
+      "full_hash": "63fb9feb1657bd29fc0990dc1322d20f3b5fb8d7",
+      "date": "2026-12-13T23:30:52+05:30",
+      "subject": "perf(benchmark): measure reference crop runtime",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "docs/PENDING.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "docs/benchmarks/edition1_performance.json",
+        "experiments/benchmark_edition1_performance.py",
+        "tasks.yaml"
+      ],
+      "file_count": 6,
+      "insertions": 174,
+      "deletions": 10,
+      "top_level_paths": [
+        "docs",
+        "experiments"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "86199d9",
+      "full_hash": "86199d97be55568b334a0351084ee8612425387d",
+      "date": "2026-12-13T23:56:31+05:30",
+      "subject": "Implement non-HALO uncertainty and resume seams",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "CHANGELOG.md",
+        "docs/HALO_READINESS.md",
+        "docs/benchmarks/prior_range_orchestration_smoke.json",
+        "docs/verification_log.md",
+        "farm_twin/calibration/prior_range_job.py",
+        "farm_twin/db/repositories.py",
+        "farm_twin/models/crop/engine.py",
+        "tests/TEST_INDEX.md",
+        "tests/test_edition_halo_seams.py",
+        "tests/test_resumable_prior_range_job.py"
+      ],
+      "file_count": 10,
+      "insertions": 579,
+      "deletions": 3,
+      "top_level_paths": [
+        "docs",
+        "farm_twin",
+        "tests"
+      ],
+      "test_files": [
+        "tests/TEST_INDEX.md",
+        "tests/test_edition_halo_seams.py",
+        "tests/test_resumable_prior_range_job.py"
+      ]
+    },
+    {
+      "hash": "06d521f",
+      "full_hash": "06d521fe11468ec0ab78cbdd6dbf0fdfd64acfc0",
+      "date": "2026-12-13T23:58:39+05:30",
+      "subject": "docs(release): reconcile edition one evidence and handoff",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "FINAL_REPORT.md",
+        "docs/DEVELOPER_TODO.md",
+        "docs/PENDING.md",
+        "docs/RUN_NOW.md",
+        "docs/STATUS.md",
+        "docs/UPDATE_LOG.md",
+        "docs/implementation_status.md",
+        "docs/sbom.cdx.json",
+        "frontend/tests/e2e/planner.spec.ts",
+        "status.yaml",
+        "tasks.yaml"
+      ],
+      "file_count": 11,
+      "insertions": 177,
+      "deletions": 82,
+      "top_level_paths": [
+        "docs",
+        "frontend"
+      ],
+      "test_files": [
+        "frontend/tests/e2e/planner.spec.ts"
+      ]
+    }
+  ]
+}

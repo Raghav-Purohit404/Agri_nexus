@@ -1,0 +1,2601 @@
+[
+  {
+    "module": "farm_twin/halo/context.py",
+    "name": "sample_context",
+    "parameters": [
+      {
+        "name": "zone_metadata",
+        "annotation": "dict[str, Any]",
+        "default": ""
+      },
+      {
+        "name": "rng",
+        "annotation": "np.random.Generator",
+        "default": ""
+      }
+    ],
+    "return": "dict[str, float]",
+    "docstring": "PURPOSE: Sample static environmental and management context c_z.\nARGS:\n    zone_metadata: dict containing known priors (e.g. soil texture, slope, irrigation type).\n    rng: numpy Generator instance.\nRETURNS:\n    dict of context variables:\n        'theta_fc': field capacity (m3/m3)\n        'theta_wp': wilting point (m3/m3)\n        'theta_s': saturation water content (m3/m3)\n        'log_ksat': natural log of saturated hydraulic conductivity (mm/day)\n        'slope_deg': slope angle (degrees)\n        'aspect_deg': slope aspect (degrees)\n        'azimuth_deg': row azimuth (degrees)\n        'bed_width_m': spacing width (m)\nVARS:\n    sand, clay, om: soil composition proportions.\n    ptf_results: pedotransfer output.\nEQUATIONS:\n    Saxton-Rawls PTF (Master Ref E6.1–E6.5)\nSTEPS:\n    1 Draw sand and clay fractions from plausible regional distribution (Jodhpur sandy loam).\n    2 Compute hydraulic properties via Saxton-Rawls pedotransfer functions.\n    3 Sample slope and aspect within site terrain bounds.\n    4 Assemble normalized dictionary.\nCONFIG:\n    HaloConfig.e_z_dim=256\nSPEC:\n    HALO Section 5.1; Master Ref Section 6.1.\nREADS:\n    farm_twin.models.soil.pedotransfer\nNOTES:\n    Sub-pixel plot context retains regional macro-climate with inflated local soil variance.\nTEST:\n    tests/halo/test_benchmarks.py::test_context_generation",
+    "line": 37,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/context.py",
+    "name": "sample_weather_scenario",
+    "parameters": [
+      {
+        "name": "weather_pool",
+        "annotation": "list[Any]",
+        "default": ""
+      },
+      {
+        "name": "site_coords",
+        "annotation": "tuple[float, float]",
+        "default": ""
+      },
+      {
+        "name": "rng",
+        "annotation": "np.random.Generator",
+        "default": ""
+      },
+      {
+        "name": "method",
+        "annotation": "str",
+        "default": "'historical_replay'"
+      }
+    ],
+    "return": "Any",
+    "docstring": "PURPOSE: Draw a season-preserving daily weather forcing sequence w.\nARGS:\n    weather_pool: list of available seasonal historical weather datasets.\n    site_coords: (latitude, longitude) e.g. (26.2389, 73.0243).\n    rng: numpy Generator instance.\n    method: \"historical_replay\" (default) or \"block_bootstrap\".\nRETURNS:\n    Weather sequence containing daily Tmax, Tmin, Precip, Solar, RH, Wind over length T_season.\nVARS:\n    selected_idx: int, sampled historical season index.\n    w_seq: time series dataframe or numpy array of daily weather.\nEQUATIONS:\n    Preserves seasonal covariance: Cov(T_t, P_t, Rs_t) without artificial synthetic uncoupling.\nSTEPS:\n    1 If method is \"historical_replay\", sample a complete season uniformly from weather_pool.\n    2 If method is \"block_bootstrap\", sample multi-day blocks preserving auto-correlation.\n    3 Validate that no negative precipitation or unphysical solar radiation exists.\n    4 Return formatted sequence.\nCONFIG:\n    HaloConfig.weather_perceiver_latents=8\nSPEC:\n    HALO Section 5.1; Farm Brain Flagship 1 Section 6.4.\nREADS:\n    farm_twin.data.providers.weather_providers\nNOTES:\n    Never randomize daily weather across seasons; weather must preserve real seasonal dynamics.\nTEST:\n    tests/halo/test_benchmarks.py::test_weather_sampling",
+    "line": 83,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/context.py",
+    "name": "build_context_vector",
+    "parameters": [
+      {
+        "name": "context_dict",
+        "annotation": "dict[str, float]",
+        "default": ""
+      }
+    ],
+    "return": "NDArray[Any]",
+    "docstring": "PURPOSE: Normalize and flatten context dictionary into a fixed-size vector c_z.\nARGS:\n    context_dict: dictionary of environmental and management features.\nRETURNS:\n    c_z array of shape (d_context,) dtype float32.\nVARS:\n    vec: 1D array of standardized scalar features.\nEQUATIONS:\n    c_i = (x_i - mu_i) / sigma_i\nSTEPS:\n    1 Extract features in canonical alphabetical order.\n    2 Apply z-score standardization using training distribution moments.\n    3 Return 1D float32 array.\nCONFIG:\n    HaloConfig.e_z_dim=256\nSPEC:\n    HALO Section 5.2.\nREADS:\n    farm_twin.halo.config.HaloConfig\nNOTES:\n    Fed directly to ContextEncoderFiLM to modulate Set Encoder activations.\nTEST:\n    tests/halo/test_benchmarks.py::test_context_encoding",
+    "line": 124,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/design.py",
+    "name": "compute_eig_bound",
+    "parameters": [
+      {
+        "name": "candidates",
+        "annotation": "list[MeasurementCandidate]",
+        "default": ""
+      },
+      {
+        "name": "posterior",
+        "annotation": "PosteriorResult",
+        "default": ""
+      },
+      {
+        "name": "n_mc",
+        "annotation": "int",
+        "default": "128"
+      }
+    ],
+    "return": "list[float]",
+    "docstring": "PURPOSE: Compute Expected Information Gain lower bound for candidate measurements.\nARGS:\n    candidates: list of feasible MeasurementCandidate actions.\n    posterior: current parameter posterior distribution.\n    n_mc: Monte Carlo draw count.\nRETURNS:\n    list of estimated EIG values in nats.\nEQUATIONS:\n    E5.9: EIG(xi) = I(theta; Y_xi) >= E_{theta, y} [ log q_phi(theta | y_xi) - log p(theta) ]\nSTEPS:\n    1 For each candidate measurement action xi:\n    2 Sample synthetic future measurement observations y_xi from forward model under current posterior draws.\n    3 Evaluate amortized flow posterior log density log q_phi(theta | y_xi).\n    4 Compute mutual information lower bound E[log q - log p].\n    5 Return list of EIG estimates.\nCONFIG:\n    HaloConfig.n_posterior_draws=256\nSPEC:\n    HALO Section 5.5, Eq. E5.9; Benchmark B6.\nTEST:\n    tests/halo/test_benchmarks.py::test_eig_computation\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.",
+    "line": 39,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/design.py",
+    "name": "compute_evsi",
+    "parameters": [
+      {
+        "name": "candidates",
+        "annotation": "list[MeasurementCandidate]",
+        "default": ""
+      },
+      {
+        "name": "posterior",
+        "annotation": "PosteriorResult",
+        "default": ""
+      },
+      {
+        "name": "emulator",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "utility_fn",
+        "annotation": "Any",
+        "default": ""
+      }
+    ],
+    "return": "list[float]",
+    "docstring": "PURPOSE: Estimate Expected Value of Sample Information (EVSI) for decisions.\nARGS:\n    candidates: candidate measurements.\n    posterior: current posterior.\n    emulator: FastTwin surrogate model.\n    utility_fn: farmer economic / risk utility calculator.\nRETURNS:\n    list of EVSI values in monetary units (INR).\nEQUATIONS:\n    E5.11: EVSI(xi) = E_{y_xi} [ max_a E_{theta | y_xi} [ U(a, theta) ] ] - max_a E_theta [ U(a, theta) ]\nSTEPS:\n    1 Compute baseline expected utility of optimal action under current posterior.\n    2 For each candidate, sample preposterior observations y_xi.\n    3 Compute conditional posterior expected utility across candidate management decisions.\n    4 Take expectation over preposterior draws and subtract baseline utility.\n    5 Return EVSI list.\nSPEC:\n    HALO Section 5.5, Eq. E5.11; Farm Brain Flagship 1.\nTEST:\n    tests/halo/test_benchmarks.py::test_evsi_computation\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    CONFIG:\n        HaloConfig\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.",
+    "line": 78,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/design.py",
+    "name": "rank_measurements_greedy",
+    "parameters": [
+      {
+        "name": "candidates",
+        "annotation": "list[MeasurementCandidate]",
+        "default": ""
+      },
+      {
+        "name": "posterior",
+        "annotation": "PosteriorResult",
+        "default": ""
+      },
+      {
+        "name": "emulator",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "utility_fn",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "max_recommendations",
+        "annotation": "int",
+        "default": "3"
+      }
+    ],
+    "return": "list[RankedMeasurement]",
+    "docstring": "PURPOSE: Execute greedy sequential experimental design (Algorithm 3).\nARGS:\n    candidates: available measurement actions.\n    posterior: current posterior state.\n    emulator: FastTwin surrogate.\n    utility_fn: utility function.\n    max_recommendations: top-k actions to return.\nRETURNS:\n    list of RankedMeasurement objects sorted by net value.\nEQUATIONS:\n    Algorithm 3:\n    NetValue(xi) = EVSI(xi) - Cost(xi) - lambda_labour * Labour(xi)\nSTEPS:\n    1 Call compute_eig_bound for all candidates.\n    2 Call compute_evsi for all candidates.\n    3 Detect unidentifiable parameters via detect_identifiability_alerts.\n    4 Compute net value deducting direct cost and labour.\n    5 Sort candidates by net value descending.\n    6 Package top-k into RankedMeasurement models with plain-language reasons.\nSPEC:\n    HALO Section 5.5, Appendix B (Algorithm 3); Benchmark B6.\nTEST:\n    tests/halo/test_benchmarks.py::test_greedy_ranking_algorithm\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    CONFIG:\n        HaloConfig\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.",
+    "line": 120,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/design.py",
+    "name": "detect_identifiability_alerts",
+    "parameters": [
+      {
+        "name": "posterior",
+        "annotation": "PosteriorResult",
+        "default": ""
+      },
+      {
+        "name": "prior_specs",
+        "annotation": "list[Any]",
+        "default": ""
+      },
+      {
+        "name": "min_contraction_pct",
+        "annotation": "float",
+        "default": "20.0"
+      }
+    ],
+    "return": "list[str]",
+    "docstring": "PURPOSE: Detect unidentifiable physical parameters that fail to contract from prior.\nARGS:\n    posterior: PosteriorResult from inference.\n    prior_specs: parameter prior specifications.\n    min_contraction_pct: required percentage standard deviation contraction (default 20%).\nRETURNS:\n    list of alert strings naming uncontracted parameters (e.g. ['Zmax', 'Ksat']).\nEQUATIONS:\n    Contraction = (1 - sigma_post / sigma_prior) * 100%\n    Alert if Contraction < 20.0%\nSTEPS:\n    1 For each parameter, compare posterior marginal std with prior std.\n    2 Compute percentage contraction.\n    3 If contraction < min_contraction_pct, generate alert stating data cannot identify parameter.\n    4 Return list of alerts.\nSPEC:\n    HALO Section 5.5; Master Ref Section 15.3.\nTEST:\n    tests/halo/test_benchmarks.py::test_identifiability_alert_detection\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    CONFIG:\n        HaloConfig\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.",
+    "line": 166,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/diagnostics.py",
+    "name": "compute_sbc_ranks",
+    "parameters": [
+      {
+        "name": "posterior_draws",
+        "annotation": "NDArray[Any]",
+        "default": ""
+      },
+      {
+        "name": "ground_truth",
+        "annotation": "NDArray[Any]",
+        "default": ""
+      }
+    ],
+    "return": "NDArray[Any]",
+    "docstring": "PURPOSE: Compute 1D marginal rank statistics for Simulation-Based Calibration.\nARGS:\n    posterior_draws: (N_eval, M, d_theta) array of M posterior parameter draws.\n    ground_truth: (N_eval, d_theta) array of true parameters that generated data.\nRETURNS:\n    ranks: (N_eval, d_theta) integer ranks in 0..M.\nEQUATIONS:\n    E5.15: r_{i, j} = sum_{m=1}^M 1[theta^{(m)}_{i, j} < theta^*_{i, j}]\nSTEPS:\n    1 For each evaluation trial i and parameter dimension j, compare draws against true value.\n    2 Sum indicator flags where draw < truth.\n    3 Return integer rank array.\nSPEC:\n    HALO Section 5.7, Eq. E5.15; Benchmark B1.\nTEST:\n    tests/halo/test_benchmarks.py::test_sbc_rank_computation\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    CONFIG:\n        HaloConfig\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.",
+    "line": 44,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/diagnostics.py",
+    "name": "compute_tarp_coverage",
+    "parameters": [
+      {
+        "name": "posterior_draws",
+        "annotation": "NDArray[Any]",
+        "default": ""
+      },
+      {
+        "name": "ground_truth",
+        "annotation": "NDArray[Any]",
+        "default": ""
+      },
+      {
+        "name": "alpha_grid",
+        "annotation": "NDArray[Any] | None",
+        "default": "None"
+      }
+    ],
+    "return": "tuple[NDArray[Any], float]",
+    "docstring": "PURPOSE: Test of Accuracy of Random Predictors (TARP) coverage diagnostic.\nARGS:\n    posterior_draws: (N_eval, M, d_theta) array of posterior samples.\n    ground_truth: (N_eval, d_theta) array of true parameters.\n    alpha_grid: optional 1D array of credibility levels in (0, 1).\nRETURNS:\n    empirical_coverage: (len(alpha_grid),) measured coverage at each nominal level.\n    max_tarp_error: maximum absolute deviation |coverage - alpha|.\nEQUATIONS:\n    TARP coverage C(alpha) = P(truth in credible region of volume alpha). Target: |C(alpha) - alpha| <= 0.05.\nSTEPS:\n    1 Pick random reference points in parameter space.\n    2 Compute distances from samples and truth to reference points.\n    3 Evaluate empirical fraction of true points contained within alpha-credible contours.\n    4 Return coverage curve and max error.\nSPEC:\n    HALO Section 5.7; Benchmark B1.\nTEST:\n    tests/halo/test_benchmarks.py::test_tarp_coverage_metric\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    CONFIG:\n        HaloConfig\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.",
+    "line": 77,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/diagnostics.py",
+    "name": "compute_c2st",
+    "parameters": [
+      {
+        "name": "samples_flow",
+        "annotation": "NDArray[Any]",
+        "default": ""
+      },
+      {
+        "name": "samples_mcmc",
+        "annotation": "NDArray[Any]",
+        "default": ""
+      }
+    ],
+    "return": "float",
+    "docstring": "PURPOSE: Classifier 2-Sample Test (C2ST) comparing amortized flow vs gold-standard MCMC.\nARGS:\n    samples_flow: (N, d_theta) samples from amortized flow network.\n    samples_mcmc: (N, d_theta) converged MCMC draws for the exact same observations.\nRETURNS:\n    accuracy: classification accuracy in [0.5, 1.0]. Target: <= 0.60 (indistinguishable).\nSTEPS:\n    1 Assign label 0 to flow samples, 1 to MCMC samples.\n    2 Split data 50/50 into train and test sets.\n    3 Train a gradient-boosted tree or MLP classifier.\n    4 Return test classification accuracy.\nSPEC:\n    HALO Section 5.7; Benchmark B2.\nTEST:\n    tests/halo/test_benchmarks.py::test_c2st_metric\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    EQUATIONS:\n        NEEDS_SPEC_LOOKUP: compute_c2st formulation.\n    CONFIG:\n        HaloConfig\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.",
+    "line": 114,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/diagnostics.py",
+    "name": "compute_amortisation_gap",
+    "parameters": [
+      {
+        "name": "flow_log_prob",
+        "annotation": "float",
+        "default": ""
+      },
+      {
+        "name": "mcmc_log_prob",
+        "annotation": "float",
+        "default": ""
+      }
+    ],
+    "return": "float",
+    "docstring": "PURPOSE: Estimate the amortization gap between flow density and converged MCMC log-likelihood.\nARGS:\n    flow_log_prob: average log density under amortized flow model.\n    mcmc_log_prob: average log density under long MCMC run.\nRETURNS:\n    gap: non-negative difference in nats.\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    EQUATIONS:\n        NEEDS_SPEC_LOOKUP: compute_amortisation_gap formulation.\n    STEPS:\n        1 Validate inputs.\n        2 Execute forward transformation.\n        3 Return result.\n    CONFIG:\n        HaloConfig\n    SPEC:\n        HALO Technical Model Specification.\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.\n    TEST:\n        tests/halo/test_benchmarks.py",
+    "line": 148,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/diagnostics.py",
+    "name": "evaluate_diagnostics_suite",
+    "parameters": [
+      {
+        "name": "eval_results",
+        "annotation": "dict[str, Any]",
+        "default": ""
+      },
+      {
+        "name": "config",
+        "annotation": "HaloConfig",
+        "default": ""
+      }
+    ],
+    "return": "dict[str, Any]",
+    "docstring": "PURPOSE: Aggregate and evaluate all calibration diagnostics against spec pass/fail gates.\nARGS:\n    eval_results: dictionary containing SBC ranks, TARP curves, and C2ST accuracy.\n    config: HaloConfig instance.\nRETURNS:\n    report: dictionary of metrics and boolean pass/fail flags per Section 5.7.\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    EQUATIONS:\n        NEEDS_SPEC_LOOKUP: evaluate_diagnostics_suite formulation.\n    STEPS:\n        1 Validate inputs.\n        2 Execute forward transformation.\n        3 Return result.\n    CONFIG:\n        HaloConfig\n    SPEC:\n        HALO Technical Model Specification.\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.\n    TEST:\n        tests/halo/test_benchmarks.py",
+    "line": 181,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/discrepancy.py",
+    "name": "sample_discrepancy",
+    "parameters": [
+      {
+        "name": "rng",
+        "annotation": "np.random.Generator",
+        "default": ""
+      },
+      {
+        "name": "n_samples",
+        "annotation": "int",
+        "default": "1"
+      }
+    ],
+    "return": "dict[str, Any]",
+    "docstring": "PURPOSE: Sample structural physical discrepancy parameters delta ~ p(delta).\nARGS:\n    rng: numpy Generator instance.\n    n_samples: draw count.\nRETURNS:\n    dict of discrepancy terms:\n        'yield_bias_log': float ~ Normal(0, 0.10^2)\n        'timing_shift_days': float ~ Uniform(-7.5, 7.5)\n        'stress_distortion': float ~ Uniform(0.7, 1.3)\n        'sensor_bias': float ~ Normal(0, 0.03^2)\nVARS:\n    yb, ts, sd, sb: sampled scalar discrepancies.\nEQUATIONS:\n    E5.8:\n    delta_yield ~ Normal(0, sigma_yield^2), sigma_yield = 0.10\n    delta_timing ~ Uniform(-tau_max, tau_max), tau_max = 7.5 days\n    delta_stress ~ Uniform(0.7, 1.3)\n    delta_sensor ~ Normal(0, 0.03^2)\nSTEPS:\n    1 Draw yield bias from log-normal.\n    2 Draw timing error days from uniform.\n    3 Draw stress multiplier from uniform [0.7, 1.3].\n    4 Draw sensor bias from normal(0, 0.03).\n    5 Package into dictionary.\nCONFIG:\n    HaloConfig.discrepancy_yield_bias_log_sigma=0.10, HaloConfig.discrepancy_timing_error_days=7.5\nSPEC:\n    HALO Section 5.4, Eq. E5.8; App. C.\nREADS:\n    farm_twin.halo.config.HaloConfig\nNOTES:\n    Injecting delta during training phase P2 prevents overconfident posteriors when physics is imperfect.\nTEST:\n    tests/halo/test_benchmarks.py::test_discrepancy_prior_sampling",
+    "line": 42,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/discrepancy.py",
+    "name": "apply_discrepancy",
+    "parameters": [
+      {
+        "name": "clean_trajectory",
+        "annotation": "dict[str, Any]",
+        "default": ""
+      },
+      {
+        "name": "delta",
+        "annotation": "dict[str, Any]",
+        "default": ""
+      }
+    ],
+    "return": "dict[str, Any]",
+    "docstring": "PURPOSE: Apply structural distortion delta to simulator trajectory.\nARGS:\n    clean_trajectory: dictionary of daily clean simulation arrays.\n    delta: discrepancy dictionary from sample_discrepancy.\nRETURNS:\n    distorted_trajectory: modified trajectory dictionary.\nSTEPS:\n    1 Shift phenological timing dates by delta['timing_shift_days'].\n    2 Scale stress multipliers by delta['stress_distortion'].\n    3 Multiply final yield by exp(delta['yield_bias_log']).\n    4 Add sensor bias to observations.\nCONFIG:\n    HaloConfig: discrepancy settings.\nSPEC:\n    HALO Section 5.4.\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    EQUATIONS:\n        NEEDS_SPEC_LOOKUP: apply_discrepancy formulation.\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.\n    TEST:\n        tests/halo/test_benchmarks.py",
+    "line": 88,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/discrepancy.py",
+    "name": "TypicalityGate.__init__",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "percentile_threshold",
+        "annotation": "float",
+        "default": "0.99"
+      }
+    ],
+    "return": "None",
+    "docstring": "",
+    "line": 132,
+    "stub": false
+  },
+  {
+    "module": "farm_twin/halo/discrepancy.py",
+    "name": "TypicalityGate.fit",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "training_summary_stats",
+        "annotation": "NDArray[Any]",
+        "default": ""
+      }
+    ],
+    "return": "None",
+    "docstring": "PURPOSE: Fit background typicality density on training simulations.\nARGS:\n    training_summary_stats: (N_train, d_stat) array of trajectory summary statistics.\nRETURNS:\n    See function return type annotation.\nVARS:\n    theta: parameter vector; y: observations; x: state features.\nEQUATIONS:\n    NEEDS_SPEC_LOOKUP: fit formulation.\nSTEPS:\n    1 Validate inputs.\n    2 Execute forward transformation.\n    3 Return result.\nCONFIG:\n    HaloConfig\nSPEC:\n    HALO Technical Model Specification.\nREADS:\n    farm_twin.halo.types, farm_twin.halo.config\nNOTES:\n    Stub implementation; requires neural model weights.\nTEST:\n    tests/halo/test_benchmarks.py",
+    "line": 136,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/discrepancy.py",
+    "name": "TypicalityGate.evaluate",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "obs_summary_stats",
+        "annotation": "NDArray[Any]",
+        "default": ""
+      }
+    ],
+    "return": "tuple[bool, float]",
+    "docstring": "PURPOSE: Check whether an observed farm pattern is out-of-distribution.\nARGS:\n    obs_summary_stats: (d_stat,) array of observed season summary statistics.\nRETURNS:\n    is_typical: bool (True = within 99% typicality, False = atypical/OOD).\n    typicality_score: float density or negative energy.\nVARS:\n    theta: parameter vector; y: observations; x: state features.\nEQUATIONS:\n    NEEDS_SPEC_LOOKUP: evaluate formulation.\nSTEPS:\n    1 Validate inputs.\n    2 Execute forward transformation.\n    3 Return result.\nCONFIG:\n    HaloConfig\nSPEC:\n    HALO Technical Model Specification.\nREADS:\n    farm_twin.halo.types, farm_twin.halo.config\nNOTES:\n    Stub implementation; requires neural model weights.\nTEST:\n    tests/halo/test_benchmarks.py",
+    "line": 165,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/discrepancy.py",
+    "name": "ConformalWrapper.__init__",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "alpha",
+        "annotation": "float",
+        "default": "0.1"
+      }
+    ],
+    "return": "None",
+    "docstring": "",
+    "line": 206,
+    "stub": false
+  },
+  {
+    "module": "farm_twin/halo/discrepancy.py",
+    "name": "ConformalWrapper.calibrate",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "residuals",
+        "annotation": "NDArray[Any]",
+        "default": ""
+      },
+      {
+        "name": "season_ids",
+        "annotation": "NDArray[Any]",
+        "default": ""
+      }
+    ],
+    "return": "float",
+    "docstring": "PURPOSE: Compute finite-sample conformal adjustment score blocked by season.\nARGS:\n    residuals: (N_eval,) signed or quantile non-conformity errors.\n    season_ids: (N_eval,) season grouping labels (NEVER random splits).\nRETURNS:\n    q_hat: scalar conformal expansion factor.\nVARS:\n    theta: parameter vector; y: observations; x: state features.\nEQUATIONS:\n    NEEDS_SPEC_LOOKUP: calibrate formulation.\nSTEPS:\n    1 Validate inputs.\n    2 Execute forward transformation.\n    3 Return result.\nCONFIG:\n    HaloConfig\nSPEC:\n    HALO Technical Model Specification.\nREADS:\n    farm_twin.halo.types, farm_twin.halo.config\nNOTES:\n    Stub implementation; requires neural model weights.\nTEST:\n    tests/halo/test_benchmarks.py",
+    "line": 210,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/discrepancy.py",
+    "name": "ConformalWrapper.predict_intervals",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "raw_intervals",
+        "annotation": "tuple[NDArray[Any], NDArray[Any]]",
+        "default": ""
+      },
+      {
+        "name": "q_hat",
+        "annotation": "float",
+        "default": ""
+      }
+    ],
+    "return": "tuple[NDArray[Any], NDArray[Any]]",
+    "docstring": "PURPOSE: Apply conformal expansion to raw posterior quantile intervals.\nARGS:\n    raw_intervals: tuple of (q_low: (N,), q_high: (N,)).\n    q_hat: conformal score from calibrate.\nRETURNS:\n    conformal_intervals: tuple of (q_low - q_hat, q_high + q_hat).\nVARS:\n    theta: parameter vector; y: observations; x: state features.\nEQUATIONS:\n    NEEDS_SPEC_LOOKUP: predict_intervals formulation.\nSTEPS:\n    1 Validate inputs.\n    2 Execute forward transformation.\n    3 Return result.\nCONFIG:\n    HaloConfig\nSPEC:\n    HALO Technical Model Specification.\nREADS:\n    farm_twin.halo.types, farm_twin.halo.config\nNOTES:\n    Stub implementation; requires neural model weights.\nTEST:\n    tests/halo/test_benchmarks.py",
+    "line": 244,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/discrepancy.py",
+    "name": "CrossSimulatorAudit.__init__",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      }
+    ],
+    "return": "None",
+    "docstring": "",
+    "line": 281,
+    "stub": false
+  },
+  {
+    "module": "farm_twin/halo/discrepancy.py",
+    "name": "CrossSimulatorAudit.audit",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "source_simulator",
+        "annotation": "str",
+        "default": ""
+      },
+      {
+        "name": "target_simulator",
+        "annotation": "str",
+        "default": ""
+      },
+      {
+        "name": "parameter_set",
+        "annotation": "dict[str, float]",
+        "default": ""
+      }
+    ],
+    "return": "dict[str, Any]",
+    "docstring": "PURPOSE: Execute out-of-process cross-simulator verification.\nARGS:\n    source_simulator: \"aquacrop\"\n    target_simulator: \"wofost\" or \"dssat\"\n    parameter_set: calibrated physical parameters.\nRETURNS:\n    audit_report: dictionary of yield differences, canopy RMSE, and coverage flags.\nSPEC:\n    HALO Section 5.4 (Cross-simulator audit).\nVARS:\n    theta: parameter vector; y: observations; x: state features.\nEQUATIONS:\n    NEEDS_SPEC_LOOKUP: audit formulation.\nSTEPS:\n    1 Validate inputs.\n    2 Execute forward transformation.\n    3 Return result.\nCONFIG:\n    HaloConfig\nREADS:\n    farm_twin.halo.types, farm_twin.halo.config\nNOTES:\n    Stub implementation; requires neural model weights.\nTEST:\n    tests/halo/test_benchmarks.py",
+    "line": 284,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/encoder.py",
+    "name": "MultiheadAttentionBlock.__init__",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "d_model",
+        "annotation": "int",
+        "default": "128"
+      },
+      {
+        "name": "n_heads",
+        "annotation": "int",
+        "default": "4"
+      }
+    ],
+    "return": "None",
+    "docstring": "",
+    "line": 51,
+    "stub": false
+  },
+  {
+    "module": "farm_twin/halo/encoder.py",
+    "name": "MultiheadAttentionBlock.forward",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "x",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "y",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "mask",
+        "annotation": "Any",
+        "default": "None"
+      }
+    ],
+    "return": "Any",
+    "docstring": "PURPOSE: Cross-attention between set X and reference set Y.\nARGS:\n    x: (B, N, d_model) query tensor.\n    y: (B, M, d_model) key/value tensor.\n    mask: optional boolean attention mask.\nRETURNS:\n    (B, N, d_model) attended tensor.\nVARS:\n    theta: parameter vector; y: observations; x: state features.\nEQUATIONS:\n    NEEDS_SPEC_LOOKUP: forward formulation.\nSTEPS:\n    1 Validate inputs.\n    2 Execute forward transformation.\n    3 Return result.\nCONFIG:\n    HaloConfig\nSPEC:\n    HALO Technical Model Specification.\nREADS:\n    farm_twin.halo.types, farm_twin.halo.config\nNOTES:\n    Stub implementation; requires neural model weights.\nTEST:\n    tests/halo/test_benchmarks.py",
+    "line": 55,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/encoder.py",
+    "name": "InducedSetAttentionBlock.__init__",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "d_model",
+        "annotation": "int",
+        "default": "128"
+      },
+      {
+        "name": "n_inducing",
+        "annotation": "int",
+        "default": "16"
+      },
+      {
+        "name": "n_heads",
+        "annotation": "int",
+        "default": "4"
+      }
+    ],
+    "return": "None",
+    "docstring": "",
+    "line": 98,
+    "stub": false
+  },
+  {
+    "module": "farm_twin/halo/encoder.py",
+    "name": "InducedSetAttentionBlock.forward",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "x",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "pad_mask",
+        "annotation": "Any",
+        "default": "None"
+      }
+    ],
+    "return": "Any",
+    "docstring": "PURPOSE: Compute low-rank self-attention over observation tokens.\nARGS:\n    x: (B, K, d_model) token embeddings.\n    pad_mask: (B, K) bool mask.\nRETURNS:\n    (B, K, d_model) transformed token representations.\nVARS:\n    theta: parameter vector; y: observations; x: state features.\nEQUATIONS:\n    NEEDS_SPEC_LOOKUP: forward formulation.\nSTEPS:\n    1 Validate inputs.\n    2 Execute forward transformation.\n    3 Return result.\nCONFIG:\n    HaloConfig\nSPEC:\n    HALO Technical Model Specification.\nREADS:\n    farm_twin.halo.types, farm_twin.halo.config\nNOTES:\n    Stub implementation; requires neural model weights.\nTEST:\n    tests/halo/test_benchmarks.py",
+    "line": 103,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/encoder.py",
+    "name": "PoolingByMultiheadAttention.__init__",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "d_model",
+        "annotation": "int",
+        "default": "128"
+      },
+      {
+        "name": "n_seeds",
+        "annotation": "int",
+        "default": "4"
+      },
+      {
+        "name": "n_heads",
+        "annotation": "int",
+        "default": "4"
+      }
+    ],
+    "return": "None",
+    "docstring": "",
+    "line": 143,
+    "stub": false
+  },
+  {
+    "module": "farm_twin/halo/encoder.py",
+    "name": "PoolingByMultiheadAttention.forward",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "x",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "pad_mask",
+        "annotation": "Any",
+        "default": "None"
+      }
+    ],
+    "return": "Any",
+    "docstring": "PURPOSE: Permutation-invariant aggregation of token set into n_seeds summaries.\nARGS:\n    x: (B, K, d_model) processed token embeddings.\n    pad_mask: (B, K) bool valid mask.\nRETURNS:\n    (B, n_seeds * d_model) flattened pooled representation.\nVARS:\n    theta: parameter vector; y: observations; x: state features.\nEQUATIONS:\n    NEEDS_SPEC_LOOKUP: forward formulation.\nSTEPS:\n    1 Validate inputs.\n    2 Execute forward transformation.\n    3 Return result.\nCONFIG:\n    HaloConfig\nSPEC:\n    HALO Technical Model Specification.\nREADS:\n    farm_twin.halo.types, farm_twin.halo.config\nNOTES:\n    Stub implementation; requires neural model weights.\nTEST:\n    tests/halo/test_benchmarks.py",
+    "line": 148,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/encoder.py",
+    "name": "ContextEncoderFiLM.__init__",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "context_dim",
+        "annotation": "int",
+        "default": ""
+      },
+      {
+        "name": "d_model",
+        "annotation": "int",
+        "default": "128"
+      }
+    ],
+    "return": "None",
+    "docstring": "",
+    "line": 189,
+    "stub": false
+  },
+  {
+    "module": "farm_twin/halo/encoder.py",
+    "name": "ContextEncoderFiLM.forward",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "c_z",
+        "annotation": "Any",
+        "default": ""
+      }
+    ],
+    "return": "tuple[Any, Any]",
+    "docstring": "PURPOSE: Compute affine scale and shift parameters from static context.\nARGS:\n    c_z: (B, context_dim) normalized context vectors.\nRETURNS:\n    tuple of (gamma: (B, d_model), beta: (B, d_model)).\nVARS:\n    theta: parameter vector; y: observations; x: state features.\nEQUATIONS:\n    NEEDS_SPEC_LOOKUP: forward formulation.\nSTEPS:\n    1 Validate inputs.\n    2 Execute forward transformation.\n    3 Return result.\nCONFIG:\n    HaloConfig\nSPEC:\n    HALO Technical Model Specification.\nREADS:\n    farm_twin.halo.types, farm_twin.halo.config\nNOTES:\n    Stub implementation; requires neural model weights.\nTEST:\n    tests/halo/test_benchmarks.py",
+    "line": 193,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/encoder.py",
+    "name": "WeatherEncoderPerceiver.__init__",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "weather_features",
+        "annotation": "int",
+        "default": "6"
+      },
+      {
+        "name": "n_latents",
+        "annotation": "int",
+        "default": "8"
+      },
+      {
+        "name": "d_model",
+        "annotation": "int",
+        "default": "128"
+      }
+    ],
+    "return": "None",
+    "docstring": "",
+    "line": 232,
+    "stub": false
+  },
+  {
+    "module": "farm_twin/halo/encoder.py",
+    "name": "WeatherEncoderPerceiver.forward",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "weather_seq",
+        "annotation": "Any",
+        "default": ""
+      }
+    ],
+    "return": "Any",
+    "docstring": "PURPOSE: Compress daily weather sequence (B, T_season, 6) into (B, 8, d_model).\nARGS:\n    weather_seq: (B, T_season, 6) daily weather forcing.\nRETURNS:\n    (B, n_latents * d_model) flattened weather embedding.\nVARS:\n    theta: parameter vector; y: observations; x: state features.\nEQUATIONS:\n    NEEDS_SPEC_LOOKUP: forward formulation.\nSTEPS:\n    1 Validate inputs.\n    2 Execute forward transformation.\n    3 Return result.\nCONFIG:\n    HaloConfig\nSPEC:\n    HALO Technical Model Specification.\nREADS:\n    farm_twin.halo.types, farm_twin.halo.config\nNOTES:\n    Stub implementation; requires neural model weights.\nTEST:\n    tests/halo/test_benchmarks.py",
+    "line": 237,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/encoder.py",
+    "name": "SetEncoder.__init__",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "config",
+        "annotation": "Any",
+        "default": "None"
+      }
+    ],
+    "return": "None",
+    "docstring": "",
+    "line": 276,
+    "stub": false
+  },
+  {
+    "module": "farm_twin/halo/encoder.py",
+    "name": "SetEncoder.forward",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "tokens",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "pad_mask",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "context_c_z",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "weather_w",
+        "annotation": "Any",
+        "default": ""
+      }
+    ],
+    "return": "Any",
+    "docstring": "PURPOSE: Encode heterogeneous farm inputs into permutation-invariant embedding e_z.\nARGS:\n    tokens: (B, K, d_tok) float32 observation tokens.\n    pad_mask: (B, K) bool valid token mask.\n    context_c_z: (B, d_context) static soil/topography vector.\n    weather_w: (B, T_season, 6) daily weather series.\nRETURNS:\n    e_z: (B, e_z_dim=256) context embedding conditioning the flow posterior heads.\nVARS:\n    h_tokens: intermediate token activations.\n    pooled_tokens: PMA aggregated representation.\n    w_emb: Perceiver weather summary.\n    c_gamma, c_beta: FiLM affine modulators.\nSTEPS:\n    1 Project raw tokens from d_tok to d_model.\n    2 Apply 4 successive ISAB layers with pad_mask.\n    3 Modulate token activations via FiLM parameters from context_c_z.\n    4 Aggregate tokens using PMA into fixed seeds.\n    5 Compress weather series using WeatherEncoderPerceiver.\n    6 Concatenate pooled tokens, context, and weather representations.\n    7 Pass through final projection MLP to obtain e_z.\nCONFIG:\n    HaloConfig: d_model=128, n_isab_layers=4, n_inducing_points=16, e_z_dim=256.\nSPEC:\n    HALO Section 5.2, Eq. E5.2.\nNOTES:\n    Permutation invariance is mathematically guaranteed by ISAB and PMA symmetric pooling.\nTEST:\n    tests/halo/test_encoder.py::test_permutation_invariance_and_masking\nEQUATIONS:\n    NEEDS_SPEC_LOOKUP: forward formulation.\nREADS:\n    farm_twin.halo.types, farm_twin.halo.config",
+    "line": 285,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/flows.py",
+    "name": "PosteriorHead.log_prob",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "theta",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "e_z",
+        "annotation": "Any",
+        "default": ""
+      }
+    ],
+    "return": "Any",
+    "docstring": "Computes log q_phi(theta | e_z).\n\nArgs:\n    theta: (B, d_theta) unconstrained parameter vectors.\n    e_z: (B, e_z_dim) conditioning context embeddings.\n    \nReturns:\n    (B,) log probability densities.",
+    "line": 38,
+    "stub": false
+  },
+  {
+    "module": "farm_twin/halo/flows.py",
+    "name": "PosteriorHead.sample",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "e_z",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "n_samples",
+        "annotation": "int",
+        "default": "256"
+      }
+    ],
+    "return": "Any",
+    "docstring": "Draws posterior parameter samples theta ~ q_phi(theta | e_z).\n\nArgs:\n    e_z: (B, e_z_dim) context embedding.\n    n_samples: sample count M per batch element.\n    \nReturns:\n    (B, n_samples, d_theta) sampled parameter draws.",
+    "line": 50,
+    "stub": false
+  },
+  {
+    "module": "farm_twin/halo/flows.py",
+    "name": "PosteriorHead.loss",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "theta",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "e_z",
+        "annotation": "Any",
+        "default": ""
+      }
+    ],
+    "return": "Any",
+    "docstring": "Computes training loss (negative log-likelihood or flow matching MSE).\n\nArgs:\n    theta: ground truth parameter targets.\n    e_z: encoder context embeddings.\n    \nReturns:\n    scalar loss tensor.",
+    "line": 62,
+    "stub": false
+  },
+  {
+    "module": "farm_twin/halo/flows.py",
+    "name": "SplineFlowHead.__init__",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "d_theta",
+        "annotation": "int",
+        "default": "8"
+      },
+      {
+        "name": "e_z_dim",
+        "annotation": "int",
+        "default": "256"
+      },
+      {
+        "name": "config",
+        "annotation": "Any",
+        "default": "None"
+      }
+    ],
+    "return": "None",
+    "docstring": "",
+    "line": 85,
+    "stub": false
+  },
+  {
+    "module": "farm_twin/halo/flows.py",
+    "name": "SplineFlowHead.log_prob",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "theta",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "e_z",
+        "annotation": "Any",
+        "default": ""
+      }
+    ],
+    "return": "Any",
+    "docstring": "PURPOSE: Compute exact log density log q_phi(theta | e_z).\nARGS:\n    theta: (B, d_theta) unconstrained parameter tensor.\n    e_z: (B, e_z_dim) conditioning embedding tensor.\nRETURNS:\n    (B,) exact log probability.\nSTEPS:\n    1 Pass theta forward through coupling layers f_1 .. f_L.\n    2 Accumulate log determinants of the Jacobian.\n    3 Evaluate base Gaussian log likelihood log p_0(z).\n    4 Return log p_0(z) + sum(log_det).\nCONFIG:\n    HaloConfig.spline_coupling_layers=8, HaloConfig.spline_bins=8, HaloConfig.spline_tail_bound=5.0\nVARS:\n    theta: parameter vector; y: observations; x: state features.\nEQUATIONS:\n    NEEDS_SPEC_LOOKUP: log_prob formulation.\nSPEC:\n    HALO Technical Model Specification.\nREADS:\n    farm_twin.halo.types, farm_twin.halo.config\nNOTES:\n    Stub implementation; requires neural model weights.\nTEST:\n    tests/halo/test_benchmarks.py",
+    "line": 91,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/flows.py",
+    "name": "SplineFlowHead.sample",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "e_z",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "n_samples",
+        "annotation": "int",
+        "default": "256"
+      }
+    ],
+    "return": "Any",
+    "docstring": "PURPOSE: Sample parameters via inverse spline flow transformation.\nARGS:\n    e_z: (B, e_z_dim) context embedding.\n    n_samples: draw count M (default 256).\nRETURNS:\n    (B, n_samples, d_theta) parameter draws.\nSTEPS:\n    1 Sample base Gaussian noise z ~ N(0, I) of shape (B, n_samples, d_theta).\n    2 Pass backward through inverse coupling layers f_L^{-1} .. f_1^{-1} conditioned on e_z.\n    3 Return sampled parameters.\nCONFIG:\n    HaloConfig.n_posterior_draws=256\nVARS:\n    theta: parameter vector; y: observations; x: state features.\nEQUATIONS:\n    NEEDS_SPEC_LOOKUP: sample formulation.\nSPEC:\n    HALO Technical Model Specification.\nREADS:\n    farm_twin.halo.types, farm_twin.halo.config\nNOTES:\n    Stub implementation; requires neural model weights.\nTEST:\n    tests/halo/test_benchmarks.py",
+    "line": 123,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/flows.py",
+    "name": "SplineFlowHead.loss",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "theta",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "e_z",
+        "annotation": "Any",
+        "default": ""
+      }
+    ],
+    "return": "Any",
+    "docstring": "PURPOSE: Compute negative log-likelihood training loss.\nARGS:\n    theta: (B, d_theta) ground truth parameters.\n    e_z: (B, e_z_dim) context embeddings.\nRETURNS:\n    scalar NLL loss.\nEQUATIONS:\n    L_NLL = -mean(log q_phi(theta | e_z))\nVARS:\n    theta: parameter vector; y: observations; x: state features.\nSTEPS:\n    1 Validate inputs.\n    2 Execute forward transformation.\n    3 Return result.\nCONFIG:\n    HaloConfig\nSPEC:\n    HALO Technical Model Specification.\nREADS:\n    farm_twin.halo.types, farm_twin.halo.config\nNOTES:\n    Stub implementation; requires neural model weights.\nTEST:\n    tests/halo/test_benchmarks.py",
+    "line": 153,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/flows.py",
+    "name": "FlowMatchingHead.__init__",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "d_theta",
+        "annotation": "int",
+        "default": "8"
+      },
+      {
+        "name": "e_z_dim",
+        "annotation": "int",
+        "default": "256"
+      },
+      {
+        "name": "config",
+        "annotation": "Any",
+        "default": "None"
+      }
+    ],
+    "return": "None",
+    "docstring": "",
+    "line": 194,
+    "stub": false
+  },
+  {
+    "module": "farm_twin/halo/flows.py",
+    "name": "FlowMatchingHead.log_prob",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "theta",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "e_z",
+        "annotation": "Any",
+        "default": ""
+      }
+    ],
+    "return": "Any",
+    "docstring": "PURPOSE: Compute log density via continuous change of variables along ODE trajectory.\nARGS:\n    theta: (B, d_theta) parameter tensor.\n    e_z: (B, e_z_dim) conditioning vector.\nRETURNS:\n    (B,) log likelihood.\nEQUATIONS:\n    log q(theta | e_z) = log p_0(x_0) - int_0^1 Tr(dv_t / dx) dt\nSTEPS:\n    1 Integrate ODE backwards from t=1 to t=0 using Hutchinson trace estimator.\n    2 Evaluate base density p_0(x_0).\n    3 Return base density minus integrated divergence.\nCONFIG:\n    HaloConfig.fm_ode_steps=50\nVARS:\n    theta: parameter vector; y: observations; x: state features.\nSPEC:\n    HALO Technical Model Specification.\nREADS:\n    farm_twin.halo.types, farm_twin.halo.config\nNOTES:\n    Stub implementation; requires neural model weights.\nTEST:\n    tests/halo/test_benchmarks.py",
+    "line": 199,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/flows.py",
+    "name": "FlowMatchingHead.sample",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "e_z",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "n_samples",
+        "annotation": "int",
+        "default": "256"
+      }
+    ],
+    "return": "Any",
+    "docstring": "PURPOSE: Sample parameters by integrating forward ODE from base noise to data.\nARGS:\n    e_z: (B, e_z_dim) context embedding.\n    n_samples: number of draws (default 256).\nRETURNS:\n    (B, n_samples, d_theta) sampled parameters.\nSTEPS:\n    1 Sample base Gaussian noise x_0 ~ N(0, I).\n    2 Integrate forward ODE dx/dt = v_t(x, t, e_z) from t=0 to t=1 over 50 steps.\n    3 Return terminal states x_1.\nCONFIG:\n    HaloConfig.fm_ode_steps=50, HaloConfig.n_posterior_draws=256\nVARS:\n    theta: parameter vector; y: observations; x: state features.\nEQUATIONS:\n    NEEDS_SPEC_LOOKUP: sample formulation.\nSPEC:\n    HALO Technical Model Specification.\nREADS:\n    farm_twin.halo.types, farm_twin.halo.config\nNOTES:\n    Stub implementation; requires neural model weights.\nTEST:\n    tests/halo/test_benchmarks.py",
+    "line": 230,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/flows.py",
+    "name": "FlowMatchingHead.loss",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "theta",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "e_z",
+        "annotation": "Any",
+        "default": ""
+      }
+    ],
+    "return": "Any",
+    "docstring": "PURPOSE: Compute Flow Matching regression loss.\nARGS:\n    theta: (B, d_theta) ground truth target x_1.\n    e_z: (B, e_z_dim) conditioning embedding.\nRETURNS:\n    scalar mean squared error loss.\nEQUATIONS:\n    L_FM = mean || v_t(x_t, t, e_z) - (x_1 - (1 - sigma_min)*x_0) ||^2\nVARS:\n    theta: parameter vector; y: observations; x: state features.\nSTEPS:\n    1 Validate inputs.\n    2 Execute forward transformation.\n    3 Return result.\nCONFIG:\n    HaloConfig\nSPEC:\n    HALO Technical Model Specification.\nREADS:\n    farm_twin.halo.types, farm_twin.halo.config\nNOTES:\n    Stub implementation; requires neural model weights.\nTEST:\n    tests/halo/test_benchmarks.py",
+    "line": 260,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/hierarchy.py",
+    "name": "GlobalHead.__init__",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "e_farm_dim",
+        "annotation": "int",
+        "default": "256"
+      },
+      {
+        "name": "d_eta",
+        "annotation": "int",
+        "default": "16"
+      }
+    ],
+    "return": "None",
+    "docstring": "",
+    "line": 47,
+    "stub": false
+  },
+  {
+    "module": "farm_twin/halo/hierarchy.py",
+    "name": "GlobalHead.log_prob",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "eta",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "e_farm",
+        "annotation": "Any",
+        "default": ""
+      }
+    ],
+    "return": "Any",
+    "docstring": "PURPOSE: Compute log density of regional hyper-parameters eta given farm summary.\nARGS:\n    eta: (B, d_eta) ground truth or candidate hyper-parameter tensor.\n    e_farm: (B, e_farm_dim) pooled farm embedding tensor.\nRETURNS:\n    (B,) log likelihood.\nVARS:\n    theta: parameter vector; y: observations; x: state features.\nEQUATIONS:\n    NEEDS_SPEC_LOOKUP: log_prob formulation.\nSTEPS:\n    1 Validate inputs.\n    2 Execute forward transformation.\n    3 Return result.\nCONFIG:\n    HaloConfig\nSPEC:\n    HALO Technical Model Specification.\nREADS:\n    farm_twin.halo.types, farm_twin.halo.config\nNOTES:\n    Stub implementation; requires neural model weights.\nTEST:\n    tests/halo/test_benchmarks.py",
+    "line": 51,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/hierarchy.py",
+    "name": "GlobalHead.sample",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "e_farm",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "n_samples",
+        "annotation": "int",
+        "default": "256"
+      }
+    ],
+    "return": "Any",
+    "docstring": "PURPOSE: Sample regional hyper-parameters given observed farm history.\nARGS:\n    e_farm: (B, e_farm_dim) pooled farm embedding.\n    n_samples: number of draws.\nRETURNS:\n    (B, n_samples, d_eta) sampled hyper-parameters.\nVARS:\n    theta: parameter vector; y: observations; x: state features.\nEQUATIONS:\n    NEEDS_SPEC_LOOKUP: sample formulation.\nSTEPS:\n    1 Validate inputs.\n    2 Execute forward transformation.\n    3 Return result.\nCONFIG:\n    HaloConfig\nSPEC:\n    HALO Technical Model Specification.\nREADS:\n    farm_twin.halo.types, farm_twin.halo.config\nNOTES:\n    Stub implementation; requires neural model weights.\nTEST:\n    tests/halo/test_benchmarks.py",
+    "line": 80,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/hierarchy.py",
+    "name": "hierarchical_pooling",
+    "parameters": [
+      {
+        "name": "zone_embeddings",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "hierarchy_map",
+        "annotation": "dict[str, Any]",
+        "default": ""
+      }
+    ],
+    "return": "tuple[Any, Any]",
+    "docstring": "PURPOSE: Aggregate zone representations into plot-level and farm-level embeddings.\nARGS:\n    zone_embeddings: (N_zones, e_z_dim) tensor of all zone embeddings.\n    hierarchy_map: mapping from farm_id -> plot_ids -> list of zone indices.\nRETURNS:\n    tuple of (plot_embeddings: (N_plots, e_z_dim), farm_embeddings: (N_farms, e_z_dim)).\nVARS:\n    e_plot: mean/attention-pooled zone representations.\n    e_farm: mean/attention-pooled plot representations.\nEQUATIONS:\n    e_plot_j = Mean_{z in plot_j}(MLP(e_z))\n    e_farm_i = Mean_{p in farm_i}(MLP(e_p))\nSTEPS:\n    1 Group zone embeddings by plot and compute mean pooled representation.\n    2 Group plot embeddings by farm and compute mean pooled representation.\n    3 Return (plot_embeddings, farm_embeddings).\nCONFIG:\n    HaloConfig.e_z_dim=256\nSPEC:\n    HALO Section 5.3.\nREADS:\n    farm_twin.state.hierarchy\nNOTES:\n    Ensures partial pooling across zones in a plot and plots on a farm.\nTEST:\n    tests/halo/test_benchmarks.py::test_hierarchical_pooling",
+    "line": 110,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/hierarchy.py",
+    "name": "compute_multilevel_loss",
+    "parameters": [
+      {
+        "name": "loss_zone",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "loss_farm",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "loss_global",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "lambda_h",
+        "annotation": "float",
+        "default": "0.5"
+      }
+    ],
+    "return": "Any",
+    "docstring": "PURPOSE: Joint multi-level loss function balancing local and global inference.\nARGS:\n    loss_zone: loss on local zone parameters theta_z given e_z.\n    loss_farm: loss on farm-level shared parameters theta_f given e_farm.\n    loss_global: loss on regional hyper-parameters eta given e_farm.\n    lambda_h: weight on hierarchical regularizers (default 0.5).\nRETURNS:\n    scalar combined training loss.\nEQUATIONS:\n    E5.7: L_multi = L_zone(theta_z; e_z) + lambda_h * L_farm(theta_f; e_farm) + lambda_h * L_global(eta; e_farm)\nSTEPS:\n    1 Scale farm and global losses by lambda_h.\n    2 Sum losses into total objective.\n    3 Return scalar tensor.\nCONFIG:\n    None.\nSPEC:\n    HALO Section 5.3, Eq. E5.7.\nREADS:\n    farm_twin.halo.flows.PosteriorHead\nNOTES:\n    Prevents overfitting when individual zones have very sparse data (K <= 3).\nTEST:\n    tests/halo/test_benchmarks.py::test_multilevel_loss_computation\n    VARS:\n        theta: parameter vector; y: observations; x: state features.",
+    "line": 147,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/hierarchy.py",
+    "name": "compute_partial_pooling_shrinkage",
+    "parameters": [
+      {
+        "name": "theta_zone",
+        "annotation": "NDArray[Any]",
+        "default": ""
+      },
+      {
+        "name": "theta_plot",
+        "annotation": "NDArray[Any]",
+        "default": ""
+      },
+      {
+        "name": "theta_farm",
+        "annotation": "NDArray[Any]",
+        "default": ""
+      },
+      {
+        "name": "n_seasons",
+        "annotation": "int",
+        "default": ""
+      }
+    ],
+    "return": "float",
+    "docstring": "PURPOSE: Quantify empirical shrinkage towards farm mean as a function of data count n.\nARGS:\n    theta_zone: (N_zones,) zone parameter estimates.\n    theta_plot: (N_plots,) plot parameter estimates.\n    theta_farm: scalar or (N_farms,) farm parameter mean.\n    n_seasons: observed seasons count n for the zone.\nRETURNS:\n    shrinkage factor S in [0, 1] where 1 = complete pooling, 0 = no pooling.\nEQUATIONS:\n    S(n) = sigma_pop^2 / (sigma_pop^2 + sigma_obs^2 / n)\nSTEPS:\n    1 Compute sample variance between zones and farm mean.\n    2 Compute empirical shrinkage ratio.\n    3 Return float value.\nCONFIG:\n    None.\nSPEC:\n    HALO Section 5.3; Section 5.7 (Partial-pooling diagnostics).\nREADS:\n    None.\nNOTES:\n    Benchmark B3 requires >= 20% lower error at n <= 5 seasons due to pooling.\nTEST:\n    tests/halo/test_benchmarks.py::test_shrinkage_diagnostics\n    VARS:\n        theta: parameter vector; y: observations; x: state features.",
+    "line": 184,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/infer.py",
+    "name": "run_inference",
+    "parameters": [
+      {
+        "name": "obs_set",
+        "annotation": "ObservationSet",
+        "default": ""
+      },
+      {
+        "name": "context",
+        "annotation": "dict[str, float]",
+        "default": ""
+      },
+      {
+        "name": "weather",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "model",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "config",
+        "annotation": "HaloConfig",
+        "default": ""
+      }
+    ],
+    "return": "PosteriorResult",
+    "docstring": "PURPOSE: Execute online amortized calibration for a zone (Algorithm 2).\nARGS:\n    obs_set: ObservationSet from field data store.\n    context: static environmental and management context dictionary.\n    weather: observed daily weather sequence up to current day.\n    model: loaded neural network weights (SetEncoder + PosteriorHead).\n    config: HaloConfig instance.\nRETURNS:\n    PosteriorResult containing M=256 parameter draws, marginal summaries, and typicality flag.\nVARS:\n    tokens, pad_mask: output of tokenizer.\n    e_z: zone representation embedding from SetEncoder.\n    raw_draws: M unconstrained parameter samples from PosteriorHead.\n    constrained_draws: physical parameter samples.\n    typ_score: typicality density evaluation.\nEQUATIONS:\n    Algorithm 2 (Appendix B):\n    1. U, mask = tokenize_observation_set(obs_set)\n    2. e_z = SetEncoder(U, mask, c_z, w)\n    3. theta_draws ~ q_phi(theta | e_z), M=256\n    4. is_typical, score = TypicalityGate.evaluate(obs_set)\n    5. If not typical: widen intervals or alert operator\n    6. Apply conformal expansion q_hat\n    7. Assemble PosteriorResult(status='CANDIDATE')\nSTEPS:\n    1 Convert obs_set to padded tokens and pad_mask using tokenize_observation_set.\n    2 Encode static context via build_context_vector.\n    3 Forward pass through SetEncoder to compute e_z.\n    4 Draw M=256 samples from PosteriorHead.sample(e_z).\n    5 Transform unconstrained draws back to bounded physical parameters.\n    6 Check typicality gate; if flagged, widen posterior dispersion.\n    7 Apply conformal bounds from pre-calibrated ConformalWrapper.\n    8 Package and return PosteriorResult with status='CANDIDATE'.\nCONFIG:\n    HaloConfig.n_posterior_draws=256, HaloConfig.max_inference_latency_ms=10.0\nSPEC:\n    HALO Section 5.8, Appendix B (Algorithm 2); Benchmark B8 (<= 10 ms/zone).\nREADS:\n    farm_twin.halo.tokenizer, farm_twin.halo.encoder, farm_twin.halo.flows, farm_twin.halo.prior\nNOTES:\n    Must execute in <= 10 ms CPU per zone to enable real-time farmer advisory updates.\nTEST:\n    tests/halo/test_benchmarks.py::test_runtime_inference_latency",
+    "line": 37,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/infer.py",
+    "name": "assemble_posterior_result",
+    "parameters": [
+      {
+        "name": "draws",
+        "annotation": "NDArray[Any]",
+        "default": ""
+      },
+      {
+        "name": "log_prob",
+        "annotation": "float",
+        "default": ""
+      },
+      {
+        "name": "typicality",
+        "annotation": "float",
+        "default": ""
+      },
+      {
+        "name": "meta",
+        "annotation": "CalibrationMeta",
+        "default": ""
+      }
+    ],
+    "return": "PosteriorResult",
+    "docstring": "PURPOSE: Compute parameter marginal summaries and assemble canonical PosteriorResult.\nARGS:\n    draws: (M, d) physical parameter samples.\n    log_prob: scalar estimated log likelihood.\n    typicality: typicality density score.\n    meta: provenance audit hashes.\nRETURNS:\n    PosteriorResult object.\nSTEPS:\n    1 For each parameter column in draws, compute mean, std, 5th, and 95th percentiles.\n    2 Format marginal_summaries dictionary.\n    3 Instantiate PosteriorResult(status='CANDIDATE').\nSPEC:\n    HALO Section 5.8.\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    EQUATIONS:\n        NEEDS_SPEC_LOOKUP: assemble_posterior_result formulation.\n    CONFIG:\n        HaloConfig\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.\n    TEST:\n        tests/halo/test_benchmarks.py",
+    "line": 98,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/interfaces.py",
+    "name": "SimulatorProtocol.run",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "theta",
+        "annotation": "dict[str, float]",
+        "default": ""
+      },
+      {
+        "name": "context",
+        "annotation": "dict[str, Any]",
+        "default": ""
+      },
+      {
+        "name": "weather",
+        "annotation": "Any",
+        "default": ""
+      }
+    ],
+    "return": "Any",
+    "docstring": "Runs a seasonal simulation and returns output trajectory / states.\n\nArgs:\n    theta: Parameter dictionary (e.g. WP, CCx, Zmax, Ksat).\n    context: Farm/soil/management context dictionary.\n    weather: Daily weather forcing time series.\n    \nReturns:\n    Biophysical state trajectory (daily canopy, transpiration, yield, etc.).",
+    "line": 44,
+    "stub": false
+  },
+  {
+    "module": "farm_twin/halo/interfaces.py",
+    "name": "EmulatorProtocol.predict",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "x",
+        "annotation": "Any",
+        "default": ""
+      }
+    ],
+    "return": "tuple[Any, Any]",
+    "docstring": "Predicts mean and conformal prediction interval for input batch x.\n\nArgs:\n    x: Batch of feature vectors (parameters, context, weather summaries).\n    \nReturns:\n    Tuple of (mean_prediction, interval_bounds).",
+    "line": 67,
+    "stub": false
+  },
+  {
+    "module": "farm_twin/halo/interfaces.py",
+    "name": "EmulatorProtocol.in_range",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "x",
+        "annotation": "Any",
+        "default": ""
+      }
+    ],
+    "return": "bool",
+    "docstring": "Outlier / extrapolation guard.\n\nArgs:\n    x: Input feature vector or batch.\n    \nReturns:\n    True if all inputs lie strictly within the training domain; False otherwise.",
+    "line": 81,
+    "stub": false
+  },
+  {
+    "module": "farm_twin/halo/interfaces.py",
+    "name": "ObservationStoreProtocol.get_zone_observations",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "zone_id",
+        "annotation": "str",
+        "default": ""
+      },
+      {
+        "name": "season",
+        "annotation": "str",
+        "default": ""
+      }
+    ],
+    "return": "ObservationSet",
+    "docstring": "Retrieves all observation tokens for the specified zone and season.\n\nArgs:\n    zone_id: Management zone identifier.\n    season: Season identifier (e.g. '2025-2026').\n    \nReturns:\n    ObservationSet populated with ObservationTuples with explicit provenance.",
+    "line": 97,
+    "stub": false
+  },
+  {
+    "module": "farm_twin/halo/interfaces.py",
+    "name": "ParameterSetRegistryProtocol.write_candidate",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "result",
+        "annotation": "PosteriorResult",
+        "default": ""
+      }
+    ],
+    "return": "str",
+    "docstring": "Persists a new posterior result with status CANDIDATE.\n\nArgs:\n    result: Posterior parameter draws, log prob, and provenance hashes.\n    \nReturns:\n    Unique candidate parameter-set ID.",
+    "line": 118,
+    "stub": false
+  },
+  {
+    "module": "farm_twin/halo/interfaces.py",
+    "name": "PromotionGateProtocol.evaluate",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "candidate_id",
+        "annotation": "str",
+        "default": ""
+      },
+      {
+        "name": "baseline_ladder",
+        "annotation": "list[str]",
+        "default": ""
+      }
+    ],
+    "return": "dict[str, Any]",
+    "docstring": "Evaluates candidate against generic, multiplier, and calibrated baselines.\n\nArgs:\n    candidate_id: Candidate parameter-set ID.\n    baseline_ladder: Ordered list of baseline model IDs to beat.\n    \nReturns:\n    GateDecision dictionary with decision (PROMOTED/REJECTED), skill scores,\n    and PIT calibration stats.",
+    "line": 134,
+    "stub": false
+  },
+  {
+    "module": "farm_twin/halo/interfaces.py",
+    "name": "PlannerUtilityProtocol.utility",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "action",
+        "annotation": "dict[str, Any]",
+        "default": ""
+      },
+      {
+        "name": "theta",
+        "annotation": "dict[str, float]",
+        "default": ""
+      }
+    ],
+    "return": "float",
+    "docstring": "Computes risk-adjusted utility (NPV or CRRA certainty equivalent).\n\nArgs:\n    action: Farm management decision (crop, spacing, irrigation schedule).\n    theta: Sampled parameter draw from posterior.\n    \nReturns:\n    Scalar utility value.",
+    "line": 156,
+    "stub": false
+  },
+  {
+    "module": "farm_twin/halo/interfaces.py",
+    "name": "MeasurementRanker.rank",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "candidates",
+        "annotation": "list[MeasurementCandidate]",
+        "default": ""
+      },
+      {
+        "name": "posterior",
+        "annotation": "PosteriorResult",
+        "default": ""
+      }
+    ],
+    "return": "list[RankedMeasurement]",
+    "docstring": "Ranks measurement candidates by Expected Information Gain / EVSI.\n\nArgs:\n    candidates: Feasible measurement actions.\n    posterior: Current parameter posterior distribution.\n    \nReturns:\n    Ranked list of measurements with EIG, EVSI, and identifiability alerts.",
+    "line": 177,
+    "stub": false
+  },
+  {
+    "module": "farm_twin/halo/interfaces.py",
+    "name": "CalibrationBackend.fit",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "obs_sets",
+        "annotation": "list[ObservationSet]",
+        "default": ""
+      },
+      {
+        "name": "priors",
+        "annotation": "dict[str, Any]",
+        "default": ""
+      },
+      {
+        "name": "hierarchy",
+        "annotation": "dict[str, Any]",
+        "default": ""
+      }
+    ],
+    "return": "PosteriorResult",
+    "docstring": "Fits posterior parameter distribution from observations.\n\nArgs:\n    obs_sets: List of historical observation sets.\n    priors: Prior parameter specifications.\n    hierarchy: Hierarchical grouping (regional, farm, plot, zone).\n    \nReturns:\n    PosteriorResult with candidate status.",
+    "line": 198,
+    "stub": false
+  },
+  {
+    "module": "farm_twin/halo/obs_process.py",
+    "name": "sample_observation_schedule",
+    "parameters": [
+      {
+        "name": "rng",
+        "annotation": "np.random.Generator",
+        "default": ""
+      },
+      {
+        "name": "season_length_days",
+        "annotation": "int",
+        "default": "150"
+      },
+      {
+        "name": "k_min",
+        "annotation": "int",
+        "default": "1"
+      },
+      {
+        "name": "k_max",
+        "annotation": "int",
+        "default": "10"
+      }
+    ],
+    "return": "list[tuple[Modality, float]]",
+    "docstring": "PURPOSE: Sample observation modalities and inspection timing K in [k_min, k_max].\nARGS:\n    rng: numpy Generator instance.\n    season_length_days: total days in crop season (e.g. 120-180 days).\n    k_min: minimum number of observation tokens (default 1).\n    k_max: maximum number of observation tokens (default 10).\nRETURNS:\n    list of (Modality, t_days) tuples sorted chronologically.\nVARS:\n    k: int, sampled count of observations ~ DiscreteUniform(k_min, k_max).\n    modalities: list of sampled Modality enum values.\n    times: list of sampled float days within [1, season_length_days].\nEQUATIONS:\n    K ~ Uniform({1, ..., 10})\n    t_i ~ Uniform(0, T_season)\nSTEPS:\n    1 Draw total observation count K uniformly between k_min and k_max.\n    2 For each observation, sample modality according to realistic field frequencies:\n      (SAT_COVER: 40%, SOIL_MOISTURE: 25%, CANOPY_PHOTO: 20%, PHENOLOGY_DATE: 10%, YIELD: 5%).\n    3 Sample inspection day t_days for each observation.\n    4 Sort schedule chronologically.\nCONFIG:\n    HaloConfig.min_keep_tokens=1\nSPEC:\n    HALO Section 5.1; Section 6.2 (10 observation sets).\nREADS:\n    farm_twin.halo.types.Modality\nNOTES:\n    Sparse observations mirror real smallholder pilot constraints (1-5 visits per season).\nTEST:\n    tests/halo/test_benchmarks.py::test_observation_schedule_sampling",
+    "line": 38,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/obs_process.py",
+    "name": "simulate_observation_noise",
+    "parameters": [
+      {
+        "name": "modality",
+        "annotation": "Modality",
+        "default": ""
+      },
+      {
+        "name": "true_value",
+        "annotation": "float",
+        "default": ""
+      },
+      {
+        "name": "rng",
+        "annotation": "np.random.Generator",
+        "default": ""
+      },
+      {
+        "name": "plot_area_m2",
+        "annotation": "float",
+        "default": "74.32"
+      }
+    ],
+    "return": "tuple[float, float]",
+    "docstring": "PURPOSE: Apply sensor-specific noise, bias, and sub-pixel variance inflation.\nARGS:\n    modality: Modality enum.\n    true_value: uncorrupted ground truth scalar from simulation.\n    rng: numpy Generator instance.\n    plot_area_m2: plot area in m2 (used for sub-pixel satellite inflation).\nRETURNS:\n    tuple of (noisy_value: float, sigma: float).\nVARS:\n    sigma: sampled noise standard deviation.\n    bias: systematic sensor or operator bias.\n    noise: zero-mean perturbation.\nEQUATIONS:\n    CANOPY_PHOTO: sigma ~ U(0.03, 0.10), bias ~ N(0, 0.03^2), y = clip(y_true + bias + eps, 0, 1)\n    YIELD: sigma ~ U(0.04, 0.15), y = y_true * exp(eps - 0.5*sigma^2), eps ~ N(0, sigma^2)\n    SOIL_MOISTURE: sigma ~ U(0.01, 0.04), y = clip(y_true + eps, 0, theta_s)\n    PHENOLOGY_DATE: error ~ U(0, 5) days, sigma = 2.5 days\n    SAT_COVER: sigma_sat = sigma_base * (1 + max(0, (100 - plot_area_m2)/100))\nSTEPS:\n    1 Check modality and select noise parameters per Section 5.1.\n    2 For CANOPY_PHOTO, draw camera bias and normal noise; clamp to [0, 1].\n    3 For YIELD, draw log-normal multiplicative error.\n    4 For SOIL_MOISTURE, draw additive Gaussian noise.\n    5 For PHENOLOGY_DATE, add integer day jitter.\n    6 For SAT_COVER, inflate sigma if plot_area_m2 < 100 m2 (PlotPure policy).\n    7 Return (noisy_value, sigma).\nCONFIG:\n    HaloConfig.discrepancy_sensor_bias_sigma=0.03\nSPEC:\n    HALO Section 5.1; Section 5.6 (PlotPure sub-pixel variance).\nREADS:\n    farm_twin.halo.types.Modality\nNOTES:\n    Sigma must never be zero or negative. Clamping must preserve plausible bounds.\nTEST:\n    tests/halo/test_benchmarks.py::test_observation_noise_models",
+    "line": 82,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/obs_process.py",
+    "name": "simulate_observation_set",
+    "parameters": [
+      {
+        "name": "true_trajectory",
+        "annotation": "dict[str, Any]",
+        "default": ""
+      },
+      {
+        "name": "zone_id",
+        "annotation": "str",
+        "default": ""
+      },
+      {
+        "name": "season",
+        "annotation": "str",
+        "default": ""
+      },
+      {
+        "name": "rng",
+        "annotation": "np.random.Generator",
+        "default": ""
+      },
+      {
+        "name": "plot_area_m2",
+        "annotation": "float",
+        "default": "74.32"
+      }
+    ],
+    "return": "ObservationSet",
+    "docstring": "PURPOSE: Generate a complete sparse ObservationSet from a seasonal trajectory.\nARGS:\n    true_trajectory: daily simulation states (canopy_cover, soil_water, biomass, yield).\n    zone_id: zone identifier.\n    season: season label.\n    rng: numpy Generator instance.\n    plot_area_m2: plot area in m2.\nRETURNS:\n    ObservationSet containing ObservationTuples.\nVARS:\n    schedule: sampled list of (modality, t_days).\n    obs_list: list of constructed ObservationTuple objects.\nEQUATIONS:\n    y_ik = y_sim(t_ik) + eta_ik\nSTEPS:\n    1 Call sample_observation_schedule to obtain modality and time pairs.\n    2 For each pair, interpolate true value from true_trajectory at t_days.\n    3 Corrupt true value via simulate_observation_noise.\n    4 Package into ObservationTuple with provenance='ESTIMATED'.\n    5 Construct and return ObservationSet.\nCONFIG:\n    HaloConfig.min_keep_tokens=1\nSPEC:\n    HALO Section 5.1, Section 5.2.\nREADS:\n    farm_twin.halo.types.ObservationTuple, farm_twin.halo.types.ObservationSet\nNOTES:\n    Primary generator for synthetic training batches in train.py.\nTEST:\n    tests/halo/test_benchmarks.py::test_observation_set_generation",
+    "line": 131,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/plotpure/baseline_naive.py",
+    "name": "compute_naive_fcover",
+    "parameters": [
+      {
+        "name": "pixel_refl_red",
+        "annotation": "float",
+        "default": ""
+      },
+      {
+        "name": "pixel_refl_nir",
+        "annotation": "float",
+        "default": ""
+      }
+    ],
+    "return": "float",
+    "docstring": "PURPOSE: Direct NDVI to fCover conversion without unmixing.\nARGS:\n    pixel_refl_red: raw red band reflectance (B4).\n    pixel_refl_nir: raw NIR band reflectance (B8).\nRETURNS:\n    apparent_fcover: naive uncorrected canopy fraction.\nEQUATIONS:\n    NDVI = (NIR - Red) / (NIR + Red)\n    fCover_naive = clip((NDVI - NDVI_soil) / (NDVI_veg - NDVI_soil), 0, 1)\nSPEC:\n    HALO Section 1 (Figure 1); Section 8 (Ablation A8).\nTEST:\n    tests/halo/test_benchmarks.py::test_naive_baseline_figure_1\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    STEPS:\n        1 Validate inputs.\n        2 Execute forward transformation.\n        3 Return result.\n    CONFIG:\n        HaloConfig\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.",
+    "line": 28,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/plotpure/baseline_naive.py",
+    "name": "verify_figure_1_check",
+    "parameters": [
+      {
+        "name": "plot_fill_fraction",
+        "annotation": "float",
+        "default": "0.74"
+      }
+    ],
+    "return": "dict[str, float]",
+    "docstring": "PURPOSE: Verify the Figure-1 benchmark check: 74% green plot yields 0.53 naive fCover.\nARGS:\n    plot_fill_fraction: fraction of 100 m2 pixel occupied by plot (default 0.74 = 74.32 m2).\nRETURNS:\n    dict with 'true_crop_fcover': 1.0, 'plot_fill': 0.74, 'naive_apparent_fcover': 0.53.\nSPEC:\n    HALO Section 1 (Figure 1); Ablation A8.\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    EQUATIONS:\n        NEEDS_SPEC_LOOKUP: verify_figure_1_check formulation.\n    STEPS:\n        1 Validate inputs.\n        2 Execute forward transformation.\n        3 Return result.\n    CONFIG:\n        HaloConfig\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.\n    TEST:\n        tests/halo/test_benchmarks.py",
+    "line": 63,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/plotpure/geometry.py",
+    "name": "gaussian_psf_kernel",
+    "parameters": [
+      {
+        "name": "grid_size",
+        "annotation": "int",
+        "default": "5"
+      },
+      {
+        "name": "sigma",
+        "annotation": "float",
+        "default": "0.5"
+      }
+    ],
+    "return": "NDArray[Any]",
+    "docstring": "PURPOSE: Generate 2D Gaussian Point Spread Function (PSF) kernel.\nARGS:\n    grid_size: kernel window width/height in pixels (must be odd, default 5).\n    sigma: standard deviation in 10-m pixel units (default 0.5).\nRETURNS:\n    kernel: (grid_size, grid_size) array normalized to sum to 1.0.\nEQUATIONS:\n    k(x, y) = (1 / (2*pi*sigma^2)) * exp(-(x^2 + y^2) / (2*sigma^2))\nSPEC:\n    HALO Section 5.6, Eq. E5.13.\nTEST:\n    tests/halo/test_benchmarks.py::test_psf_kernel_properties\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    STEPS:\n        1 Validate inputs.\n        2 Execute forward transformation.\n        3 Return result.\n    CONFIG:\n        HaloConfig\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.",
+    "line": 32,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/plotpure/geometry.py",
+    "name": "rasterize_plot_mask",
+    "parameters": [
+      {
+        "name": "plot_polygon",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "pixel_bounds",
+        "annotation": "tuple[float, float, float, float]",
+        "default": ""
+      },
+      {
+        "name": "sub_res",
+        "annotation": "float",
+        "default": "1.0"
+      }
+    ],
+    "return": "NDArray[Any]",
+    "docstring": "PURPOSE: Rasterize vector plot polygon into a 1-meter sub-pixel binary mask m_j.\nARGS:\n    plot_polygon: Shapely Polygon in local UTM coordinates.\n    pixel_bounds: (min_x, min_y, max_x, max_y) bounding box of Sentinel-2 pixel(s).\n    sub_res: sub-grid resolution in meters (default 1.0 m).\nRETURNS:\n    mask: 2D binary float array (1.0 = inside plot, 0.0 = background).\nSPEC:\n    HALO Section 5.6.\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    EQUATIONS:\n        NEEDS_SPEC_LOOKUP: rasterize_plot_mask formulation.\n    STEPS:\n        1 Validate inputs.\n        2 Execute forward transformation.\n        3 Return result.\n    CONFIG:\n        HaloConfig\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.\n    TEST:\n        tests/halo/test_benchmarks.py",
+    "line": 67,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/plotpure/geometry.py",
+    "name": "compute_pixel_overlap_weights",
+    "parameters": [
+      {
+        "name": "plot_polygon",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "pixel_coords",
+        "annotation": "list[tuple[float, float]]",
+        "default": ""
+      },
+      {
+        "name": "psf_sigma",
+        "annotation": "float",
+        "default": "0.5"
+      },
+      {
+        "name": "jitter",
+        "annotation": "tuple[float, float]",
+        "default": "(0.0, 0.0)"
+      }
+    ],
+    "return": "NDArray[Any]",
+    "docstring": "PURPOSE: Compute effective sub-pixel area fractions a_ij convolved with sensor PSF.\nARGS:\n    plot_polygon: Shapely Polygon of the target management zone.\n    pixel_coords: list of center coordinates (x_i, y_i) for neighboring 10-m pixels.\n    psf_sigma: sensor PSF blur parameter in pixel units.\n    jitter: registration jitter translation offset (dx, dy) in meters.\nRETURNS:\n    a_ij: (N_pixels,) array of fractional overlap weights in [0, 1].\nEQUATIONS:\n    E5.13: a_ij = int_{Pixel_i} (m_j(x - dx, y - dy) * k_sigma(x, y)) dx dy\nSTEPS:\n    1 Shift plot polygon coordinates by registration jitter (dx, dy).\n    2 For each Sentinel-2 10-m pixel:\n    3 Compute intersection area between pixel and jittered polygon.\n    4 Convolve intersection geometry with Gaussian PSF kernel k_sigma.\n    5 Return normalized overlap weight vector a_ij.\nSPEC:\n    HALO Section 5.6, Eq. E5.13.\nTEST:\n    tests/halo/test_benchmarks.py::test_overlap_weights_geometry\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    CONFIG:\n        HaloConfig\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.",
+    "line": 104,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/plotpure/operator.py",
+    "name": "compute_vegetation_indices",
+    "parameters": [
+      {
+        "name": "refl_dict",
+        "annotation": "dict[str, float]",
+        "default": ""
+      }
+    ],
+    "return": "dict[str, float]",
+    "docstring": "PURPOSE: Compute standard multispectral vegetation indices from surface reflectance.\nARGS:\n    refl_dict: dictionary with keys 'B2' (Blue), 'B3' (Green), 'B4' (Red), 'B8' (NIR), 'B11' (SWIR1).\nRETURNS:\n    dictionary of computed indices:\n        'NDVI': (NIR - Red) / (NIR + Red)\n        'EVI': 2.5 * (NIR - Red) / (NIR + 6*Red - 7.5*Blue + 1)\n        'fCover': fractional green canopy cover in [0, 1]\nSPEC:\n    HALO Section 5.6; Master Ref Section 4.3.\nTEST:\n    tests/halo/test_benchmarks.py::test_vegetation_indices\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    EQUATIONS:\n        NEEDS_SPEC_LOOKUP: compute_vegetation_indices formulation.\n    STEPS:\n        1 Validate inputs.\n        2 Execute forward transformation.\n        3 Return result.\n    CONFIG:\n        HaloConfig\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.",
+    "line": 31,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/plotpure/operator.py",
+    "name": "estimate_pure_plot_cover",
+    "parameters": [
+      {
+        "name": "pixel_patch",
+        "annotation": "NDArray[Any]",
+        "default": ""
+      },
+      {
+        "name": "plot_polygon",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "unmixing_model",
+        "annotation": "Any",
+        "default": ""
+      }
+    ],
+    "return": "tuple[float, float]",
+    "docstring": "PURPOSE: Transform mixed Sentinel-2 pixels over a small plot into pure fCover and sigma.\nARGS:\n    pixel_patch: (3, 3, Bands) satellite pixel neighborhood enclosing the plot.\n    plot_polygon: Shapely polygon of the sub-pixel plot in UTM Zone 43.\n    unmixing_model: trained PlotPureUnmixingNetwork instance.\nRETURNS:\n    tuple of (pure_fcover: float, sigma: float).\nSTEPS:\n    1 Compute geometric overlap weights a_ij convolved with PSF.\n    2 Feed pixel patch and weights to unmixing_model.\n    3 Compute fCover from predicted pure crop reflectance.\n    4 Inflate sigma if plot area < 100 m2 per mixed-pixel policy.\n    5 Return (pure_fcover, sigma).\nSPEC:\n    HALO Section 5.6; Master Ref Section 4.3.\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    EQUATIONS:\n        NEEDS_SPEC_LOOKUP: estimate_pure_plot_cover formulation.\n    CONFIG:\n        HaloConfig\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.\n    TEST:\n        tests/halo/test_benchmarks.py",
+    "line": 67,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/plotpure/synth_mixtures.py",
+    "name": "sample_random_plot_geometry",
+    "parameters": [
+      {
+        "name": "area_m2_range",
+        "annotation": "tuple[float, float]",
+        "default": "(55.0, 125.0)"
+      },
+      {
+        "name": "rng",
+        "annotation": "np.random.Generator | None",
+        "default": "None"
+      }
+    ],
+    "return": "Any",
+    "docstring": "PURPOSE: Generate a synthetic plot polygon within pilot area bounds (55-125 m2).\nARGS:\n    area_m2_range: min and max plot area in m2 (default (55.0, 125.0)).\n    rng: numpy Generator instance.\nRETURNS:\n    Shapely Polygon object positioned with random sub-pixel centroid offset.\nSPEC:\n    HALO Section 5.6.\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    EQUATIONS:\n        NEEDS_SPEC_LOOKUP: sample_random_plot_geometry formulation.\n    STEPS:\n        1 Validate inputs.\n        2 Execute forward transformation.\n        3 Return result.\n    CONFIG:\n        HaloConfig\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.\n    TEST:\n        tests/halo/test_benchmarks.py",
+    "line": 31,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/plotpure/synth_mixtures.py",
+    "name": "mix_spectral_pixels",
+    "parameters": [
+      {
+        "name": "pure_crop_refl",
+        "annotation": "NDArray[Any]",
+        "default": ""
+      },
+      {
+        "name": "bg_refl",
+        "annotation": "NDArray[Any]",
+        "default": ""
+      },
+      {
+        "name": "a_ij",
+        "annotation": "NDArray[Any]",
+        "default": ""
+      },
+      {
+        "name": "noise_sigma",
+        "annotation": "float",
+        "default": "0.02"
+      }
+    ],
+    "return": "NDArray[Any]",
+    "docstring": "PURPOSE: Linear spectral mixing equation over Sentinel-2 bands (B2, B3, B4, B8, B11, B12).\nARGS:\n    pure_crop_refl: (Bands,) pure crop reflectance vector.\n    bg_refl: (Bands,) surrounding bare soil / dry vegetation reflectance.\n    a_ij: scalar fraction in [0, 1] of pixel covered by target plot.\n    noise_sigma: sensor radiometric noise standard deviation.\nRETURNS:\n    y_obs: (Bands,) observed mixed pixel surface reflectance.\nEQUATIONS:\n    y_i = a_ij * rho_crop + (1 - a_ij) * rho_bg + eps_i, eps_i ~ Normal(0, sigma^2)\nSPEC:\n    HALO Section 5.6.\nTEST:\n    tests/halo/test_benchmarks.py::test_spectral_mixing\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    STEPS:\n        1 Validate inputs.\n        2 Execute forward transformation.\n        3 Return result.\n    CONFIG:\n        HaloConfig\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.",
+    "line": 67,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/plotpure/temporal_prior.py",
+    "name": "CropTrajectoryVAE.__init__",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "n_bands",
+        "annotation": "int",
+        "default": "6"
+      },
+      {
+        "name": "latent_dim",
+        "annotation": "int",
+        "default": "16"
+      }
+    ],
+    "return": "None",
+    "docstring": "",
+    "line": 37,
+    "stub": false
+  },
+  {
+    "module": "farm_twin/halo/plotpure/temporal_prior.py",
+    "name": "CropTrajectoryVAE.encode",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "trajectory",
+        "annotation": "Any",
+        "default": ""
+      }
+    ],
+    "return": "tuple[Any, Any]",
+    "docstring": "PURPOSE:\n    Encode smooth temporal crop trajectory into latent Gaussian space.\nARGS:\n    See function signature.\nRETURNS:\n    See function return type annotation.\nVARS:\n    theta: parameter vector; y: observations; x: state features.\nEQUATIONS:\n    NEEDS_SPEC_LOOKUP: encode formulation.\nSTEPS:\n    1 Validate inputs.\n    2 Execute forward transformation.\n    3 Return result.\nCONFIG:\n    HaloConfig\nSPEC:\n    HALO Technical Model Specification.\nREADS:\n    farm_twin.halo.types, farm_twin.halo.config\nNOTES:\n    Stub implementation; requires neural model weights.\nTEST:\n    tests/halo/test_benchmarks.py",
+    "line": 41,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/plotpure/temporal_prior.py",
+    "name": "CropTrajectoryVAE.decode",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "z",
+        "annotation": "Any",
+        "default": ""
+      }
+    ],
+    "return": "Any",
+    "docstring": "PURPOSE:\n    Decode latent vector into smooth temporal crop trajectory.\nARGS:\n    See function signature.\nRETURNS:\n    See function return type annotation.\nVARS:\n    theta: parameter vector; y: observations; x: state features.\nEQUATIONS:\n    NEEDS_SPEC_LOOKUP: decode formulation.\nSTEPS:\n    1 Validate inputs.\n    2 Execute forward transformation.\n    3 Return result.\nCONFIG:\n    HaloConfig\nSPEC:\n    HALO Technical Model Specification.\nREADS:\n    farm_twin.halo.types, farm_twin.halo.config\nNOTES:\n    Stub implementation; requires neural model weights.\nTEST:\n    tests/halo/test_benchmarks.py",
+    "line": 70,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/plotpure/temporal_prior.py",
+    "name": "sample_prior_trajectory",
+    "parameters": [
+      {
+        "name": "crop_type",
+        "annotation": "str",
+        "default": ""
+      },
+      {
+        "name": "season_length_days",
+        "annotation": "int",
+        "default": "150"
+      }
+    ],
+    "return": "NDArray[Any]",
+    "docstring": "PURPOSE: Sample clean synthetic NDVI / reflectance profile from phenological prior.\nARGS:\n    crop_type: crop identifier (e.g. 'wheat', 'mustard', 'pearl_millet').\n    season_length_days: number of days in cycle.\nRETURNS:\n    profile: (season_length_days, Bands) array.\nSPEC:\n    HALO Section 5.6.\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    EQUATIONS:\n        NEEDS_SPEC_LOOKUP: sample_prior_trajectory formulation.\n    STEPS:\n        1 Validate inputs.\n        2 Execute forward transformation.\n        3 Return result.\n    CONFIG:\n        HaloConfig\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.\n    TEST:\n        tests/halo/test_benchmarks.py",
+    "line": 100,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/plotpure/unmixing.py",
+    "name": "PlotPureUnmixingNetwork.__init__",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "n_pixels",
+        "annotation": "int",
+        "default": "9"
+      },
+      {
+        "name": "n_bands",
+        "annotation": "int",
+        "default": "6"
+      },
+      {
+        "name": "hidden_dim",
+        "annotation": "int",
+        "default": "128"
+      }
+    ],
+    "return": "None",
+    "docstring": "",
+    "line": 35,
+    "stub": false
+  },
+  {
+    "module": "farm_twin/halo/plotpure/unmixing.py",
+    "name": "PlotPureUnmixingNetwork.forward",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "y_pixels",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "a_ij_weights",
+        "annotation": "Any",
+        "default": ""
+      }
+    ],
+    "return": "tuple[Any, Any, Any]",
+    "docstring": "PURPOSE: Predict unmixed pure crop and background spectral reflectance.\nARGS:\n    y_pixels: (B, N_pixels, Bands) mixed pixel observations.\n    a_ij_weights: (B, N_pixels) spatial overlap fractions.\nRETURNS:\n    tuple of (rho_crop: (B, Bands), rho_bg: (B, Bands), sigma_unmix: (B, Bands)).\nVARS:\n    theta: parameter vector; y: observations; x: state features.\nEQUATIONS:\n    NEEDS_SPEC_LOOKUP: forward formulation.\nSTEPS:\n    1 Validate inputs.\n    2 Execute forward transformation.\n    3 Return result.\nCONFIG:\n    HaloConfig\nSPEC:\n    HALO Technical Model Specification.\nREADS:\n    farm_twin.halo.types, farm_twin.halo.config\nNOTES:\n    Stub implementation; requires neural model weights.\nTEST:\n    tests/halo/test_benchmarks.py",
+    "line": 40,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/plotpure/unmixing.py",
+    "name": "compute_unmixing_loss",
+    "parameters": [
+      {
+        "name": "y_obs",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "a_ij",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "rho_crop_pred",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "rho_bg_pred",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "lambda_phys",
+        "annotation": "float",
+        "default": "0.1"
+      }
+    ],
+    "return": "Any",
+    "docstring": "PURPOSE: Compute composite unmixing loss with physical regularization.\nARGS:\n    y_obs: (B, N_pixels, Bands) observed mixed pixel spectra.\n    a_ij: (B, N_pixels) geometric overlap weights.\n    rho_crop_pred: (B, Bands) predicted pure crop spectra.\n    rho_bg_pred: (B, Bands) predicted background spectra.\n    lambda_phys: weight on physical regularization term (default 0.1).\nRETURNS:\n    scalar loss tensor.\nEQUATIONS:\n    E5.14:\n    L_unmix = sum_i || y_i - (a_ij * rho_crop + (1 - a_ij) * rho_bg) ||^2 + lambda_phys * R_phys(rho_crop)\n    where R_phys penalizes unphysical spectral slope (e.g. red edge violation: B8 < B4).\nSTEPS:\n    1 Compute reconstructed pixel spectra: y_hat = a_ij * rho_crop + (1 - a_ij) * rho_bg.\n    2 Compute reconstruction MSE: || y_obs - y_hat ||^2.\n    3 Compute physical penalty: ReLU(rho_crop[B4] - rho_crop[B8]) (penalizing inverted NDVI).\n    4 Sum reconstruction error and lambda_phys * penalty.\n    5 Return scalar loss.\nSPEC:\n    HALO Section 5.6, Eq. E5.14; Benchmark B7.\nTEST:\n    tests/halo/test_benchmarks.py::test_unmixing_loss_computation\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    CONFIG:\n        HaloConfig\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.",
+    "line": 74,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/poc_baseline.py",
+    "name": "run_poc_baseline",
+    "parameters": [
+      {
+        "name": "data_path",
+        "annotation": "str",
+        "default": ""
+      }
+    ],
+    "return": "dict[str, Any]",
+    "docstring": "PURPOSE: Train histogram-GBM with quantile heads on synthetic wheat seasons <= 1994.\nARGS:\n    data_path: path to pre-generated synthetic Tunis wheat dataset.\nRETURNS:\n    dictionary containing test predictions (q05, q50, q95) for seasons 1995-2000.\nEQUATIONS:\n    Quantile pinball loss: L_q(y, y_hat) = max(q(y - y_hat), (q - 1)(y - y_hat))\nSTEPS:\n    1 Load synthetic observations and true parameters.\n    2 Split data: train on seasons <= 1994, hold out 1992-1994 for CQR, test on 1995-2000.\n    3 Train three LightGBM models per parameter (alpha=0.05, 0.50, 0.95).\n    4 Predict intervals on test set.\n    5 Return predictions dictionary.\nSPEC:\n    HALO Section 6.1, 6.2; Milestone M1.\nTEST:\n    tests/halo/test_benchmarks.py::test_poc_baseline_run\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    CONFIG:\n        HaloConfig\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.",
+    "line": 37,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/poc_baseline.py",
+    "name": "evaluate_observation_sets",
+    "parameters": [
+      {
+        "name": "predictions",
+        "annotation": "dict[str, Any]",
+        "default": ""
+      },
+      {
+        "name": "ground_truth",
+        "annotation": "Any",
+        "default": ""
+      }
+    ],
+    "return": "dict[str, float]",
+    "docstring": "PURPOSE: Compute information metric across the 10 observation sets of HALO 6.2.\nARGS:\n    predictions: predictions per observation subset.\n    ground_truth: ground truth parameters.\nRETURNS:\n    dict of subset_name -> information metric in nats.\nEQUATIONS:\n    Eq. F1: Info = sum_{j=1}^d -0.5 * ln(1 - R_j^2)\nSTEPS:\n    1 For each observation subset (e.g. 'End-of-season yield only', '3 satellite visits', etc.):\n    2 Compute coefficient of determination R_j^2 per parameter.\n    3 Compute Info metric summing -0.5 * ln(1 - R^2).\n    4 Return dictionary.\nSPEC:\n    HALO Section 6.2, Appendix F.\nTEST:\n    tests/halo/test_benchmarks.py::test_information_metric\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    CONFIG:\n        HaloConfig\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.",
+    "line": 73,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/poc_baseline.py",
+    "name": "calibrate_cqr_poc",
+    "parameters": [
+      {
+        "name": "residuals",
+        "annotation": "NDArray[Any]",
+        "default": ""
+      },
+      {
+        "name": "calib_mask",
+        "annotation": "NDArray[Any]",
+        "default": ""
+      },
+      {
+        "name": "alpha",
+        "annotation": "float",
+        "default": "0.1"
+      }
+    ],
+    "return": "float",
+    "docstring": "PURPOSE: Compute conformal quantile expansion factor on seasons 1992-1994.\nARGS:\n    residuals: non-conformity errors on calibration seasons.\n    calib_mask: boolean mask selecting calibration rows.\n    alpha: significance level (0.10 for 90% coverage).\nRETURNS:\n    q_hat: scalar adjustment factor.\nSPEC:\n    HALO Section 6.2; Appendix F.\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    EQUATIONS:\n        NEEDS_SPEC_LOOKUP: calibrate_cqr_poc formulation.\n    STEPS:\n        1 Validate inputs.\n        2 Execute forward transformation.\n        3 Return result.\n    CONFIG:\n        HaloConfig\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.\n    TEST:\n        tests/halo/test_benchmarks.py",
+    "line": 108,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/prior.py",
+    "name": "transform_to_unconstrained",
+    "parameters": [
+      {
+        "name": "theta",
+        "annotation": "dict[str, float]",
+        "default": ""
+      },
+      {
+        "name": "specs",
+        "annotation": "list[ParameterSpec]",
+        "default": ""
+      }
+    ],
+    "return": "dict[str, float]",
+    "docstring": "PURPOSE: Map bounded physical parameters to unconstrained real space.\nARGS:\n    theta: dict of param_name -> scalar float in physical units.\n    specs: list of ParameterSpec defining bounds [lower, upper] and transform.\nRETURNS:\n    dict of param_name -> float in (-inf, +inf).\nVARS:\n    u: float, normalized value in (0, 1).\n    x: float, transformed real value.\nEQUATIONS:\n    Logit: x = logit((theta - lower) / (upper - lower)) = ln(u / (1 - u))\n    Log: x = ln(theta - lower)\n    Identity: x = theta\nSTEPS:\n    1 Iterate over specs.\n    2 Normalize theta[name] into (0, 1) using bounds.\n    3 Apply specified bijection (logit/log).\n    4 Guard against exact boundary saturation (+-1e-7 epsilon).\nCONFIG:\n    None (uses ParameterSpec.bounds and transform).\nSPEC:\n    HALO Section 5.1; Master Ref E15.1.\nREADS:\n    farm_twin.halo.types.ParameterSpec\nNOTES:\n    Flows and neural encoders train in unconstrained space. Never feed raw bounded variables directly.\nTEST:\n    tests/halo/test_benchmarks.py::test_prior_invertibility",
+    "line": 43,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/prior.py",
+    "name": "transform_to_constrained",
+    "parameters": [
+      {
+        "name": "theta_unconstrained",
+        "annotation": "dict[str, float]",
+        "default": ""
+      },
+      {
+        "name": "specs",
+        "annotation": "list[ParameterSpec]",
+        "default": ""
+      }
+    ],
+    "return": "dict[str, float]",
+    "docstring": "PURPOSE: Invert unconstrained parameters back to bounded physical domain.\nARGS:\n    theta_unconstrained: dict of param_name -> unconstrained real float.\n    specs: list of ParameterSpec with target physical bounds.\nRETURNS:\n    dict of param_name -> bounded physical float.\nVARS:\n    u: float, sigmoid(x) in (0, 1).\n    theta: float, physical value.\nEQUATIONS:\n    Sigmoid: u = 1 / (1 + exp(-x))\n    Physical: theta = lower + (upper - lower) * u\nSTEPS:\n    1 Iterate over specs.\n    2 Apply inverse bijection (sigmoid or exp).\n    3 Rescale to [lower, upper] domain.\nCONFIG:\n    None.\nSPEC:\n    HALO Section 5.1; Master Ref E15.1.\nREADS:\n    farm_twin.halo.types.ParameterSpec\nNOTES:\n    Must strictly satisfy: transform_to_constrained(transform_to_unconstrained(th)) == th within 1e-6.\nTEST:\n    tests/halo/test_benchmarks.py::test_prior_invertibility",
+    "line": 82,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/prior.py",
+    "name": "sample_hyperprior",
+    "parameters": [
+      {
+        "name": "rng",
+        "annotation": "np.random.Generator",
+        "default": ""
+      },
+      {
+        "name": "n_samples",
+        "annotation": "int",
+        "default": "1"
+      }
+    ],
+    "return": "dict[str, NDArray[Any]]",
+    "docstring": "PURPOSE: Sample regional hyperprior parameters eta = (mu_eta, tau_eta).\nARGS:\n    rng: numpy Generator instance (no global seed).\n    n_samples: number of hyperprior parameter vectors to draw.\nRETURNS:\n    dict of param_name -> array of shape (n_samples, 2) containing (mu, tau).\nVARS:\n    mu_eta: (n_samples,) normal draw for regional center.\n    tau_eta: (n_samples,) half-normal or log-normal draw for regional dispersion.\nEQUATIONS:\n    E2.1: mu_k ~ Normal(mu_0, sigma_0^2), tau_k ~ HalfNormal(s_0)\nSTEPS:\n    1 Sample mu_k from broad normal distribution centered at literature default.\n    2 Sample tau_k from half-normal scale distribution.\n    3 Package into dictionary per parameter.\nCONFIG:\n    HaloConfig.e_z_dim\nSPEC:\n    HALO Section 5.1, Eq. E2.1.\nREADS:\n    farm_twin.halo.types.ParameterSpec\nNOTES:\n    Ensures diverse farm-level variations during synthetic tuple generation.\nTEST:\n    tests/halo/test_benchmarks.py::test_hyperprior_sampling",
+    "line": 119,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/prior.py",
+    "name": "sample_hierarchy",
+    "parameters": [
+      {
+        "name": "eta",
+        "annotation": "dict[str, NDArray[Any]]",
+        "default": ""
+      },
+      {
+        "name": "hierarchy_tree",
+        "annotation": "dict[str, Any]",
+        "default": ""
+      },
+      {
+        "name": "rng",
+        "annotation": "np.random.Generator",
+        "default": ""
+      }
+    ],
+    "return": "dict[str, dict[str, float]]",
+    "docstring": "PURPOSE: Sample parameters hierarchically from regional to farm, plot, and zone.\nARGS:\n    eta: dict containing hyper-parameters (mu, tau) per physical parameter.\n    hierarchy_tree: structure mapping farm_id -> plot_ids -> zone_ids.\n    rng: numpy Generator instance.\nRETURNS:\n    dict of zone_id -> {param_name: value} in physical units.\nVARS:\n    theta_farm: farm-level sample ~ Normal(mu_eta, tau_farm^2).\n    theta_plot: plot-level sample ~ Normal(theta_farm, tau_plot^2).\n    theta_zone: zone-level sample ~ Normal(theta_plot, tau_zone^2).\nEQUATIONS:\n    E2.1:\n    log f_farm ~ Normal(mu_reg, tau_reg^2)\n    log f_plot ~ Normal(log f_farm, tau_farm^2)\n    log f_zone ~ Normal(log f_plot, tau_zone^2)\nSTEPS:\n    1 Draw farm-level center from regional hyperprior.\n    2 For each plot in farm, draw plot perturbation.\n    3 For each zone in plot, draw zone perturbation (e.g. yield-gap multiplier).\n    4 Transform all draws to constrained physical domain.\nCONFIG:\n    None.\nSPEC:\n    HALO Section 5.1, Eq. E2.1; Master Ref Section 15.3.\nREADS:\n    farm_twin.state.hierarchy\nNOTES:\n    Zone level applies only to parameters with spatial variation (e.g. soil Ksat, yield-gap f).\nTEST:\n    tests/halo/test_benchmarks.py::test_hierarchical_shrinkage",
+    "line": 155,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/prior.py",
+    "name": "compute_prior_hash",
+    "parameters": [
+      {
+        "name": "specs",
+        "annotation": "list[ParameterSpec]",
+        "default": ""
+      },
+      {
+        "name": "hyper_config",
+        "annotation": "dict[str, Any]",
+        "default": ""
+      }
+    ],
+    "return": "str",
+    "docstring": "PURPOSE: Compute deterministic SHA-256 hash of parameter prior specification.\nARGS:\n    specs: list of ParameterSpec.\n    hyper_config: dictionary of hyperprior hyperparameters.\nRETURNS:\n    Hex-encoded SHA-256 hash string (prior_hash).\nVARS:\n    canonical_str: serialized canonical representation of specs and bounds.\nEQUATIONS:\n    H_prior = SHA256(JSON(canonical_specs))\nSTEPS:\n    1 Sort specs alphabetically by parameter name.\n    2 Serialize names, kinds, bounds, and transforms into canonical JSON string.\n    3 Compute and return SHA-256 digest.\nCONFIG:\n    None.\nSPEC:\n    HALO Section 5.8; Master Ref Section 2.6.\nREADS:\n    farm_twin.halo.types.CalibrationMeta\nNOTES:\n    Stored in CalibrationMeta and PosteriorResult for reproducibility.\nTEST:\n    tests/halo/test_types.py::test_calibration_meta_hashes",
+    "line": 199,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/registry.py",
+    "name": "package_halo_artifact",
+    "parameters": [
+      {
+        "name": "weights_path",
+        "annotation": "str",
+        "default": ""
+      },
+      {
+        "name": "config",
+        "annotation": "HaloConfig",
+        "default": ""
+      },
+      {
+        "name": "diagnostics",
+        "annotation": "dict[str, Any]",
+        "default": ""
+      },
+      {
+        "name": "git_commit",
+        "annotation": "str",
+        "default": ""
+      }
+    ],
+    "return": "dict[str, Any]",
+    "docstring": "PURPOSE: Package model weights, config, and diagnostic logs into audited artifact.\nARGS:\n    weights_path: path to serialized PyTorch model weights.\n    config: HaloConfig hyperparameter instance.\n    diagnostics: validation SBC and TARP metrics dictionary.\n    git_commit: SHA commit of the current codebase.\nRETURNS:\n    artifact_manifest: dictionary containing SHA-256 weight hash, model card, and status='CANDIDATE'.\nSTEPS:\n    1 Compute SHA-256 checksum of weights file.\n    2 Serialize HaloConfig to JSON.\n    3 Build CalibrationMeta structure.\n    4 Assemble manifest with status='CANDIDATE'.\n    5 Return manifest dictionary.\nSPEC:\n    HALO Section 5.8; Master Ref Section 2.6.\nTEST:\n    tests/halo/test_types.py::test_model_packaging\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    EQUATIONS:\n        NEEDS_SPEC_LOOKUP: package_halo_artifact formulation.\n    CONFIG:\n        HaloConfig\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.",
+    "line": 35,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/registry.py",
+    "name": "handoff_to_promotion_gate",
+    "parameters": [
+      {
+        "name": "artifact",
+        "annotation": "dict[str, Any]",
+        "default": ""
+      },
+      {
+        "name": "gate_service",
+        "annotation": "Any",
+        "default": ""
+      }
+    ],
+    "return": "dict[str, Any]",
+    "docstring": "PURPOSE: Submit candidate model to repository promotion gate.\nARGS:\n    artifact: packaged model artifact dictionary.\n    gate_service: PromotionGateProtocol service instance.\nRETURNS:\n    gate_decision: result of promotion gate evaluation.\nSPEC:\n    HALO Section 5.8; Rule D1 (Ladder evaluation).\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    EQUATIONS:\n        NEEDS_SPEC_LOOKUP: handoff_to_promotion_gate formulation.\n    STEPS:\n        1 Validate inputs.\n        2 Execute forward transformation.\n        3 Return result.\n    CONFIG:\n        HaloConfig\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.\n    TEST:\n        tests/halo/test_benchmarks.py",
+    "line": 76,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/sim/aquacrop_wrapper.py",
+    "name": "run_aquacrop_season",
+    "parameters": [
+      {
+        "name": "theta",
+        "annotation": "dict[str, float]",
+        "default": ""
+      },
+      {
+        "name": "weather_df",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "soil_preset",
+        "annotation": "str",
+        "default": "'SandyLoam'"
+      },
+      {
+        "name": "planting_date",
+        "annotation": "str",
+        "default": "'10/15'"
+      }
+    ],
+    "return": "dict[str, Any]",
+    "docstring": "PURPOSE: Execute deterministic single-season wheat simulation.\nARGS:\n    theta: dict of crop/soil parameters (e.g. 'WP', 'CCx', 'Zmax').\n    weather_df: pandas DataFrame of daily weather forcing (MinTemp, MaxTemp, Precip, ReferenceET).\n    soil_preset: soil type string (e.g. 'SandyLoam', 'Loam').\n    planting_date: planting calendar date (default '10/15').\nRETURNS:\n    trajectory: dictionary containing daily arrays:\n        'canopy_cover': (T,) array in [0, 1]\n        'transpiration': (T,) array in mm\n        'soil_water': (T,) array in mm\n        'biomass': (T,) cumulative array in t/ha\n        'dry_yield': scalar final dry yield in t/ha\nSTEPS:\n    1 Instantiate AquaCrop model with weather and soil preset.\n    2 Apply theta parameter overrides (WP, CCx, Zmax).\n    3 Run simulation deterministically across season.\n    4 Extract daily time series arrays and final yield.\n    5 Return trajectory dict.\nSPEC:\n    HALO Section 6.1; Master Ref Section 7.\nTEST:\n    tests/halo/test_benchmarks.py::test_aquacrop_wrapper_execution\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    EQUATIONS:\n        NEEDS_SPEC_LOOKUP: run_aquacrop_season formulation.\n    CONFIG:\n        HaloConfig\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.",
+    "line": 35,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/sim/aquacrop_wrapper.py",
+    "name": "run_aquacrop_batch",
+    "parameters": [
+      {
+        "name": "theta_batch",
+        "annotation": "list[dict[str, float]]",
+        "default": ""
+      },
+      {
+        "name": "context_batch",
+        "annotation": "list[dict[str, Any]]",
+        "default": ""
+      },
+      {
+        "name": "weather_batch",
+        "annotation": "list[Any]",
+        "default": ""
+      },
+      {
+        "name": "n_workers",
+        "annotation": "int",
+        "default": "4"
+      }
+    ],
+    "return": "list[dict[str, Any]]",
+    "docstring": "PURPOSE: Parallel multi-process simulation batch runner (~0.25 s per season/core).\nARGS:\n    theta_batch: list of parameter dictionaries.\n    context_batch: list of environmental context dicts.\n    weather_batch: list of seasonal weather datasets.\n    n_workers: parallel process worker count (default 4).\nRETURNS:\n    list of simulation trajectory dictionaries.\nSTEPS:\n    1 Use multiprocessing.Pool or concurrent.futures.ProcessPoolExecutor.\n    2 Distribute simulations across worker processes.\n    3 Collect results and preserve ordering.\n    4 Return list of trajectories.\nSPEC:\n    HALO Section 6.1.\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    EQUATIONS:\n        NEEDS_SPEC_LOOKUP: run_aquacrop_batch formulation.\n    CONFIG:\n        HaloConfig\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.\n    TEST:\n        tests/halo/test_benchmarks.py",
+    "line": 82,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/sim/aquacrop_wrapper.py",
+    "name": "get_simulator_hash",
+    "parameters": [],
+    "return": "str",
+    "docstring": "PURPOSE: Return SHA-256 hash of simulator code and pinned commit for audit trails.\nRETURNS:\n    SHA-256 hex string.\nSPEC:\n    HALO Section 5.8; Master Ref Section 2.6.",
+    "line": 121,
+    "stub": false
+  },
+  {
+    "module": "farm_twin/halo/sim/external_audit.py",
+    "name": "run_wofost_subprocess",
+    "parameters": [
+      {
+        "name": "crop_params",
+        "annotation": "dict[str, float]",
+        "default": ""
+      },
+      {
+        "name": "weather_file",
+        "annotation": "str",
+        "default": ""
+      },
+      {
+        "name": "soil_file",
+        "annotation": "str",
+        "default": ""
+      }
+    ],
+    "return": "dict[str, Any]",
+    "docstring": "PURPOSE: Execute PCSE/WOFOST simulation out-of-process via subprocess CLI.\nARGS:\n    crop_params: dictionary of parameter overrides.\n    weather_file: path to weather input file.\n    soil_file: path to soil parameter file.\nRETURNS:\n    standardized trajectory dictionary.\nSTEPS:\n    1 Serialize parameters to a temporary YAML/JSON configuration.\n    2 Execute `python -m pcse_cli ...` as a distinct subprocess.\n    3 Parse stdout / generated output CSV.\n    4 Return trajectory dictionary.\nNOTES:\n    DO NOT import pcse directly in this file; doing so would violate license rule R7 (EUPL).\nSPEC:\n    HALO Section 5.4; Rule R7 (Licences).\nTEST:\n    tests/halo/test_benchmarks.py::test_external_wofost_boundary\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    EQUATIONS:\n        NEEDS_SPEC_LOOKUP: run_wofost_subprocess formulation.\n    CONFIG:\n        HaloConfig\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config",
+    "line": 32,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/sim/external_audit.py",
+    "name": "run_dssat_container",
+    "parameters": [
+      {
+        "name": "crop_params",
+        "annotation": "dict[str, float]",
+        "default": ""
+      },
+      {
+        "name": "experiment_dir",
+        "annotation": "str",
+        "default": ""
+      }
+    ],
+    "return": "dict[str, Any]",
+    "docstring": "PURPOSE: Execute DSSAT cropping system model inside an isolated container.\nARGS:\n    crop_params: parameter overrides.\n    experiment_dir: directory containing DSSAT input files (FILEX, Weather, Soil).\nRETURNS:\n    standardized trajectory dictionary.\nSTEPS:\n    1 Write parameters into DSSAT experiment files.\n    2 Run `docker run ... dssat-csm ...`.\n    3 Read and parse PlantGro.OUT and Summary.OUT files.\n    4 Return trajectory dict.\nSPEC:\n    HALO Section 5.4; Master Ref Section 7.\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    EQUATIONS:\n        NEEDS_SPEC_LOOKUP: run_dssat_container formulation.\n    CONFIG:\n        HaloConfig\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.\n    TEST:\n        tests/halo/test_benchmarks.py",
+    "line": 70,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/sim/external_audit.py",
+    "name": "parse_external_simulation_output",
+    "parameters": [
+      {
+        "name": "output_path",
+        "annotation": "str",
+        "default": ""
+      },
+      {
+        "name": "format_type",
+        "annotation": "str",
+        "default": "'wofost'"
+      }
+    ],
+    "return": "dict[str, Any]",
+    "docstring": "PURPOSE: Standardize third-party simulator outputs into common trajectory schema.\nARGS:\n    output_path: path to simulation output file.\n    format_type: \"wofost\" or \"dssat\".\nRETURNS:\n    standardized dict with 'canopy_cover', 'biomass', 'dry_yield'.\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    EQUATIONS:\n        NEEDS_SPEC_LOOKUP: parse_external_simulation_output formulation.\n    STEPS:\n        1 Validate inputs.\n        2 Execute forward transformation.\n        3 Return result.\n    CONFIG:\n        HaloConfig\n    SPEC:\n        HALO Technical Model Specification.\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.\n    TEST:\n        tests/halo/test_benchmarks.py",
+    "line": 106,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/tokenizer.py",
+    "name": "sinusoidal_positional_encoding",
+    "parameters": [
+      {
+        "name": "t_days",
+        "annotation": "float | NDArray[Any]",
+        "default": ""
+      },
+      {
+        "name": "d_time",
+        "annotation": "int",
+        "default": "16"
+      },
+      {
+        "name": "t_max",
+        "annotation": "float",
+        "default": "365.0"
+      }
+    ],
+    "return": "NDArray[Any]",
+    "docstring": "PURPOSE: Continuous sinusoidal temporal encoding for elapsed season days.\nARGS:\n    t_days: scalar or (N,) array of elapsed days.\n    d_time: dimension of temporal embedding (must be even, default 16).\n    t_max: maximum expected days in crop cycle (default 365.0).\nRETURNS:\n    NDArray[Any] of shape (d_time,) or (N, d_time) dtype float32.\nVARS:\n    omega: frequency scaling factors for sinusoidal bands.\n    phi: computed sine and cosine phases.\nEQUATIONS:\n    PE(t, 2i)   = sin(t / 10000^(2i / d_time))\n    PE(t, 2i+1) = cos(t / 10000^(2i / d_time))\nSTEPS:\n    1 Compute frequency vector omega_i = 1 / 10000^(2i / d_time) for i in 0..d_time/2 - 1.\n    2 Compute product t * omega_i.\n    3 Compute sine and cosine components and interleave.\n    4 Return float32 array.\nCONFIG:\n    HaloConfig.d_tok=32\nSPEC:\n    HALO Section 5.2, Eq. E5.1.\nREADS:\n    None.\nNOTES:\n    Enables the Set Encoder to attend across temporal distances without discrete day bins.\nTEST:\n    tests/halo/test_benchmarks.py::test_sinusoidal_encoding",
+    "line": 39,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/tokenizer.py",
+    "name": "encode_single_token",
+    "parameters": [
+      {
+        "name": "obs",
+        "annotation": "ObservationTuple",
+        "default": ""
+      },
+      {
+        "name": "d_tok",
+        "annotation": "int",
+        "default": "32"
+      }
+    ],
+    "return": "NDArray[Any]",
+    "docstring": "PURPOSE: Encode a single observation tuple into a continuous vector token.\nARGS:\n    obs: ObservationTuple containing (modality, t_days, value, sigma, provenance, zone_id).\n    d_tok: target token dimension (default 32).\nRETURNS:\n    token: (d_tok,) NDArray[Any] dtype float32.\nVARS:\n    val_norm: standardized observation value.\n    log_sigma: ln(sigma + 1e-6) noise scale feature.\n    mod_onehot: one-hot vector across Modality enum.\n    time_pe: sinusoidal temporal vector of length d_time=16.\nEQUATIONS:\n    E5.1: u_ik = [y_ik, log(sigma_ik), e_mod(m_ik), gamma_t(t_ik), e_zone(z_ik)]\nSTEPS:\n    1 Standardize observed value according to modality reference scale.\n    2 Compute log(sigma + 1e-6).\n    3 Encode modality into one-hot or learned embedding vector.\n    4 Compute sinusoidal positional encoding for t_days.\n    5 Concatenate components and project or pad to d_tok dimension.\nCONFIG:\n    HaloConfig.d_tok=32\nSPEC:\n    HALO Section 5.2, Eq. E5.1.\nREADS:\n    farm_twin.halo.types.ObservationTuple, farm_twin.halo.types.Modality\nNOTES:\n    Never zero-pad valid observations. Padding is tracked strictly via pad_mask.\nTEST:\n    tests/halo/test_benchmarks.py::test_token_construction",
+    "line": 79,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/tokenizer.py",
+    "name": "tokenize_observation_set",
+    "parameters": [
+      {
+        "name": "obs_set",
+        "annotation": "ObservationSet",
+        "default": ""
+      },
+      {
+        "name": "max_tokens",
+        "annotation": "int",
+        "default": "32"
+      },
+      {
+        "name": "d_tok",
+        "annotation": "int",
+        "default": "32"
+      }
+    ],
+    "return": "tuple[NDArray[Any], NDArray[Any]]",
+    "docstring": "PURPOSE: Pack an ObservationSet into a padded token tensor and boolean valid mask.\nARGS:\n    obs_set: ObservationSet for a specific zone and season.\n    max_tokens: maximum token sequence capacity K_max (default 32).\n    d_tok: token feature dimension (default 32).\nRETURNS:\n    tokens: (max_tokens, d_tok) float32 array.\n    pad_mask: (max_tokens,) bool array (True = valid token, False = padding).\nVARS:\n    n_obs: count of real observations in obs_set.\nEQUATIONS:\n    U = [u_1, u_2, ..., u_K, 0, ..., 0]\n    M_pad = [True x K, False x (max_tokens - K)]\nSTEPS:\n    1 Initialize tokens array with zeros and pad_mask with False.\n    2 Loop over up to max_tokens observations in obs_set.\n    3 Call encode_single_token for each observation and assign into tokens.\n    4 Set corresponding pad_mask entries to True.\n    5 Return (tokens, pad_mask).\nCONFIG:\n    HaloConfig.d_tok=32\nSPEC:\n    HALO Section 5.2.\nREADS:\n    farm_twin.halo.types.ObservationSet\nNOTES:\n    Downstream attention blocks must use pad_mask to zero-out attention to padded entries.\nTEST:\n    tests/halo/test_benchmarks.py::test_set_tokenization",
+    "line": 120,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/tokenizer.py",
+    "name": "mask_observations",
+    "parameters": [
+      {
+        "name": "tokens",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "pad_mask",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "rho",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "rng",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "min_keep",
+        "annotation": "int",
+        "default": "1"
+      }
+    ],
+    "return": "tuple[Any, Any]",
+    "docstring": "PURPOSE: Random modality/observation dropout so the encoder degrades gracefully.\nARGS:\n    tokens: (B, K, d_tok) float32 tensor of observation tokens.\n    pad_mask: (B, K) bool tensor (True = valid token, False = padding).\n    rho: (B,) float tensor of keep-probabilities drawn from Beta(mask_beta_a, mask_beta_b).\n    rng: torch or numpy random generator.\n    min_keep: minimum count of valid tokens guaranteed to be preserved per batch element.\nRETURNS:\n    tokens_masked: (B, K, d_tok) masked tensor.\n    new_pad_mask: (B, K) bool tensor updated with dropped tokens set to False.\nVARS:\n    keep: (B, K) bool random indicator matrix.\n    u: (B, K) uniform random draws in (0, 1).\n    n_valid: (B,) count of remaining valid tokens per batch row.\nEQUATIONS:\n    E5.6: M_k ~ Bernoulli(rho), rho ~ Beta(2, 2)\nSTEPS:\n    1 Draw uniform matrix u ~ Uniform(0, 1) of shape (B, K).\n    2 Create initial keep mask: keep = (u < rho.unsqueeze(1)) & pad_mask.\n    3 For any row with sum(keep) < min_keep, force-keep the first min_keep valid tokens from pad_mask.\n    4 Update pad_mask: new_pad_mask = keep.\n    5 Do NOT zero-pad values in tokens (pad_mask handles attention gating).\n    6 Return (tokens, new_pad_mask).\nCONFIG:\n    HaloConfig.mask_beta_a=2.0, HaloConfig.mask_beta_b=2.0, HaloConfig.min_keep_tokens=1\nSPEC:\n    HALO Section 5.3, Eq. E5.6; Appendix C masking row.\nREADS:\n    farm_twin.halo.config.HaloConfig\nNOTES:\n    Crucial for amortized inference: teaches Set Encoder to function with K=1 up to K=10 tokens.\nTEST:\n    tests/halo/test_encoder.py::test_permutation_invariance_and_masking",
+    "line": 161,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/train.py",
+    "name": "TrainingCurriculum.__init__",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "config",
+        "annotation": "HaloConfig",
+        "default": ""
+      }
+    ],
+    "return": "None",
+    "docstring": "",
+    "line": 56,
+    "stub": false
+  },
+  {
+    "module": "farm_twin/halo/train.py",
+    "name": "train_phase",
+    "parameters": [
+      {
+        "name": "phase",
+        "annotation": "str",
+        "default": ""
+      },
+      {
+        "name": "model",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "optimizer",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "dataloader",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "config",
+        "annotation": "HaloConfig",
+        "default": ""
+      }
+    ],
+    "return": "dict[str, float]",
+    "docstring": "PURPOSE: Execute optimization steps for one training curriculum phase.\nARGS:\n    phase: curriculum phase label ('P0'..'P5').\n    model: PyTorch model instance (SetEncoder + PosteriorHead).\n    optimizer: AdamW optimizer instance.\n    dataloader: data iterator providing (tokens, pad_mask, context, weather, theta).\n    config: HaloConfig instance.\nRETURNS:\n    metrics: dict of average epoch loss, grad_norm, and learning rate.\nVARS:\n    loss: computed loss tensor.\n    rho: sampled keep-probability for observation dropout.\nEQUATIONS:\n    Algorithm 1 (Appendix B):\n    For each mini-batch (U, c_z, w, theta):\n      Sample rho ~ Beta(2, 2)\n      U_masked, mask = mask_observations(U, pad_mask, rho)\n      e_z = SetEncoder(U_masked, mask, c_z, w)\n      L = PosteriorHead.loss(theta, e_z)\n      Grad clip norm 5.0\n      AdamW step with cosine decay\nSTEPS:\n    1 Iterate over mini-batches from dataloader.\n    2 Sample dropout keep-probability rho ~ Beta(config.mask_beta_a, config.mask_beta_b).\n    3 Apply mask_observations to tokens.\n    4 Forward pass through SetEncoder to compute e_z.\n    5 Compute posterior loss (NLL or Flow Matching MSE).\n    6 Backward pass, clip gradients to config.grad_clip_norm=5.0.\n    7 Optimizer step and learning rate update.\nCONFIG:\n    HaloConfig: lr=3e-4, wd=1e-4, grad_clip_norm=5.0, batch_size=512.\nSPEC:\n    HALO Appendix B, Algorithm 1.\nTEST:\n    tests/halo/test_benchmarks.py::test_training_step\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.",
+    "line": 60,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/train.py",
+    "name": "evaluate_sbc_early_stopping",
+    "parameters": [
+      {
+        "name": "model",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "validation_batches",
+        "annotation": "Any",
+        "default": ""
+      },
+      {
+        "name": "threshold_p",
+        "annotation": "float",
+        "default": "0.01"
+      }
+    ],
+    "return": "bool",
+    "docstring": "PURPOSE: Early stopping criterion based on validation rank uniformity.\nARGS:\n    model: current checkpoint.\n    validation_batches: validation synthetic evaluation set.\n    threshold_p: Kolmogorov-Smirnov test significance threshold (default 0.01).\nRETURNS:\n    True if all parameter ranks pass KS uniformity test (p > threshold_p); False otherwise.\nEQUATIONS:\n    SBC rank r_j = sum_{m=1}^M 1[theta_{m, j} < theta^*_{j}] ~ Uniform(0, M)\nSTEPS:\n    1 Draw M=256 posterior samples for each validation batch.\n    2 Compute fractional ranks of true parameters theta^*.\n    3 Perform 1-sample Kolmogorov-Smirnov test against uniform distribution.\n    4 Return True if p_min > threshold_p.\nSPEC:\n    HALO Section 5.7, Eq. E5.15; Benchmark B1.\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    CONFIG:\n        HaloConfig\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.\n    TEST:\n        tests/halo/test_benchmarks.py",
+    "line": 114,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/train.py",
+    "name": "run_training_pipeline",
+    "parameters": [
+      {
+        "name": "config",
+        "annotation": "HaloConfig",
+        "default": ""
+      },
+      {
+        "name": "checkpoint_dir",
+        "annotation": "str",
+        "default": ""
+      }
+    ],
+    "return": "dict[str, Any]",
+    "docstring": "PURPOSE: Orchestrate complete P0-P5 training pipeline and save pinned checkpoints.\nARGS:\n    config: HaloConfig instance.\n    checkpoint_dir: output directory for weights and model card.\nRETURNS:\n    training_summary: dict containing final loss, validation SBC p-values, and model hashes.\nSTEPS:\n    1 Execute P0 (FastTwin pretraining).\n    2 Execute P1 (amortized training on 1e6 FastTwin tuples).\n    3 Execute P2 (true simulator fine-tuning with discrepancy delta).\n    4 Execute P3 (hierarchical pooling training).\n    5 Execute P4 (targeted SNPE round if needed).\n    6 Execute P5 (season-blocked conformal calibration).\n    7 Compute SHA-256 weight hash and write model card JSON.\nSPEC:\n    HALO Section 5.3, Section 5.8.\n    VARS:\n        theta: parameter vector; y: observations; x: state features.\n    EQUATIONS:\n        NEEDS_SPEC_LOOKUP: run_training_pipeline formulation.\n    CONFIG:\n        HaloConfig\n    READS:\n        farm_twin.halo.types, farm_twin.halo.config\n    NOTES:\n        Stub implementation; requires neural model weights.\n    TEST:\n        tests/halo/test_benchmarks.py",
+    "line": 152,
+    "stub": true
+  },
+  {
+    "module": "farm_twin/halo/types.py",
+    "name": "ObservationSet.count",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      }
+    ],
+    "return": "int",
+    "docstring": "",
+    "line": 64,
+    "stub": false
+  },
+  {
+    "module": "farm_twin/halo/types.py",
+    "name": "ObservationSet.by_modality",
+    "parameters": [
+      {
+        "name": "self",
+        "annotation": "None",
+        "default": ""
+      },
+      {
+        "name": "modality",
+        "annotation": "Modality",
+        "default": ""
+      }
+    ],
+    "return": "list[ObservationTuple]",
+    "docstring": "",
+    "line": 67,
+    "stub": false
+  }
+]

@@ -63,3 +63,7 @@ pgdata/
 
 # Local process state
 .run/
+
+# Private textbook lab reference implementations
+docs/book/labs/_reference/
+
