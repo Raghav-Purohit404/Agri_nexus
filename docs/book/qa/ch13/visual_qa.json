@@ -1,0 +1,61 @@
+{
+  "pdf": "docs\\book\\Farm_Twin_Vol1_System.pdf",
+  "page_count": 135,
+  "sample_seed": 20261214,
+  "sample_pages": [
+    126,
+    127,
+    128,
+    130,
+    132,
+    135
+  ],
+  "rendered_page_pngs": [
+    "docs/book/qa/ch13/page-0126-126.png",
+    "docs/book/qa/ch13/page-0127-127.png",
+    "docs/book/qa/ch13/page-0128-128.png",
+    "docs/book/qa/ch13/page-0129-129.png",
+    "docs/book/qa/ch13/page-0130-130.png",
+    "docs/book/qa/ch13/page-0132-132.png",
+    "docs/book/qa/ch13/page-0134-134.png",
+    "docs/book/qa/ch13/page-0135-135.png",
+    "docs/book/qa/ch13/page-0137-137.png"
+  ],
+  "sample_ink_density": {
+    "page-0126-126.png": 13.28,
+    "page-0127-127.png": 6.98,
+    "page-0128-128.png": 13.33,
+    "page-0129-129.png": 6.98,
+    "page-0130-130.png": 14.2,
+    "page-0132-132.png": 12.49,
+    "page-0134-134.png": 12.9,
+    "page-0135-135.png": 4.91,
+    "page-0137-137.png": 10.68
+  },
+  "font_names": [
+    "/AAAAAA+DejaVuSans",
+    "/BAAAAA+DejaVuSerif",
+    "/CAAAAA+DejaVuSansMono",
+    "/DAAAAA+ArialMT",
+    "/EAAAAA+KaTeX_Main-Regular",
+    "/F150",
+    "/F31",
+    "/F32",
+    "/F47",
+    "/F50",
+    "/F6",
+    "/F7",
+    "/FAAAAA+KaTeX_Math-Italic",
+    "/GAAAAA+KaTeX_Size2-Regular",
+    "/HAAAAA+KaTeX_AMS-Regular",
+    "/IAAAAA+KaTeX_Caligraphic-Regular",
+    "/JAAAAA+KaTeX_Size1-Regular"
+  ],
+  "fonts_missing_embedded_program": [],
+  "pdf_outline_present": true,
+  "checks": {
+    "page_floor": "NOT CHECKED HERE; see volume acceptance ledger",
+    "visual_inspection": "manual image review required",
+    "overflows": "NOT AUTOMATICALLY MEASURED"
+  }
+}
