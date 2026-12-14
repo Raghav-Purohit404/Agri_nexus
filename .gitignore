@@ -67,3 +67,7 @@ pgdata/
 # Private textbook lab reference implementations
 docs/book/labs/_reference/
 
+
+# Isolated optional textbook lab environments
+.book-labs/
+docs/book/qa/**/page-*.png

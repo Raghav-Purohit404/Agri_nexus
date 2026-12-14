@@ -1,0 +1,1 @@
+Hint 1: transpose only the observation/head axes. Hint 2: score scale is `sqrt(D/H)` and softmax axis is the key axis. Hint 3 (outline): `q=x@wq; q=q.reshape(B,N,H,Dh).transpose(1,2); weights=softmax(q@k.transpose(-2,-1)/sqrt(Dh),dim=-1)` (outline only).

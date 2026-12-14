@@ -1,0 +1,1 @@
+Hint 1: precision is inverse variance. Hint 2: posterior mean is the precision-weighted average. Hint 3 (outline): `p=1/prior_var+1/obs_var; post_var=1/p; post_mean=post_var*(prior_mean/prior_var+obs/obs_var)` (outline only).

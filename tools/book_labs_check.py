@@ -34,6 +34,7 @@ def check_lab(lab: Path, reference: Path, mutant: Path, python: str = sys.execut
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("lab", nargs="?", help="one lab directory name; default checks all complete labs")
+    parser.add_argument("--python", dest="python_executable", default=sys.executable, help="Python executable for an isolated lab environment")
     args = parser.parse_args()
     targets = [LABS / args.lab] if args.lab else [p for p in sorted(LABS.glob("lab*")) if p.is_dir()]
     if not targets:
@@ -44,7 +45,7 @@ def main() -> int:
         mutant = PRIVATE / f"{lab.name}_wrong.py"
         if not (lab / "starter.py").exists() or not (lab / "test_lab.py").exists() or not reference.exists() or not mutant.exists():
             raise SystemExit(f"{lab.name}: missing starter/tests/private reference/deliberate mutant")
-        print(f"{lab.name}: {check_lab(lab, reference, mutant)}")
+        print(f"{lab.name}: {check_lab(lab, reference, mutant, args.python_executable)}")
     return 0
 
 

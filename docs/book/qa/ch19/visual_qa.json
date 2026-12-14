@@ -1,0 +1,53 @@
+{
+  "pdf": "docs\\book\\Farm_Twin_Vol2_HALO.pdf",
+  "page_count": 47,
+  "sample_seed": 20261214,
+  "sample_pages": [
+    3,
+    5,
+    6,
+    16,
+    20,
+    22
+  ],
+  "rendered_page_pngs": [
+    "docs/book/qa/ch19/page-0003-03.png",
+    "docs/book/qa/ch19/page-0005-05.png",
+    "docs/book/qa/ch19/page-0006-06.png",
+    "docs/book/qa/ch19/page-0016-16.png",
+    "docs/book/qa/ch19/page-0020-20.png",
+    "docs/book/qa/ch19/page-0022-22.png"
+  ],
+  "sample_ink_density": {
+    "page-0003-03.png": 0.94,
+    "page-0005-05.png": 14.02,
+    "page-0006-06.png": 12.75,
+    "page-0016-16.png": 9.58,
+    "page-0020-20.png": 14.1,
+    "page-0022-22.png": 10.94
+  },
+  "font_names": [
+    "/AAAAAA+DejaVuSans",
+    "/BAAAAA+DejaVuSerif",
+    "/CAAAAA+DejaVuSansMono",
+    "/DAAAAA+KaTeX_Math-Italic",
+    "/EAAAAA+KaTeX_Main-Regular",
+    "/F22",
+    "/F23",
+    "/F25",
+    "/F31",
+    "/F6",
+    "/F7",
+    "/FAAAAA+KaTeX_Size1-Regular",
+    "/GAAAAA+KaTeX_Caligraphic-Regular",
+    "/HAAAAA+KaTeX_Size3-Regular",
+    "/IAAAAA+KaTeX_AMS-Regular"
+  ],
+  "fonts_missing_embedded_program": [],
+  "pdf_outline_present": true,
+  "checks": {
+    "page_floor": "NOT CHECKED HERE; see volume acceptance ledger",
+    "visual_inspection": "manual image review required",
+    "overflows": "NOT AUTOMATICALLY MEASURED"
+  }
+}

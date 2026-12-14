@@ -1,0 +1,1 @@
+Hint 1: seeds are queries, tokens are keys and values. Hint 2: scores have shape `(B,S,N)`. Hint 3 (outline): `scores=einsum('sd,bnd->bsn',seeds,x)/sqrt(D); weights=masked_softmax(scores); return weights@x` (outline only).

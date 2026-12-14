@@ -9,6 +9,11 @@ python tools/build_book.py --volume 1
 python tools/build_book.py --volume 2
 python tools/book_lint.py docs/book/chapters
 python tools/book_labs_check.py lab19_1_scaled_attention
+python tools/book_labs_check.py lab19_2_torch_multihead
+python tools/book_labs_check.py lab19_3_isab
+python tools/book_labs_check.py lab19_4_pma_pooling
+python tools/book_labs_check.py lab19_5_tokenizer_masking
+python tools/book_labs_check.py lab19_6_partial_pooling
 python tools/book_visual_qa.py docs/book/Farm_Twin_Vol1_System.pdf --sample-count 25
 python -m pytest -q tests/test_book_tools.py
 ```

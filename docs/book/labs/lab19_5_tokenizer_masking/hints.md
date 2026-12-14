@@ -1,0 +1,1 @@
+Hint 1: missing is expressed by the boolean mask, not by zero. Hint 2: use one-hot category arrays and log uncertainty after validation. Hint 3 (outline): `parts=[value[...,None], log_sigma[...,None], modality_onehot, time[...,None], provenance_onehot]; tokens=concatenate(parts,axis=-1)` (outline only).

@@ -1,0 +1,1 @@
+Hint 1: two attention passes are needed. Hint 2: first weights have shape `(B,M,N)`, second `(B,N,M)`. Hint 3 (outline): `h=softmax(inducing @ x.T / sqrt(D),axis=-1) @ x; y=softmax(x @ h.T / sqrt(D),axis=-1) @ h` (illustrative shapes omitted).
