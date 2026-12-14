@@ -1,6 +1,6 @@
 {
-  "freeze_hash": "06d521fe11468ec0ab78cbdd6dbf0fdfd64acfc0",
-  "commit_count": 122,
+  "freeze_hash": "28af375c04bed9a4b00d540e2124872173ab7ee7",
+  "commit_count": 145,
   "commits": [
     {
       "hash": "2b48ca2",
@@ -4084,6 +4084,543 @@
       "test_files": [
         "frontend/tests/e2e/planner.spec.ts"
       ]
+    },
+    {
+      "hash": "7b3f903",
+      "full_hash": "7b3f9038c8fb604e8754372678037d7d4a710953",
+      "date": "2026-12-14T11:13:16+05:30",
+      "subject": "docs(book): establish publishing and lab pipeline",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        ".gitignore",
+        "docs/book/BOOK_LEDGER.md",
+        "docs/book/OPEN_QUESTIONS.md",
+        "docs/book/README.md",
+        "docs/book/data/commits.json",
+        "docs/book/data/halo_signatures.json",
+        "docs/book/playwright_bridge.cjs",
+        "docs/book/smoke/smoke.md",
+        "docs/book/theme/book.css",
+        "docs/book/theme/fonts/LICENSE_DEJAVU.txt",
+        "docs/book/theme/katex/LICENSE.txt",
+        "docs/book/theme/katex/README.md",
+        "docs/book/theme/katex/contrib/auto-render.js",
+        "docs/book/theme/katex/contrib/auto-render.min.js",
+        "docs/book/theme/katex/contrib/auto-render.mjs",
+        "docs/book/theme/katex/contrib/copy-tex.js",
+        "docs/book/theme/katex/contrib/copy-tex.min.js",
+        "docs/book/theme/katex/contrib/copy-tex.mjs",
+        "docs/book/theme/katex/contrib/mathtex-script-type.js",
+        "docs/book/theme/katex/contrib/mathtex-script-type.min.js",
+        "docs/book/theme/katex/contrib/mathtex-script-type.mjs",
+        "docs/book/theme/katex/contrib/mhchem.js",
+        "docs/book/theme/katex/contrib/mhchem.min.js",
+        "docs/book/theme/katex/contrib/mhchem.mjs",
+        "docs/book/theme/katex/contrib/render-a11y-string.js",
+        "docs/book/theme/katex/contrib/render-a11y-string.min.js",
+        "docs/book/theme/katex/contrib/render-a11y-string.mjs",
+        "docs/book/theme/katex/katex-swap.css",
+        "docs/book/theme/katex/katex-swap.min.css",
+        "docs/book/theme/katex/katex.css",
+        "docs/book/theme/katex/katex.js",
+        "docs/book/theme/katex/katex.min.css",
+        "docs/book/theme/katex/katex.min.js",
+        "docs/book/theme/katex/katex.mjs",
+        "pyproject.toml",
+        "tests/test_book_tools.py",
+        "tools/book_gitlog.py",
+        "tools/book_halo_sigs.py",
+        "tools/book_labs_check.py",
+        "tools/book_lint.py",
+        "tools/book_snippet.py",
+        "tools/book_visual_qa.py",
+        "tools/build_book.py"
+      ],
+      "file_count": 43,
+      "insertions": 52740,
+      "deletions": 0,
+      "top_level_paths": [
+        "docs",
+        "tests",
+        "tools"
+      ],
+      "test_files": [
+        "tests/test_book_tools.py"
+      ]
+    },
+    {
+      "hash": "5e4cc14",
+      "full_hash": "5e4cc1465b8f654a3b178cc56d1c45689b29f522",
+      "date": "2026-12-14T11:13:17+05:30",
+      "subject": "[BOOK-ch01] Project overview",
+      "task_id": "BOOK-ch01",
+      "author_label": "developer",
+      "files": [
+        "docs/book/chapters/01_project_overview.md",
+        "docs/book/fig/ch01_system_scope.svg",
+        "docs/book/qa/Farm_Twin_Vol1_System/visual_qa.json"
+      ],
+      "file_count": 3,
+      "insertions": 210,
+      "deletions": 0,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "ff8e86c",
+      "full_hash": "ff8e86cbddce558c9b65ae260b2b8849b8baa316",
+      "date": "2026-12-14T11:16:28+05:30",
+      "subject": "[BOOK-ch02] Architecture and boundaries",
+      "task_id": "BOOK-ch02",
+      "author_label": "developer",
+      "files": [
+        "docs/book/BOOK_LEDGER.md",
+        "docs/book/chapters/02_architecture.md",
+        "docs/book/qa/Farm_Twin_Vol1_System/visual_qa.json"
+      ],
+      "file_count": 3,
+      "insertions": 196,
+      "deletions": 15,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "a5bb27c",
+      "full_hash": "a5bb27cfdf266606bf2e62db7f91962e571fdf7a",
+      "date": "2026-12-14T11:17:07+05:30",
+      "subject": "docs(book): record verified chapter checkpoints",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "docs/book/BOOK_LEDGER.md"
+      ],
+      "file_count": 1,
+      "insertions": 2,
+      "deletions": 2,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "12bf175",
+      "full_hash": "12bf175c0bdad17cb4833d128b14b64cb6c7e36b",
+      "date": "2026-12-14T11:22:08+05:30",
+      "subject": "[BOOK-ch03] Crop growth primer",
+      "task_id": "BOOK-ch03",
+      "author_label": "developer",
+      "files": [
+        "docs/book/BOOK_LEDGER.md",
+        "docs/book/chapters/03_crop_primer.md",
+        "docs/book/qa/Farm_Twin_Vol1_System/visual_qa.json",
+        "tests/test_book_tools.py",
+        "tools/build_book.py"
+      ],
+      "file_count": 5,
+      "insertions": 202,
+      "deletions": 20,
+      "top_level_paths": [
+        "docs",
+        "tests",
+        "tools"
+      ],
+      "test_files": [
+        "tests/test_book_tools.py"
+      ]
+    },
+    {
+      "hash": "09686ad",
+      "full_hash": "09686add2166dc3e32286a4091fc8ff09c38109f",
+      "date": "2026-12-14T11:25:19+05:30",
+      "subject": "[BOOK-ch04] Crop engine daily transition",
+      "task_id": "BOOK-ch04",
+      "author_label": "developer",
+      "files": [
+        "docs/book/chapters/04_crop_engine.md",
+        "docs/book/qa/Farm_Twin_Vol1_System/visual_qa.json"
+      ],
+      "file_count": 2,
+      "insertions": 171,
+      "deletions": 12,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "39fcca1",
+      "full_hash": "39fcca10f06edc5c3b64c46e261ce4a9d529f75b",
+      "date": "2026-12-14T11:28:15+05:30",
+      "subject": "[BOOK-ch05] Provenance and evidence",
+      "task_id": "BOOK-ch05",
+      "author_label": "developer",
+      "files": [
+        "docs/book/BOOK_LEDGER.md",
+        "docs/book/chapters/05_provenance.md",
+        "docs/book/qa/Farm_Twin_Vol1_System/visual_qa.json"
+      ],
+      "file_count": 3,
+      "insertions": 181,
+      "deletions": 13,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "b1cdee6",
+      "full_hash": "b1cdee6e69ad03ab92fc68bee923f19369b5f078",
+      "date": "2026-12-14T11:29:30+05:30",
+      "subject": "docs(book): checkpoint chapters one through five",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "docs/book/BOOK_LEDGER.md",
+        "docs/book/qa/book_pipeline_smoke/visual_qa.json"
+      ],
+      "file_count": 2,
+      "insertions": 41,
+      "deletions": 2,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "bd3aa56",
+      "full_hash": "bd3aa560bba19a79395e5c904e20132063fb4405",
+      "date": "2026-12-14T11:29:59+05:30",
+      "subject": "docs(book): correct chapter ledger and resume point",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "docs/book/BOOK_LEDGER.md"
+      ],
+      "file_count": 1,
+      "insertions": 11,
+      "deletions": 12,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "ddf121a",
+      "full_hash": "ddf121a1d15532a970b32aa20c5fa359c147288b",
+      "date": "2026-12-14T11:30:21+05:30",
+      "subject": "docs(book): distinguish chapter pages from front matter",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "docs/book/BOOK_LEDGER.md"
+      ],
+      "file_count": 1,
+      "insertions": 1,
+      "deletions": 1,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "c762596",
+      "full_hash": "c762596b07ab5a86b69b129e9a541c6a06c1d4db",
+      "date": "2026-12-14T12:34:36+05:30",
+      "subject": "[BOOK-ch06] Uncertainty and risk",
+      "task_id": "BOOK-ch06",
+      "author_label": "developer",
+      "files": [
+        "docs/book/BOOK_LEDGER.md",
+        "docs/book/chapters/06_uncertainty.md",
+        "docs/book/labs/lab6_1_tail_summary/README.md",
+        "docs/book/labs/lab6_1_tail_summary/hints.md",
+        "docs/book/labs/lab6_1_tail_summary/starter.py",
+        "docs/book/labs/lab6_1_tail_summary/test_lab.py",
+        "docs/book/labs/lab6_2_variance_sources/README.md",
+        "docs/book/labs/lab6_2_variance_sources/hints.md",
+        "docs/book/labs/lab6_2_variance_sources/starter.py",
+        "docs/book/labs/lab6_2_variance_sources/test_lab.py",
+        "docs/book/qa/Farm_Twin_Vol1_System/visual_qa.json"
+      ],
+      "file_count": 11,
+      "insertions": 273,
+      "deletions": 14,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "44da9db",
+      "full_hash": "44da9db7879e3616feea3c740f9a782262926a0e",
+      "date": "2026-12-14T12:38:45+05:30",
+      "subject": "[BOOK-ch07] Calibration and promotion",
+      "task_id": "BOOK-ch07",
+      "author_label": "developer",
+      "files": [
+        "docs/book/chapters/07_calibration.md",
+        "docs/book/labs/lab7_1_multiplier_shrinkage/README.md",
+        "docs/book/labs/lab7_1_multiplier_shrinkage/hints.md",
+        "docs/book/labs/lab7_1_multiplier_shrinkage/starter.py",
+        "docs/book/labs/lab7_1_multiplier_shrinkage/test_lab.py",
+        "docs/book/qa/Farm_Twin_Vol1_System/visual_qa.json"
+      ],
+      "file_count": 6,
+      "insertions": 216,
+      "deletions": 13,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "369fbf0",
+      "full_hash": "369fbf021088732556258a57976c78b9aa17929b",
+      "date": "2026-12-14T12:43:14+05:30",
+      "subject": "[BOOK-ch08] Ensemble state assimilation",
+      "task_id": "BOOK-ch08",
+      "author_label": "developer",
+      "files": [
+        "docs/book/BOOK_LEDGER.md",
+        "docs/book/chapters/08_enkf.md",
+        "docs/book/labs/lab8_1_scalar_enkf/README.md",
+        "docs/book/labs/lab8_1_scalar_enkf/hints.md",
+        "docs/book/labs/lab8_1_scalar_enkf/starter.py",
+        "docs/book/labs/lab8_1_scalar_enkf/test_lab.py",
+        "docs/book/labs/lab8_2_localization_taper/README.md",
+        "docs/book/labs/lab8_2_localization_taper/hints.md",
+        "docs/book/labs/lab8_2_localization_taper/starter.py",
+        "docs/book/labs/lab8_2_localization_taper/test_lab.py",
+        "docs/book/qa/Farm_Twin_Vol1_System/visual_qa.json"
+      ],
+      "file_count": 11,
+      "insertions": 240,
+      "deletions": 14,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "02623eb",
+      "full_hash": "02623eb9a403a2fcc4ac4ea5ba5c8d6a85546ba7",
+      "date": "2026-12-14T13:21:56+05:30",
+      "subject": "[BOOK-ch09] FastTwin emulator",
+      "task_id": "BOOK-ch09",
+      "author_label": "developer",
+      "files": [
+        "docs/book/chapters/09_fasttwin.md",
+        "docs/book/labs/lab9_1_range_guard/README.md",
+        "docs/book/labs/lab9_1_range_guard/hints.md",
+        "docs/book/labs/lab9_1_range_guard/starter.py",
+        "docs/book/labs/lab9_1_range_guard/test_lab.py",
+        "docs/book/labs/lab9_2_conformal_quantile/README.md",
+        "docs/book/labs/lab9_2_conformal_quantile/hints.md",
+        "docs/book/labs/lab9_2_conformal_quantile/starter.py",
+        "docs/book/labs/lab9_2_conformal_quantile/test_lab.py",
+        "docs/book/qa/ch09/visual_qa.json"
+      ],
+      "file_count": 10,
+      "insertions": 284,
+      "deletions": 0,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "d7f98c0",
+      "full_hash": "d7f98c032347a12651bf4f7de0c39e8081574d5f",
+      "date": "2026-12-14T13:27:20+05:30",
+      "subject": "[BOOK-ch10] Evaluation protocols",
+      "task_id": "BOOK-ch10",
+      "author_label": "developer",
+      "files": [
+        "docs/book/chapters/10_evaluation.md",
+        "docs/book/labs/lab10_1_blocked_split/README.md",
+        "docs/book/labs/lab10_1_blocked_split/hints.md",
+        "docs/book/labs/lab10_1_blocked_split/starter.py",
+        "docs/book/labs/lab10_1_blocked_split/test_lab.py",
+        "docs/book/labs/lab10_2_skill_score/README.md",
+        "docs/book/labs/lab10_2_skill_score/hints.md",
+        "docs/book/labs/lab10_2_skill_score/starter.py",
+        "docs/book/labs/lab10_2_skill_score/test_lab.py",
+        "docs/book/qa/ch10/visual_qa.json"
+      ],
+      "file_count": 10,
+      "insertions": 276,
+      "deletions": 0,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "61d254a",
+      "full_hash": "61d254abc674ff5bb025c879b09f74f983880c04",
+      "date": "2026-12-14T13:33:01+05:30",
+      "subject": "[BOOK-ch11] Decision analysis under uncertainty",
+      "task_id": "BOOK-ch11",
+      "author_label": "developer",
+      "files": [
+        "docs/book/chapters/11_decision_analysis.md",
+        "docs/book/labs/lab11_1_empirical_cvar/README.md",
+        "docs/book/labs/lab11_1_empirical_cvar/hints.md",
+        "docs/book/labs/lab11_1_empirical_cvar/starter.py",
+        "docs/book/labs/lab11_1_empirical_cvar/test_lab.py",
+        "docs/book/labs/lab11_2_evsi/README.md",
+        "docs/book/labs/lab11_2_evsi/hints.md",
+        "docs/book/labs/lab11_2_evsi/starter.py",
+        "docs/book/labs/lab11_2_evsi/test_lab.py",
+        "docs/book/qa/ch11/visual_qa.json"
+      ],
+      "file_count": 10,
+      "insertions": 282,
+      "deletions": 0,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "56eb2e9",
+      "full_hash": "56eb2e9989f275e92722ebba0a288ba07c5e7c2d",
+      "date": "2026-12-14T13:33:40+05:30",
+      "subject": "docs(book): checkpoint chapters through decision analysis",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "docs/book/BOOK_LEDGER.md"
+      ],
+      "file_count": 1,
+      "insertions": 24,
+      "deletions": 19,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "87acafd",
+      "full_hash": "87acafd86bf51cb38b09558e856e9b79f333ba81",
+      "date": "2026-12-14T13:36:51+05:30",
+      "subject": "[BOOK-ch12] Backend API architecture",
+      "task_id": "BOOK-ch12",
+      "author_label": "developer",
+      "files": [
+        "docs/book/chapters/12_backend_api.md",
+        "docs/book/qa/ch12/visual_qa.json"
+      ],
+      "file_count": 2,
+      "insertions": 228,
+      "deletions": 0,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "32a148f",
+      "full_hash": "32a148f7768ced52bf89b8accdacdc29c0928b3b",
+      "date": "2026-12-14T13:42:52+05:30",
+      "subject": "docs(book): fix source listing alignment",
+      "task_id": null,
+      "author_label": "developer",
+      "files": [
+        "tests/test_book_tools.py",
+        "tools/build_book.py"
+      ],
+      "file_count": 2,
+      "insertions": 10,
+      "deletions": 1,
+      "top_level_paths": [
+        "tests",
+        "tools"
+      ],
+      "test_files": [
+        "tests/test_book_tools.py"
+      ]
+    },
+    {
+      "hash": "a9048ea",
+      "full_hash": "a9048eac01c5040c1979ef9db56d2a8e717ea011",
+      "date": "2026-12-14T13:43:01+05:30",
+      "subject": "[BOOK-ch13] Farm client UX",
+      "task_id": "BOOK-ch13",
+      "author_label": "developer",
+      "files": [
+        "docs/book/chapters/13_client_ux.md",
+        "docs/book/qa/ch13/visual_qa.json"
+      ],
+      "file_count": 2,
+      "insertions": 229,
+      "deletions": 0,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "b696426",
+      "full_hash": "b69642650d173151d4f8067f07a17b27130c87be",
+      "date": "2026-12-14T13:45:27+05:30",
+      "subject": "[BOOK-ch14] Governed farm agents",
+      "task_id": "BOOK-ch14",
+      "author_label": "Antigravity agent",
+      "files": [
+        "docs/book/chapters/14_agents.md",
+        "docs/book/qa/ch14/visual_qa.json"
+      ],
+      "file_count": 2,
+      "insertions": 220,
+      "deletions": 0,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "7df9629",
+      "full_hash": "7df9629800f8e211ebf3e670ae336a53d232becb",
+      "date": "2026-12-14T13:50:35+05:30",
+      "subject": "[BOOK-ch15] MLOps and remote sensing",
+      "task_id": "BOOK-ch15",
+      "author_label": "developer",
+      "files": [
+        "docs/book/chapters/15_mlops_remote_sensing.md",
+        "docs/book/qa/ch15/visual_qa.json"
+      ],
+      "file_count": 2,
+      "insertions": 225,
+      "deletions": 0,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
+    },
+    {
+      "hash": "28af375",
+      "full_hash": "28af375c04bed9a4b00d540e2124872173ab7ee7",
+      "date": "2026-12-14T13:52:34+05:30",
+      "subject": "[BOOK-ch16] Verification and release evidence",
+      "task_id": "BOOK-ch16",
+      "author_label": "developer",
+      "files": [
+        "docs/book/chapters/16_verification.md",
+        "docs/book/qa/ch16/visual_qa.json"
+      ],
+      "file_count": 2,
+      "insertions": 230,
+      "deletions": 0,
+      "top_level_paths": [
+        "docs"
+      ],
+      "test_files": []
     }
   ]
 }

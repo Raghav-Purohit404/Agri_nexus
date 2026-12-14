@@ -18,7 +18,8 @@ def lint(paths: list[Path]) -> list[str]:
         relative = path.relative_to(ROOT).as_posix()
         if not text.strip():
             problems.append(f"{relative}: empty file")
-        if re.search(r"\b(?:TODO|TBD|PLACEHOLDER)\b", text, re.I) and "/labs/" not in relative and "/smoke/" not in relative:
+        marker_text = re.sub(r"(?m)^\|.*\|$", "", text)  # historical table rows preserve exact commit subjects
+        if re.search(r"\b(?:TODO|TBD|PLACEHOLDER)\b", marker_text, re.I) and "/labs/" not in relative and "/smoke/" not in relative:
             problems.append(f"{relative}: unresolved placeholder marker")
         blocks = re.findall(r"```([^\n]*)\n(.*?)```", text, flags=re.S)
         for header, body in blocks:

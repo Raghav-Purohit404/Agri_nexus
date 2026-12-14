@@ -80,3 +80,10 @@ def test_code_listing_uses_source_range_without_misaligned_gutter() -> None:
 
     rendered = wrap_document("listing test", "<pre>source</pre>")
     assert ".gutter{display:none}" in rendered
+
+
+def test_history_table_can_preserve_exact_commit_subjects() -> None:
+    from tools.book_lint import lint
+
+    chapter = ROOT / "docs/book/chapters/17_history.md"
+    assert not any("unresolved placeholder marker" in issue for issue in lint([chapter]))
