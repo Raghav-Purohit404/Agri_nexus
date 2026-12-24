@@ -68,7 +68,7 @@ class AgmarknetProvider:
                 if key in row and row[key] not in (None, ""):
                     row[key + "_inr_per_tonne"] = float(row[key]) * 10
             row["_provenance"] = {"source": "IMPORTED", "method": "agmarknet_api", "dataset_id": dataset_id}
-        return records
+        return list(records)
 
 
 def load_msp_csv(path: str | Path) -> pd.DataFrame:

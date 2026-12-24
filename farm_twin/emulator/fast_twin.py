@@ -5,6 +5,7 @@ split-conformal intervals, strict input-range guard (in_range) with fallback, an
 """
 
 from __future__ import annotations
+from numpy.typing import NDArray
 
 import hashlib
 from typing import Any, Callable, Sequence
@@ -12,7 +13,7 @@ from typing import Any, Callable, Sequence
 import numpy as np
 
 
-def latin_hypercube_sample(n_samples: int, bounds: Sequence[tuple[float, float]], seed: int = 0) -> np.ndarray:
+def latin_hypercube_sample(n_samples: int, bounds: Sequence[tuple[float, float]], seed: int = 0) -> NDArray[Any]:
     """Stratified Latin Hypercube Sampling within [(lo, hi), ...] bounds."""
     if n_samples <= 0 or not bounds:
         raise ValueError("n_samples > 0 and non-empty bounds required")
@@ -35,7 +36,7 @@ class _NumpyGBDT:
         self.init_val: float = 0.0
         self.stumps: list[tuple[int, float, float, float]] = []
 
-    def fit(self, X: np.ndarray, y: np.ndarray) -> "_NumpyGBDT":
+    def fit(self, X: NDArray[Any], y: NDArray[Any]) -> "_NumpyGBDT":
         self.init_val = float(np.mean(y))
         pred = np.full(len(y), self.init_val, dtype=float)
         self.stumps = []
@@ -61,7 +62,7 @@ class _NumpyGBDT:
             pred += self.learning_rate * np.where(X[:, j] <= thr, v_l, v_r)
         return self
 
-    def predict(self, X: np.ndarray) -> np.ndarray:
+    def predict(self, X: NDArray[Any]) -> NDArray[Any]:
         out = np.full(len(X), self.init_val, dtype=float)
         for j, thr, v_l, v_r in self.stumps:
             out += self.learning_rate * np.where(X[:, j] <= thr, v_l, v_r)
@@ -78,21 +79,25 @@ class FastTwinEmulator:
         self.seed = seed
         self._model = _NumpyGBDT(n_estimators=n_estimators, learning_rate=learning_rate)
         self._q_hat: float = 0.0
-        self._bounds_lo: np.ndarray | None = None
-        self._bounds_hi: np.ndarray | None = None
+        self._bounds_lo: NDArray[Any] | None = None
+        self._bounds_hi: NDArray[Any] | None = None
         self.version_hash: str = ""
 
     def fit_season_blocked(
         self,
-        X: np.ndarray,
-        y: np.ndarray,
-        seasons: np.ndarray,
+        X: NDArray[Any],
+        y: NDArray[Any],
+        seasons: NDArray[Any],
         calib_seasons: set[Any],
     ) -> "FastTwinEmulator":
         """Fit GBDT on training seasons and calibrate split-conformal quantile on held-out seasons."""
         X_arr = np.asarray(X, dtype=float)
         y_arr = np.asarray(y, dtype=float)
         s_arr = np.asarray(seasons)
+        if (X_arr.ndim != 2 or not X_arr.shape[0] or not X_arr.shape[1]
+                or y_arr.shape != (len(X_arr),) or s_arr.shape != (len(X_arr),)
+                or not np.isfinite(X_arr).all() or not np.isfinite(y_arr).all()):
+            raise ValueError("finite aligned feature, target and season arrays required")
         cal_mask = np.isin(s_arr, list(calib_seasons))
         train_mask = ~cal_mask
         if not train_mask.any() or not cal_mask.any():
@@ -111,6 +116,11 @@ class FastTwinEmulator:
         self._q_hat = float(np.quantile(cal_res, q_level))
 
         h = hashlib.sha256()
+        h.update(np.ascontiguousarray(X_tr).tobytes())
+        h.update(np.ascontiguousarray(y_tr).tobytes())
+        h.update(np.ascontiguousarray(cal_res).tobytes())
+        h.update(repr((self.seed, self._model.n_estimators, self._model.learning_rate,
+                       self._model.init_val, self._model.stumps)).encode())
         h.update(self._bounds_lo.tobytes())
         h.update(self._bounds_hi.tobytes())
         h.update(f"{self.alpha}:{self._q_hat:.8f}:{X_tr.shape}".encode())
@@ -122,21 +132,25 @@ class FastTwinEmulator:
         if self._bounds_lo is None or self._bounds_hi is None:
             return False
         arr = np.atleast_2d(np.asarray(x, dtype=float))
+        if arr.ndim != 2 or arr.shape[1] != len(self._bounds_lo) or not np.isfinite(arr).all():
+            return False
         return bool(np.all((arr >= self._bounds_lo) & (arr <= self._bounds_hi)))
 
-    def predict(self, x: Any) -> tuple[np.ndarray, tuple[np.ndarray, np.ndarray]]:
+    def predict(self, x: Any) -> tuple[NDArray[Any], tuple[NDArray[Any], NDArray[Any]]]:
         """Predict batch mean and conformal (lo, hi) bounds."""
         if self._bounds_lo is None:
             raise RuntimeError("FastTwinEmulator must be fitted before predict()")
         arr = np.atleast_2d(np.asarray(x, dtype=float))
+        if not self.in_range(arr):
+            raise ValueError("input outside FastTwin training range; use the full simulator")
         mean = self._model.predict(arr)
         return mean, (mean - self._q_hat, mean + self._q_hat)
 
     def predict_with_fallback(
         self,
         x: Any,
-        full_simulator: Callable[[np.ndarray], np.ndarray],
-    ) -> tuple[np.ndarray, tuple[np.ndarray, np.ndarray] | None, bool]:
+        full_simulator: Callable[[NDArray[Any]], NDArray[Any]],
+    ) -> tuple[NDArray[Any], tuple[NDArray[Any], NDArray[Any]] | None, bool]:
         """Use emulator when in_range(x) is True; otherwise fall back to full_simulator."""
         arr = np.atleast_2d(np.asarray(x, dtype=float))
         if self.in_range(arr):

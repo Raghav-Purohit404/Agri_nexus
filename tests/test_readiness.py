@@ -20,7 +20,9 @@ def test_root_health_and_ready_report_real_postgis_state() -> None:
     assert ready.status_code == 200
     body = ready.json()
     assert body["database"] == "ok"
-    assert body["migration"] == "0006_privacy_tombstones"
+    from alembic.config import Config
+    from alembic.script import ScriptDirectory
+    assert body["migration"] == ScriptDirectory.from_config(Config("alembic.ini")).get_current_head()
     assert body["providers"]["AGMARKNET"] == "not_configured"
     assert body["providers"]["IMD"] == "not_configured"
     assert body["engine"]["id"] == "aquacrop_ospy"

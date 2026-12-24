@@ -1,0 +1,7 @@
+# Data sources and access
+
+Existing Open-Meteo, NASA POWER, SoilGrids, Agmarknet and IMD adapters remain in `farm_twin.data.providers`. Their measured connectivity and configuration limitations are in `docs/provider_verification.md`. Historical API reconstructions do not establish what a farmer saw at the time. Record original issue and release timestamps where available.
+
+IMD documents its [climate services](https://mausam.imd.gov.in/responsive/climate_services.php) and [official API portal](https://api.imd.gov.in/public/). Its historical data supply can have access and payment conditions. NOAA PSL publishes [ENSO indices](https://psl.noaa.gov/enso/index.html). Agmarknet's [official portal documentation](https://agmarknet.gov.in/doc/Final%20_RFP_Agmarknet_2.0_v0.8.pdf) describes market data. Existing Agmarknet credentials and a verified resource ID are required for the configured adapter. IITM rainfall data and its [archival readme](https://www.tropmet.res.in/data/data-archival/rain/Readme.pdf) require checking reuse terms before redistribution. The companion's four-bit counts are derived rainfall frequencies and are not policy failure labels.
+
+Copernicus data are optional and outside the imagery scope of this assignment. Use manual, CSV, JSON or XLSX records when licensed provider data are unavailable. Consent and independent field outcomes remain necessary for field claims. No paid endpoint is required by the smoke studies.

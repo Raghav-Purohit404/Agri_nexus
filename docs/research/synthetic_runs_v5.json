@@ -1,0 +1,66 @@
+[
+  {
+    "study": "FT01",
+    "mode": "smoke",
+    "bundle": "artifacts\\research\\v5\\FT01-c9cef1d39ea94e8b9cd05d4943a46b05",
+    "runtime_seconds": 18.41919089993462,
+    "peak_python_bytes": 13755964,
+    "results_sha256": "fd195dc61fc2752a8fcab33494bac8213712dbad9b8277eb4cef00e12ccb0f0c"
+  },
+  {
+    "study": "FT01",
+    "mode": "development",
+    "bundle": "artifacts\\research\\v5\\FT01-3484e5d2d35a4206a5a7a040b67ac3f3",
+    "runtime_seconds": 12.288335199933499,
+    "peak_python_bytes": 405532,
+    "results_sha256": "1cfa84bee234daa72f7c5fe4d1511c0bc6f28f5f2462c4a961cd7274438a7bd6"
+  },
+  {
+    "study": "FT02",
+    "mode": "smoke",
+    "bundle": "artifacts\\research\\v5\\FT02-4e93c69b656e4756a1bcc809b946ddf9",
+    "runtime_seconds": 64.21047750022262,
+    "peak_python_bytes": 984303,
+    "results_sha256": "a0ddbe3e935d82c8c49701855454ee3336e8a691ef218a5e70a8a0be5d8440b6"
+  },
+  {
+    "study": "FT02",
+    "mode": "development",
+    "bundle": "artifacts\\research\\v5\\FT02-f36b81c5f2a441118361cc246cc0e053",
+    "runtime_seconds": 36.47445689979941,
+    "peak_python_bytes": 701176,
+    "results_sha256": "4700d0f57b2bb39af8d574d04dcdcec6b2d5e06bc2a6da4348536994b1fac74b"
+  },
+  {
+    "study": "FT03",
+    "mode": "smoke",
+    "bundle": "artifacts\\research\\v5\\FT03-8a7aeb7ba9524a5d8899b55ac2259db8",
+    "runtime_seconds": 1.7960665998980403,
+    "peak_python_bytes": 179544,
+    "results_sha256": "1053d1427b43dd42cdcaf8a2772ca074e90f030683919acc0974d88ebad60a19"
+  },
+  {
+    "study": "FT03",
+    "mode": "development",
+    "bundle": "artifacts\\research\\v5\\FT03-2a0f5f15f3794cd588056af3be3cf201",
+    "runtime_seconds": 1.906883300282061,
+    "peak_python_bytes": 20630,
+    "results_sha256": "2b43ce84fca1f258388ae60b8dcc224292cdf9c42d0ddda55bfdf35d6e820ad7"
+  },
+  {
+    "study": "FT04",
+    "mode": "smoke",
+    "bundle": "artifacts\\research\\v5\\FT04-2c9c1fe9677844748a1249e61e015f51",
+    "runtime_seconds": 47.76751899998635,
+    "peak_python_bytes": 844512,
+    "results_sha256": "a75269f1dfa8cd67e76ec5ce03117e9f61f8b382032902039e59dd3fe59d3d5a"
+  },
+  {
+    "study": "FT04",
+    "mode": "development",
+    "bundle": "artifacts\\research\\v5\\FT04-41a3b723578b423da80e8d6cf8d550a6",
+    "runtime_seconds": 32.03315810021013,
+    "peak_python_bytes": 732336,
+    "results_sha256": "95cd118cd16761bd0eaebb617344e84c4d10a80b263e95afe09dcbd628365e7a"
+  }
+]

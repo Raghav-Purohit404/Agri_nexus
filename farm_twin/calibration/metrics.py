@@ -5,12 +5,13 @@ TESTS: hand-computed small arrays; CRPS of a point mass equals MAE.
 """
 
 from __future__ import annotations
+from numpy.typing import NDArray
 
 from typing import Any
 import numpy as np
 
 
-def _pair(a: Any, b: Any) -> tuple[np.ndarray, np.ndarray]:
+def _pair(a: Any, b: Any) -> tuple[NDArray[Any], NDArray[Any]]:
     x, y = np.asarray(a, dtype=float).ravel(), np.asarray(b, dtype=float).ravel()
     if x.shape != y.shape:
         raise ValueError("inputs must have equal shape")
@@ -95,11 +96,11 @@ def interval_coverage(lo: Any, hi: Any, obs: Any) -> tuple[float, int]:
     )
 
 
-def pit_values(samples: Any, obs: Any) -> np.ndarray:
+def pit_values(samples: Any, obs: Any) -> NDArray[Any]:
     x, y = np.asarray(samples, float), np.asarray(obs, float).ravel()
     if x.ndim != 2 or x.shape[1] != len(y):
         raise ValueError("samples must have shape (ensemble, observations)")
-    return np.mean(x <= y[None, :], axis=0)
+    return np.asarray(np.mean(x <= y[None, :], axis=0))
 
 
 def pinball_loss(obs: Any, pred: Any, quantile: float) -> tuple[float, int]:

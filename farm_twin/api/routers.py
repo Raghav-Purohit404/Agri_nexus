@@ -24,7 +24,7 @@ from datetime import datetime, timezone
 MAX_UPLOAD_BYTES = 25 * 1024 * 1024
 
 
-def create_app(service: Any = None):
+def create_app(service: Any = None) -> Any:
     """Create the API boundary; authentication, queue, and persistence adapters are injected."""
     try:
         import asyncio
@@ -52,7 +52,7 @@ def create_app(service: Any = None):
         int(os.environ.get("RATE_LIMIT_PER_MIN", os.environ.get("FARM_TWIN_RATE_LIMIT_PER_MIN", "120"))),
     )
 
-    async def dispatch(request, operation: str, payload: dict[str, Any] | None = None):
+    async def dispatch(request: Any, operation: str, payload: dict[str, Any] | None = None) -> Any:
         if service is None or not hasattr(service, "dispatch"):
             raise HTTPException(503, "application service is not configured")
         await authorize(request, operation, {**request.path_params, **(payload or {})})
@@ -75,7 +75,7 @@ def create_app(service: Any = None):
                 raise HTTPException(int(status_code), str(exc)) from exc
             raise
 
-    async def authorize(request, operation: str, resource: dict[str, Any]):
+    async def authorize(request: Any, operation: str, resource: dict[str, Any]) -> Any:
         if service is None or not hasattr(service, "authorize"):
             raise HTTPException(503, "RBAC authorization adapter is not configured")
         decision = service.authorize(getattr(request.state, "principal", None), operation, resource)
@@ -85,7 +85,7 @@ def create_app(service: Any = None):
             raise HTTPException(403, "not authorized for this operation")
 
     @app.middleware("http")
-    async def authenticate(request, call_next):
+    async def authenticate(request: Any, call_next: Any) -> Any:
         content_length = request.headers.get("content-length")
         if content_length and content_length.isdigit() and int(content_length) > MAX_UPLOAD_BYTES:
             return JSONResponse(status_code=413, content={"detail": "request exceeds 25 MB"})
@@ -133,15 +133,15 @@ def create_app(service: Any = None):
         return response
 
     @app.get("/api/v1/health")
-    async def health():
+    async def health() -> Any:
         return {"status": "ok", "service": "farm-twin"}
 
     @app.get("/health", include_in_schema=False)
-    async def root_health():
+    async def root_health() -> Any:
         return {"status": "ok", "service": "farm-twin"}
 
     @app.get("/ready", include_in_schema=False)
-    async def ready():
+    async def ready() -> Any:
         from sqlalchemy import create_engine, text
         from dotenv import dotenv_values
         from farm_twin.core.config import Settings
@@ -162,7 +162,7 @@ def create_app(service: Any = None):
             return bool((os.environ.get(name) or local_env.get(name) or "").strip())
 
         imd_path = os.environ.get("IMD_DATA_DIR") or local_env.get("IMD_DATA_DIR", "./data/imd")
-        imd_ready = os.path.isdir(imd_path) and any(
+        imd_ready = bool(imd_path) and os.path.isdir(imd_path or '') and any(
             entry.is_file() and entry.name.lower() != "readme.md" for entry in os.scandir(imd_path)
         )
         providers = {
@@ -191,7 +191,7 @@ def create_app(service: Any = None):
         }
 
     @app.post("/api/v1/auth/demo-login", include_in_schema=False)
-    async def demo_login(payload: dict[str, Any]):
+    async def demo_login(payload: dict[str, Any]) -> Any:
         if service is None or not hasattr(service, "login_demo"):
             raise HTTPException(503, "demo authentication is not configured")
         identity = await asyncio.to_thread(service.login_demo, str(payload.get("username", "")), str(payload.get("password", "")))
@@ -199,7 +199,7 @@ def create_app(service: Any = None):
             raise HTTPException(401, "invalid demo credentials")
         return identity
 
-    async def forwarded(request: Request):
+    async def forwarded(request: Request) -> Any:
         payload = None
         if request.method in {"POST", "PUT", "PATCH"}:
             try:
@@ -210,6 +210,14 @@ def create_app(service: Any = None):
         return await dispatch(request, operation, payload)
 
     routes = [
+        ("/api/v1/research/datasets", "research_import", ["POST"]),
+        ("/api/v1/research/snapshots", "research_snapshot", ["POST"]),
+        ("/api/v1/research/executions", "research_execution", ["POST"]),
+        ("/api/v1/research/executions/{execution_id}/cancel", "research_cancel", ["POST"]),
+        ("/api/v1/research/executions/{execution_id}/resume", "research_resume", ["POST"]),
+        ("/api/v1/research/executions/{execution_id}", "research_execution_status", ["GET"]),
+        ("/api/v1/research/runs", "research_submit", ["POST"]),
+        ("/api/v1/research/runs/{job_id}", "research_status", ["GET"]),
         ("/api/v1/properties", "properties_list", ["GET"]),
         ("/api/v1/properties", "properties_create", ["POST"]),
         ("/api/v1/properties/{property_id}/plots", "plots_list", ["GET"]),
@@ -266,7 +274,7 @@ def create_app(service: Any = None):
         )
 
     @app.post("/api/v1/coach/today")
-    async def coach_today(request: Request, payload: dict[str, Any]):
+    async def coach_today(request: Request, payload: dict[str, Any]) -> Any:
         await authorize(request, "coach_today", {})
         if service is None or not hasattr(service, "coach_today"):
             raise HTTPException(503, "coach Today service is not configured")
@@ -276,7 +284,7 @@ def create_app(service: Any = None):
         return result.model_dump(mode="json") if hasattr(result, "model_dump") else result
 
     @app.post("/api/v1/agent/chat")
-    async def agent_chat(request: Request, payload: dict[str, Any]):
+    async def agent_chat(request: Request, payload: dict[str, Any]) -> Any:
         from fastapi.responses import StreamingResponse
 
         await authorize(request, "agent_chat", {})
@@ -286,7 +294,7 @@ def create_app(service: Any = None):
         if hasattr(events, "__await__"):
             events = await events
 
-        async def event_stream():
+        async def event_stream() -> Any:
             async for event in events:
                 event_type = str(event.get("type", "message")) if isinstance(event, dict) else "message"
                 yield f"event: {event_type}\ndata: {json.dumps(event, default=str)}\n\n"
@@ -298,7 +306,7 @@ def create_app(service: Any = None):
         request: Request,
         payload: dict[str, Any],
         idempotency_key: str | None = Header(default=None),
-    ):
+    ) -> Any:
         if service is None or not hasattr(service, "submit_simulation"):
             raise HTTPException(503, "simulation service unavailable")
         if not idempotency_key:
@@ -317,7 +325,7 @@ def create_app(service: Any = None):
             raise
 
     @app.post("/api/v1/uploads/soil-report", status_code=202)
-    async def soil_upload(request: Request, file: UploadFile = File(...)):
+    async def soil_upload(request: Request, file: UploadFile = File(...)) -> Any:
         if file.content_type not in {"application/pdf", "text/csv", "text/plain"}:
             raise HTTPException(415, "unsupported content type")
         data = await file.read(MAX_UPLOAD_BYTES + 1)
@@ -361,7 +369,7 @@ def create_app(service: Any = None):
     }
 
     @app.post("/api/v1/uploads/documents", status_code=202)
-    async def upload_documents(request: Request, files: list[UploadFile] = File(...), metadata: str = Form(...)):
+    async def upload_documents(request: Request, files: list[UploadFile] = File(...), metadata: str = Form(...)) -> Any:
         if service is None or not hasattr(service, "store_documents"):
             raise HTTPException(503, "durable document storage is not configured")
         try:
@@ -422,7 +430,7 @@ def create_app(service: Any = None):
         return {"documents": documents, "must_show": "Files are stored as IMPORTED; parser and validation review are pending."}
 
     @app.get("/api/v1/properties/{property_id}/documents")
-    async def property_documents(request: Request, property_id: str):
+    async def property_documents(request: Request, property_id: str) -> Any:
         await authorize(request, "documents_list", {"property_id": property_id})
         if service is None or not hasattr(service, "list_property_documents"):
             raise HTTPException(503, "durable document storage is not configured")
@@ -430,36 +438,38 @@ def create_app(service: Any = None):
         return {"documents": records}
 
     @app.post("/api/v1/documents/{document_id}/parse")
-    async def parse_document(request: Request, document_id: str):
+    async def parse_document(request: Request, document_id: str) -> Any:
         await authorize(request, "document_review", {})
         if service is None or not hasattr(service, "parse_stored_document"):
             raise HTTPException(503, "category parser is not configured")
         try:
             return await asyncio.to_thread(service.parse_stored_document, document_id, request.state.principal)
         except Exception as exc:
-            if getattr(exc, "status_code", None) is not None:
-                raise HTTPException(int(exc.status_code), str(exc)) from exc
+            status_code = getattr(exc, "status_code", None)
+            if status_code is not None:
+                raise HTTPException(int(status_code), str(exc)) from exc
             raise
 
     @app.post("/api/v1/documents/{document_id}/confirm")
-    async def confirm_document(request: Request, document_id: str, payload: dict[str, Any]):
+    async def confirm_document(request: Request, document_id: str, payload: dict[str, Any]) -> Any:
         await authorize(request, "document_review", {})
         if service is None or not hasattr(service, "confirm_stored_document"):
             raise HTTPException(503, "document review is not configured")
         try:
             return await asyncio.to_thread(service.confirm_stored_document, document_id, payload, request.state.principal)
         except Exception as exc:
-            if getattr(exc, "status_code", None) is not None:
-                raise HTTPException(int(exc.status_code), str(exc)) from exc
+            status_code = getattr(exc, "status_code", None)
+            if status_code is not None:
+                raise HTTPException(int(status_code), str(exc)) from exc
             raise
 
     @app.delete("/api/v1/documents/{document_id}")
-    async def delete_document(request: Request, document_id: str):
+    async def delete_document(request: Request, document_id: str) -> Any:
         await authorize(request, "document_delete", {})
         return await dispatch(request, "document_delete", {"document_id": document_id})
 
     @app.post("/api/v1/privacy/consent")
-    async def privacy_consent(request: Request, payload: dict[str, Any]):
+    async def privacy_consent(request: Request, payload: dict[str, Any]) -> Any:
         await authorize(request, "privacy_consent", {})
         purpose = str(payload.get("purpose", "")).strip()
         granted = payload.get("granted")
@@ -468,12 +478,12 @@ def create_app(service: Any = None):
         return await asyncio.to_thread(service.record_privacy_consent, request.state.principal["sub"], purpose=purpose, granted=granted)
 
     @app.get("/api/v1/privacy/export")
-    async def privacy_export(request: Request):
+    async def privacy_export(request: Request) -> Any:
         await authorize(request, "privacy_export", {})
         return await asyncio.to_thread(service.privacy_export, request.state.principal["sub"])
 
     @app.delete("/api/v1/privacy/data")
-    async def privacy_delete(request: Request):
+    async def privacy_delete(request: Request) -> Any:
         await authorize(request, "privacy_delete", {})
         return await asyncio.to_thread(service.privacy_delete, request.state.principal["sub"])
 

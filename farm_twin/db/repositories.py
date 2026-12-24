@@ -16,7 +16,7 @@ from __future__ import annotations
 from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Any, Generic, TypeVar
+from typing import Any
 
 from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
@@ -25,16 +25,18 @@ from uuid import UUID
 
 from farm_twin.core.provenance import ValueSource
 
-T = TypeVar("T")
 
 
-class Repository(Generic[T]):
+class Repository:
     """Small typed base; domain mapping stays at the repository boundary."""
 
-    def __init__(self, session: Session, model: type[T] | None = None) -> None:
-        self.session, self.model = session, model  # type: ignore[assignment]
+    def __init__(self, session: Session, model: type[Any] | None = None) -> None:
+        if model is None:
+            raise ValueError("an ORM model is required")
+        self.session = session
+        self.model: type[Any] = model
 
-    def get(self, identifier: Any) -> T | None:
+    def get(self, identifier: Any) -> Any:
         row = self.session.get(self.model, identifier)
         if row is None:
             return None
@@ -42,9 +44,9 @@ class Repository(Generic[T]):
         if mapper is not None:
             return mapper(row)
         # Generic repositories expose detached values, never a live ORM object.
-        return {column.key: getattr(row, column.key) for column in self.model.__table__.columns}  # type: ignore[return-value]
+        return {column.key: getattr(row, column.key) for column in self.model.__table__.columns}
 
-    def add(self, entity: T) -> T:
+    def add(self, entity: Any) -> Any:
         self.session.add(entity)
         self.session.flush()
         return entity
@@ -266,7 +268,7 @@ class InterventionRepo(Repository):
         from farm_twin.domain.interventions import Intervention
         from pydantic import TypeAdapter
 
-        validated = TypeAdapter(Intervention).validate_python(values)
+        validated: Any = TypeAdapter(Intervention).validate_python(values)
         data = validated.model_dump(mode="json")
         identifier = uuid4()
         row = self.model(id=identifier, plot_id=_uuid(validated.plot_id) if validated.plot_id else None,
@@ -467,7 +469,7 @@ class StateDeltaRepo(Repository):
             cursor = self.session.get(self.model, cursor.parent_state_id)
         if not chain or not chain[-1].is_snapshot:
             raise KeyError(f"state {state_id} or its snapshot ancestor is missing")
-        payload = chain[-1].delta.get("$snapshot")
+        payload: dict[str, Any] = chain[-1].delta.get("$snapshot")
         if not isinstance(payload, dict):
             raise ValueError("stored snapshot payload is malformed")
         for row in reversed(chain[:-1]):
@@ -507,6 +509,12 @@ class StateDeltaRepo(Repository):
 
 
 class AuditRepo(Repository):
+    def __init__(self, session: Session, model: type[Any] | None = None) -> None:
+        if model is None:
+            from farm_twin.db.models import AuditLogORM
+            model = AuditLogORM
+        super().__init__(session, model)
+
     def append(self, actor: str, action: str, entity: str, entity_id: str, before: dict[str, Any] | None,
                after: dict[str, Any] | None, model: type[Any] | None = None) -> None:
         if model is None:
@@ -582,7 +590,7 @@ class ObservationRepo:
             return 0
         statement = insert(self.model).values(rows).on_conflict_do_nothing()
         result = self.session.execute(statement)
-        return int(result.rowcount or 0)
+        return int(getattr(result, "rowcount", 0) or 0)
 
     def latest(self, plot_id: str, variable: str, depth_top_m: float | None = None) -> Any | None:
         stmt = select(self.model).where(self.model.plot_id == _uuid(plot_id), self.model.variable == variable)
@@ -595,17 +603,16 @@ class ObservationRepo:
     def _domain_value(row: Any) -> Any:
         from farm_twin.core.provenance import imported, measured
 
-        factory = measured if row.source == ValueSource.MEASURED.value else imported
         return {
-            "value": factory(
+            "value": measured(
                 row.value,
                 row.unit,
                 method=row.method or "unspecified",
                 dataset_id=str(row.dataset_id) if row.dataset_id else None,
                 observed_at=row.observed_at,
             )
-            if factory is measured
-            else factory(
+            if row.source == ValueSource.MEASURED.value
+            else imported(
                 row.value,
                 row.unit,
                 method=row.method or "provider-import",

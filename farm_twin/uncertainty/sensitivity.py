@@ -7,6 +7,8 @@ TESTS: Ishigami function: analytic S1 = (0.314, 0.442, 0), ST = (0.558, 0.442, 0
 """
 
 from __future__ import annotations
+from typing import Any
+from numpy.typing import NDArray
 
 from dataclasses import dataclass
 from typing import Callable
@@ -15,13 +17,13 @@ import numpy as np
 
 @dataclass(frozen=True)
 class SobolResult:
-    first_order: np.ndarray
-    total_order: np.ndarray
+    first_order: NDArray[Any]
+    total_order: NDArray[Any]
     variance: float
     evaluations: int
 
 
-def saltelli_samples(bounds: np.ndarray, n: int, rng: np.random.Generator) -> tuple[np.ndarray, np.ndarray]:
+def saltelli_samples(bounds: NDArray[Any], n: int, rng: np.random.Generator) -> tuple[NDArray[Any], NDArray[Any]]:
     b = np.asarray(bounds, float)
     if b.ndim != 2 or b.shape[1] != 2 or np.any(b[:, 1] <= b[:, 0]) or n < 2:
         raise ValueError("invalid bounds or sample size")
@@ -33,7 +35,7 @@ def saltelli_samples(bounds: np.ndarray, n: int, rng: np.random.Generator) -> tu
 
 
 def sobol_jansen(
-    function: Callable[[np.ndarray], float], bounds: np.ndarray, n: int, rng: np.random.Generator
+    function: Callable[[NDArray[Any]], float], bounds: NDArray[Any], n: int, rng: np.random.Generator
 ) -> SobolResult:
     a, b = saltelli_samples(bounds, n, rng)
     ya = np.asarray([function(x) for x in a])
@@ -53,6 +55,6 @@ def sobol_jansen(
     return SobolResult(s1, st, variance, n * (2 * d + 2))
 
 
-def ishigami(x: np.ndarray, a: float = 7.0, b: float = 0.1) -> float:
+def ishigami(x: NDArray[Any], a: float = 7.0, b: float = 0.1) -> float:
     v = np.asarray(x, float)
     return float(np.sin(v[0]) + a * np.sin(v[1]) ** 2 + b * v[2] ** 4 * np.sin(v[0]))

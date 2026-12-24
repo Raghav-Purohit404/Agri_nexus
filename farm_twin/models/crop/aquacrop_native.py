@@ -32,16 +32,18 @@ KNOWN LIMITS TO PRINT IN EVERY REPORT: water-driven growth (no explicit light/N/
 from __future__ import annotations
 
 from datetime import date
+import math
 from typing import Any
 
 import pandas as pd
 from pydantic import BaseModel, Field
 
-from farm_twin.models.crop.canopy import cc_growth, cc_curve
+from farm_twin.models.crop.canopy import cc_stressed_growth, cc_curve
 from farm_twin.models.crop.phenology_roots import growing_degree_days, potential_root_depth, actual_root_depth, stage_of
-from farm_twin.models.crop.stress import cold_transpiration_stress, water_stress
+from farm_twin.models.crop.stress import cold_transpiration_stress, effective_depletion_fraction, water_stress
 from farm_twin.models.crop.transpiration_biomass_hi import (
     find_higc,
+    aged_crop_coefficient,
     find_hi_linear,
     co2_productivity_factor,
     harvest_index_reference,
@@ -49,7 +51,31 @@ from farm_twin.models.crop.transpiration_biomass_hi import (
     biomass_increment,
     yield_t_ha,
 )
-from farm_twin.models.soil.water_balance import DailyForcing, LayeredWaterBalance, WaterColumn, root_zone_water
+from farm_twin.models.soil.water_balance import (
+    DailyForcing, LayeredWaterBalance, WaterColumn, WaterLayer, canopy_evaporation_potential,
+    curve_number_runoff, root_zone_water,
+)
+
+
+def reference_smt_depth(layers: list[WaterLayer], root_depth_m: float, cn_depth_m: float = 0.3) -> float:
+    """Reproduce the pinned reference's coarse-compartment boundary convention.
+
+    OSPy 3.1.2 clips its compartment bottom at the curve-number depth in
+    rainfall partitioning. At that exact depth its root-zone calculation counts
+    the entire intersecting compartment. This is a reference compatibility
+    convention and is not used by the physical soil-water balance.
+    """
+    if abs(root_depth_m - cn_depth_m) < 1e-9:
+        return next((layer.bottom_m for layer in layers if layer.bottom_m >= cn_depth_m), root_depth_m)
+    return root_depth_m
+
+
+def irrigation_depletion(
+    depletion_mm: float, previous_tr_pot: float, previous_es_pot: float,
+    rain_mm: float, runoff_mm: float, above_fc_mm: float,
+) -> float:
+    """Estimate end-of-day depletion for the reference SMT irrigation decision."""
+    return depletion_mm + previous_tr_pot + previous_es_pot - rain_mm + runoff_mm - above_fc_mm
 
 
 class SeasonSummary(BaseModel):
@@ -83,6 +109,7 @@ def run_season(
     area_m2: float = 1.0,
     elevation_m: float = 0.0,
     water_balance: LayeredWaterBalance | None = None,
+    simulate_fallow: bool = False,
 ) -> CropRunResult:
     """Run the L1 daily crop/water loop from explicit parameters and initial soil water.
 
@@ -100,11 +127,11 @@ def run_season(
     if "date" not in data:
         data["date"] = data.index
     data["date"] = pd.to_datetime(data["date"]).dt.date
-    data = data[data["date"] >= planting_date].copy()
+    data = data.sort_values("date").copy()
     if data.empty:
         raise ValueError("weather has no records on or after planting")
 
-    def param(key, default=None):
+    def param(key: str, default: Any = None) -> Any:
         val = p.get(key)
         return default if val is None else val
 
@@ -144,13 +171,26 @@ def run_season(
         )
     model = water_balance or LayeredWaterBalance()
     column = initial_water.model_copy(deep=True)
-    cc = biomass = biomass_nostress = irrigation_sum = tr_sum = 0.0
+    cc = peak_cc = biomass = biomass_nostress = irrigation_sum = tr_sum = 0.0
     root_depth = zmin
     previous_potential = zmin
     daily = []
     season_cap = float(policy.get("season_cap_mm", float("inf")))
-    max_depth = float(policy.get("max_depth_mm", float("inf")))
+    # AquaCrop-OSPy 3.1.2 defaults MaxIrr to 25 mm per day for SMT.
+    max_depth = float(policy.get("max_depth_mm", 25.0 if policy.get("mode") in {"SOIL_MOISTURE_THRESHOLD", "SMT"} else float("inf")))
     gdd_cumulative = 0.0
+    previous_tr_pot = previous_es_pot = 0.0
+    # By default initial water describes planting day, matching the reference's
+    # offseason reset. Opt in to a continuous preplant soil simulation.
+    if simulate_fallow:
+        for _, row in data[data["date"] < planting_date].iterrows():
+            column, _ = model.step(column, DailyForcing(
+                rain_mm=max(0.0, float(row.rain_mm)), et0_mm=max(0.0, float(row.et0_mm)),
+                curve_number=float(policy.get("curve_number", 75)),
+            ))
+    data = data[data["date"] >= planting_date]
+    if data.empty:
+        raise ValueError("weather has no records on or after planting")
     for _, row in data.iterrows():
         crop_active = row.date >= planting_date
         dap = (row.date - planting_date).days + 1 if crop_active else 0
@@ -181,9 +221,9 @@ def run_season(
             # AquaCrop rounds the active root depth to centimetres before its
             # depletion/stress calculation and soil extraction.
             rz = root_zone_water(column.layers, round(root_depth, 2))
-            dr_frac = min(1, max(0, rz.depletion_mm / max(rz.taw_mm, 1e-9)))
+            stress_fraction = effective_depletion_fraction(column.layers, round(root_depth, 2), zmin)
             ks_exp = water_stress(
-                dr_frac,
+                stress_fraction,
                 float(param("p_up1", 0.2)),
                 float(param("p_lo1", 0.65)),
                 float(param("fshape_w1", 5)),
@@ -191,7 +231,7 @@ def run_season(
                 adjust_p_for_et0=bool(param("ETadj", 0)),
             )
             ks_sto = water_stress(
-                dr_frac,
+                stress_fraction,
                 float(param("p_up2", 0.65)),
                 float(param("p_lo2", 1)),
                 float(param("fshape_w2", 2.5)),
@@ -210,9 +250,19 @@ def run_season(
         if not crop_active or time_adj < emergence:
             cc = 0.0
         elif time_adj < senescence:
-            cc = cc_growth(time_adj - emergence, cc0, ccx, cgc, cc, ks_exp)
+            development_end = round(hi_start + flowering / 2) if determinant else senescence
+            if cc <= cc0:
+                cc = cc0 if cc == 0 else min(ccx, cc0 * math.exp(cgc))
+            elif time_adj < development_end:
+                cc = cc_stressed_growth(cc, cc0, ccx, cgc, ks_exp, time_adj, development_end)
         else:
-            cc = cc_curve(time_adj, cc0, ccx, cgc, senescence, cdc, ccx)
+            if peak_cc > 0:
+                adjusted_cdc = cdc * (peak_cc + 2.29) / (ccx + 2.29)
+                cc = cc_curve(time_adj, min(cc0, peak_cc), peak_cc, cgc, senescence, adjusted_cdc, peak_cc)
+            else:
+                cc = 0.0
+        if time_adj < senescence:
+            peak_cc = max(peak_cc, cc)
         ks_cold = (
             cold_transpiration_stress(
                 gdd, float(param("GDD_lo", 0)), float(param("GDD_up", 14))
@@ -220,18 +270,42 @@ def run_season(
             if crop_active and int(param("TrColdStress", 0)) == 1
             else 1.0
         )
-        tr_pot = transpiration_potential(float(param("Kcb", 1.1)), cc, et0, ks_cold) if crop_active else 0.0
+        derived_max = (
+            round(emergence + math.log((0.25 * ccx * ccx / cc0) / (ccx - 0.98 * ccx)) / cgc)
+            if cc0 > 0 and ccx > 0 and cgc > 0 else maturity
+        )
+        max_canopy = float(param("MaxCanopy", param("MaxCanopyCD", derived_max)))
+        age_days = max(0.0, dap - max_canopy)
+        kcb = aged_crop_coefficient(float(param("Kcb", 1.1)), float(param("fage", 0)), age_days, peak_cc, co2_ppm)
+        tr_pot = (
+            transpiration_potential(kcb, cc, et0, ks_cold, peak_cover=peak_cc,
+                                    decline_exponent=float(param("a_Tr", 1)))
+            if crop_active else 0.0
+        )
         gross = 0.0
         mode = policy.get("mode", "RAINFED")
         if crop_active and mode == "FIXED_SCHEDULE":
             gross = float(policy.get("schedule_mm", {}).get(str(row.date), 0))
-        elif (
-            crop_active
-            and mode == "SOIL_MOISTURE_THRESHOLD"
-            and rz.taw_mm > 0
-            and dr_frac > 1 - float(policy.get("smt_pct_taw", 70)) / 100
-        ):
-            gross = min(max_depth, max(0, rz.depletion_mm)) / float(policy.get("application_efficiency", 1))
+        elif crop_active and mode in {"SOIL_MOISTURE_THRESHOLD", "SMT"} and rz.taw_mm > 0:
+            irrigation_zone = root_zone_water(column.layers, reference_smt_depth(column.layers, round(root_depth, 2)))
+            top = root_zone_water(column.layers, 0.3)
+            wetness = min(1.0, max(0.0, 1 - top.depletion_mm / max(top.taw_mm, 1e-9)))
+            runoff, _ = curve_number_runoff(rain, float(policy.get("curve_number", 75)), wetness)
+            planned = irrigation_depletion(irrigation_zone.depletion_mm, previous_tr_pot, previous_es_pot,
+                                           rain, runoff, max(0.0, -irrigation_zone.depletion_mm))
+            threshold = policy.get("smt_pct_taw", 70)
+            if isinstance(threshold, (tuple, list)):
+                if len(threshold) != 4:
+                    raise ValueError("SMT requires four stage thresholds")
+                stage_index = 0 if time_adj < max_rooting else 1 if time_adj < hi_start else 2 if time_adj < senescence else 3
+                threshold = threshold[stage_index]
+            if not 0 <= float(threshold) <= 100:
+                raise ValueError("SMT must be between 0 and 100 percent")
+            efficiency = float(policy.get("application_efficiency", 1))
+            if not 0 < efficiency <= 1:
+                raise ValueError("application efficiency must be in (0, 1]")
+            if planned / irrigation_zone.taw_mm > 1 - float(threshold) / 100:
+                gross = min(max_depth, max(0.0, planned) / efficiency)
         gross = min(gross, max(0, season_cap - irrigation_sum))
         forcing = DailyForcing(
             rain_mm=rain,
@@ -239,11 +313,16 @@ def run_season(
             irrigation_gross_mm=gross,
             irrigation_efficiency=float(policy.get("application_efficiency", 1)),
             crop_transpiration_demand_mm=tr_pot * ks_sto,
+            root_depth_m=round(root_depth, 2),
             canopy_cover=cc,
+            evaporation_potential_mm=canopy_evaporation_potential(cc, et0, peak_cover=peak_cc,
+                                                                  senescing=time_adj > senescence),
             curve_number=float(policy.get("curve_number", 75)),
             new_crop_season=crop_active and dap == 1,
         )
         column, flux = model.step(column, forcing)
+        previous_tr_pot = tr_pot
+        previous_es_pot = forcing.evaporation_potential_mm or 0.0
         irrigation_sum += flux.irrigation_net_mm
         tr_sum += flux.transpiration_mm
         hi_t = time_adj - hi_start - 1

@@ -17,19 +17,20 @@ TESTS: synthetic bands -> NDVI/EVI exact; cloud mask drops SCL 9; sub-pixel plot
 """
 
 from __future__ import annotations
+from numpy.typing import NDArray
 
 from typing import Any
 
 import numpy as np
 
 
-def cloud_mask(scl: np.ndarray, keep_classes: set[int] | None = None) -> np.ndarray:
+def cloud_mask(scl: NDArray[Any], keep_classes: set[int] | None = None) -> NDArray[Any]:
     return np.isin(scl, list(keep_classes or {4, 5, 6}))
 
 
 def indices(
-    b02: np.ndarray, b03: np.ndarray, b04: np.ndarray, b08: np.ndarray, b11: np.ndarray
-) -> dict[str, np.ndarray]:
+    b02: NDArray[Any], b03: NDArray[Any], b04: NDArray[Any], b08: NDArray[Any], b11: NDArray[Any]
+) -> dict[str, NDArray[Any]]:
     ndvi = (b08 - b04) / np.where(np.abs(b08 + b04) > 1e-12, b08 + b04, np.nan)
     evi = (
         2.5
@@ -43,13 +44,13 @@ def indices(
 
 
 def scale_reflectance(
-    dn: np.ndarray, *, quantification_value: float = 10000, boa_add_offset: float | None = None
-) -> np.ndarray:
+    dn: NDArray[Any], *, quantification_value: float = 10000, boa_add_offset: float | None = None
+) -> NDArray[Any]:
     offset = boa_add_offset or 0
     return (dn.astype(float) + offset) / quantification_value
 
 
-def plot_stats(values: np.ndarray, pixel_geometries: list[Any], polygon: Any) -> dict[str, Any]:
+def plot_stats(values: NDArray[Any], pixel_geometries: list[Any], polygon: Any) -> dict[str, Any]:
     weights = np.array([g.intersection(polygon).area / g.area for g in pixel_geometries], dtype=float)
     inside = weights > 0
     pure = int(np.sum(weights >= 0.95))
@@ -73,7 +74,7 @@ def plot_stats(values: np.ndarray, pixel_geometries: list[Any], polygon: Any) ->
     }
 
 
-def fcover_from_ndvi(ndvi: float | np.ndarray, ndvi_soil: float = 0.15, ndvi_veg: float = 0.85) -> float | np.ndarray:
+def fcover_from_ndvi(ndvi: float | NDArray[Any], ndvi_soil: float = 0.15, ndvi_veg: float = 0.85) -> float | NDArray[Any]:
     if ndvi_veg <= ndvi_soil:
         raise ValueError("ndvi_veg must exceed ndvi_soil")
     result = np.clip((np.asarray(ndvi) - ndvi_soil) / (ndvi_veg - ndvi_soil), 0, 1) ** 2
@@ -83,7 +84,7 @@ def fcover_from_ndvi(ndvi: float | np.ndarray, ndvi_soil: float = 0.15, ndvi_veg
 def search_scenes(provider: Any, polygon: Any, t0: Any, t1: Any, max_cloud: float = 60) -> list[Any]:
     if provider is None:
         raise RuntimeError("Sentinel provider is unavailable; no scenes were fabricated")
-    return provider.search(polygon, t0, t1, max_cloud=max_cloud)
+    return list(provider.search(polygon, t0, t1, max_cloud=max_cloud))
 
 
 def mixed_pixel_observation_hook(stats: dict[str, Any], base_sigma: float = 0.05) -> dict[str, Any]:

@@ -6,6 +6,7 @@ UX RULES: every number shows unit + uncertainty band + provenance badge; MISSING
 """
 
 from __future__ import annotations
+from typing import Any
 
 PAGES = (
     "Onboarding",
@@ -38,7 +39,7 @@ def run_ui(api_base_url: str = "http://localhost:8000/api/v1") -> None:
     client = APIClient(api_base_url, os.environ.get("FARM_TWIN_API_TOKEN"))
     st.title("Farm Digital Twin" if language == "English" else "फार्म डिजिटल ट्विन")
 
-    def request(method: str, path: str, *, payload=None, files=None, idempotency_key=None):
+    def request(method: str, path: str, *, payload: Any = None, files: Any = None, idempotency_key: str | None = None) -> Any:
         try:
             if method == "GET":
                 return client.get(path)
@@ -51,7 +52,7 @@ def run_ui(api_base_url: str = "http://localhost:8000/api/v1") -> None:
             st.error(f"API request unavailable: {exc}")
             return None
 
-    def show_quantified(item):
+    def show_quantified(item: Any) -> None:
         if item is None or item.get("value") is None:
             st.warning("MISSING — data gap; no numeric value is assumed.")
             return

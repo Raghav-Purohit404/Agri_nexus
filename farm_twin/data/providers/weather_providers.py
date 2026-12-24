@@ -76,7 +76,7 @@ class OpenMeteoProvider:
         dataset_id = hashlib.sha256(json.dumps(payload, sort_keys=True, default=str).encode()).hexdigest()
         times = daily.get("time", [])
         rows = []
-        provenance = {}
+        provenance: dict[str, list[Any]] = {}
         names = {
             "temperature_2m_max": "tmax_c",
             "temperature_2m_min": "tmin_c",
@@ -86,7 +86,7 @@ class OpenMeteoProvider:
             "relative_humidity_2m_mean": "rh_mean_pct",
         }
         for i, stamp in enumerate(times):
-            row = {"date": date.fromisoformat(stamp)}
+            row: dict[str, Any] = {"date": date.fromisoformat(stamp)}
             for source, name in names.items():
                 vals = daily.get(source)
                 value = vals[i] if vals and i < len(vals) else None
@@ -191,7 +191,7 @@ class NasaPowerProvider:
         block = payload.get("properties", {}).get("parameter", {})
         units = payload.get("parameters", {})
         rows_by_day: dict[str, dict[str, Any]] = {}
-        prov = {}
+        prov: dict[str, list[Any]] = {}
         for key, name in self.parameters.items():
             series = block.get(key, {})
             unit = (units.get(key) or {}).get("units")

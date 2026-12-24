@@ -1,0 +1,28 @@
+{
+  "publisher": "Directorate of Economics & Statistics / Ministry of Agriculture and Farmers Welfare, Government of India",
+  "accessed_via": "https://indiasets.org/datasets/ds_ogd_india_district_crop_apy/",
+  "upstream_catalog": "https://data.gov.in/catalog/district-wise-season-wise-crop-production-statistics-0",
+  "coverage_reported_by_mirror": "1997-2021",
+  "record_count": 345375,
+  "column_names": [
+    "state_raw",
+    "state_name",
+    "state_iso_code",
+    "state_lgd_code",
+    "district_raw",
+    "crop",
+    "crop_year",
+    "season",
+    "area",
+    "area_unit",
+    "production",
+    "production_unit",
+    "yield_per_unit",
+    "year",
+    "geo_vintage"
+  ],
+  "file_sha256": "7c646ff0cdca7f4d3b13e9f96cc34c6522c4293788753c59255c31b2c4b2e244",
+  "licence": "Government Open Data License - India (upstream record)",
+  "caveat": "A third-party normalized mirror of district administrative statistics. Verify against the OGD publisher before scientific use. District/season aggregate, never a plot observation.",
+  "provenance": "IMPORTED, administrative aggregate"
+}

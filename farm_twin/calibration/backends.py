@@ -5,6 +5,7 @@ and identifiability diagnostics.
 """
 
 from __future__ import annotations
+from numpy.typing import NDArray
 
 import hashlib
 import json
@@ -71,7 +72,7 @@ def _make_meta(obs_sets: list[ObservationSet], priors: dict[str, Any], tag: str)
     )
 
 
-def _summarize_draws(draws: np.ndarray, names: Sequence[str]) -> dict[str, dict[str, float]]:
+def _summarize_draws(draws: NDArray[Any], names: Sequence[str]) -> dict[str, dict[str, float]]:
     summaries: dict[str, dict[str, float]] = {}
     for idx, name in enumerate(names):
         col = draws[:, idx]

@@ -295,6 +295,7 @@ def run_benchmark(n_scenarios: int = 50, seed: int = 181) -> dict[str, Any]:
     baseline_crps_values: list[float] = []
     candidate_coverage: list[bool] = []
     heldout_in_range: list[bool] = []
+    excluded_years: list[int] = []
     emulator_prediction_seconds = 0.0
 
     for fold_idx, fold in enumerate(folds):
@@ -313,7 +314,13 @@ def run_benchmark(n_scenarios: int = 50, seed: int = 181) -> dict[str, Any]:
         if not len(y_test) or not len(y_cal):
             raise RuntimeError(f"year block missing from outcomes: calibration={calibration_year}, heldout={heldout_year}")
         is_in_range = emulator.in_range(x_test)
-        heldout_in_range.extend([is_in_range] * len(y_test))
+        in_range = np.asarray([emulator.in_range(row) for row in x_test], dtype=bool)
+        heldout_in_range.extend(in_range.tolist())
+        excluded = int((~in_range).sum())
+        x_test, y_test = x_test[in_range], y_test[in_range]
+        if not len(y_test):
+            excluded_years.append(heldout_year)
+            continue
         prediction_start = perf_counter()
         predicted, (lower, upper) = emulator.predict(x_test)
         emulator_prediction_seconds += perf_counter() - prediction_start
@@ -360,10 +367,13 @@ def run_benchmark(n_scenarios: int = 50, seed: int = 181) -> dict[str, Any]:
             "baseline_crps_t_ha": float(np.mean(base_scores)),
             "candidate_interval_coverage90": float(np.mean((y_test >= lower) & (y_test <= upper))),
             "heldout_scenarios": len(y_test),
+            "excluded_out_of_range": excluded,
             "heldout_in_range": is_in_range,
             "emulator_version_hash": emulator.version_hash,
         })
 
+    if not heldout_y:
+        raise RuntimeError("INSUFFICIENT_EVIDENCE: no in-range held-out cases")
     observed = np.asarray(heldout_y)
     baseline = np.asarray(baseline_predictions)
     candidate = np.asarray(candidate_predictions)
@@ -449,6 +459,7 @@ def run_benchmark(n_scenarios: int = 50, seed: int = 181) -> dict[str, Any]:
                           "multiplier_bootstraps": [seed + 1000 + idx for idx in range(len(folds))],
                           "year_block_ci": seed + 2},
         "heldout_in_range": input_range_gate, "heldout_coverage": coverage, "heldout_rmse_t_ha": candidate_rmse,
+        "excluded_out_of_range_years": excluded_years,
         "heldout_crps_t_ha": candidate_crps,
         "calibrated_multiplier_baseline": {
             "implementation": "least-squares f_hat = argmin_f sum((y - f * AquaCrop_generic)^2)",

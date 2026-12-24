@@ -22,6 +22,8 @@ TESTS: Uccle daily example; monotonicity (ET0 increases with Rs, u2, T); ET0 >= 
 """
 
 from __future__ import annotations
+from typing import Any
+from numpy.typing import NDArray
 
 import numpy as np
 import pandas as pd
@@ -30,15 +32,15 @@ import pandas as pd
 SIGMA = 4.903e-9
 
 
-def _sat_vapour_pressure(temp_c: np.ndarray) -> np.ndarray:
+def _sat_vapour_pressure(temp_c: NDArray[Any]) -> NDArray[Any]:
     return 0.6108 * np.exp(17.27 * temp_c / (temp_c + 237.3))
 
 
-def extraterrestrial_radiation(day_of_year: np.ndarray, latitude_rad: float) -> np.ndarray:
+def extraterrestrial_radiation(day_of_year: NDArray[Any], latitude_rad: float) -> NDArray[Any]:
     dr = 1 + 0.033 * np.cos(2 * np.pi * day_of_year / 365.0)
     delta = 0.409 * np.sin(2 * np.pi * day_of_year / 365.0 - 1.39)
     ws = np.arccos(np.clip(-np.tan(latitude_rad) * np.tan(delta), -1.0, 1.0))
-    return (
+    return np.asarray(
         (24 * 60 / np.pi)
         * 0.0820
         * dr

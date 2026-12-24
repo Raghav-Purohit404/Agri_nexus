@@ -1,9 +1,27 @@
 # RESUME_HERE
-last_completed_task: Item 14 non-HALO seams passed focused PostGIS/AquaCrop/EnKF tests; item 15 full run completed with 258 passed, 17 skipped, 3 xfailed; frontend 46 unit passes, build passed, Playwright 25 passed/1 expected skip.
-in_progress_task: None. Edition 1 handoff is PARTIAL; stack remains running.
-next_3_tasks: Review the blockers in docs/PENDING.md before starting P09; obtain real pilot inputs and continue coverage/type ratchets. HALO internals remain owner-only.
-blockers / needs-developer-decision: Coverage 70% vs 75%; full reference 100-season target fails at 200.26 s; 10-year x 50 x 5 and 10k actual prior-range simulation NOT RUN due missing ten-year weather and accepted parameter draws. D1 emulator NOT PROMOTED. No agronomic field-validation evidence.
-last_updated: 2026-12-13 23:57:44 +05:30
+last_completed_task: Native wheat reference corrections and non-HALO verification; see RESULT_W2A.md and docs/research/nonhalo_completion.md.
+in_progress_task: None. Independent field validation remains open.
+next_3_tasks: Review docs/research/nonhalo_completion.md; supply independent field data and provision deployment roles. HALO internals remain owner-only.
+historical blockers / needs-developer-decision: Coverage 70% vs 75%; full reference 100-season target fails at 200.26 s; 10-year x 50 x 5 and 10k actual prior-range simulation NOT RUN due missing ten-year weather and accepted parameter draws. D1 emulator NOT PROMOTED. No agronomic field-validation evidence.
+last_updated: 2026-12-22
+
+### Native crop and water-balance verification
+
+- Native Tunis wheat yield, SMT irrigation and daily canopy tests pass at their original tolerances without xfail markers.
+- Corrected canopy growth and aging, water-stress evaluation, rooted extraction, evaporation, drainage and predictive irrigation. The fixture derives tau from the pinned reference's Ksat formula. Reference boundary behavior is documented in RESULT_W2A.md.
+- Full Python suite against local PostGIS passed 360 tests with 17 HALO skips. Ruff passed and mypy passed for 245 source files. The initial full run needed a regenerated test index, after which the full rerun passed.
+- Native remains experimental. Independent field data, production provisioning and HALO owner work remain outstanding.
+
+### Non-HALO completion pass
+
+- Full Python suite passed 348 tests, with 17 HALO skips and 3 expected native
+  crop reference failures. Mypy passed for 245 files and Ruff passed.
+- Frontend passed 53 tests and the production build. Desktop and mobile
+  read-only browser checks passed.
+- Added persistent FT01–FT04 dispatch, role provisioning and lease fencing,
+  multi-day controller replay, settlement recourse, and residual promotion guards.
+- See docs/research/nonhalo_completion.md for remaining evidence and deployment
+  requirements. HALO internals remain owner-only.
 
 ### Item 10 — CI, real backup/restore and API latency sample (2026-12-13)
 - `tests/test_load_test_api.py`: 1 passed; Ruff passed; `.github/workflows/ci.yml` parsed as YAML; `docker compose config --quiet` and license audit passed. Hosted GitHub CI was NOT RUN.

@@ -1,0 +1,9 @@
+# Research architecture
+
+The FastAPI application retains its existing authentication and PostgreSQL job queue. `POST /api/v1/research/runs` submits a bounded synthetic study with an idempotency key. `GET /api/v1/research/runs/{job_id}` reads the owner-scoped job. The existing worker runs `research_run`. Research outputs are never published as farmer advice. The React research panel uses the same API client and locale selection as the planner.
+
+The separate local SQLite evidence vault is an append-only research prototype. It is not a replacement for the application's PostGIS database. `EventRevision` records observation and availability clocks, source, consent scope, provenance and revision identity. `snapshot` filters before resolving revisions and excludes outcomes and simulations. `replay` commits actions before calling the independent outcome function. The caller must isolate the outcome store and worker credentials in a real deployment. In-process callbacks provide a test boundary, not a production access-control boundary.
+
+`stage_fit` supplies a penalized discrete hazard with interval and right censoring. `heat`, `response` and `decisions` provide exposure, response survival and finite information trees. `irrigation` and `control` provide bounded physical accounts and exact toy schedules. `collective` and `recourse` implement integer-paise feasibility and bounded recourse. `stress`, `quantum_models`, `search` and `scenarios` implement local finite-space experiments. `evaluation` and `statistics` implement blocked scoring utilities. `artifacts` writes unique bundles. HALO remains owner-maintained and untouched.
+
+The command runner uses synthetic fixtures. Full field evaluation requires additional source data, preregistration and independent outcomes. No satellite imagery is required.

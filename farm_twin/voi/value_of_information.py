@@ -11,6 +11,8 @@ TESTS: EVPI = 0 when one decision dominates in all draws; EVSI <= EVPI; perfect-
 """
 
 from __future__ import annotations
+from typing import Any
+from numpy.typing import NDArray
 
 from dataclasses import dataclass
 import numpy as np
@@ -27,7 +29,7 @@ class VOIResult:
     roi: float
 
 
-def evpi(utilities: np.ndarray, probabilities: np.ndarray | None = None) -> float:
+def evpi(utilities: NDArray[Any], probabilities: NDArray[Any] | None = None) -> float:
     u = np.asarray(utilities, float)
     if u.ndim != 2 or not np.isfinite(u).all():
         raise ValueError("utilities must be finite [decision, parameter draw]")
@@ -38,11 +40,11 @@ def evpi(utilities: np.ndarray, probabilities: np.ndarray | None = None) -> floa
 
 
 def evsi(
-    utilities: np.ndarray,
-    measurement_by_draw: np.ndarray,
+    utilities: NDArray[Any],
+    measurement_by_draw: NDArray[Any],
     noise_sd: float,
     rng: np.random.Generator,
-    probabilities: np.ndarray | None = None,
+    probabilities: NDArray[Any] | None = None,
     replicates: int = 500,
 ) -> float:
     u = np.asarray(utilities, float)
@@ -69,12 +71,12 @@ def evsi(
 
 
 def value_of_information(
-    utilities: np.ndarray,
-    measurement_by_draw: np.ndarray,
+    utilities: NDArray[Any],
+    measurement_by_draw: NDArray[Any],
     noise_sd: float,
     cost: float,
     rng: np.random.Generator,
-    probabilities: np.ndarray | None = None,
+    probabilities: NDArray[Any] | None = None,
     replicates: int = 500,
 ) -> VOIResult:
     perfect = evpi(utilities, probabilities)

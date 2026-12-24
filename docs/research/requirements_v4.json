@@ -1,0 +1,158 @@
+[
+  {
+    "id": "SH01",
+    "subsystem": "shared",
+    "description": "Persistent synthetic heat only",
+    "previous_status": "PARTIAL",
+    "current_status": "PARTIAL",
+    "implementation_paths": [
+      "farm_twin/research/worker.py"
+    ],
+    "tests": [],
+    "reproduction_commands": [],
+    "evidence_paths": [
+      "docs/research/engineering_report_v4.md"
+    ],
+    "dependencies": [],
+    "remaining_blockers": [
+      "Persistent synthetic heat only"
+    ],
+    "acceptance_criteria": [
+      "See remaining work"
+    ]
+  },
+  {
+    "id": "CL01",
+    "subsystem": "climate",
+    "description": "Independent forecast vintages unavailable",
+    "previous_status": "PARTIAL",
+    "current_status": "IMPLEMENTED_UNVERIFIED",
+    "implementation_paths": [
+      "farm_twin/research/adaptive_climate.py"
+    ],
+    "tests": [],
+    "reproduction_commands": [],
+    "evidence_paths": [
+      "docs/research/engineering_report_v4.md"
+    ],
+    "dependencies": [],
+    "remaining_blockers": [
+      "Independent forecast vintages unavailable"
+    ],
+    "acceptance_criteria": [
+      "See remaining work"
+    ]
+  },
+  {
+    "id": "F201",
+    "subsystem": "FT02",
+    "description": "Finite-tree storage and shared history tests only",
+    "previous_status": "PARTIAL",
+    "current_status": "VERIFIED",
+    "implementation_paths": [
+      "farm_twin/research/multistage.py"
+    ],
+    "tests": [
+      "tests/test_multistage.py"
+    ],
+    "reproduction_commands": [
+      "python -m pytest -q tests/test_multistage.py"
+    ],
+    "evidence_paths": [
+      "docs/research/engineering_report_v4.md"
+    ],
+    "dependencies": [],
+    "remaining_blockers": [],
+    "acceptance_criteria": [
+      "Shared histories and storage balance pass numerical tests"
+    ]
+  },
+  {
+    "id": "F101",
+    "subsystem": "FT01",
+    "description": "Independent stage and response records missing",
+    "previous_status": "PARTIAL",
+    "current_status": "PARTIAL",
+    "implementation_paths": [
+      "farm_twin/research/heat_study.py"
+    ],
+    "tests": [],
+    "reproduction_commands": [],
+    "evidence_paths": [
+      "docs/research/engineering_report_v4.md"
+    ],
+    "dependencies": [],
+    "remaining_blockers": [
+      "Independent stage and response records missing"
+    ],
+    "acceptance_criteria": [
+      "See remaining work"
+    ]
+  },
+  {
+    "id": "F301",
+    "subsystem": "FT03",
+    "description": "Independent transactions missing",
+    "previous_status": "PARTIAL",
+    "current_status": "PARTIAL",
+    "implementation_paths": [
+      "farm_twin/research/fpo_milp.py"
+    ],
+    "tests": [],
+    "reproduction_commands": [],
+    "evidence_paths": [
+      "docs/research/engineering_report_v4.md"
+    ],
+    "dependencies": [],
+    "remaining_blockers": [
+      "Independent transactions missing"
+    ],
+    "acceptance_criteria": [
+      "See remaining work"
+    ]
+  },
+  {
+    "id": "F401",
+    "subsystem": "FT04",
+    "description": "Matched-budget evidence incomplete",
+    "previous_status": "PARTIAL",
+    "current_status": "PARTIAL",
+    "implementation_paths": [
+      "farm_twin/research/circuit_experiment.py"
+    ],
+    "tests": [],
+    "reproduction_commands": [],
+    "evidence_paths": [
+      "docs/research/engineering_report_v4.md"
+    ],
+    "dependencies": [],
+    "remaining_blockers": [
+      "Matched-budget evidence incomplete"
+    ],
+    "acceptance_criteria": [
+      "See remaining work"
+    ]
+  },
+  {
+    "id": "HA01",
+    "subsystem": "HALO",
+    "description": "Reserved for developer",
+    "previous_status": "PARTIAL",
+    "current_status": "RESERVED_HALO",
+    "implementation_paths": [
+      "farm_twin/halo"
+    ],
+    "tests": [],
+    "reproduction_commands": [],
+    "evidence_paths": [
+      "docs/research/engineering_report_v4.md"
+    ],
+    "dependencies": [],
+    "remaining_blockers": [
+      "Reserved for developer"
+    ],
+    "acceptance_criteria": [
+      "See remaining work"
+    ]
+  }
+]

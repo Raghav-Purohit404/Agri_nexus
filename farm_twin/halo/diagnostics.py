@@ -32,7 +32,10 @@ WHAT TO CODE:
 
 from __future__ import annotations
 
+import math
 from typing import TYPE_CHECKING, Any
+
+import numpy as np
 from numpy.typing import NDArray
 
 from farm_twin.halo.config import HaloConfig
@@ -70,8 +73,17 @@ def compute_sbc_ranks(
         NOTES:
             Stub implementation; requires neural model weights.
     """
-    # TODO(you): compute indicator sum of draws < truth
-    raise NotImplementedError("HALO:diagnostics.compute_sbc_ranks: see docstring")
+    draws = np.asarray(posterior_draws, dtype=float)
+    truth = np.asarray(ground_truth, dtype=float)
+    if draws.ndim != 3:
+        raise ValueError("posterior_draws must have shape (n_eval, n_draws, n_parameters)")
+    if truth.shape != (draws.shape[0], draws.shape[2]):
+        raise ValueError("ground_truth must have shape (n_eval, n_parameters)")
+    if draws.shape[1] < 1:
+        raise ValueError("posterior_draws must contain at least one draw per evaluation")
+    if not np.isfinite(draws).all() or not np.isfinite(truth).all():
+        raise ValueError("posterior draws and ground truth must be finite")
+    return np.sum(draws < truth[:, None, :], axis=1, dtype=np.int64)
 
 
 def compute_tarp_coverage(
@@ -174,8 +186,9 @@ def compute_amortisation_gap(
         TEST:
             tests/halo/test_benchmarks.py
     """
-    # TODO(you): return max(0.0, mcmc_log_prob - flow_log_prob)
-    raise NotImplementedError("HALO:diagnostics.compute_amortisation_gap: see docstring")
+    if not math.isfinite(flow_log_prob) or not math.isfinite(mcmc_log_prob):
+        raise ValueError("log probabilities must be finite")
+    return max(0.0, mcmc_log_prob - flow_log_prob)
 
 
 def evaluate_diagnostics_suite(

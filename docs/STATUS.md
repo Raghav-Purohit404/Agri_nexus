@@ -4,10 +4,10 @@
 
 ## 1. High-Level Progress Summary
 
-- **Total Tasks**: 33
-- **DONE**: 7 (21.2%)
-- **PARTIAL**: 15 (45.5%)
-- **PASS1**: 11 (33.3%)
+- **Total Tasks**: 34
+- **DONE**: 7 (20.6%)
+- **PARTIAL**: 15 (44.1%)
+- **PASS1**: 12 (35.3%)
 
 ## 2. Module Four-Level Status (`status.yaml`)
 
@@ -29,6 +29,7 @@
 | `farm_twin.data.ingestion.document_review` | ✅ | ✅ | ✅ | ❌ | - | Category-specific soil, water-quality and yield-history parser; review-confirmation tests and API/PostGIS workflow passed. OCR outputs remain low-confidence and require confirmation. |
 | `farm_twin.db.models` | ✅ | ✅ | ✅ | ❌ | - | SQLAlchemy PostGIS models coded; upgrade/downgrade migration and ORM schema divergence verified on live PostGIS 16-3.4 (tests/test_migrations.py) |
 | `farm_twin.db.repositories` | ✅ | ❌ | ❌ | ❌ | - | Repositories coded; live DB integration pending PostGIS daemon |
+| `farm_twin.db.research_permissions` | ✅ | ✅ | ✅ | ❌ | - | PostGIS role grants and restricted worker tested in test_research_role_isolation.py. Deployment credentials require provisioning. |
 | `farm_twin.domain.farm_state` | ✅ | ✅ | ✅ | ❌ | - | Unified state snapshots and deltas tested in test_p09_p16_contracts.py |
 | `farm_twin.domain.property_plot` | ✅ | ✅ | ✅ | ❌ | - | Property and Plot schemas defined and validated in contract tests |
 | `farm_twin.emulator` | ✅ | ✅ | ✅ | ❌ | - | Real AquaCrop 3.1.2 benchmark on 300 simulator outcomes measured 0.92 held-out season coverage; same-season calibrated multiplier comparison SS=0.78088 (paired scenario-bootstrap 95% interval 0.75094-0.81478), candidate CRPS 0.12921 vs baseline 0.87388, prediction-only ratio 153204x. NOT PROMOTED: only one held-out year and no prior promoted emulator parameter set; no field validation. |
@@ -60,11 +61,12 @@
 | `farm_twin.halo.types` | ✅ | ✅ | ✅ | ❌ | M0 | Types, Enums, and Pydantic models verified in tests/halo/test_types.py |
 | `farm_twin.hardening` | ✅ | ✅ | ✅ | ❌ | - | Security/privacy review, operational runbooks, CycloneDX SBOM and license audit, tested backup/restore, and 100-request API load evidence are present; durable privacy workflows and production controls remain pending |
 | `farm_twin.ml` | ✅ | ✅ | ❌ | ❌ | - | 5 named NumPy/photo/split/metric/canopy/power tests pass; count-model training NOT RUN because no permissive weights are present; canopy estimate has must_show unvalidated flag |
+| `farm_twin.ml.residual` | ✅ | ✅ | ❌ | ❌ | - | Season-blocked fitting and promotion guards tested in test_nonhalo_regressions.py. Independent promotion remains unverified. |
 | `farm_twin.mlops` | ✅ | ✅ | ❌ | ❌ | - | MLOps unit tests and PostGIS restart test pass for registry, feature store and learning ledger; application service wiring and production training pipeline remain incomplete. |
 | `farm_twin.models.crop.aquacrop_native` | ✅ | ✅ | ❌ | ❌ | - | AquaCrop modular kernel coded; Tunis wheat golden pending in Wave 2 |
 | `farm_twin.models.crop.crop_library` | ✅ | ✅ | ✅ | ❌ | - | Wheat defined; analog crops need provenance and validation flags in Wave 2 |
 | `farm_twin.models.crop.engine` | ✅ | ✅ | ✅ | ❌ | - | Pinned AquaCrop-OSPy 3.1.2 primary adapter passes all six Tunis rainfed yields, SMT70 irrigation, and daily CC goldens; field validation is not available and the native experimental implementation retains three strict xfails. |
-| `farm_twin.models.crop.selection` | ✅ | ✅ | ✅ | ❌ | - | Reference adapter is default for worker/API; experimental native requires explicit request and environment gate. 11 focused selection, golden, readiness and PostGIS runtime tests passed. |
+| `farm_twin.models.crop.selection` | ✅ | ✅ | ✅ | ❌ | - | Reference adapter is default for worker/API; experimental native requires explicit request and environment gate. Native Tunis wheat yield, irrigation and canopy golden tests pass at original tolerances. Field validation remains open. |
 | `farm_twin.models.et.reference_et` | ✅ | ✅ | ✅ | ❌ | - | FAO-56 PM Uccle Example 19 (3.9 +/- 0.05 mm/day) and monotonicity verified in tests/test_composed_engine.py |
 | `farm_twin.models.hydraulics` | ✅ | ✅ | ✅ | ❌ | - | Emitter, Hazen-Williams, pump energy, uniformity and partial-wetting checks pass in tests/test_hydraulics.py; no installed-system validation. |
 | `farm_twin.models.soil.nutrients` | ✅ | ✅ | ❌ | ❌ | - | Justes curve and gypsum equations coded; daily coupled ledger pending Wave 2 |
@@ -77,6 +79,9 @@
 | `farm_twin.models.solar.shading` | ✅ | ✅ | ✅ | ❌ | - | Shadow geometry and ray-cast oracle tests pass; field shading validation is absent. |
 | `farm_twin.optimization.milp_cvar` | ✅ | ✅ | ❌ | ❌ | - | Pyomo formulation implemented; solver benchmark pending Wave 4 |
 | `farm_twin.personalization` | ✅ | ✅ | ✅ | ❌ | - | W1-A profile, preferences, constraints and knowledge are implemented and exercised by personalization and API contract tests; no field validation evidence. |
+| `farm_twin.research.fpo_milp` | ✅ | ✅ | ❌ | ❌ | - | Grade, lot, transport and delayed receipt accounting tested in test_fpo_recourse.py. |
+| `farm_twin.research.water_replay` | ✅ | ✅ | ❌ | ❌ | - | Daily soil and channel replay tested in test_research_water.py. |
+| `farm_twin.research.worker` | ✅ | ✅ | ✅ | ❌ | - | PostGIS study execution, cancellation and lease fencing tested in test_research_persistence.py and test_research_api.py. |
 | `farm_twin.spacing` | ✅ | ✅ | ✅ | ❌ | - | W1-B taxonomy, density, spacing and stakeout kernels have passing tests; field stakeout accuracy not validated. |
 | `farm_twin.state.engine` | ✅ | ✅ | ✅ | ❌ | - | build_composed_engine determinism, hindcast, and R14 MassBalanceError verified in tests/test_composed_engine.py |
 | `farm_twin.state.hierarchy` | ✅ | ✅ | ✅ | ❌ | - | 5-level hierarchy resolution and dictionary merging tested in tests/test_personalization.py |
@@ -96,7 +101,7 @@
 | `W0-4` | WAVE_0 | BASELINE REPAIR: Reproduction scripts under experiments/ (E1-E4, HALO PoC inputs) | T1 | PARTIAL | ✅ | ✅ | ✅ | ❌ | Post-D8 script audit: honesty tests 4 passed; four E1-E4 scripts run and correctly report NOT RUN. Payoff/CVaR regression tests 12 passed (deterministic fixtures only). Historical E1-E4 outputs were static values, not reproducible measurements. | Add verified experiment-specific handlers and real inputs; synthetic fixtures validate schemas only. Current E1-E4 outputs must remain NOT RUN. |
 | `W1-A` | WAVE_1 | PERSONALISATION: FarmerProfile, PreferenceProfile CRRA, ConstraintSet, LocalKnowledge, Zones, Hierarchy | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 10 passed (full suite 42 passed, 17 skipped) | None (completed) |
 | `W1-B` | WAVE_1 | SPACING: C1-C14 taxonomy, CropSpacingProfile, planting points in polygon, CC0, Holliday/Duncan | T1 | DONE | ✅ | ✅ | ✅ | ❌ | 7 passed (full suite 49 passed, 17 skipped) | None (completed) |
-| `W2-A` | WAVE_2 | ENGINE: Composed engine (ET0, layered water balance, AquaCrop, salinity, nutrients, RothC, Tunis golden) | T1 | PASS1 | ✅ | ✅ | ✅ | ❌ | Final full Python suite 258 passed, 17 skipped, 3 xfailed; engine selection and real PostGIS/API checks passed. AquaCrop-OSPy reference fixture passes; native experimental golden cases retain 3 strict xfails. | Reference engine is the only default; native remains explicitly gated experimental. Field validation and performance acceptance remain open. |
+| `W2-A` | WAVE_2 | ENGINE: Composed engine (ET0, layered water balance, AquaCrop, salinity, nutrients, RothC, Tunis golden) | T1 | PASS1 | ✅ | ✅ | ✅ | ❌ | Native and reference Tunis wheat golden cases pass at original tolerances. Native remains experimental and field validation is outstanding. | Reference engine is the only default; native remains explicitly gated experimental. Field validation and performance acceptance remain open. |
 | `W2-B` | WAVE_2 | CROP LIBRARY: Crop library with parameter provenance, analog placeholders, out-of-process DSSAT adapter | T1 | PASS1 | ✅ | ✅ | ✅ | ❌ | DSSAT availability/no-autoswitch plus crop-library suite: 7 passed; Ruff and docker compose config passed. Container execution NOT RUN: binary absent. | DSSAT container NOT RUN: no binary or licensed install is present. Exact command after provisioning: docker compose --profile dssat run --rm dssat_smoke; exit 77 means unavailable. Input formatting is not scientific validation. |
 | `W2-C` | WAVE_2 | INGESTION: Provider live verification, report ingestion, Sentinel-2 mixed-pixel policy & HALO hook | T1 | PARTIAL | ✅ | ✅ | ✅ | ❌ | Provider resilience, recorded response fixtures, NASA missing sentinel, ingestion and live readiness/PostGIS: 10 passed; Ruff passed. Existing Open-Meteo/NASA live capture is separately recorded; no live requests in this item. | Complete direct operational verification when provider availability and credentials permit; obtain Agmarknet API key/resource id and registered IMD NetCDF files/variable mapping. |
 | `W3-HYD` | WAVE_3 | HYDRAULICS: Emitter q=k*h^x, Hazen-Williams, EU, pump kW/energy, dual-Kc partial wetting | T1 | PASS1 | ✅ | ✅ | ✅ | ❌ | 3 passed | PASS2: Multi-manifold network tree solver & spatial EU |
@@ -121,3 +126,4 @@
 | `FINAL-REPORT` | FINAL | FINAL: phase evidence, known deviations, and developer handoff report | T1 | PARTIAL | ✅ | ✅ | ✅ | ❌ | N/A documentation; full suite: 258 passed, 17 skipped, 3 xfailed; coverage 70%; frontend unit 46 passed; Playwright 25 passed, 1 expected skip; build, Ruff, pip check, Compose, heuristic secrets and licence audit passed. | Review blockers in docs/PENDING.md, then begin P09; retain developer-owned HALO boundary. |
 | `PERFORMANCE` | FINAL | Edition 1 scenario runtime benchmarks | T2 | PARTIAL | ✅ | ✅ | ❌ | ❌ | Reference-engine repeat workload: 100 calls across the bundled 243-day 1979-1980 wheat season took 200.2601 s (2.0026 s/call), warm-up excluded; full reference engine used, emulator not used. | Implement an explicit vectorized/batched scenario runner and obtain a legitimate ten-year forcing dataset; profile reference and any explicitly non-promoted emulator separately. |
 | `HALO-SEAMS` | FINAL | Non-HALO observation, uncertainty and resumable simulation seams | T2 | PARTIAL | ✅ | ✅ | ✅ | ❌ | 13 passed across resumable runner, real PostGIS observation store, parameter-draw adapter, Sentinel hook, EnKF and ingestion; 10,000 synthetic callback records completed/resumed with 0.80 configured-range coverage. | Supply accepted posterior/prior draws and ten-year weather; do not promote emulator until D1 gates pass; HALO owner implements internals. |
+| `N01` | NON_HALO | Non-HALO study execution, evidence boundaries and research safeguards | T2 | PASS1 | ✅ | ✅ | ✅ | ❌ | Native wheat golden tests pass without xfail. See docs/research/nonhalo_completion.md for current suite results. | Supply independent field data and provision production roles. Native wheat reference checks pass; field validation remains open. |

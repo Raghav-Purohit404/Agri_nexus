@@ -17,6 +17,15 @@ def _plot(session: Session, plot_id: str) -> PlotORM:
     return row
 
 
+def _plot_geometry(plot: PlotORM) -> Any:
+    from geoalchemy2.elements import WKBElement, WKTElement
+    from geoalchemy2.shape import to_shape
+
+    if not isinstance(plot.geom, (WKBElement, WKTElement)):
+        raise ValueError("plot geometry is missing or invalid")
+    return to_shape(plot.geom)
+
+
 def _stored(session: Session, user_id: str, key: str, value: Any = None, *, write: bool = False) -> Any:
     identity = (user_id, key)
     row = session.get(UserDataORM, identity)
@@ -64,12 +73,11 @@ def dispatch_demo_operation(
         }
     if operation == "spacing_plan":
         from pyproj import Transformer
-        from geoalchemy2.shape import to_shape
         from farm_twin.spacing.engine import PlantingGridEngine
 
         plot = _plot(session, str(payload["plot_id"]))
         transformer = Transformer.from_crs(4326, 32643, always_xy=True)
-        geometry = to_shape(plot.geom)
+        geometry = _plot_geometry(plot)
         coords = [transformer.transform(x, y) for x, y in geometry.exterior.coords]
         points, info = PlantingGridEngine().generate_grid(
             coords, float(payload["row_spacing_m"]), float(payload["plant_spacing_m"]),
@@ -87,14 +95,13 @@ def dispatch_demo_operation(
                 "provenance": "MODEL_PREDICTED"}
     if operation == "shading_evaluate":
         from pyproj import Transformer
-        from geoalchemy2.shape import to_shape
         from shapely.geometry import shape
         from shapely.ops import transform
         from farm_twin.models.solar.shading import Obstacle3D, plot_sunlit_fraction
 
         plot = _plot(session, str(payload["plot_id"]))
         transformer = Transformer.from_crs(4326, 32643, always_xy=True)
-        geometry = transform(transformer.transform, to_shape(plot.geom))
+        geometry = transform(transformer.transform, _plot_geometry(plot))
         obstacles = [Obstacle3D(transform(transformer.transform, shape(item["footprint"])), float(item["height_m"]))
                      for item in payload.get("obstacles", [])]
         fraction = plot_sunlit_fraction(geometry, obstacles, float(payload["solar_elevation_deg"]), float(payload["solar_azimuth_deg"]))

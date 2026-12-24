@@ -8,7 +8,7 @@ import hashlib
 import json
 import base64
 from typing import Any, Callable
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -104,7 +104,8 @@ class SQLApplicationService:
         if operation in {"properties_create", "plots_create", "plot_update", "plot_delete", "observations_create", "outcome_create", "document_upload",
                          "scenarios_create", "scenario_update", "scenario_delete", "scenario_run",
                          "document_delete", "document_review", "privacy_consent", "privacy_delete",
-                         "simulate", "optimize"} and not roles.intersection({"FARMER", "ADMIN", "AGRONOMIST_ADVISOR"}):
+                         "simulate", "optimize", "research_submit", "research_import", "research_snapshot",
+                         "research_execution", "research_cancel", "research_resume"} and not roles.intersection({"FARMER", "ADMIN", "AGRONOMIST_ADVISOR"}):
             return False
         permitted = identity.get("property_ids", [])
         property_id = resource.get("property_id")
@@ -392,7 +393,7 @@ class SQLApplicationService:
         body = payload or {}
         try:
             with self.session_factory() as session, session.begin():
-                if idempotency_key and operation not in {"job_status", "recommendation_get", "models_list",
+                if idempotency_key and operation not in {"job_status", "research_status", "research_execution_status", "recommendation_get", "models_list",
                                                          "properties_list", "plots_list", "observations_list"}:
                     request_hash = self._hash_request(operation, path, query, body)
                     cached = session.get(ApiIdempotencyORM, (actor, idempotency_key))
@@ -401,7 +402,7 @@ class SQLApplicationService:
                             raise APIServiceError(409, "Idempotency-Key was reused for a different request")
                         return cached.response
                 result = self._dispatch_tx(session, operation, path, query, body, idempotency_key, actor)
-                if idempotency_key and operation not in {"job_status", "recommendation_get", "models_list",
+                if idempotency_key and operation not in {"job_status", "research_status", "research_execution_status", "recommendation_get", "models_list",
                                                          "properties_list", "plots_list", "observations_list"}:
                     session.add(ApiIdempotencyORM(tenant_id=actor, key=idempotency_key, operation=operation,
                                                   request_hash=self._hash_request(operation, path, query, body),
@@ -416,6 +417,75 @@ class SQLApplicationService:
         self, session: Session, operation: str, path: dict[str, str], query: dict[str, str],
         body: dict[str, Any], idempotency_key: str | None, actor: str,
     ) -> Any:
+        if operation in {"research_import", "research_snapshot"}:
+            from farm_twin.db.research_models import ResearchDataset
+            from farm_twin.research.api import DatasetImport, SnapshotRequest
+            from farm_twin.research.persistence import ResearchRepository
+            repo = ResearchRepository(session)
+            if operation == "research_import":
+                data = DatasetImport.model_validate(body)
+                ident = repo.create_dataset(data.name, "import", owner=actor)
+                repo.append(ident, data.events)
+                return {"dataset_id": str(ident), "records": len(data.events)}
+            request = SnapshotRequest.model_validate(body)
+            dataset = session.get(ResearchDataset, self._uuid(request.dataset_id))
+            if dataset is None or dataset.owner_id != actor:
+                raise APIServiceError(404, "dataset not found")
+            cutoff = datetime.fromisoformat(request.as_of)
+            state = repo.snapshot(dataset.id, as_of=cutoff, farm_id=request.farm_id, split_id=request.split_id,
+                                  transform_hash=request.transform_hash, consent_scope=request.consent_scope)
+            return {"snapshot_id": state.content_hash, "records": len(state.events),
+                    "manifest": state.model_dump(mode="json", exclude={"events"})}
+        if operation in {"research_execution", "research_cancel", "research_resume", "research_execution_status"}:
+            from farm_twin.db.research_models import ResearchDataset, ResearchExecution
+            from farm_twin.research.api import ExecutionRequest
+            from farm_twin.research.persistence import ResearchRepository
+            repo = ResearchRepository(session)
+            if operation == "research_execution":
+                from farm_twin.research.contracts import digest
+                execution_request = ExecutionRequest.model_validate(body)
+                dataset = session.get(ResearchDataset, self._uuid(execution_request.dataset_id))
+                if dataset is None or dataset.owner_id != actor:
+                    raise APIServiceError(404, "dataset not found")
+                protocol = digest({"study": execution_request.study, "version": 1,
+                                   "total": execution_request.total, "seed": execution_request.seed,
+                                   "mode": execution_request.mode})
+                execution = repo.create_execution(dataset.id, protocol_hash=protocol,
+                                                  seed=execution_request.seed, total=execution_request.total,
+                                                  study=execution_request.study, mode=execution_request.mode)
+                repo.transition(execution, "QUEUED")
+                self._enqueue(session, actor, "research_chunks", {"execution_id": str(execution)}, idempotency_key)
+                return {"execution_id": str(execution), "state": "QUEUED"}
+            execution = self._uuid(path["execution_id"])
+            run = session.get(ResearchExecution, execution)
+            dataset = session.get(ResearchDataset, run.dataset_id) if run else None
+            if not run or not dataset or dataset.owner_id != actor:
+                raise APIServiceError(404, "execution not found")
+            if operation == "research_execution_status":
+                return {"execution_id": str(execution), "study": run.study, "state": run.state, "completed": run.completed,
+                        "total": run.total, "checkpoint_hash": run.checkpoint_hash}
+            if operation == "research_cancel":
+                repo.transition(execution, "CANCELLED" if run.state == "QUEUED" else "CANCEL_REQUESTED")
+            else:
+                repo.transition(execution, "QUEUED")
+                self._enqueue(session, actor, "research_chunks", {"execution_id": str(execution)}, idempotency_key)
+            return {"execution_id": str(execution), "state": run.state}
+        if operation == "research_submit":
+            from farm_twin.research.contracts import digest
+            from farm_twin.research.api import ResearchRequest
+            from farm_twin.research.persistence import ResearchRepository
+            research_request = ResearchRequest.model_validate(body)
+            repo = ResearchRepository(session)
+            dataset_id = repo.create_dataset("Synthetic study", research_request.study, owner=actor)
+            protocol = digest({"version": 1, **research_request.model_dump(mode="json")})
+            execution = repo.create_execution(dataset_id, protocol_hash=protocol, seed=research_request.seed,
+                                              total=research_request.repetitions, study=research_request.study,
+                                              mode=research_request.mode)
+            repo.transition(execution, "QUEUED")
+            job = self._enqueue(session, actor, "research_chunks", {"execution_id": str(execution)}, idempotency_key)
+            return {**job, "execution_id": str(execution)}
+        if operation == "research_status":
+            operation = "job_status"
         if operation == "document_delete":
             from farm_twin.db.models import DocumentUploadORM
             document_row = session.get(DocumentUploadORM, self._uuid(path.get("document_id", "")))
@@ -735,8 +805,7 @@ class SQLApplicationService:
         return PostgresJobQueue(session).enqueue(tenant, kind, payload, key)
 
     @staticmethod
-    def _uuid(value: str):
-        from uuid import UUID
+    def _uuid(value: str) -> UUID:
         try:
             return UUID(value.rsplit("_", 1)[-1])
         except (ValueError, AttributeError) as exc:

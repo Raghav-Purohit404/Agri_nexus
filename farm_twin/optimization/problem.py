@@ -12,6 +12,7 @@ OUTPUT: DecisionProblem dataclass holding index sets, payoff arrays (numpy), con
 """
 
 from __future__ import annotations
+from numpy.typing import NDArray
 
 from dataclasses import dataclass
 from typing import Any, Iterable
@@ -22,15 +23,15 @@ import numpy as np
 class DecisionProblem:
     plot_ids: tuple[str, ...]
     option_ids: tuple[tuple[str, ...], ...]
-    npv: np.ndarray
-    capex: np.ndarray
-    water: np.ndarray | None = None
-    carbon: np.ndarray | None = None
-    probabilities: np.ndarray | None = None
+    npv: NDArray[Any]
+    capex: NDArray[Any]
+    water: NDArray[Any] | None = None
+    carbon: NDArray[Any] | None = None
+    probabilities: NDArray[Any] | None = None
 
 
 def build_from_simulations(
-    sim_results: Iterable[dict[str, Any]], probabilities: np.ndarray | None = None
+    sim_results: Iterable[dict[str, Any]], probabilities: NDArray[Any] | None = None
 ) -> DecisionProblem:
     rows = list(sim_results)
     if not rows:
@@ -54,7 +55,7 @@ def build_from_simulations(
     return DecisionProblem(plots, options, payoff, capex, probabilities=pi)
 
 
-def pareto_front(points: np.ndarray, maximize: tuple[bool, ...]) -> np.ndarray:
+def pareto_front(points: NDArray[Any], maximize: tuple[bool, ...]) -> NDArray[Any]:
     x = np.asarray(points, float)
     signs = np.asarray([1 if m else -1 for m in maximize])
     z = x * signs

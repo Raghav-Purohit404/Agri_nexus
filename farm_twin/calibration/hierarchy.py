@@ -19,6 +19,7 @@ TESTS: shrinkage formula; plot with 0 observations equals farm; farm with no dat
 from __future__ import annotations
 
 from dataclasses import dataclass
+from math import isfinite
 from typing import Mapping
 
 LEVELS = ("GENERIC", "REGIONAL", "FARM", "PLOT")
@@ -33,6 +34,8 @@ class ParameterEstimate:
 
 
 def shrinkage_mean(parent: float, tau: float, observations: list[float], sigma: float) -> float:
+    if not all(isfinite(value) for value in (parent, tau, sigma, *observations)):
+        raise ValueError("shrinkage inputs must be finite")
     if tau < 0 or sigma <= 0:
         raise ValueError("tau must be non-negative and sigma positive")
     n = len(observations)

@@ -16,6 +16,7 @@ TESTS: GCR relation; P_min at beta=20 deg, Wc=2 m, alpha_s=25 deg => 2*(0.9397 +
 from __future__ import annotations
 
 import math
+from shapely.geometry.base import BaseGeometry
 
 
 def fixed_tilt_geometry(collector_width_slant_m: float, tilt_deg: float, pitch_m: float) -> dict[str, float]:
@@ -39,7 +40,7 @@ def minimum_pitch_m(collector_width_slant_m: float, tilt_deg: float, sun_elevati
 
 
 def fit_rows(
-    polygon_local: object, azimuth_deg: float, collector_width_m: float, pitch_m: float, edge_setback_m: float = 0
+    polygon_local: BaseGeometry, azimuth_deg: float, collector_width_m: float, pitch_m: float, edge_setback_m: float = 0
 ) -> dict[str, float | int]:
     from shapely import affinity
 

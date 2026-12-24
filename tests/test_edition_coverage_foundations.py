@@ -112,6 +112,16 @@ def test_net_metering_credit_expiry_and_pumping_cost_provenance_boundary() -> No
     assert cost.shortfall_m3 == pytest.approx(0.75)
 
 
+def test_canonical_hash_orders_unordered_values() -> None:
+    from farm_twin.core.ids import input_hash
+    from farm_twin.domain.property_plot import LandUse
+
+    assert input_hash({"uses": {LandUse.CROPLAND, LandUse.FALLOW}}) == input_hash(
+        {"uses": frozenset([LandUse.FALLOW, LandUse.CROPLAND])}
+    )
+    assert input_hash({"uses": {"a", "b"}}) != input_hash({"uses": {"a", "c"}})
+
+
 def test_soil_state_depth_accounting_and_farm_state_copy_diff_invariants() -> None:
     def q(value: float, unit: str):
         return measured(value, unit, method="fixture:hand-calculated")

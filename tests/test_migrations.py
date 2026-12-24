@@ -93,7 +93,7 @@ def test_alembic_upgrade_downgrade_postgis(monkeypatch: pytest.MonkeyPatch) -> N
         admin_engine.dispose()
 
 
-def test_orm_schema_divergence() -> None:
+def test_orm_schema_divergence(research_engine) -> None:
     """Checks for schema divergence between SQLAlchemy ORM models and live PostGIS DB."""
     if not is_postgis_available():
         pytest.skip(
@@ -110,7 +110,7 @@ def test_orm_schema_divergence() -> None:
             return name in Base.metadata.tables
         return True
 
-    engine = create_engine(get_db_url())
+    engine = research_engine
     with engine.connect() as connection:
         mc = MigrationContext.configure(connection, opts={"include_object": include_object})
         diff = compare_metadata(mc, Base.metadata)

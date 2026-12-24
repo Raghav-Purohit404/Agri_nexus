@@ -33,10 +33,25 @@ from __future__ import annotations
 import math
 
 
-def transpiration_potential(kcb: float, canopy_cover: float, et0_mm: float, ks_temp: float = 1.0) -> float:
+def aged_crop_coefficient(
+    kcb: float, fage_pct: float, age_days: float, peak_cover: float,
+    co2_ppm: float | None = None, reference_ppm: float = 369.41,
+) -> float:
+    """Adjust the basal coefficient for canopy age and atmospheric CO2."""
+    coefficient = max(0.0, kcb - max(0.0, age_days - 5) * fage_pct / 100 * peak_cover)
+    if co2_ppm is not None and co2_ppm > reference_ppm:
+        coefficient *= max(0.0, 1 - 0.05 * (co2_ppm - reference_ppm) / (550 - reference_ppm))
+    return coefficient
+
+
+def transpiration_potential(
+    kcb: float, canopy_cover: float, et0_mm: float, ks_temp: float = 1.0, *,
+    peak_cover: float | None = None, decline_exponent: float = 1.0,
+) -> float:
     cc = min(1.0, max(0.0, canopy_cover))
     cc_star = min(1.0, 1.72 * cc - cc**2 + 0.3 * cc**3)
-    return max(0.0, kcb * cc_star * et0_mm * min(1.0, max(0.0, ks_temp)))
+    decline = (cc / peak_cover) ** decline_exponent if peak_cover is not None and 0 < cc < peak_cover else 1.0
+    return max(0.0, kcb * cc_star * et0_mm * min(1.0, max(0.0, ks_temp)) * decline)
 
 
 def transpiration_actual(

@@ -61,7 +61,7 @@ class EventScheduler:
 class DurableOutbox:
     """SQLAlchemy outbox adapter; caller owns transaction boundaries and retries."""
 
-    def __init__(self, session, model=None):
+    def __init__(self, session: Any, model: Any = None) -> None:
         if model is None:
             from farm_twin.db.models import OutboxORM
 
@@ -87,7 +87,7 @@ class DurableOutbox:
         )
         return bool(self.session.execute(statement).rowcount)
 
-    def claim(self, limit: int = 100) -> list[object]:
+    def claim(self, limit: int = 100) -> list[Any]:
         from sqlalchemy import select
 
         if limit < 1:
@@ -142,7 +142,7 @@ async def run_periodic_scheduler(callbacks: dict[str, Callable[[], Any]], stop: 
     }
     zone = ZoneInfo("Asia/Kolkata")
 
-    def next_run(now: datetime, cadence: str, target_time):
+    def next_run(now: datetime, cadence: str, target_time: day_time) -> datetime:
         candidate = now.replace(hour=target_time.hour, minute=target_time.minute, second=0, microsecond=0)
         if cadence == "daily":
             return candidate if candidate > now else candidate + timedelta(days=1)
@@ -157,7 +157,7 @@ async def run_periodic_scheduler(callbacks: dict[str, Callable[[], Any]], stop: 
         year = candidate.year + int(candidate.month == 12)
         return candidate.replace(year=year, month=month, day=1)
 
-    async def loop(name: str, cadence: str, target_time) -> None:
+    async def loop(name: str, cadence: str, target_time: day_time) -> None:
         callback = callbacks.get(name)
         if callback is None:
             return

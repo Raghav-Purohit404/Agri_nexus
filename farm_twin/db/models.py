@@ -539,3 +539,6 @@ class AgentCheckpointORM(Base):
     checkpoint: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
     metadata_json: Mapped[dict[str, Any]] = mapped_column("metadata", JSONB, nullable=False, server_default=text("'{}'::jsonb"))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=text("now()"))
+
+# Register the research mappings for migrations and schema inspection.
+import farm_twin.db.research_models  # noqa: E402,F401

@@ -1,0 +1,36 @@
+{
+  "source": "NASA POWER Daily API, community AG",
+  "request": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CALLSKY_SFC_SW_DWN%2CRH2M%2CWS10M&community=AG&longitude=73.0243&latitude=26.2389&start=19810101&end=20241231&format=JSON&time-standard=UTC",
+  "coordinates": {
+    "latitude": 26.2389,
+    "longitude": 73.0243
+  },
+  "time_standard": "UTC",
+  "date_start_inclusive": "1981-01-01",
+  "date_end_inclusive": "2024-12-31",
+  "record_count": 16071,
+  "response_sha256": "45fef9640879e3ac195f70a2cf5f78f875596e2a7d1f0f8c31fa2559509247f5",
+  "source_spatial_resolution_note": "NASA POWER meteorological daily grid is approximately 0.5 degree. This is not a plot or station measurement.",
+  "source_units": {
+    "T2M_MAX": "C",
+    "T2M_MIN": "C",
+    "PRECTOTCORR": "mm/day",
+    "ALLSKY_SFC_SW_DWN": "MJ/m^2/day",
+    "RH2M": "%",
+    "WS10M": "m/s"
+  },
+  "missing_encoding": "NASA POWER -999 converted to null",
+  "licence_note": "NASA POWER public data, attribution requested. See https://power.larc.nasa.gov/docs/overview/",
+  "provenance": "IMPORTED, gridded_reanalysis",
+  "normalized_csv_sha256": "ff0f3aab8ea7850293bfec1bf570b957b7f85897393f7d54fe2f85f478aa1368",
+  "missing_counts_by_column": {
+    "date": 0,
+    "tmax_c": 0,
+    "tmin_c": 0,
+    "rain_mm": 0,
+    "rs_mj_m2_day": 1095,
+    "rh_mean_pct": 0,
+    "wind_10m_ms": 0
+  },
+  "first_date_with_shortwave_radiation": "1984-01-01"
+}

@@ -454,10 +454,40 @@ modules:
     tested: true
     integrated: true
     validated: false
-    evidence: Reference adapter is default for worker/API; experimental native requires explicit request and environment gate. 11 focused selection, golden, readiness and PostGIS runtime tests passed.
+    evidence: Reference adapter is default for worker/API; experimental native requires explicit request and environment gate. Native Tunis wheat yield, irrigation and canopy golden tests pass at original tolerances. Field validation remains open.
   farm_twin.calibration.prior_range_job:
     coded: true
     tested: true
     integrated: true
     validated: false
     evidence: 10,000 synthetic callback rows resumed with hash-verified checkpoints and 0.80 configured-range coverage; actual AquaCrop prior-range simulation NOT RUN because an accepted parameter-draw bundle is absent.
+  farm_twin.research.worker:
+    coded: true
+    tested: true
+    integrated: true
+    validated: false
+    evidence: PostGIS study execution, cancellation and lease fencing tested in test_research_persistence.py and test_research_api.py.
+  farm_twin.db.research_permissions:
+    coded: true
+    tested: true
+    integrated: true
+    validated: false
+    evidence: PostGIS role grants and restricted worker tested in test_research_role_isolation.py. Deployment credentials require provisioning.
+  farm_twin.research.water_replay:
+    coded: true
+    tested: true
+    integrated: false
+    validated: false
+    evidence: Daily soil and channel replay tested in test_research_water.py.
+  farm_twin.research.fpo_milp:
+    coded: true
+    tested: true
+    integrated: false
+    validated: false
+    evidence: Grade, lot, transport and delayed receipt accounting tested in test_fpo_recourse.py.
+  farm_twin.ml.residual:
+    coded: true
+    tested: true
+    integrated: false
+    validated: false
+    evidence: Season-blocked fitting and promotion guards tested in test_nonhalo_regressions.py. Independent promotion remains unverified.

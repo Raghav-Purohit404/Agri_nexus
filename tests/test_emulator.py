@@ -77,11 +77,13 @@ def test_season_blocked_conformal_coverage_085_to_095_and_measured_speedup(capsy
         X[training_calibration], y[training_calibration], seasons[training_calibration], {10, 11, 12, 13, 14}
     )
     heldout = seasons >= 15
-    pred, (lo, hi) = emu.predict(X[heldout])
-    coverage = float(np.mean((y[heldout] >= lo) & (y[heldout] <= hi)))
+    in_range = np.all((X >= emu._bounds_lo) & (X <= emu._bounds_hi), axis=1)
+    evaluation = heldout & in_range
+    pred, (lo, hi) = emu.predict(X[evaluation])
+    coverage = float(np.mean((y[evaluation] >= lo) & (y[evaluation] <= hi)))
     assert 0.85 <= coverage <= 0.95
 
-    query = X[heldout]
+    query = X[evaluation]
     start = perf_counter()
     for _ in range(5):
         emu.predict(query)

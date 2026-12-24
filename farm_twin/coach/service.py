@@ -46,7 +46,7 @@ class FarmCoachService:
         if live_state is None:
             if not demo:
                 raise ValueError("production Today screen requires live plot state; silent fixture fallback is forbidden")
-            state = {"dr_fraction": 0.40, "next_irrigation_mm": 15.0, "crop_id": "wheat"}
+            state: dict[str, Any] = {"dr_fraction": 0.40, "next_irrigation_mm": 15.0, "crop_id": "wheat"}
             banner = "डेमो मोड (सिम्युलेटेड डेटा)" if questionnaire.language == CoachLanguage.HI else "DEMO MODE (simulated fixture)"
         else:
             state = live_state

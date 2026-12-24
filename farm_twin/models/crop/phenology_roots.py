@@ -20,6 +20,8 @@ TESTS: wheat Zr(t) monotone, equals Zmax at MaxRooting; GDD methods hand-checked
 
 from __future__ import annotations
 
+import math
+
 from enum import Enum
 
 
@@ -64,7 +66,7 @@ def potential_root_depth(
     if t <= t0:
         return max(zmin_m, zini)
     fraction = (t - t0) / (max_rooting - t0)
-    return max(zmin_m, zini + (zmax_m - zini) * fraction ** (1 / fshape_r))
+    return max(zmin_m, zini + (zmax_m - zini) * math.pow(fraction, 1 / fshape_r))
 
 
 def actual_root_depth(

@@ -46,7 +46,8 @@ def _sandy_loam_fc() -> WaterColumn:
                 theta_fc=0.22,
                 theta_sat=0.41,
                 ksat_mm_day=1200.0,
-                tau=0.78,
+                # OSPy 3.1.2 derives tau = min(1, round(0.0866 * Ksat**0.35, 2)).
+                tau=min(1.0, round(0.0866 * 1200.0**0.35, 2)),
             )
             for i in range(10)
         ]
@@ -63,10 +64,6 @@ def _co2_ppm(year: int) -> float:
     return float(data["values"][str(year)])
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="W2-A PASS2: aquacrop_native rainfed yield remains outside +/-3% of AquaCrop-OSPy 3.1.2 (9.596 vs 8.931 t/ha)",
-)
 def test_tunis_wheat_rainfed_yields() -> None:
     """Rainfed dry yields match AquaCrop-OSPy 3.1.2 within +/-3%."""
     weather = _load_tunis_weather()
@@ -91,10 +88,6 @@ def test_tunis_wheat_rainfed_yields() -> None:
         assert act == pytest.approx(exp, rel=0.03), f"Season {idx}: got {act:.3f}, expected {exp:.3f}"
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="W2-A PASS2: aquacrop_native SMT70 irrigation remains outside +/-5 mm of AquaCrop-OSPy 3.1.2 (54.8 vs 36.0 mm)",
-)
 def test_tunis_wheat_smt70_irrigation() -> None:
     """SMT 70% seasonal irrigation matches AquaCrop-OSPy 3.1.2 within +/-5 mm."""
     weather = _load_tunis_weather()
@@ -119,10 +112,6 @@ def test_tunis_wheat_smt70_irrigation() -> None:
         assert act == pytest.approx(exp, abs=5.0), f"Season {idx}: got {act:.1f}, expected {exp:.1f}"
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="W2-A PASS2: aquacrop_native daily CC first exceeds +/-0.01 at DAP 112",
-)
 def test_tunis_wheat_daily_cc() -> None:
     """Daily canopy cover matches AquaCrop-OSPy 3.1.2 within +/-0.01."""
     weather = _load_tunis_weather()

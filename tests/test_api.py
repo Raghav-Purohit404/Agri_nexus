@@ -63,11 +63,12 @@ def test_health_openapi_and_auth_rbac(api_client: TestClient) -> None:
         for method, item in path_item.items()
         if method in {"get", "post", "put", "patch", "delete"}
     }
-    assert len(operation_ids) == 57
+    assert len(operation_ids) == 65
     assert {
         "/api/v1/plots/{plot_id}/zones", "/api/v1/evaluate", "/api/v1/spacing/plan",
         "/api/v1/hydraulics/design", "/api/v1/shading/evaluate", "/api/v1/emulator/what-if",
         "/api/v1/farmer/profile", "/api/v1/farmer/preferences",
+        "/api/v1/research/runs", "/api/v1/research/runs/{job_id}",
     } <= set(schema["paths"])
 
     # Missing Bearer -> 401

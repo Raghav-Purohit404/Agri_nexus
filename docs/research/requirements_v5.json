@@ -1,0 +1,239 @@
+[
+  {
+    "id": "SH01",
+    "subsystem": "shared",
+    "description": "Persistent synthetic heat only",
+    "acceptance_criteria": [
+      "See remaining work"
+    ],
+    "implementation_files": [
+      "farm_twin/research/worker.py"
+    ],
+    "test_files": [],
+    "verification_command": [],
+    "evidence_artifact": [
+      "docs/research/engineering_report_v4.md"
+    ],
+    "status": "PARTIAL",
+    "remaining_dependencies": [],
+    "limitations": [
+      "Persistent synthetic heat only"
+    ]
+  },
+  {
+    "id": "CL01",
+    "subsystem": "climate",
+    "description": "Independent forecast vintages unavailable",
+    "acceptance_criteria": [
+      "See remaining work"
+    ],
+    "implementation_files": [
+      "farm_twin/research/adaptive_climate.py"
+    ],
+    "test_files": [],
+    "verification_command": [],
+    "evidence_artifact": [
+      "docs/research/engineering_report_v4.md"
+    ],
+    "status": "IMPLEMENTED_UNVERIFIED",
+    "remaining_dependencies": [],
+    "limitations": [
+      "Independent forecast vintages unavailable"
+    ]
+  },
+  {
+    "id": "F201",
+    "subsystem": "FT02",
+    "description": "Finite-tree storage and shared history tests only",
+    "acceptance_criteria": [
+      "Shared histories and storage balance pass numerical tests"
+    ],
+    "implementation_files": [
+      "farm_twin/research/multistage.py"
+    ],
+    "test_files": [
+      "tests/test_multistage.py"
+    ],
+    "verification_command": [
+      "python -m pytest -q tests/test_multistage.py"
+    ],
+    "evidence_artifact": [
+      "docs/research/engineering_report_v4.md"
+    ],
+    "status": "IMPLEMENTED_UNVERIFIED",
+    "remaining_dependencies": [],
+    "limitations": []
+  },
+  {
+    "id": "F101",
+    "subsystem": "FT01",
+    "description": "Independent stage and response records missing",
+    "acceptance_criteria": [
+      "See remaining work"
+    ],
+    "implementation_files": [
+      "farm_twin/research/heat_study.py"
+    ],
+    "test_files": [],
+    "verification_command": [],
+    "evidence_artifact": [
+      "docs/research/engineering_report_v4.md"
+    ],
+    "status": "PARTIAL",
+    "remaining_dependencies": [],
+    "limitations": [
+      "Independent stage and response records missing"
+    ]
+  },
+  {
+    "id": "F301",
+    "subsystem": "FT03",
+    "description": "Independent transactions missing",
+    "acceptance_criteria": [
+      "See remaining work"
+    ],
+    "implementation_files": [
+      "farm_twin/research/fpo_milp.py"
+    ],
+    "test_files": [],
+    "verification_command": [],
+    "evidence_artifact": [
+      "docs/research/engineering_report_v4.md"
+    ],
+    "status": "PARTIAL",
+    "remaining_dependencies": [],
+    "limitations": [
+      "Independent transactions missing"
+    ]
+  },
+  {
+    "id": "F401",
+    "subsystem": "FT04",
+    "description": "Matched-budget evidence incomplete",
+    "acceptance_criteria": [
+      "See remaining work"
+    ],
+    "implementation_files": [
+      "farm_twin/research/circuit_experiment.py"
+    ],
+    "test_files": [],
+    "verification_command": [],
+    "evidence_artifact": [
+      "docs/research/engineering_report_v4.md"
+    ],
+    "status": "PARTIAL",
+    "remaining_dependencies": [],
+    "limitations": [
+      "Matched-budget evidence incomplete"
+    ]
+  },
+  {
+    "id": "HA01",
+    "subsystem": "HALO",
+    "description": "Reserved for developer",
+    "acceptance_criteria": [
+      "See remaining work"
+    ],
+    "implementation_files": [
+      "farm_twin/halo"
+    ],
+    "test_files": [],
+    "verification_command": [],
+    "evidence_artifact": [
+      "docs/research/engineering_report_v4.md"
+    ],
+    "status": "RESERVED_HALO",
+    "remaining_dependencies": [],
+    "limitations": [
+      "Reserved for developer"
+    ]
+  },
+  {
+    "id": "V5-CLIMATE-01",
+    "subsystem": "climate",
+    "description": "Compare fixed histories on shared and eligible origins",
+    "acceptance_criteria": "Origin counts and missing-history handling pass focused tests",
+    "implementation_files": [
+      "farm_twin/research/adaptive_climate.py",
+      "farm_twin/research/climate_benchmark.py"
+    ],
+    "test_files": [
+      "tests/test_climate_history_comparison.py",
+      "tests/test_regional_history_comparison.py"
+    ],
+    "verification_command": "python -m pytest tests/test_climate_history_comparison.py tests/test_regional_history_comparison.py -q",
+    "evidence_artifact": "docs/research/execution_progress_v5.md",
+    "status": "VERIFIED",
+    "remaining_dependencies": [
+      "Independent historical evaluation"
+    ],
+    "limitations": [
+      "Unit tests use synthetic rainfall"
+    ]
+  },
+  {
+    "id": "V5-JOBS-01",
+    "subsystem": "shared",
+    "description": "Fence worker publication and renew leases",
+    "acceptance_criteria": "PostGIS rejects stale attempts and honours retry delays",
+    "implementation_files": [
+      "farm_twin/api/jobs.py"
+    ],
+    "test_files": [
+      "tests/test_job_lease_fencing_postgis.py"
+    ],
+    "verification_command": "python -m pytest tests/test_job_lease_fencing_postgis.py -q",
+    "evidence_artifact": "docs/research/execution_progress_v5.md",
+    "status": "VERIFIED",
+    "remaining_dependencies": [],
+    "limitations": [
+      "Verified on local PostGIS for the listed acceptance criteria"
+    ]
+  },
+  {
+    "id": "V5-UI-01",
+    "subsystem": "frontend",
+    "description": "Interactive plot and research console",
+    "acceptance_criteria": "UI tests cover selection, run submission, charts and zone splits",
+    "implementation_files": [
+      "frontend/src/components/PropertyOverview.tsx",
+      "frontend/src/components/ResearchPanel.tsx",
+      "frontend/src/state/store.ts"
+    ],
+    "test_files": [
+      "frontend/tests/unit/research-studio.test.tsx",
+      "frontend/tests/unit/zone-split.test.ts"
+    ],
+    "verification_command": "cd frontend; pnpm test",
+    "evidence_artifact": "docs/research/execution_progress_v5.md",
+    "status": "VERIFIED",
+    "remaining_dependencies": [
+      "Live browser integration"
+    ],
+    "limitations": [
+      "Unit-level UI verification only"
+    ]
+  },
+  {
+    "id": "V5-UI-02",
+    "subsystem": "data",
+    "description": "CSV mapping and review",
+    "acceptance_criteria": "CSV parsing and mapping tests pass",
+    "implementation_files": [
+      "frontend/src/researchCsv.ts",
+      "frontend/src/components/CsvReview.tsx"
+    ],
+    "test_files": [
+      "frontend/tests/unit/research-csv.test.ts"
+    ],
+    "verification_command": "cd frontend; pnpm test",
+    "evidence_artifact": "docs/research/execution_progress_v5.md",
+    "status": "VERIFIED",
+    "remaining_dependencies": [
+      "Live API import verification"
+    ],
+    "limitations": [
+      "Backend remains authoritative for event validation"
+    ]
+  }
+]

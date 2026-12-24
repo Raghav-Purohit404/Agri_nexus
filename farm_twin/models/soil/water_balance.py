@@ -97,7 +97,9 @@ class DailyForcing(BaseModel):
     irrigation_gross_mm: float = 0
     irrigation_efficiency: float = 1
     crop_transpiration_demand_mm: float = 0
+    root_depth_m: float | None = None
     canopy_cover: float = 0
+    evaporation_potential_mm: float | None = None
     curve_number: float = 75
     cn_adjust_pct: float = 0
     bund_height_mm: float = 0
@@ -121,6 +123,21 @@ class WaterFluxes(BaseModel):
     transpiration_mm: float = 0
     irrigation_net_mm: float = 0
     residual_mm: float = 0
+
+
+def canopy_evaporation_potential(
+    cc: float, et0_mm: float, *, kex: float = 1.1, peak_cover: float = 0, senescing: bool = False,
+) -> float:
+    """Potential soil evaporation under green and withered canopy cover."""
+    cc = min(1.0, max(0.0, cc))
+    adjusted = 1.72 * cc - cc**2 + 0.3 * cc**3
+    potential = kex * (1 - adjusted) * et0_mm
+    if senescing and peak_cover > 0:
+        shade = 1.0 if cc <= peak_cover / 2 else max(0.0, (peak_cover - cc) / (peak_cover / 2))
+        potential *= 1 - peak_cover * 0.5 * shade
+        peak_adjusted = 1.72 * peak_cover - peak_cover**2 + 0.3 * peak_cover**3
+        potential = max(kex * (1 - peak_adjusted) * et0_mm, min(potential, kex * et0_mm * (1 - peak_cover * 0.5)))
+    return max(0.0, potential)
 
 
 @dataclass(frozen=True)
@@ -182,6 +199,42 @@ def drainage(layers: list[WaterLayer]) -> tuple[list[WaterLayer], float]:
         else:
             deep_loss += out
     return updated, deep_loss
+
+
+def infiltrate_compartments(layers: list[WaterLayer], water_mm: float) -> tuple[list[WaterLayer], float, float]:
+    """Store incoming water and transmit excess using each layer's drainage curve.
+
+    Returns updated layers, bottom drainage and water remaining at the surface.
+    """
+    if water_mm < 0:
+        raise ValueError("infiltration water cannot be negative")
+    updated = [layer.model_copy(deep=True) for layer in layers]
+    incoming = water_mm
+    for layer in updated:
+        if incoming <= 1e-12:
+            return updated, 0.0, 0.0
+        capacity = layer.tau * (layer.theta_sat - layer.theta_fc)
+        if capacity <= 0:
+            limit = layer.theta_fc
+        else:
+            delta = incoming / layer.depth_mm
+            if delta >= capacity:
+                limit = layer.theta_sat
+            else:
+                limit = min(layer.theta_sat, layer.theta_fc + math.log1p(
+                    delta * math.expm1(layer.theta_sat - layer.theta_fc) / capacity
+                ))
+        stored = min(incoming, max(0.0, (limit - layer.theta) * layer.depth_mm))
+        layer.theta += stored / layer.depth_mm
+        incoming -= stored
+        if incoming > layer.ksat_mm_day:
+            # Keep excess in available pore space before returning it to the surface.
+            extra = min(max(0.0, (layer.theta_sat - layer.theta) * layer.depth_mm), incoming - layer.ksat_mm_day)
+            layer.theta += extra / layer.depth_mm
+            incoming -= extra
+            if incoming > layer.ksat_mm_day:
+                return updated, 0.0, incoming
+    return updated, max(0.0, incoming), 0.0
 
 
 def root_zone_water(layers: list[WaterLayer], root_depth_m: float) -> RootZoneWater:
@@ -260,22 +313,20 @@ class LayeredWaterBalance:
         before = state.storage_mm()
         new = state.model_copy(deep=True)
         irrigation_net = forcing.irrigation_gross_mm * forcing.irrigation_efficiency
-        rz = root_zone_water(new.layers, new.layers[-1].bottom_m)
-        wetness = min(1.0, max(0.0, rz.depletion_mm / max(1e-9, rz.taw_mm)))
+        new.layers, deep = drainage(new.layers)
+        rz = root_zone_water(new.layers, 0.3)
+        wetness = min(1.0, max(0.0, 1 - rz.depletion_mm / max(1e-9, rz.taw_mm)))
         runoff, infiltration = curve_number_runoff(
             forcing.rain_mm, forcing.curve_number, wetness, forcing.cn_adjust_pct, forcing.bund_height_mm
         )
-        water = infiltration + irrigation_net
-        for layer in new.layers:
-            accepted = min(water, max(0.0, (layer.theta_sat - layer.theta) * layer.depth_mm), layer.ksat_mm_day)
-            layer.theta += accepted / layer.depth_mm
-            water -= accepted
-            if water <= 1e-12:
-                break
-        new.surface_storage_mm = max(0.0, new.surface_storage_mm + water)
-        new.layers, deep = drainage(new.layers)
+        water = infiltration + irrigation_net + new.surface_storage_mm
+        new.layers, infiltration_deep, surface = infiltrate_compartments(new.layers, water)
+        deep += infiltration_deep
+        new.surface_storage_mm = surface
         cc = min(1.0, max(0.0, forcing.canopy_cover))
         es_pot = forcing.kex * (1 - cc) * forcing.et0_mm * max(0.0, 1 - forcing.mulch_pct / 100)
+        if forcing.evaporation_potential_mm is not None:
+            es_pot = max(0.0, forcing.evaporation_potential_mm)
         if forcing.new_crop_season:
             new.evaporation_surface_wet_mm = 0.0
             new.evaporation_depth_m = forcing.evaporation_zmin_m
@@ -332,7 +383,10 @@ class LayeredWaterBalance:
         tr_demand = max(0.0, forcing.crop_transpiration_demand_mm)
         tr = 0.0
         for layer in new.layers:
-            take = min(max(0.0, (layer.theta - layer.theta_wp) * layer.depth_mm), tr_demand - tr)
+            rooted_mm = layer.depth_mm if forcing.root_depth_m is None else max(
+                0.0, min(layer.bottom_m, forcing.root_depth_m) - layer.top_m
+            ) * 1000
+            take = min(max(0.0, (layer.theta - layer.theta_wp) * rooted_mm), tr_demand - tr)
             layer.theta -= take / layer.depth_mm
             tr += take
             if tr >= tr_demand:

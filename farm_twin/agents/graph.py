@@ -70,7 +70,7 @@ def build_python_graph(workers: dict[str, Callable[[dict[str, Any]], dict[str, A
     return DeterministicGraph(workers)
 
 
-def build_graph(workers: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] | None = None, checkpointer: Any = None):
+def build_graph(workers: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] | None = None, checkpointer: Any = None) -> Any:
     """Build dependency-injected LangGraph workflow; production PostgreSQL saver is supplied by deployment."""
     try:
         from langgraph.graph import StateGraph, START, END
@@ -79,12 +79,12 @@ def build_graph(workers: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] |
         return DeterministicGraph(workers)
     from farm_twin.agents.state import AgentState
 
-    graph = StateGraph(AgentState)
+    graph: Any = StateGraph(AgentState)
 
-    def intake(state):
+    def intake(state: dict[str, Any]) -> dict[str, Any]:
         return {"messages": state.get("messages", []), "evidence": state.get("evidence", [])}
 
-    def supervisor(state):
+    def supervisor(state: dict[str, Any]) -> dict[str, Any]:
         if state.get("pending_approval"):
             return {"active_worker": "__governance__"}
         tasks = list(state.get("plan", []))
@@ -110,8 +110,8 @@ def build_graph(workers: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] |
         budget = {**state.get("budget", {}), "tool_calls_left": left - 1}
         return {"active_worker": worker_name, "plan": tasks, "budget": budget}
 
-    def worker(name):
-        def call(state):
+    def worker(name: str) -> Callable[[dict[str, Any]], dict[str, Any]]:
+        def call(state: dict[str, Any]) -> dict[str, Any]:
             if name not in (workers or {}):
                 return {
                     "open_questions": [
@@ -136,14 +136,14 @@ def build_graph(workers: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] |
 
         return call
 
-    def explainer(state):
+    def explainer(state: dict[str, Any]) -> dict[str, Any]:
         return {"evidence": state.get("evidence", []), "artifacts": state.get("artifacts", {})}
 
-    def governance(state):
+    def governance(state: dict[str, Any]) -> dict[str, Any]:
         decision = interrupt(state["pending_approval"])
         return {"pending_approval": None, "approval_decision": decision}
 
-    def route_supervisor(state):
+    def route_supervisor(state: dict[str, Any]) -> str:
         active = state.get("active_worker")
         if active == "__governance__":
             return "governance"

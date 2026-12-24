@@ -12,6 +12,7 @@ TESTS: synthetic plane DEM with known tilt returns the tilt within 0.05 deg.
 """
 
 from __future__ import annotations
+from numpy.typing import NDArray
 
 from typing import Any
 
@@ -20,7 +21,7 @@ import numpy as np
 from farm_twin.core.provenance import Uncertainty, estimated
 
 
-def horn_slope_aspect(dem: np.ndarray, dx_m: float, dy_m: float) -> tuple[np.ndarray, np.ndarray]:
+def horn_slope_aspect(dem: NDArray[Any], dx_m: float, dy_m: float) -> tuple[NDArray[Any], NDArray[Any]]:
     if dem.ndim != 2 or min(dem.shape) < 3 or dx_m <= 0 or dy_m <= 0:
         raise ValueError("DEM must be a 2D grid with at least 3x3 cells and positive spacing")
     a, b, c = dem[:-2, :-2], dem[:-2, 1:-1], dem[:-2, 2:]
@@ -34,8 +35,8 @@ def horn_slope_aspect(dem: np.ndarray, dx_m: float, dy_m: float) -> tuple[np.nda
 
 
 def plot_terrain(
-    dem_window: np.ndarray,
-    polygon_pixel_mask: np.ndarray,
+    dem_window: NDArray[Any],
+    polygon_pixel_mask: NDArray[Any],
     *,
     dx_m: float,
     dy_m: float,

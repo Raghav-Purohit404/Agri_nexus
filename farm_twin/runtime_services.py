@@ -7,6 +7,7 @@ import hmac
 import json
 import os
 import time
+from collections.abc import AsyncIterator, Callable
 from typing import Any
 
 from sqlalchemy import create_engine
@@ -42,7 +43,7 @@ def _check_password(password: str, encoded: str) -> bool:
 def create_service() -> SQLApplicationService:
     """Build API repositories/services with one shared SQLAlchemy session factory."""
     load_dotenv()
-    secret = os.environ.get("FARM_TWIN_JWT_SECRET") or dotenv_values(".env").get("FARM_TWIN_JWT_SECRET", "")
+    secret = os.environ.get("FARM_TWIN_JWT_SECRET") or dotenv_values(".env").get("FARM_TWIN_JWT_SECRET") or ""
     if len(secret) < 32:
         raise RuntimeError("FARM_TWIN_JWT_SECRET must contain at least 32 characters")
     settings = Settings()
@@ -86,7 +87,7 @@ def create_service() -> SQLApplicationService:
 
         return build_today({}, demo=True).model_dump(mode="json")
 
-    def agent_stream(payload: dict[str, Any], principal: Any):
+    def agent_stream(payload: dict[str, Any], principal: Any) -> AsyncIterator[dict[str, Any]]:
         from uuid import uuid4
         from farm_twin.agents.fake_llm import FakeLLM
         from farm_twin.db.mlops_repositories import PostgresCheckpointStore
@@ -103,7 +104,7 @@ def create_service() -> SQLApplicationService:
                 {"provider": "fake", "demo": True},
             )
 
-        async def events():
+        async def events() -> AsyncIterator[dict[str, Any]]:
             yield {"type": "message", "thread_id": thread_id, "text": reply, "provider": "fake",
                    "must_show": "DEMO DATA"}
 
@@ -114,7 +115,7 @@ def create_service() -> SQLApplicationService:
         "shading_evaluate", "emulator_what_if", "farmer_profile_get", "farmer_profile_update",
         "farmer_preferences_get", "farmer_preferences_update",
     )
-    def adapter_for(operation: str):
+    def adapter_for(operation: str) -> Callable[..., Any]:
         def invoke(**kwargs: Any) -> Any:
             adapter_kwargs = dict(kwargs)
             adapter_kwargs["query"] = {**kwargs["query"], "_operation": operation}
@@ -128,12 +129,41 @@ def create_service() -> SQLApplicationService:
     )
 
 
-def create_worker():
+def create_worker() -> tuple[Callable[[], Session], dict[str, Any]]:
     """Return the same real PostGIS sessions and non-mocked scientific job handlers."""
     from farm_twin.api.demo_workers import run_optimization_job, run_simulation_job
+    from farm_twin.research.api import research_job
+    from farm_twin.research.worker import run_chunks
 
     service = create_service()
+    prediction_sessions = research_sessions("prediction")
+    if prediction_sessions is None and os.environ.get("FARM_TWIN_REQUIRE_RESEARCH_ROLE") == "1":
+        raise RuntimeError("FARM_TWIN_PREDICTION_DB_URL is required for research workers")
+    research_factory = prediction_sessions or service.session_factory
     return service.session_factory, {
         "simulate_season": run_simulation_job,
         "optimize": run_optimization_job,
+        "research_run": research_job,
+        "research_chunks": lambda payload: run_chunks(payload, research_factory),
     }
+
+
+def research_sessions(kind: str) -> sessionmaker[Session] | None:
+    """Create a separately verified database pool when a research account is configured."""
+    from farm_twin.db.research_permissions import identifier, verify_research_account
+
+    if kind not in {"prediction", "evaluation"}:
+        raise ValueError("unknown research account kind")
+    url = os.environ.get(f"FARM_TWIN_{kind.upper()}_DB_URL")
+    if not url:
+        return None
+    schema = os.environ.get("FARM_TWIN_RESEARCH_SCHEMA", "public")
+    identifier(schema)
+    engine = create_engine(url, pool_pre_ping=True, connect_args={"options": f"-csearch_path={schema},public"})
+    try:
+        verify_research_account(engine, schema=schema, kind=kind)
+    except Exception:
+        engine.dispose()
+        raise
+    info = {"research_lease_schema": schema} if kind == "prediction" else {}
+    return sessionmaker(engine, class_=Session, expire_on_commit=False, info=info)

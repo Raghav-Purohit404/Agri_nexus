@@ -51,6 +51,7 @@ def irrigation_cost(
         required.append("water_cost_inr_m3")
     if required:
         raise MissingDataError("Economic inputs required", context={"missing": required})
+    assert tariff_inr_kwh is not None and water_cost_inr_m3 is not None
     if application_efficiency <= 0 or application_efficiency > 1 or net_depth_mm < 0 or area_m2 < 0:
         raise ValueError("invalid irrigation depth, area, or efficiency")
     gross = net_depth_mm / application_efficiency

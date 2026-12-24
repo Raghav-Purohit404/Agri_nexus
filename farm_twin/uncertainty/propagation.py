@@ -8,6 +8,8 @@ TESTS: variance decomposition sums to total on synthetic additive model; LHS mar
 """
 
 from __future__ import annotations
+from typing import Any
+from numpy.typing import NDArray
 
 from dataclasses import dataclass
 from typing import Callable
@@ -21,11 +23,11 @@ class EnsembleSummary:
     quantiles: dict[str, float]
     probability_below_threshold: float | None
     cvar: float
-    samples: np.ndarray
+    samples: NDArray[Any]
     variance_components: dict[str, float]
 
 
-def summarize(samples: np.ndarray, threshold: float | None = None, alpha: float = 0.95) -> EnsembleSummary:
+def summarize(samples: NDArray[Any], threshold: float | None = None, alpha: float = 0.95) -> EnsembleSummary:
     x = np.asarray(samples, float).ravel()
     x = x[np.isfinite(x)]
     if not len(x):
@@ -44,7 +46,7 @@ def summarize(samples: np.ndarray, threshold: float | None = None, alpha: float 
     )
 
 
-def variance_decomposition(values: np.ndarray) -> dict[str, float]:
+def variance_decomposition(values: NDArray[Any]) -> dict[str, float]:
     """Balanced matrix rows=weather draws, columns=parameter draws; ANOVA total variance."""
     x = np.asarray(values, float)
     if x.ndim != 2 or min(x.shape) < 2 or not np.isfinite(x).all():
@@ -67,7 +69,7 @@ def joint_runs(
     n_price: int,
     rng: np.random.Generator,
     budget: int = 1000,
-) -> np.ndarray:
+) -> NDArray[Any]:
     if min(n_weather, n_param, n_price) < 1:
         raise ValueError("sample counts must be positive")
     if n_weather * n_param > budget:
@@ -78,11 +80,11 @@ def joint_runs(
 
 
 def sample_parameters(
-    bounds: np.ndarray,
+    bounds: NDArray[Any],
     n: int,
     rng: np.random.Generator,
-    log_uniform: np.ndarray | None = None,
-) -> np.ndarray:
+    log_uniform: NDArray[Any] | None = None,
+) -> NDArray[Any]:
     """Latin-hypercube draws from explicit ranges; ranges are never inferred or fabricated."""
     from scipy.stats import qmc
 
@@ -97,10 +99,10 @@ def sample_parameters(
     result = b[:, 0] + unit * (b[:, 1] - b[:, 0])
     if np.any(use_log):
         result[:, use_log] = np.exp(np.log(b[use_log, 0]) + unit[:, use_log] * np.log(b[use_log, 1] / b[use_log, 0]))
-    return result
+    return np.asarray(result)
 
 
-def sample_prices(means: np.ndarray, covariance: np.ndarray, n: int, rng: np.random.Generator) -> np.ndarray:
+def sample_prices(means: NDArray[Any], covariance: NDArray[Any], n: int, rng: np.random.Generator) -> NDArray[Any]:
     """Joint price/tariff/cost draws with user-supplied covariance, truncated at zero."""
     mu = np.asarray(means, dtype=float)
     cov = np.asarray(covariance, dtype=float)

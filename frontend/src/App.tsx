@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { crops } from './api/fixtures';
+import { PropertyOverview } from './components/PropertyOverview';
 import { PlotCanvas } from './components/PlotCanvas';
 import { FarmSetup } from './components/FarmSetup';
+import { ResearchPanel } from './components/ResearchPanel';
+import { ResearchWorkspace } from './components/ResearchWorkspace';
 import { explainPlot } from './explain/explain';
 import { usePlanner } from './state/store';
 import { evaluatePlot, loadWorkspace, loginDemo, saveZones } from './api/client';
@@ -38,11 +41,12 @@ function Planner({token,providerStatus,onLogout}:{token:string;providerStatus:Re
  const lines=useMemo(()=>explainPlot(plot,layout,crops),[plot,layout]);
  const zoned=layout.zones.reduce((sum,z)=>sum+mpArea(z.geometryFt),0);
  return <div className="app-shell">
-  <header className="topbar"><a className="brand" href="#"><span className="brand-mark">🌱</span><span>FIELDNOTE <small>FARM PLANNER</small></span></a><nav><a className="nav-current">{tx('planner')}</a><button className="nav-button" onClick={()=>setShowFarmSetup(true)}>{tx('farmSetup')}</button><a href="#guide">{tx('howItWorks')}</a><a href="#data">{tx('dataEvidence')}</a></nav><div className="profile"><span className="status-dot"/> DEMO DATA · AquaCrop-OSPy reference engine <button className="logout" onClick={onLogout}>Sign out</button></div></header>
+  <header className="topbar"><a className="brand" href="#"><span className="brand-mark">🌱</span><span>FIELDNOTE <small>FARM PLANNER</small></span></a><nav><a className="nav-current">{tx('planner')}</a><button className="nav-button" onClick={()=>setShowFarmSetup(true)}>{tx('farmSetup')}</button><a href="#guide">{tx('howItWorks')}</a><a href="#data">{tx('dataEvidence')}</a><a href="#research">Research studio</a></nav><div className="profile"><span className="status-dot"/> DEMO DATA · AquaCrop-OSPy reference engine <button className="logout" onClick={onLogout}>Sign out</button></div></header>
   {showFarmSetup&&<FarmSetup token={token} onClose={()=>setShowFarmSetup(false)}/>}
   <main className="page"><div className="demo-banner" role="status"><b>{tx('demo')}</b><span>Estimated illustrative plot boundaries; not surveyed. The pinned reference engine matches the bundled wheat fixture, not farm field outcomes. No crop yield or price estimates are presented here.</span></div><div className="welcome"><div><div className="breadcrumb">YOUR PROPERTY <span>/</span> PLOT PLANNER</div><h1>{tx('headline')}</h1><p>Draw zones on the real PostGIS-backed demo plots. No crop yield or price estimates are shown.</p></div><div className="welcome-actions"><button className="outline" onClick={()=>setShowFarmSetup(true)}>{tx('manage')}</button><button className="quiet" onClick={()=>s.undo()} disabled={!s.history[plot.id]?.length}>↶ Undo</button><button className="quiet" onClick={()=>s.redo()} disabled={!s.future[plot.id]?.length}>↷ Redo</button><button className="outline" onClick={()=>{s.reset();setEvaluation(null);setApiError('')}}>{tx('reset')}</button><button className="primary" disabled={busy} onClick={async()=>{setBusy(true);setApiError('');try{setEvaluation(await evaluatePlot(token,plot.id));}catch(e){setApiError(e instanceof Error?e.message:'Plot evaluation failed.')}finally{setBusy(false)}}}>{busy?tx('evaluating'):tx('evaluate')}</button></div></div>
   {apiError&&<div className="api-error" role="alert">Backend error: {apiError}</div>}{evaluation&&<div className="sample-banner"><b>Geometry evaluation complete</b><span>{String(evaluation.area_m2)} m² · {String(evaluation.provenance)} · {String(evaluation.scientific_validation)}</span></div>}
   <section className="summary-row"><div><span>PROPERTY AREA</span><b>{Math.round(s.plots.reduce((sum,p)=>sum+p.areaSqft,0)).toLocaleString()} <small>sq ft</small></b><i>ESTIMATED demo geometry</i></div><div><span>PLANNED AREA</span><b>{Math.round(zoned).toLocaleString()} <small>sq ft</small></b><i>{layout.zones.length} zones across {s.plots.length} plots</i></div><div><span>WATER PLAN</span><b>{layout.zones.filter(z=>z.irrigation.kind!=='none').length} <small>irrigated zones</small></b><i>Water supply not entered</i></div><div className="season-chip"><span>PLANNING SEASON</span><b>Rabi <span>⌄</span></b><i>Dates are configurable</i></div></section>
+  <PropertyOverview plots={s.plots} layouts={s.layouts} selected={plot.id} onSelect={s.selectPlot}/>
   <div className="planner-grid"><PlotCanvas/><aside className="side-panel">
    <section className="panel-card"><div className="panel-title"><div><span className="eyebrow">ZONE DESIGN</span><h2>What goes where?</h2></div><button className="more" aria-label="More zone options">···</button></div>
     <label className="field-label" htmlFor="land-use">Land use</label><select id="land-use" value={s.landUse} onChange={e=>s.setUse(e.target.value as never)}><option value="crop">Growing a crop</option><option value="reclaim">Soil recovery</option><option value="fallow">Leave fallow</option><option value="pv">Solar panels</option><option value="agrivoltaic">Agrivoltaics · research</option><option value="water">Water storage</option></select>
@@ -61,7 +65,8 @@ function Planner({token,providerStatus,onLogout}:{token:string;providerStatus:Re
    {s.tab==='compare'&&<div className="compare-view"><div><b>Current layout</b><p>{layout.zones.length} drawn zones · geometry is stored in PostGIS</p></div><div><b>Optimization</b><p>No measured payoff matrix or capex data are registered for these plots.</p></div><span>NOT CONFIGURED · no returns fabricated</span></div>}
    {s.tab==='next steps'&&<div className="next-steps"><b>Make this plan farm-specific</b><ol><li>Import plot boundaries measured on site.</li><li>Add plot-level soil report and its sample date.</li><li>Record water availability and irrigation constraints.</li><li>Connect validated local crop parameters before modeling outcomes.</li></ol><span>Until evidence and model runs are available, this planner reports geometry only.</span></div>}
   </section>
+  <ResearchPanel token={token} locale={lang}/>
+   <ResearchWorkspace token={token} locale={lang}/>
   <footer><span>FIELDNOTE · FARM DIGITAL TWIN</span><span>PostGIS API · reference fixture only · no field-validated crop outcome claimed</span><span>DEMO DATA · illustrative workspace</span></footer>
  </main></div>;
 }
-

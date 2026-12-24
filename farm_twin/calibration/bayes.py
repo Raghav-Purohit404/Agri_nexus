@@ -17,27 +17,31 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Callable
 import numpy as np
+from numpy.typing import NDArray
+
+FloatArray = NDArray[np.float64]
 
 
 @dataclass(frozen=True)
 class PosteriorSample:
-    draws: np.ndarray
-    weights: np.ndarray
+    draws: FloatArray
+    weights: FloatArray
     method: str
     diagnostics: dict[str, float]
     promotion_eligible: bool = False
 
 
 def importance_posterior(
-    prior_draws: np.ndarray, log_likelihood: Callable[[np.ndarray], float], method: str = "importance"
+    prior_draws: FloatArray, log_likelihood: Callable[[FloatArray], float], method: str = "importance"
 ) -> PosteriorSample:
     draws = np.asarray(prior_draws, float)
     if draws.ndim != 2 or not len(draws) or not np.isfinite(draws).all():
         raise ValueError("prior draws must be a finite [sample, parameter] matrix")
     logw = np.asarray([log_likelihood(row) for row in draws], float)
-    if not np.isfinite(logw).any():
-        raise ValueError("all prior draws have zero/non-finite likelihood")
-    logw -= np.nanmax(logw)
+    if (logw.shape != (len(draws),) or np.isnan(logw).any() or np.isposinf(logw).any()
+            or not np.isfinite(logw).any()):
+        raise ValueError("likelihood must be scalar and finite or negative infinity, with at least one finite value")
+    logw -= np.max(logw)
     weights = np.exp(logw)
     weights /= weights.sum()
     ess = float(1 / np.sum(weights**2))
@@ -46,18 +50,23 @@ def importance_posterior(
     )
 
 
-def split_rhat(chains: np.ndarray) -> np.ndarray:
+def split_rhat(chains: FloatArray) -> FloatArray:
     """Split-chain Gelman-Rubin R-hat; input [chain, draw, parameter]."""
     x = np.asarray(chains, float)
-    if x.ndim != 3 or x.shape[0] < 2 or x.shape[1] < 4:
+    if x.ndim != 3 or x.shape[0] < 2 or x.shape[1] < 4 or x.shape[2] < 1:
         raise ValueError("R-hat requires >=2 chains and >=4 draws")
+    if not np.isfinite(x).all():
+        raise ValueError("R-hat chains must be finite")
     half = x.shape[1] // 2
     split = np.concatenate((x[:, :half, :], x[:, -half:, :]), axis=0)
     n = split.shape[1]
     means = split.mean(axis=1)
     between = n * means.var(axis=0, ddof=1)
     within = split.var(axis=1, ddof=1).mean(axis=0)
-    return np.sqrt(((n - 1) / n * within + between / n) / within)
+    if np.any((within == 0) & (between == 0)):
+        raise ValueError("R-hat is undefined for chains with zero variance")
+    ratio = np.divide(between / n, within, out=np.full_like(within, np.inf), where=within > 0)
+    return np.asarray(np.sqrt((n - 1) / n + ratio), dtype=np.float64)
 
 
 def posterior_conflict(prior_predictive_p_value: float, threshold: float = 0.01) -> bool:
@@ -67,7 +76,7 @@ def posterior_conflict(prior_predictive_p_value: float, threshold: float = 0.01)
 
 
 def emcee_posterior(
-    log_probability: Callable[[np.ndarray], float], initial: np.ndarray, *,
+    log_probability: Callable[[FloatArray], float], initial: FloatArray, *,
     steps: int = 2000, burn_in: int | None = None, seed: int = 0,
 ) -> PosteriorSample:
     """Run affine-invariant ensemble MCMC for a small parameter block.
@@ -112,8 +121,8 @@ def emcee_posterior(
 
 
 def abc_quantile_rejection(
-    prior_sampler: Callable[[np.random.Generator, int], np.ndarray],
-    simulator_summary: Callable[[np.ndarray], np.ndarray], observed_summary: np.ndarray, *,
+    prior_sampler: Callable[[np.random.Generator, int], FloatArray],
+    simulator_summary: Callable[[FloatArray], FloatArray], observed_summary: FloatArray, *,
     particles: int = 500, rounds: int = 4, quantile: float = 0.5, seed: int = 0,
 ) -> PosteriorSample:
     """ABC rejection with a sequential quantile tolerance schedule.

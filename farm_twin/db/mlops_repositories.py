@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from copy import deepcopy
 from datetime import datetime
-from typing import Any, Callable
+from typing import TYPE_CHECKING, Any, Callable
 from uuid import uuid4
 
 from sqlalchemy import delete, func, select, text
@@ -22,6 +22,10 @@ from farm_twin.db.models import (
     UserDataORM,
     UserDataTombstoneORM,
 )
+
+if TYPE_CHECKING:
+    from farm_twin.mlops.feedback import LearningLedgerEntry
+    from farm_twin.mlops.registry import ModelState
 
 
 class PostgresModelRegistry:
@@ -42,6 +46,8 @@ class PostgresModelRegistry:
             select(func.coalesce(func.max(ModelRegistryEventORM.sequence), 0) + 1)
             .where(ModelRegistryEventORM.model_id == model_id)
         )
+        if sequence is None:
+            raise RuntimeError("could not allocate model registry sequence")
         self.session.add(ModelRegistryEventORM(
             model_id=model_id, sequence=int(sequence), action=action, state=state, decision=decision
         ))
@@ -52,7 +58,7 @@ class PostgresModelRegistry:
             raise ValueError(f"Model {model_id} already registered")
         self._append(model_id, "REGISTER", "candidate")
 
-    def state(self, model_id: str) -> Any:
+    def state(self, model_id: str) -> ModelState:
         from farm_twin.mlops.registry import ModelState
 
         row = self._latest(model_id)
@@ -125,7 +131,7 @@ class PostgresLearningLedger:
     def __init__(self, session: Session) -> None:
         self.session = session
 
-    def record(self, **values: Any) -> Any:
+    def record(self, **values: Any) -> LearningLedgerEntry:
         if float(values["sd"]) <= 0 or not 0 <= float(values["pit"]) <= 1:
             raise ValueError("invalid predictive distribution or interval")
         lower, upper = float(values["lower90"]), float(values["upper90"])

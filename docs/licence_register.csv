@@ -39,6 +39,7 @@ Ultralytics_YOLO,v8,AGPL-3.0,FORBIDDEN,None,FORBIDDEN by R7. Permissively licens
 CropHarvest,latest,CC-BY-SA-4.0,Dataset,Data Store,Satellite crop reference dataset (CC-BY-SA: separate asset)
 Open-Meteo,v1,CC-BY-4.0,API boundary,HTTP API,Open meteorological API
 NASA_POWER,v2,Public Domain,API boundary,HTTP API,NASA solar/meteorological data
+India_DES_APY_OGD,1997-2021,GODL-India,Normalized third-party mirror,Public statistics,Government of India district-season crop area and production; verify normalized copy against publisher before publication
 ISRIC_SoilGrids,v2,CC-BY-4.0,API boundary,HTTP API,Global digital soil mapping
 Agmarknet,v1,Government Open Data,API boundary,HTTP API,Indian agricultural market prices
 IMD_Weather,v1,Government Open Data,API boundary,HTTP API,India Meteorological Department

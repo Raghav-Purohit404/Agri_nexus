@@ -1,0 +1,11 @@
+# Study protocols
+
+FT01 compares the issue-time risk and simple policies under synthetic season shocks. The primary future contrast is missed flowering heat events at matched false-alarm rate and question burden. Freeze thresholds, response costs, crop stage definitions and a feasible comparator on validation seasons. Evaluate Brier and log loss, lead time, misses, false alarms, query burden and abstention. Use whole heat episodes and regions as holdouts. Test late revisions, incorrect dates, refusal, no delay and no stage uncertainty. The synthetic timing example changes from waiting to asking above 0.66.
+
+FT02 enumerates the 32 six-slot paths and 120 reward triples. Compare fixed continuous replanning with a controller assuming q=0.5. Reweight paths under alternative q values. Report delivered volume, stage-weighted deficit, worst plot, switches, energy and runtime in field studies. Compare equal entitlement and equal delivered volume separately. Hold out feeder seasons and vary refill cost, storage and calibration error.
+
+FT03 uses integer-paise first-stage commitments and scenario recourse. The primary future contrast is unfilled kilograms at equal capital and promised volume with a receipts floor. Compare no, fixed, proportional and maturity-aware advances with the bounded optimizer. Hold out harvest weeks and organisations. Audit advance deduction, inventory, late payments, member exclusions and worst-group outcomes. Behaviour requires a prospective design with consent.
+
+FT04 uses a five-bit interruption grammar. Compare enumeration, uniform without replacement, independent, Markov, smoothed table, pairwise, autoregressive, MPS, cross entropy and Born proposals. Charge duplicate proposals. Freeze the failure definition and use separate truth. Report distinct failures and first hit at equal calls and elapsed time, plus invalid and duplicate rates. Vary depth, entanglement, shot noise and feedback in future independent tasks. The tiny benchmark is often saturated.
+
+For all studies, preregister practical improvement and guardrails before opening the test block. Resample paired independent blocks and correct confirmatory multiple comparisons. Report INSUFFICIENT_EVIDENCE when independent units or data rights are missing. Original E1–E4 remain separate.

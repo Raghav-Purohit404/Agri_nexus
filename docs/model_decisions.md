@@ -86,3 +86,13 @@ This document records architectural decisions, spec conflict resolutions, overri
 ### D9: Default Crop Engine After Native Golden Divergence
 - **Evidence**: `RESULT_W2A.md` records native yield, SMT70 irrigation, and daily canopy-cover tolerance failures after repeated diagnoses; strict xfails remain. AquaCrop-OSPy 3.1.2 passes the bundled reference wheat fixtures.
 - **Decision**: AquaCrop-OSPy is the only default for API simulation workers. The native implementation is experimental and requires both explicit engine request and `FARM_TWIN_ALLOW_EXPERIMENTAL_NATIVE_ENGINE=true`. No automatic engine fallback. Fixture matching is not field validation.
+
+
+### D10: Non-HALO residual and deployment gates
+
+- Residual training uses an operational minimum of 300 identified plot-seasons,
+  with whole seasons reserved for calibration. Evaluators can require more.
+- Promotion compares paired untouched seasons against the strongest generic,
+  multiplier and calibrated physical baseline.
+- Research database roles are optional in the local demo and separately
+  provisioned for deployments requiring isolation.

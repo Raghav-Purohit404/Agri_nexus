@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-import yaml
+import yaml  # type: ignore[import-untyped]
 
 
 _PLAN_DATA = yaml.safe_load((Path(__file__).with_name("plans.yaml")).read_text(encoding="utf-8"))

@@ -5,6 +5,8 @@ weights are supplied by an application deployment.
 """
 
 from __future__ import annotations
+from typing import Any
+from numpy.typing import NDArray
 
 from collections.abc import Callable, Sequence
 
@@ -16,7 +18,7 @@ def gaussian_point_target(
     image_shape: tuple[int, int],
     *,
     sigma_px: float,
-) -> np.ndarray:
+) -> NDArray[Any]:
     """Render normalized Gaussian point targets whose integral equals point count."""
     height, width = image_shape
     if height <= 0 or width <= 0 or sigma_px <= 0 or not np.isfinite(sigma_px):
@@ -34,7 +36,7 @@ def gaussian_point_target(
     return density
 
 
-def gaussian_density_loss(predicted: np.ndarray, target: np.ndarray) -> float:
+def gaussian_density_loss(predicted: NDArray[Any], target: NDArray[Any]) -> float:
     """Mean-squared error over aligned point-supervised density maps."""
     pred = np.asarray(predicted, dtype=float)
     truth = np.asarray(target, dtype=float)
@@ -45,7 +47,7 @@ def gaussian_density_loss(predicted: np.ndarray, target: np.ndarray) -> float:
     return float(np.mean((pred - truth) ** 2))
 
 
-def integrate_density_map(density_map: np.ndarray) -> float:
+def integrate_density_map(density_map: NDArray[Any]) -> float:
     """Integrate a non-negative density map into an estimated plant count."""
     density = np.asarray(density_map, dtype=float)
     if density.ndim != 2 or not np.isfinite(density).all() or (density < 0).any():
@@ -56,11 +58,11 @@ def integrate_density_map(density_map: np.ndarray) -> float:
 class PlantCounter:
     """Inference wrapper around an injected density-map predictor."""
 
-    def __init__(self, density_predictor: Callable[[np.ndarray], np.ndarray] | None = None) -> None:
+    def __init__(self, density_predictor: Callable[[NDArray[Any]], NDArray[Any]] | None = None) -> None:
         self._predictor = density_predictor
         self.training_status = "NOT RUN"
 
-    def predict_density(self, image: np.ndarray) -> np.ndarray:
+    def predict_density(self, image: NDArray[Any]) -> NDArray[Any]:
         if self._predictor is None:
             raise RuntimeError("training NOT RUN: supply a permissive trained density-map predictor")
         result = np.asarray(self._predictor(np.asarray(image)), dtype=float)
@@ -68,7 +70,7 @@ class PlantCounter:
             raise ValueError("density predictor must return a finite non-negative 2D map")
         return result
 
-    def predict_count(self, density_map_or_image: np.ndarray) -> float:
+    def predict_count(self, density_map_or_image: NDArray[Any]) -> float:
         array = np.asarray(density_map_or_image)
         density = array if array.ndim == 2 and array.dtype.kind in "fc" else self.predict_density(array)
         return integrate_density_map(density)

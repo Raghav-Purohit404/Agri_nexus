@@ -64,7 +64,7 @@ def plot_sunlit_fraction(
         return 0.0
     shadows = unary_union([shadow_polygon(o, solar_elevation_deg, solar_azimuth_deg) for o in obstacles])
     shaded_area = plot_geom.intersection(shadows).area
-    return max(0.0, min(1.0, 1.0 - shaded_area / max(plot_geom.area, 1e-12)))
+    return float(max(0.0, min(1.0, 1.0 - shaded_area / max(plot_geom.area, 1e-12))))
 
 
 def ray_cast_sunlit_fraction(

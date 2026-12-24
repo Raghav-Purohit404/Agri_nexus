@@ -5,6 +5,8 @@ Gaspari-Cohn distance localisation, and external initial ensemble support (HALO 
 """
 
 from __future__ import annotations
+from typing import Any
+from numpy.typing import NDArray
 
 from dataclasses import dataclass
 
@@ -33,10 +35,10 @@ def gaspari_cohn(distance: float, cutoff_radius: float) -> float:
 
 @dataclass(frozen=True)
 class AssimilationResult:
-    prior_mean: np.ndarray
-    posterior_mean: np.ndarray
-    posterior: np.ndarray
-    kalman_gain: np.ndarray
+    prior_mean: NDArray[Any]
+    posterior_mean: NDArray[Any]
+    posterior: NDArray[Any]
+    kalman_gain: NDArray[Any]
 
 
 class EnsembleKalmanFilter:
@@ -49,7 +51,7 @@ class EnsembleKalmanFilter:
         ensemble_size: int = 50,
         inflation: float = 1.0,
         localisation_radius: float | None = None,
-        initial_ensemble: np.ndarray | None = None,
+        initial_ensemble: NDArray[Any] | None = None,
     ) -> None:
         if initial_ensemble is not None:
             arr = np.asarray(initial_ensemble, dtype=float)
@@ -63,20 +65,20 @@ class EnsembleKalmanFilter:
         self.inflation = float(inflation)
         self.localisation_radius = localisation_radius
 
-    def inflate(self, ens: np.ndarray) -> np.ndarray:
+    def inflate(self, ens: NDArray[Any]) -> NDArray[Any]:
         if self.inflation == 1.0:
             return ens
         mean = np.mean(ens, axis=0, keepdims=True)
-        return mean + self.inflation * (ens - mean)
+        return np.asarray(mean + self.inflation * (ens - mean))
 
     def assimilate(
         self,
-        y: np.ndarray,
-        H: np.ndarray,
-        R: np.ndarray,
+        y: NDArray[Any],
+        H: NDArray[Any],
+        R: NDArray[Any],
         *,
-        state_coords: np.ndarray | None = None,
-        obs_coords: np.ndarray | None = None,
+        state_coords: NDArray[Any] | None = None,
+        obs_coords: NDArray[Any] | None = None,
         rng: np.random.Generator | None = None,
     ) -> AssimilationResult:
         """Perform stochastic EnKF analysis step on current ensemble."""

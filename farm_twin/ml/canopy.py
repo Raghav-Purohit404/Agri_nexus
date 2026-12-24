@@ -1,6 +1,8 @@
 """Estimated green-fraction observation from RGB imagery."""
 
 from __future__ import annotations
+from typing import Any
+from numpy.typing import NDArray
 
 from dataclasses import dataclass
 from datetime import datetime
@@ -20,7 +22,7 @@ class CanopyObservation:
     flags: tuple[str, ...] = ("canopy_rgb_unvalidated",)
 
 
-def estimate_green_fraction(rgb: np.ndarray, timestamp: datetime) -> CanopyObservation:
+def estimate_green_fraction(rgb: NDArray[Any], timestamp: datetime) -> CanopyObservation:
     """Estimate fraction of pixels where green exceeds both red and blue channels."""
     image = np.asarray(rgb)
     if image.ndim != 3 or image.shape[2] < 3 or image.shape[0] * image.shape[1] == 0:

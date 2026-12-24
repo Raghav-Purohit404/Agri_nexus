@@ -42,7 +42,7 @@ def nitrification(
     nh4_kg_ha: float, theta: float, theta_wp: float, theta_sat: float, temp_c: float, k_nit_per_day: float = 0.2
 ) -> float:
     if theta <= theta_wp:
-        ftheta = 0
+        ftheta = 0.0
     elif theta < 0.6 * theta_sat:
         ftheta = (theta - theta_wp) / max(1e-12, 0.6 * theta_sat - theta_wp)
     else:

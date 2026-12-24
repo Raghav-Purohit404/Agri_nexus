@@ -16,11 +16,21 @@ from farm_twin.core.config import Settings
 from farm_twin.runtime_services import create_service
 
 
+def test_missing_signing_secret_fails_closed(monkeypatch):
+    monkeypatch.delenv("FARM_TWIN_JWT_SECRET", raising=False)
+    monkeypatch.setattr("farm_twin.runtime_services.load_dotenv", lambda: None)
+    monkeypatch.setattr("farm_twin.runtime_services.dotenv_values", lambda _: {"FARM_TWIN_JWT_SECRET": None})
+    with pytest.raises(RuntimeError, match="FARM_TWIN_JWT_SECRET"):
+        create_service()
+
+
 @pytest.mark.skipif(not Settings().db.url, reason="database config is required")
-def test_runtime_service_authenticates_seed_user_and_reads_postgis_property() -> None:
+def test_runtime_service_authenticates_seed_user_and_reads_postgis_property(research_engine, monkeypatch) -> None:
     from scripts.seed_demo import seed_demo
 
-    seed_demo()
+    isolated_url = research_engine.url.render_as_string(hide_password=False)
+    monkeypatch.setenv("FARM_TWIN_DB__URL", isolated_url)
+    seed_demo(isolated_url)
     engine = create_engine(Settings().db.url, connect_args={"connect_timeout": 1})
     try:
         with engine.connect() as connection:
@@ -134,7 +144,7 @@ def test_runtime_service_authenticates_seed_user_and_reads_postgis_property() ->
                 assert claimed[0].kind == "optimize"
                 job_result = job_handlers["optimize"](dict(claimed[0].payload))
                 with session_factory() as session, session.begin():
-                    PostgresJobQueue(session).complete(claimed[0].id, job_result)
+                    PostgresJobQueue(session).complete(claimed[0].id, job_result, attempt=claimed[0].attempts)
                 break
             completed = client.get(f"/api/v1/jobs/{job_id}", headers=headers)
             if completed.status_code == 200 and completed.json()["status"] in {"SUCCEEDED", "FAILED"}:
@@ -171,7 +181,7 @@ def test_runtime_service_authenticates_seed_user_and_reads_postgis_property() ->
             if claimed:
                 simulation_result = job_handlers["simulate_season"](dict(claimed[0].payload))
                 with session_factory() as session, session.begin():
-                    PostgresJobQueue(session).complete(claimed[0].id, simulation_result)
+                    PostgresJobQueue(session).complete(claimed[0].id, simulation_result, attempt=claimed[0].attempts)
                 break
             simulation_completed = client.get(f"/api/v1/jobs/{simulation_job_id}", headers=headers)
             if simulation_completed.status_code == 200 and simulation_completed.json()["status"] in {"SUCCEEDED", "FAILED"}:

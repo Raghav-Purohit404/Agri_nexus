@@ -66,15 +66,15 @@ def _hash(state: Any) -> str:
 class FarmStateEngine:
     """Deterministic operator wrapper; concrete model functions are injected by composition."""
 
-    def __init__(self, models: Mapping[str, Callable[..., tuple[Any, Mapping[str, Any]]]], edges=DEFAULT_EDGES) -> None:
+    def __init__(self, models: Mapping[str, Callable[..., tuple[Any, Mapping[str, Any]]]], edges: Any = DEFAULT_EDGES) -> None:
         self.models = dict(models)
         self.edges = tuple(edges)
         self.order = topological_order(self.edges, self.models.keys())
 
-    def step(self, state: Any, forcing: DailyForcing, actions: tuple[Mapping[str, Any], ...] | None = None):
+    def step(self, state: Any, forcing: DailyForcing, actions: tuple[Mapping[str, Any], ...] | None = None) -> tuple[Any, dict[str, Any], StateDelta]:
         before = _hash(state)
         current = deepcopy(state)
-        fluxes = {}
+        fluxes: dict[str, Any] = {}
         use_actions = (
             actions
             if actions is not None

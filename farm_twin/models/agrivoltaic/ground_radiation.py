@@ -21,6 +21,8 @@ VALIDATION: (1) no panels -> Frad = 1; (2) panel directly overhead at noon at be
 """
 
 from __future__ import annotations
+from typing import Any
+from numpy.typing import NDArray
 
 from dataclasses import dataclass
 
@@ -29,11 +31,11 @@ import numpy as np
 
 @dataclass(frozen=True)
 class GroundRadiation:
-    frad_daily_by_strip: np.ndarray
-    par_daily_by_strip_MJ_m2: np.ndarray
-    shade_hours_by_position: np.ndarray
-    svf_profile: np.ndarray
-    radiation_profile_MJ_m2: np.ndarray
+    frad_daily_by_strip: NDArray[Any]
+    par_daily_by_strip_MJ_m2: NDArray[Any]
+    shade_hours_by_position: NDArray[Any]
+    svf_profile: NDArray[Any]
+    radiation_profile_MJ_m2: NDArray[Any]
     fidelity: str = "L1_SPEC_ISOTROPIC_DIFFUSE"
 
 
@@ -52,10 +54,10 @@ def _svf_one(x: float, pitch_m: float, clearance_m: float, width_m: float, tilt_
 
 
 def ground_radiation(
-    dni_w_m2: np.ndarray,
-    dhi_w_m2: np.ndarray,
-    zenith_deg: np.ndarray,
-    solar_azimuth_deg: np.ndarray,
+    dni_w_m2: NDArray[Any],
+    dhi_w_m2: NDArray[Any],
+    zenith_deg: NDArray[Any],
+    solar_azimuth_deg: NDArray[Any],
     *,
     row_azimuth_deg: float,
     collector_width_slant_m: float,
@@ -72,17 +74,17 @@ def ground_radiation(
     if not all(len(a) == len(arrays[0]) for a in arrays) or pitch_m <= 0 or collector_width_slant_m < 0:
         raise ValueError("hourly inputs must have equal lengths and valid panel geometry")
     if collector_width_slant_m == 0:
-        points = np.arange(0, pitch_m, max(dx_m, pitch_m / 400))
+        points: NDArray[Any] = np.arange(0, pitch_m, max(dx_m, pitch_m / 400))
         if len(points) == 0:
             points = np.array([0.0])
         open_ghi = arrays[0] * np.maximum(0, np.cos(np.deg2rad(arrays[2]))) + arrays[1]
         daily = open_ghi.sum() * 3600 / 1e6
-        par = np.full((1, 1), daily * f_par)
+        open_par = np.full((1, 1), daily * f_par)
         return GroundRadiation(
-            np.ones((1, 1)), par, np.zeros(len(points)), np.ones(len(points)), np.full((1, len(points)), daily)
+            np.ones((1, 1)), open_par, np.zeros(len(points)), np.ones(len(points)), np.full((1, len(points)), daily)
         )
     dx = max(dx_m, pitch_m / 400)
-    x = np.arange(0, pitch_m, dx)
+    x: NDArray[Any] = np.arange(0, pitch_m, dx)
     if len(x) > 400:
         x = x[:400]
     svf = np.array([_svf_one(float(xx), pitch_m, clearance_m, collector_width_slant_m, tilt_deg) for xx in x])
@@ -96,7 +98,7 @@ def ground_radiation(
     for dni, dhi, zen, az in zip(*arrays):
         elev = 90 - zen
         if elev <= 2:
-            beam = np.zeros(len(x))
+            beam: NDArray[Any] = np.zeros(len(x))
         else:
             phi = np.arctan2(
                 np.cos(np.deg2rad(elev)) * np.sin(np.deg2rad(az - row_azimuth_deg)), np.sin(np.deg2rad(elev))
@@ -118,14 +120,14 @@ def ground_radiation(
     open_daily = open_total * 0.0036
     if crop_strips:
         frad = []
-        par = []
+        strip_par: list[float] = []
         for lo, hi in crop_strips:
             mask = (x >= lo) & (x <= hi)
             mean = float(np.mean(daily_profile[mask])) if mask.any() else 0
             frad.append(mean / max(open_daily, 1e-12))
-            par.append(mean * f_par)
+            strip_par.append(mean * f_par)
         frad_arr = np.asarray(frad)[None, :]
-        par_arr = np.asarray(par)[None, :]
+        par_arr = np.asarray(strip_par)[None, :]
     else:
         frad_arr = np.array([[float(np.mean(daily_profile)) / max(open_daily, 1e-12)]])
         par_arr = np.array([[float(np.mean(daily_profile)) * f_par]])

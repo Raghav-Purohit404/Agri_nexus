@@ -17,7 +17,7 @@ def emitter_discharge_lph(k: float, head_m: float, x: float = 0.5) -> float:
     """Emitter flow rate q = k * h^x (L/h); x=0.5 turbulent, x=0 pressure-compensating."""
     if k <= 0 or head_m < 0 or x < 0:
         raise ValueError("k > 0, head_m >= 0, x >= 0 required")
-    return k * (head_m**x)
+    return k * math.pow(head_m, x)
 
 
 def hazen_williams_head_loss_m(
@@ -31,7 +31,7 @@ def hazen_williams_head_loss_m(
         raise ValueError("invalid Hazen-Williams inputs")
     q_m3_s = flow_m3_h / 3600.0
     d_m = diameter_mm / 1000.0
-    return 10.67 * length_m * (q_m3_s**1.852) / ((c_factor**1.852) * (d_m**4.871))
+    return 10.67 * length_m * math.pow(q_m3_s, 1.852) / (math.pow(c_factor, 1.852) * math.pow(d_m, 4.871))
 
 
 def pump_power_kw(

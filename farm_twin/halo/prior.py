@@ -30,6 +30,9 @@ WHAT TO CODE:
 
 from __future__ import annotations
 
+import hashlib
+import json
+import math
 from typing import TYPE_CHECKING, Any
 import numpy as np
 from numpy.typing import NDArray
@@ -73,10 +76,33 @@ def transform_to_unconstrained(
     TEST:
         tests/halo/test_benchmarks.py::test_prior_invertibility
     """
-    # TODO(you): step 1: loop over specs
-    # TODO(you): step 2: normalize into (0, 1) with boundary clamp epsilon
-    # TODO(you): step 3: apply logit or log transform
-    raise NotImplementedError("HALO:prior.transform_to_unconstrained: see docstring")
+    _validate_spec_names(specs)
+    if set(theta) != {spec.name for spec in specs}:
+        raise ValueError("theta keys must exactly match the parameter specifications")
+
+    transformed: dict[str, float] = {}
+    epsilon = 1e-7
+    for spec in specs:
+        value = float(theta[spec.name])
+        lower, upper = spec.bounds
+        _validate_bounds(spec.name, lower, upper)
+        if not math.isfinite(value) or value < lower or value > upper:
+            raise ValueError(f"{spec.name} must be finite and inside [{lower}, {upper}]")
+
+        if spec.transform == "identity":
+            transformed[spec.name] = value
+        elif spec.transform == "log":
+            distance = value - lower
+            if distance <= 0.0:
+                raise ValueError(f"{spec.name} must be greater than its lower bound for log transform")
+            transformed[spec.name] = math.log(distance)
+        elif spec.transform == "logit":
+            unit = (value - lower) / (upper - lower)
+            unit = min(max(unit, epsilon), 1.0 - epsilon)
+            transformed[spec.name] = math.log(unit) - math.log1p(-unit)
+        else:
+            raise ValueError(f"unsupported transform {spec.transform!r} for {spec.name}")
+    return transformed
 
 
 def transform_to_constrained(
@@ -110,10 +136,52 @@ def transform_to_constrained(
     TEST:
         tests/halo/test_benchmarks.py::test_prior_invertibility
     """
-    # TODO(you): step 1: loop over specs
-    # TODO(you): step 2: inverse transform (sigmoid / exp)
-    # TODO(you): step 3: scale to physical bounds
-    raise NotImplementedError("HALO:prior.transform_to_constrained: see docstring")
+    _validate_spec_names(specs)
+    if set(theta_unconstrained) != {spec.name for spec in specs}:
+        raise ValueError("unconstrained parameter keys must exactly match the specifications")
+
+    constrained: dict[str, float] = {}
+    for spec in specs:
+        value = float(theta_unconstrained[spec.name])
+        lower, upper = spec.bounds
+        _validate_bounds(spec.name, lower, upper)
+        if not math.isfinite(value):
+            raise ValueError(f"unconstrained {spec.name} must be finite")
+
+        if spec.transform == "identity":
+            physical = value
+        elif spec.transform == "log":
+            # Reject overflow explicitly rather than silently returning infinity.
+            try:
+                physical = lower + math.exp(value)
+            except OverflowError as exc:
+                raise ValueError(f"unconstrained {spec.name} overflows its log transform") from exc
+        elif spec.transform == "logit":
+            if value >= 0.0:
+                reciprocal = math.exp(-value)
+                unit = 1.0 / (1.0 + reciprocal)
+            else:
+                exponential = math.exp(value)
+                unit = exponential / (1.0 + exponential)
+            physical = lower + (upper - lower) * unit
+        else:
+            raise ValueError(f"unsupported transform {spec.transform!r} for {spec.name}")
+
+        if not lower <= physical <= upper:
+            raise ValueError(f"inverse transform for {spec.name} falls outside [{lower}, {upper}]")
+        constrained[spec.name] = physical
+    return constrained
+
+
+def _validate_spec_names(specs: list[ParameterSpec]) -> None:
+    names = [spec.name for spec in specs]
+    if any(not name for name in names) or len(names) != len(set(names)):
+        raise ValueError("parameter names must be non-empty and unique")
+
+
+def _validate_bounds(name: str, lower: float, upper: float) -> None:
+    if not math.isfinite(lower) or not math.isfinite(upper) or lower >= upper:
+        raise ValueError(f"{name} must have finite, strictly increasing bounds")
 
 
 def sample_hyperprior(
@@ -225,7 +293,24 @@ def compute_prior_hash(
     TEST:
         tests/halo/test_types.py::test_calibration_meta_hashes
     """
-    # TODO(you): step 1: sort specs by name
-    # TODO(you): step 2: serialize to canonical JSON
-    # TODO(you): step 3: compute sha256 hex digest
-    raise NotImplementedError("HALO:prior.compute_prior_hash: see docstring")
+    _validate_spec_names(specs)
+    canonical_specs = [
+        {
+            "name": spec.name,
+            "kind": spec.kind,
+            "bounds": [float(spec.bounds[0]), float(spec.bounds[1])],
+            "transform": spec.transform,
+        }
+        for spec in sorted(specs, key=lambda item: item.name)
+    ]
+    try:
+        canonical = json.dumps(
+            {"specs": canonical_specs, "hyper_config": hyper_config},
+            sort_keys=True,
+            separators=(",", ":"),
+            ensure_ascii=True,
+            allow_nan=False,
+        )
+    except (TypeError, ValueError) as exc:
+        raise ValueError("prior configuration must contain only finite JSON-compatible values") from exc
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()

@@ -1,0 +1,32 @@
+{
+  "recorded_at_utc": "2026-12-23T14:52:33.218859+00:00",
+  "pytest": {
+    "passed": 317,
+    "skipped": 17,
+    "deselected": 1,
+    "xfailed": 3,
+    "seconds": 256.39,
+    "excluded": "tests/test_migrations.py::test_alembic_upgrade_downgrade_postgis",
+    "log_sha256": "1cd79628f9aaee68a918dcbf2c55ccd528a558c6f7c0ef7541662a1a5c981930"
+  },
+  "research_coverage": {
+    "covered_lines": 1940,
+    "num_statements": 2279,
+    "covered_branches": 494,
+    "num_branches": 734,
+    "percent_covered": 80.78327248589446
+  },
+  "coverage_sha256": "b898287f133cb68aaf4fd13145844223b65a4e75a0b57721d26a5888051f58de",
+  "browser": {
+    "desktop": "PASS",
+    "mobile": "PASS",
+    "scope": "Read-only live workspace navigation"
+  },
+  "browser_evidence": "Playwright tests/e2e/research-studio-readonly.spec.ts, 2 passed",
+  "notes": [
+    "Coverage includes branches and statements in farm_twin.research.",
+    "Browser results were recorded from the successful local Playwright run.",
+    "The migration rollback test was excluded to preserve the existing database.",
+    "Scientific field validation remains outstanding."
+  ]
+}

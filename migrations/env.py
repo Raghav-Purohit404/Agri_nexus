@@ -7,6 +7,7 @@ from alembic import context
 from sqlalchemy import engine_from_config, pool
 
 from farm_twin.db.models import Base
+import farm_twin.db.research_models  # register research tables
 from farm_twin.core.config import Settings
 
 config = context.config
@@ -43,7 +44,11 @@ def run_migrations_online() -> None:
         config.get_section(config.config_ini_section, {}), prefix="sqlalchemy.", poolclass=pool.NullPool
     )
     with connectable.connect() as connection:
-        context.configure(connection=connection, target_metadata=target_metadata, compare_type=True)
+        from sqlalchemy import text
+        schema = connection.execute(text("select current_schema()")).scalar_one()
+        connection.commit()
+        context.configure(connection=connection, target_metadata=target_metadata, compare_type=True,
+                          version_table_schema=schema)
         with context.begin_transaction():
             context.run_migrations()
 

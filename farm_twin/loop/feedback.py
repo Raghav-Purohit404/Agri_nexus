@@ -47,10 +47,10 @@ class LearningLedger:
 
     def __init__(self) -> None:
         self.recommendations: list[RecommendationRecord] = []
-        self.approvals = []
-        self.executions = []
-        self.outcomes = []
-        self.calibration_events = []
+        self.approvals: list[dict[str, str]] = []
+        self.executions: list[dict[str, Any]] = []
+        self.outcomes: list[OutcomeRecord] = []
+        self.calibration_events: list[dict[str, Any]] = []
 
     def record_recommendation(self, result: Mapping[str, Any], plan: Mapping[str, Any]) -> RecommendationRecord:
         row = RecommendationRecord(

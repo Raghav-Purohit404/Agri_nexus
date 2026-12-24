@@ -82,7 +82,7 @@ class AquaCropOSPyEngine:
                 )
                 for draw in param_draws
             ]
-            daily = [
+            draw_daily = [
                 {**row, "parameter_draw_index": index}
                 for index, result in enumerate(draw_results)
                 for row in result.daily
@@ -93,7 +93,7 @@ class AquaCropOSPyEngine:
                 for row in result.seasons
             ]
             return CropEngineResult(
-                daily=daily,
+                daily=draw_daily,
                 seasons=seasons,
                 engine_id=self.engine_id,
                 simulator_version=self.required_version,
@@ -165,7 +165,7 @@ class AquaCropOSPyEngine:
             cn=float(policy.get("curve_number", 61.0)),
         )
         if soil_type == "custom":
-            profile_groups = []
+            profile_groups: list[tuple[tuple[float, float, float, float], float]] = []
             for layer in layers:
                 hydraulic_layer = (float(layer.theta_wp), float(layer.theta_fc), float(layer.theta_sat), float(layer.ksat_mm_day))
                 if profile_groups and profile_groups[-1][0] == hydraulic_layer:
@@ -231,7 +231,7 @@ class AquaCropOSPyEngine:
                 "fresh_yield_t_ha": float(row["Fresh yield (tonne/ha)"]),
                 "seasonal_irrigation_mm": float(row["Seasonal irrigation (mm)"]),
             })
-        package_root = Path(importlib.metadata.distribution("aquacrop").locate_file("aquacrop"))
+        package_root = Path(str(importlib.metadata.distribution("aquacrop").locate_file("aquacrop")))
         simulator_digest = sha256()
         for source_path in sorted(path for path in package_root.rglob("*") if path.is_file() and "__pycache__" not in path.parts and path.suffix != ".pyc"):
             simulator_digest.update(source_path.relative_to(package_root).as_posix().encode())

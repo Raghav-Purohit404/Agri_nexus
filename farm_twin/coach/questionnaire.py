@@ -31,6 +31,7 @@ class RiskQuestion:
 
 class ProvenancedFloat(float):
     """Float-compatible result carrying the derivation lineage with it."""
+    provenance: Provenance
 
     def __new__(cls, value: float, provenance: Provenance) -> ProvenancedFloat:
         instance = super().__new__(cls, value)
@@ -82,7 +83,7 @@ def get_situation_questions() -> tuple[SituationQuestion, ...]:
 def _utility(wealth: float, gamma: float) -> float:
     if gamma == 1.0:
         return math.log(wealth)
-    return wealth ** (1.0 - gamma) / (1.0 - gamma)
+    return math.pow(wealth, 1.0 - gamma) / (1.0 - gamma)
 
 
 def _certainty_equivalent(question: RiskQuestion, gamma: float, base_wealth: float) -> float:
@@ -90,7 +91,7 @@ def _certainty_equivalent(question: RiskQuestion, gamma: float, base_wealth: flo
     eu += 0.5 * _utility(base_wealth + question.lottery_high_inr, gamma)
     if gamma == 1.0:
         return math.exp(eu) - base_wealth
-    return max(0.0, ((eu * (1.0 - gamma)) ** (1.0 / (1.0 - gamma))) - base_wealth)
+    return max(0.0, math.pow(eu * (1.0 - gamma), 1.0 / (1.0 - gamma)) - base_wealth)
 
 
 def gamma_from_answers(answers: dict[str, Literal["sure", "lottery"]]) -> tuple[ProvenancedFloat, ProvenancedFloat]:

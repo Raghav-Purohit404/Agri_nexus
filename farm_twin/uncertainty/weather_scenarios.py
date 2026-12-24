@@ -13,6 +13,8 @@ TESTS: Markov chain reproduces wet-day frequency; generator diagnostics; replay 
 """
 
 from __future__ import annotations
+from typing import Any
+from numpy.typing import NDArray
 
 from dataclasses import dataclass
 from enum import Enum
@@ -29,7 +31,7 @@ class WeatherMethod(str, Enum):
 
 @dataclass(frozen=True)
 class WeatherScenarioSet:
-    scenarios: np.ndarray
+    scenarios: NDArray[Any]
     year_labels: tuple[str, ...]
     variables: tuple[str, ...]
     method: WeatherMethod
@@ -38,7 +40,7 @@ class WeatherScenarioSet:
 
 
 def historical_replay(
-    data: np.ndarray, years: Sequence[str], variables: Sequence[str], seed: int = 0
+    data: NDArray[Any], years: Sequence[str], variables: Sequence[str], seed: int = 0
 ) -> WeatherScenarioSet:
     x = np.asarray(data, float)
     if x.ndim != 3 or x.shape[0] != len(years) or x.shape[2] != len(variables):
@@ -54,7 +56,7 @@ def historical_replay(
 
 
 def block_bootstrap(
-    data: np.ndarray,
+    data: NDArray[Any],
     years: Sequence[str],
     variables: Sequence[str],
     n: int,
@@ -67,7 +69,7 @@ def block_bootstrap(
         raise ValueError("invalid bootstrap dimensions")
     indexes = []
     for _ in range(n):
-        picks = []
+        picks: list[int] = []
         while len(picks) < x.shape[0]:
             start = int(rng.integers(0, x.shape[0]))
             picks.extend((start + j) % x.shape[0] for j in range(block_years))
@@ -84,13 +86,13 @@ def block_bootstrap(
 
 
 def climate_shift(
-    data: np.ndarray,
+    data: NDArray[Any],
     variables: Sequence[str],
     *,
     temperature_delta_c: float = 0.0,
     rain_scale: float = 1.0,
     seed: int = 0,
-) -> np.ndarray:
+) -> NDArray[Any]:
     if rain_scale < 0:
         raise ValueError("rain_scale must be non-negative")
     out = np.array(data, float, copy=True)
@@ -105,7 +107,7 @@ def climate_shift(
 def generate_parametric_weather(
     n_scenarios: int,
     days: int,
-    monthly: Mapping[str, np.ndarray],
+    monthly: Mapping[str, NDArray[Any]],
     rng: np.random.Generator,
     observed_diagnostics: Mapping[str, float] | None = None,
     seed: int = 0,

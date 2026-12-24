@@ -22,6 +22,16 @@ async function request(path: string, token: string, init: RequestInit = {}) {
 }
 
 export type DocumentCategory = 'soil_report'|'weather_climate'|'crop_cultivation'|'irrigation_water'|'groundwater_quality'|'farm_gis'|'satellite_remote_sensing'|'solar_energy'|'machinery_infrastructure'|'market_economics'|'sensor_iot'|'other';
+
+export async function submitResearch(token: string, study: string, seed: number, key: string, mode: 'smoke'|'development'|'benchmark' = 'smoke'): Promise<Record<string, unknown>> {
+  const result = await request('/research/runs', token, {method:'POST', headers:{'Idempotency-Key':key},
+    body:JSON.stringify({study, seed, mode})});
+  return result as Record<string, unknown>;
+}
+
+export async function researchStatus(token: string, job: string): Promise<Record<string, unknown>> {
+  return await request(`/research/runs/${encodeURIComponent(job)}`, token) as Record<string, unknown>;
+}
 export interface DocumentUploadInput {
   file: File; category: DocumentCategory; property_id: string; plot_id?: string;
   source?: string; observation_start?: string; observation_end?: string;
@@ -192,4 +202,15 @@ export async function evaluatePlot(token: string, plotId: string): Promise<Recor
   const result = await request('/evaluate', token, { method: 'POST', body: JSON.stringify({ plot_id: plotId }) });
   if (!result || Array.isArray(result) || typeof result !== 'object') throw new Error('Invalid plot evaluation response.');
   return result as Record<string, unknown>;
+}
+
+export async function researchWorkspaceRequest(token:string, kind:string, body:unknown, key:string):Promise<Record<string,unknown>> {
+  const result = await request('/research/'+kind,token,{method:'POST',body:JSON.stringify(body),
+    headers:{'Idempotency-Key':key}});
+  if (!result || Array.isArray(result) || typeof result!=='object') throw new Error('Invalid research response.');
+  return result as Record<string,unknown>;
+}
+
+export async function researchExecutionStatus(token:string, id:string):Promise<Record<string,unknown>> {
+  return await request('/research/executions/'+encodeURIComponent(id),token) as Record<string,unknown>;
 }

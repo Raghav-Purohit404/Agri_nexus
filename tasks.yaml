@@ -183,7 +183,7 @@ tasks:
   - farm_twin/models/soil/nutrients.py
   - farm_twin/models/soil/rothc.py
   - RESULT_W2A.md
-  pytest: 'Final full Python suite 258 passed, 17 skipped, 3 xfailed; engine selection and real PostGIS/API checks passed. AquaCrop-OSPy reference fixture passes; native experimental golden cases retain 3 strict xfails.'
+  pytest: 'Native and reference Tunis wheat golden cases pass at original tolerances. Native remains experimental and field validation is outstanding.'
   date: '2026-12-13'
   next_step: 'Reference engine is the only default; native remains explicitly gated experimental. Field validation and performance acceptance remain open.'
 - id: W2-B
@@ -673,3 +673,22 @@ tasks:
   date: '2026-12-13'
   evidence: 'Observation values retain sigma/modality/time/provenance in real PostGIS; reference engine accepts externally supplied parameter draws and preserves draw-indexed outputs. Synthetic orchestration timing is not scientific simulator performance. Actual 10k AquaCrop run NOT RUN; no accepted prior sample bundle; HALO internals untouched.'
   next_step: 'Supply accepted posterior/prior draws and ten-year weather; do not promote emulator until D1 gates pass; HALO owner implements internals.'
+
+- id: N01
+  wave: NON_HALO
+  title: Non-HALO study execution, evidence boundaries and research safeguards
+  tier: T2
+  status: PASS1
+  coded: true
+  tested: true
+  integrated: true
+  validated: false
+  key_files:
+  - farm_twin/research/worker.py
+  - farm_twin/db/research_permissions.py
+  - farm_twin/research/water_replay.py
+  - farm_twin/research/fpo_milp.py
+  - farm_twin/ml/residual.py
+  pytest: 'Native wheat golden tests pass without xfail. See docs/research/nonhalo_completion.md for current suite results.'
+  evidence: 'Synthetic software checks and isolated PostGIS tests. See docs/research/nonhalo_completion.md.'
+  next_step: 'Supply independent field data and provision production roles. Native wheat reference checks pass; field validation remains open.'

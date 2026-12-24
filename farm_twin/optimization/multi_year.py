@@ -7,6 +7,8 @@ TESTS: with deterministic scenario the staged plan equals the simple NPV-optimal
 """
 
 from __future__ import annotations
+from typing import Any
+from numpy.typing import NDArray
 
 from dataclasses import dataclass
 from typing import Sequence
@@ -18,13 +20,13 @@ class StagedPlan:
     install_year: int
     decisions: tuple[bool, ...]
     expected_cash_path: tuple[float, ...]
-    scenario_cash_paths: np.ndarray
+    scenario_cash_paths: NDArray[Any]
     expected_npv: float
     trigger: str
 
 
 def choose_install_year(
-    cashflows_by_install_year: np.ndarray,
+    cashflows_by_install_year: NDArray[Any],
     capex: Sequence[float],
     discount_rate: float,
     horizon_years: int,

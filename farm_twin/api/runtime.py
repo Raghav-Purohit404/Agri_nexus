@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import importlib
 import os
+from typing import Any
 
 from dotenv import load_dotenv
 from farm_twin.api.routers import create_app
@@ -19,7 +20,7 @@ load_dotenv()
 require_startup_environment()
 
 
-def _load_service():
+def _load_service() -> Any:
     target = os.environ.get("FARM_TWIN_SERVICE_FACTORY")
     if not target:
         return None

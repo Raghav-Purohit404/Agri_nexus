@@ -24,6 +24,8 @@ TESTS: loam (S=0.40,C=0.20,OM=2): assert theta_wp, theta_fc, theta_sat, Ksat wit
 """
 
 from __future__ import annotations
+from typing import Any
+from numpy.typing import NDArray
 
 from dataclasses import dataclass
 from math import log
@@ -74,8 +76,8 @@ def saxton_rawls(
 
 
 def van_genuchten_theta(
-    h_cm: float | np.ndarray, theta_r: float, theta_s: float, alpha_per_cm: float, n: float
-) -> float | np.ndarray:
+    h_cm: float | NDArray[Any], theta_r: float, theta_s: float, alpha_per_cm: float, n: float
+) -> float | NDArray[Any]:
     if alpha_per_cm <= 0 or n <= 1 or not theta_r < theta_s:
         raise ValueError("invalid van Genuchten parameters")
     m = 1 - 1 / n
@@ -85,14 +87,14 @@ def van_genuchten_theta(
 
 
 def mualem_k(
-    theta: float | np.ndarray,
+    theta: float | NDArray[Any],
     theta_r: float,
     theta_s: float,
     alpha_per_cm: float,
     n: float,
     ksat_cm_day: float,
     pore_connectivity: float = 0.5,
-) -> float | np.ndarray:
+) -> float | NDArray[Any]:
     m = 1 - 1 / n
     se = np.clip((np.asarray(theta, dtype=float) - theta_r) / (theta_s - theta_r), 0, 1)
     term = 1 - (1 - se ** (1 / m)) ** m

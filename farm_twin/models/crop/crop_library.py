@@ -131,9 +131,11 @@ def diff(params_a: CropParams, params_b: CropParams) -> dict[str, tuple[float | 
 def validate(params: CropParams) -> list[str]:
     issues = []
     p = params.parameters
-    if p.get("CCx") is not None and not 0 < p["CCx"] <= 1:
+    ccx = p.get("CCx")
+    if ccx is not None and not 0 < ccx <= 1:
         issues.append("CCx must be in (0,1]")
     for top, low in (("p_up1", "p_lo1"), ("p_up2", "p_lo2"), ("p_up3", "p_lo3"), ("p_up4", "p_lo4")):
-        if p.get(top) is not None and p.get(low) is not None and p[top] >= p[low]:
+        upper, lower = p.get(top), p.get(low)
+        if upper is not None and lower is not None and upper >= lower:
             issues.append(f"{top} must be less than {low}")
     return issues

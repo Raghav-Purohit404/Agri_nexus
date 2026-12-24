@@ -13,6 +13,8 @@ TESTS: candidate trained on noise fails; genuinely better synthetic candidate pa
 """
 
 from __future__ import annotations
+from typing import Any
+from numpy.typing import NDArray
 
 from dataclasses import dataclass
 from typing import Mapping
@@ -38,6 +40,11 @@ def evaluate_candidate(
 ) -> PromotionDecision:
     reasons = []
     keys = set(parent_crps) & set(candidate_crps)
+    if set(parent_crps) != set(candidate_crps) or set(parent_rmse) != set(candidate_rmse):
+        reasons.append("metrics must cover the same variables")
+    metrics = [*parent_crps.values(), *candidate_crps.values(), *parent_rmse.values(), *candidate_rmse.values()]
+    if any(not np.isfinite(v) or v < 0 for v in metrics) or not np.isfinite(coverage90):
+        reasons.append("metrics must be finite and nonnegative")
     if not keys:
         reasons.append("no comparable held-out CRPS")
     elif sum(candidate_crps[k] for k in keys) > 0.95 * sum(parent_crps[k] for k in keys):
@@ -47,7 +54,7 @@ def evaluate_candidate(
             reasons.append(f"RMSE worsened >10% for {key}")
     if not 0.80 <= coverage90 <= 0.97:
         reasons.append("90% interval coverage outside 0.80-0.97")
-    if n_seasons < 2 and n_points < 8:
+    if n_seasons < 2 or n_points < 1:
         reasons.append("insufficient independent evidence")
     if not physical_sanity:
         reasons.append("physical sanity check failed")
@@ -64,7 +71,7 @@ class DriftMonitor:
     def __init__(self, threshold: float = 2.0, consecutive: int = 3):
         self.threshold = threshold
         self.consecutive = consecutive
-        self._z = []
+        self._z: list[float] = []
 
     def add(self, z: float, coverage: float | None = None) -> bool:
         self._z.append(float(z))
@@ -126,6 +133,39 @@ def skill_score(candidate_rmse: float, baseline_rmse: float) -> float:
     return 1.0 - candidate_rmse / baseline_rmse
 
 
+def residual_promotion_gate(
+    heldout: Mapping[str, Mapping[str, Mapping[str, tuple[float, float]]]], *,
+    training_seasons: tuple[str, ...], calibration_seasons: tuple[str, ...],
+) -> PromotionDecision:
+    """Compare paired squared errors on unseen seasons against all simpler baselines."""
+    required = set(BASELINE_LADDER)
+    reasons = []
+    if len(heldout) < 2 or set(heldout) & (set(training_seasons) | set(calibration_seasons)):
+        reasons.append("promotion requires at least two untouched holdout seasons")
+    if set(training_seasons) & set(calibration_seasons) or not training_seasons or not calibration_seasons:
+        reasons.append("training and calibration seasons must be distinct and identified")
+    errors: dict[str, list[float]] = {name: [] for name in required}
+    for rows in heldout.values():
+        if not rows:
+            reasons.append("empty holdout season")
+        for predictions in rows.values():
+            if set(predictions) != required:
+                reasons.append("each observation requires every baseline and hybrid prediction")
+                continue
+            truths = [pair[0] for pair in predictions.values()]
+            if not all(np.isfinite(v) for pair in predictions.values() for v in pair) or len(set(truths)) != 1:
+                reasons.append("paired finite observations and predictions required")
+                continue
+            for name, (truth, prediction) in predictions.items():
+                errors[name].append((truth - prediction) ** 2)
+    if not reasons:
+        rmse = {name: float(np.sqrt(np.mean(values))) for name, values in errors.items()}
+        best = min(rmse[name] for name in BASELINE_LADDER[:-1])
+        if best <= 0 or skill_score(rmse["HYBRID_ML"], best) <= 0:
+            reasons.append("hybrid does not beat the strongest simpler baseline")
+    return PromotionDecision(not reasons, tuple(dict.fromkeys(reasons)))
+
+
 def enforce_agent_cannot_promote(actor_role: str) -> None:
     """Human/gate-only promotion rule: agents cannot promote parameter sets."""
     if actor_role.lower() in {"agent", "llm", "assistant"}:
@@ -133,7 +173,7 @@ def enforce_agent_cannot_promote(actor_role: str) -> None:
 
 
 def leave_one_season_out_eval(
-    seasons_data: dict[str, tuple[np.ndarray, np.ndarray, np.ndarray]],
+    seasons_data: Mapping[str, tuple[NDArray[Any], NDArray[Any], NDArray[Any]]],
 ) -> dict[str, float]:
     """Compute pooled leave-one-season-out RMSE, CRPS-proxy (MAE/Gaussian), and 90% coverage.
 
@@ -163,8 +203,8 @@ def leave_one_season_out_eval(
 
 
 def fair_loso_comparison(
-    parent: Mapping[str, tuple[np.ndarray, np.ndarray, np.ndarray]],
-    candidate: Mapping[str, tuple[np.ndarray, np.ndarray, np.ndarray]],
+    parent: Mapping[str, tuple[NDArray[Any], NDArray[Any], NDArray[Any]]],
+    candidate: Mapping[str, tuple[NDArray[Any], NDArray[Any], NDArray[Any]]],
 ) -> tuple[dict[str, float], dict[str, float]]:
     """Evaluate parent and candidate on exactly the same named held-out seasons."""
     if set(parent) != set(candidate):

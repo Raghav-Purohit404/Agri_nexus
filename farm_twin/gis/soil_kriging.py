@@ -5,6 +5,8 @@ RBF covariance and Leave-One-Out Cross Validation (LOO CV).
 """
 
 from __future__ import annotations
+from typing import Any
+from numpy.typing import NDArray
 
 import numpy as np
 
@@ -18,18 +20,18 @@ class SoilKrigingGP:
         self.length_scale = float(length_scale)
         self.signal_std = float(signal_std)
         self.noise_std = float(noise_std)
-        self._coords: np.ndarray | None = None
-        self._y: np.ndarray | None = None
+        self._coords: NDArray[Any] | None = None
+        self._y: NDArray[Any] | None = None
         self._mean: float = 0.0
-        self._K_inv: np.ndarray | None = None
-        self._alpha: np.ndarray | None = None
+        self._K_inv: NDArray[Any] | None = None
+        self._alpha: NDArray[Any] | None = None
 
-    def _kernel(self, x1: np.ndarray, x2: np.ndarray) -> np.ndarray:
+    def _kernel(self, x1: NDArray[Any], x2: NDArray[Any]) -> NDArray[Any]:
         diff = x1[:, None, :] - x2[None, :, :]
         sqdist = np.sum(diff**2, axis=-1)
-        return (self.signal_std**2) * np.exp(-0.5 * sqdist / (self.length_scale**2))
+        return np.asarray((self.signal_std**2) * np.exp(-0.5 * sqdist / (self.length_scale**2)))
 
-    def fit(self, coords: np.ndarray, values: np.ndarray) -> "SoilKrigingGP":
+    def fit(self, coords: NDArray[Any], values: NDArray[Any]) -> "SoilKrigingGP":
         X = np.asarray(coords, dtype=float)
         y = np.asarray(values, dtype=float)
         if X.ndim != 2 or len(X) != len(y) or len(X) < 2:
@@ -42,7 +44,7 @@ class SoilKrigingGP:
         self._alpha = self._K_inv @ (y - self._mean)
         return self
 
-    def predict(self, coords: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    def predict(self, coords: NDArray[Any]) -> tuple[NDArray[Any], NDArray[Any]]:
         if self._coords is None or self._K_inv is None or self._alpha is None:
             raise RuntimeError("SoilKrigingGP must be fitted before predict()")
         X_new = np.asarray(coords, dtype=float)

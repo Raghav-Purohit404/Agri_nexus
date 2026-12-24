@@ -25,6 +25,8 @@ TESTS: reproduce the 3x3x50 prototype structure (optimal status, one option per 
 """
 
 from __future__ import annotations
+from typing import Any
+from numpy.typing import NDArray
 
 from dataclasses import dataclass
 from itertools import product
@@ -41,7 +43,7 @@ class AllocationResult:
     relaxation_report: tuple[str, ...] = ()
 
 
-def lower_cvar(values: np.ndarray, alpha: float, probabilities: np.ndarray | None = None) -> float:
+def lower_cvar(values: NDArray[Any], alpha: float, probabilities: NDArray[Any] | None = None) -> float:
     x = np.asarray(values, float).ravel()
     if not 0 < alpha < 1 or not len(x):
         raise ValueError("alpha must be in (0,1) and values non-empty")
@@ -63,12 +65,12 @@ def lower_cvar(values: np.ndarray, alpha: float, probabilities: np.ndarray | Non
 
 
 def solve_enumerated(
-    payoff: np.ndarray,
-    capex: np.ndarray,
+    payoff: NDArray[Any],
+    capex: NDArray[Any],
     budget: float,
     alpha: float = 0.8,
     risk_lambda: float = 0.0,
-    probabilities: np.ndarray | None = None,
+    probabilities: NDArray[Any] | None = None,
     max_combinations: int = 100000,
 ) -> AllocationResult:
     """Exact small-instance fallback; production-scale Pyomo/HiGHS solver remains to be wired."""
@@ -76,14 +78,17 @@ def solve_enumerated(
     c = np.asarray(capex, float)
     if a.ndim != 3 or c.shape != a.shape[:2] or not 0 <= risk_lambda <= 1:
         raise ValueError("payoff shape [plot,option,scenario] required")
-    counts = [int(np.isfinite(c[p]).sum()) for p in range(c.shape[0])]
-    total = int(np.prod(counts))
+    if a.shape[2] == 0 or a.shape[0] == 0 or a.shape[1] == 0 or not np.isfinite(budget) or budget < 0:
+        raise ValueError("nonempty payoff axes and finite nonnegative budget required")
+    choices = [[o for o in range(c.shape[1]) if np.isfinite(c[p, o]) and np.isfinite(a[p, o]).all()]
+               for p in range(c.shape[0])]
+    total = int(np.prod([len(options) for options in choices]))
     if total > max_combinations:
         raise ValueError("enumeration cap exceeded; install/enable Pyomo HiGHS backend")
     pi = np.full(a.shape[2], 1 / a.shape[2]) if probabilities is None else np.asarray(probabilities, float)
     best = None
     feasible = 0
-    for combo in product(*(range(n) for n in counts)):
+    for combo in product(*choices):
         cost = sum(c[p, o] for p, o in enumerate(combo))
         if cost > budget:
             continue
@@ -94,7 +99,7 @@ def solve_enumerated(
         cv = lower_cvar(vals, alpha, pi)
         objective = (1 - risk_lambda) * mean + risk_lambda * cv
         feasible += 1
-        if best is None or objective > best.objective:
+        if best is None or best.objective is None or objective > best.objective:
             best = AllocationResult(tuple(combo), mean, cv, objective, "optimal")
     if best is not None:
         return best
@@ -104,12 +109,12 @@ def solve_enumerated(
 
 
 def solve_pyomo(
-    payoff: np.ndarray,
-    capex: np.ndarray,
+    payoff: NDArray[Any],
+    capex: NDArray[Any],
     budget: float,
     alpha: float = 0.8,
     risk_lambda: float = 0.5,
-    probabilities: np.ndarray | None = None,
+    probabilities: NDArray[Any] | None = None,
     solver_name: str = "appsi_highs",
     time_limit_s: float = 120.0,
     mip_gap: float = 0.001,
@@ -145,16 +150,16 @@ def solve_pyomo(
     model.eta = pyo.Var(domain=pyo.Reals)
     model.z = pyo.Var(model.S, domain=pyo.NonNegativeReals)
 
-    def choose_one_rule(m, p):
+    def choose_one_rule(m: Any, p: int) -> Any:
         return sum(m.x[p, o] for o in m.O) == 1
 
-    def budget_rule(m):
+    def budget_rule(m: Any) -> Any:
         return sum(cost[p, o] * m.x[p, o] for p in range(p_count) for o in range(o_count) if (p, o) in valid_options) <= budget
 
-    def scenario_npv(m, s):
+    def scenario_npv(m: Any, s: int) -> Any:
         return sum(a[p, o, s] * m.x[p, o] for p, o in valid_options)
 
-    def shortfall_rule(m, s):
+    def shortfall_rule(m: Any, s: int) -> Any:
         return m.z[s] >= m.eta - scenario_npv(m, s)
 
     cvar = model.eta - sum(float(pi[s]) * model.z[s] for s in range(s_count)) / (1 - alpha)
@@ -187,11 +192,11 @@ def solve_pyomo(
 
 
 def solve_chance_constrained(
-    payoff: np.ndarray,
-    capex: np.ndarray,
+    payoff: NDArray[Any],
+    capex: NDArray[Any],
     budget: float,
     max_loss_probability: float,
-    probabilities: np.ndarray | None = None,
+    probabilities: NDArray[Any] | None = None,
     solver_name: str = "appsi_highs",
 ) -> AllocationResult:
     """Maximize expected NPV subject to a scenario-weighted probability-of-loss limit."""
@@ -238,7 +243,7 @@ def solve_chance_constrained(
     return AllocationResult(allocation, mean, cvar, mean, str(result.solver.termination_condition))
 
 
-def minimax_regret_enumerated(payoff: np.ndarray, capex: np.ndarray, budget: float) -> AllocationResult:
+def minimax_regret_enumerated(payoff: NDArray[Any], capex: NDArray[Any], budget: float) -> AllocationResult:
     """Small-case robust optimization over complete allocation combinations."""
     a = np.asarray(payoff, float)
     c = np.asarray(capex, float)
@@ -248,7 +253,13 @@ def minimax_regret_enumerated(payoff: np.ndarray, capex: np.ndarray, budget: flo
              for p in range(a.shape[0])]
     if any(not options for options in valid):
         return AllocationResult(None, None, None, None, "infeasible", ("a plot has no complete payoff option",))
-    combinations = list(product(*valid))
+    if a.shape[2] == 0 or not a.shape[0] or budget < 0:
+        raise ValueError("nonempty payoff and nonnegative budget required")
+    if int(np.prod([len(v) for v in valid], dtype=object)) > 100000:
+        raise ValueError("enumeration cap exceeded")
+    combinations = [combo for combo in product(*valid) if sum(c[p, o] for p, o in enumerate(combo)) <= budget]
+    if not combinations:
+        return AllocationResult(None, None, None, None, "infeasible", ("budget prevents a feasible allocation",))
     scenario_best = np.asarray([
         max(sum(a[p, o, s] for p, o in enumerate(combo)) for combo in combinations)
         for s in range(a.shape[2])
@@ -261,12 +272,13 @@ def minimax_regret_enumerated(payoff: np.ndarray, capex: np.ndarray, budget: flo
         regret = scenario_best - vals
         worst = float(np.max(regret))
         candidate = AllocationResult(tuple(combo), float(np.mean(vals)), lower_cvar(vals, 0.8), -worst, "optimal")
-        if best is None or candidate.objective > best.objective:
+        if best is None or (candidate.objective is not None and
+                            (best.objective is None or candidate.objective > best.objective)):
             best = candidate
     return best or AllocationResult(None, None, None, None, "infeasible", ("budget prevents a feasible allocation",))
 
 
-def decision_stability(payoff: np.ndarray, capex: np.ndarray, budget: float, replicates: int, rng: np.random.Generator,
+def decision_stability(payoff: NDArray[Any], capex: NDArray[Any], budget: float, replicates: int, rng: np.random.Generator,
                        alpha: float = 0.8, risk_lambda: float = 0.5) -> dict[tuple[int, ...], float]:
     """Bootstrap common scenario columns and report allocation selection frequency."""
     a = np.asarray(payoff, float)

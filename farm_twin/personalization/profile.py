@@ -85,4 +85,4 @@ class PreferenceProfile:
 
         if abs(self.gamma - 1.0) < 1e-9:
             return math.log(wealth)
-        return (wealth ** (1.0 - self.gamma)) / (1.0 - self.gamma)
+        return math.pow(wealth, 1.0 - self.gamma) / (1.0 - self.gamma)

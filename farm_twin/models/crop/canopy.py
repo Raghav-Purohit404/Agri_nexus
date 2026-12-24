@@ -55,6 +55,23 @@ def cc_growth(t: float, cc0: float, ccx: float, cgc: float, cc_prev: float = 0, 
     return min(ccx, max(cc_prev, target))
 
 
+def cc_stressed_growth(
+    previous: float, cc0: float, ccx: float, cgc: float, ks_exp: float, day: float, development_end: float,
+) -> float:
+    """Advance the growth curve from yesterday's cover using today's expansion rate."""
+    if previous <= cc0 or previous >= 0.9799 * ccx:
+        return previous
+    rate = cgc * min(1.0, max(0.0, ks_exp))
+    if rate <= 0:
+        return previous
+    elapsed = cc_required_time(previous, cc0, ccx, rate)
+    ceiling = cc_curve(elapsed + max(0.0, development_end - day) + 1, cc0, ccx, rate)
+    if ceiling <= previous or ceiling <= cc0:
+        return previous
+    elapsed = cc_required_time(previous, cc0, ceiling, rate)
+    return max(previous, cc_curve(elapsed + 1, cc0, ceiling, rate))
+
+
 def cc_decline(
     t: float, t_sen: float, ccx: float, cdc: float, ccx0_senesc: float | None = None, ks_sen: float = 1.0
 ) -> float:

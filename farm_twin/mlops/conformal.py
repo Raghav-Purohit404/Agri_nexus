@@ -1,6 +1,8 @@
 """Finite-sample split-conformal intervals with season-level separation."""
 
 from __future__ import annotations
+from typing import Any
+from numpy.typing import NDArray
 
 from dataclasses import dataclass
 from math import ceil, isfinite
@@ -20,7 +22,7 @@ class ConformalResult:
     evaluation_seasons: tuple[str, ...]
 
 
-def _finite_quantile(scores: np.ndarray, alpha: float) -> float:
+def _finite_quantile(scores: NDArray[Any], alpha: float) -> float:
     if scores.size == 0 or not np.isfinite(scores).all():
         raise ValueError("calibration scores must be non-empty and finite")
     rank = min(scores.size, ceil((scores.size + 1) * (1.0 - alpha)))
@@ -28,7 +30,7 @@ def _finite_quantile(scores: np.ndarray, alpha: float) -> float:
 
 
 def split_conformal(
-    calibration: Mapping[str, Sequence[float]] | Sequence[float] | np.ndarray,
+    calibration: Mapping[str, Sequence[float]] | Sequence[float] | NDArray[Any],
     evaluation: Mapping[str, Sequence[float]] | None = None,
     *,
     alpha: float = 0.1,

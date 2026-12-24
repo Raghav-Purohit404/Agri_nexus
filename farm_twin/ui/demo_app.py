@@ -15,7 +15,7 @@ import pandas as pd
 from farm_twin.core.ids import new_id
 from farm_twin.core.provenance import Quantified, Uncertainty, estimated
 from farm_twin.domain.crop_state import CropState, CropStatus
-from farm_twin.domain.farm_state import FarmState, PlotState, PropertyState, WeatherDay
+from farm_twin.domain.farm_state import FarmState, PlotState, PropertyState, StateMeta, WeatherDay
 from farm_twin.domain.property_plot import LandUse, Plot, Property
 from farm_twin.domain.soil_state import SoilLayer, SoilState
 from farm_twin.models.et.reference_et import et0_fao56
@@ -50,7 +50,7 @@ def build_demo_state(
                      root_depth_m=0.3, dap=30)
     state = FarmState(date=date_today, property=PropertyState(), plots={plot.id: PlotState(
         plot=plot, soil=soil, crop=crop, land_use=LandUse.CROPLAND)}, property_static=property_obj,
-        meta={"created_by": "interactive-demo", "parameter_set_ids": {"demo": "example-assumptions-v1"}})
+        meta=StateMeta(created_by="interactive-demo", parameter_set_ids={"demo": "example-assumptions-v1"}))
     state.validate_invariants()
     return state
 
@@ -117,6 +117,14 @@ def run_demo() -> None:
     state0 = state0.model_copy(update={"weather_today": weather_state}, deep=True)
     plot_key, plot0 = next(iter(state0.plots.items()))
     layer = plot0.soil.layers[0]
+    if (layer.theta_wp is None or layer.theta_fc is None or layer.theta_sat is None
+            or layer.ksat_mm_day is None or layer.tau is None or plot0.crop is None
+            or state0.property_static is None):
+        raise ValueError("demo state lacks required soil, crop or property data")
+    if any(q.value is None for q in (layer.theta_wp, layer.theta_fc, layer.theta_sat, layer.ksat_mm_day, layer.tau)):
+        raise ValueError("demo soil values are missing")
+    assert layer.theta_wp.value is not None and layer.theta_fc.value is not None and layer.theta_sat.value is not None
+    assert layer.ksat_mm_day.value is not None and layer.tau.value is not None
     water = WaterColumn(layers=[WaterLayer(top_m=layer.top_m, bottom_m=layer.bottom_m,
                                            theta=theta0, theta_wp=float(layer.theta_wp.value),
                                            theta_fc=float(layer.theta_fc.value), theta_sat=float(layer.theta_sat.value),
@@ -152,8 +160,9 @@ def run_demo() -> None:
                f"Layered water balance residual: {flux.residual_mm:.4g} mm.")
     st.json({"date": day.isoformat(), "property_id": state0.property_static.id, "plot_id": plot_key,
              "state_before": state0.meta.state_id, "state_after": state1.meta.state_id,
-             "state_parent": state1.meta.parent_state_id, "soil_water_before": layer.theta.model_dump(mode="json"),
-             "soil_water_after": next_layer.theta.model_dump(mode="json"),
+             "state_parent": state1.meta.parent_state_id,
+             "soil_water_before": layer.theta.model_dump(mode="json") if layer.theta is not None else None,
+             "soil_water_after": next_layer.theta.model_dump(mode="json") if next_layer.theta is not None else None,
              "weather_et0": et0_q.model_dump(mode="json"), "water_fluxes_mm": flux.model_dump(mode="json")})
     with st.expander("View complete FarmState before and after"):
         st.json({"before": state0.model_dump(mode="json"), "after": state1.model_dump(mode="json")})

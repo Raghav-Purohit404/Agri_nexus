@@ -1,7 +1,13 @@
 # Wave 2A Verification Results (`RESULT_W2A.md`)
 
 **Date**: 2026-11-30
-**Status**: PASS1 (AquaCrop-OSPy 3.1.2 is the primary adapter; native engine remains experimental and its strict Tunis xfails remain)
+**Status**: PASS1. AquaCrop-OSPy 3.1.2 remains the primary adapter. Native Tunis golden checks pass, with the native engine still experimental and field validation outstanding.
+
+## Native reference comparison update
+
+All three original Tunis wheat tests pass without xfail markers at their original tolerances. Changes include incremental canopy growth, green-cover and age corrections for transpiration, adjusted canopy evaporation, rooted water extraction, drainage and infiltration ordering, and predictive SMT scheduling. The golden soil fixture now derives its drainage coefficient from Ksat using the pinned reference's formula.
+
+The pinned reference mutates its curve-number compartment boundary. The native SMT planner explicitly reproduces its coarse-compartment behavior at that boundary for comparison. Physical soil storage retains its original geometry. This compatibility behavior and the limited wheat fixture do not establish general crop or field validation. Use `python tools/diagnose_native_crop.py --smt --soil --compare --year 1980` to inspect differences.
 
 ## Golden & Unit Check Matrix
 
@@ -16,9 +22,9 @@
 | RothC (x=3.644, fractions, rate factors, TSMDmax=-42, C 1e-9, 1-pool, 1000-yr eq) | `tests/test_w2a_goldens.py::test_rothc_worked_values_and_equilibrium` | PASS | Within tolerance |
 | Four R14 Mass-Balance Ledgers (Water, Salt, N, C) | `tests/test_w2a_goldens.py::test_four_mass_balance_ledgers_r14` | PASS | All 4 close within R14 bounds |
 | Composed Engine determinism, hindcast, MassBalanceError | `tests/test_composed_engine.py::test_composed_engine_determinism_hindcast_and_mass_balance_guard` | PASS | Deterministic |
-| Tunis Wheat Rainfed Yields (6 seasons, +/-3%) | `tests/test_tunis_wheat_golden.py::test_tunis_wheat_rainfed_yields` | XFAIL (strict) | Forced run currently fails first season: 11.274 vs 8.931 t/ha (+/-3% fails); all six measured in reference are 8.931, 8.395, 9.139, 8.785, 8.718, 8.924 t/ha |
-| Tunis Wheat SMT 70% Irrigation (6 seasons, +/-5 mm) | `tests/test_tunis_wheat_golden.py::test_tunis_wheat_smt70_irrigation` | XFAIL (strict) | Forced run currently fails first season: 86.153 vs 36.01 mm (+/-5 mm fails) |
-| Tunis Wheat Daily CC (+/-0.01) | `tests/test_tunis_wheat_golden.py::test_tunis_wheat_daily_cc` | XFAIL (strict) | Calendar alignment corrected: DAP 13 matches 0.0675; first tolerance failure is DAP 112: 0.93333 vs 0.92328 |
+| Tunis Wheat Rainfed Yields (6 seasons, +/-3%) | `tests/test_tunis_wheat_golden.py::test_tunis_wheat_rainfed_yields` | PASS | All six seasons pass |
+| Tunis Wheat SMT 70% Irrigation (6 seasons, +/-5 mm) | `tests/test_tunis_wheat_golden.py::test_tunis_wheat_smt70_irrigation` | PASS | All six seasons pass |
+| Tunis Wheat Daily CC (+/-0.01) | `tests/test_tunis_wheat_golden.py::test_tunis_wheat_daily_cc` | PASS | All simulated crop days pass |
 | Tunis Wheat soil evaporation (daily, +/-0.01 mm) | `tests/test_evaporation_reference.py::test_tunis_wheat_initial_daily_evaporation_matches_reference` | PASS | Seven daily Es values from DAP 1 match AquaCrop-OSPy within 0.01 mm |
 | Daily ET0 forcing | `tests/test_evaporation_reference.py::test_native_daily_et0_is_the_reference_et_forcing` | PASS | Every crop-day ET0 output exactly equals the supplied ReferenceET column |
 | 100-scenario vectorised performance (< 1 s) | — | NOT RUN (PASS2) | Deferred to PASS 2 |

@@ -118,7 +118,7 @@ class IndianSoilHealthProvider:
     def load_csv(self, path: str) -> list[dict[str, Any]]:
         import pandas as pd
 
-        return pd.read_csv(path).to_dict(orient="records")
+        return list(pd.read_csv(path).to_dict(orient="records"))
 
 
 class GroundwaterProvider:
@@ -134,4 +134,4 @@ class GroundwaterProvider:
     def load_csv(self, path: str) -> list[dict[str, Any]]:
         import pandas as pd
 
-        return pd.read_csv(path).to_dict(orient="records")
+        return list(pd.read_csv(path).to_dict(orient="records"))

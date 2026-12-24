@@ -124,7 +124,7 @@ def import_vector(path: str | Path) -> list[Polygon]:
     import geopandas as gpd
 
     frame = gpd.read_file(path).to_crs(4326)
-    out = []
+    out: list[Polygon] = []
     for geom in frame.geometry:
         if geom is None:
             continue

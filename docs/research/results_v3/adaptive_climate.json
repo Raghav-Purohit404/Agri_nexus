@@ -1,0 +1,66 @@
+{
+  "Coimbatore": {
+    "sha256": "019908c66ed6e4fb6353e041a205e11284b9ff9652f32d3ef388b8187e7ae647",
+    "annual_records": 34,
+    "rows": [
+      {
+        "year": 2024,
+        "rate": 1.0,
+        "prediction": 1187.7176485809448,
+        "baseline": 1386.1666666666667,
+        "baseline_window": 3,
+        "actual": 1299.3999999999999
+      }
+    ],
+    "adaptive_rmse": 111.68235141905507,
+    "selected_fixed_rmse": 86.76666666666688
+  },
+  "Jodhpur": {
+    "sha256": "0658221594789dbd0b28e6c15de722559672b6bd226ddd7ae266c70a96225443",
+    "annual_records": 34,
+    "rows": [
+      {
+        "year": 2024,
+        "rate": 1.0,
+        "prediction": 427.424878867356,
+        "baseline": 501.8666666666666,
+        "baseline_window": 3,
+        "actual": 759.1
+      }
+    ],
+    "adaptive_rmse": 331.67512113264405,
+    "selected_fixed_rmse": 257.2333333333334
+  },
+  "Nagpur": {
+    "sha256": "4a338a5a965bc40e9a66bd13216858ac6a0a2ef23ceaaf0c16617a559d102e04",
+    "annual_records": 34,
+    "rows": [
+      {
+        "year": 2024,
+        "rate": 0.1,
+        "prediction": 1349.4134322631412,
+        "baseline": 1537.3,
+        "baseline_window": 3,
+        "actual": 1687.1
+      }
+    ],
+    "adaptive_rmse": 337.6865677368587,
+    "selected_fixed_rmse": 149.79999999999995
+  },
+  "Pune": {
+    "sha256": "a033a997332c1fbb79e5f82e23265d5877f09b7f522fdd60f09d9a389e2ed4aa",
+    "annual_records": 34,
+    "rows": [
+      {
+        "year": 2024,
+        "rate": 1.0,
+        "prediction": 1090.7376469963624,
+        "baseline": 1067.1,
+        "baseline_window": 10,
+        "actual": 1413.1000000000004
+      }
+    ],
+    "adaptive_rmse": 322.36235300363796,
+    "selected_fixed_rmse": 346.00000000000045
+  }
+}

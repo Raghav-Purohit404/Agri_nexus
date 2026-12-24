@@ -1,7 +1,7 @@
 # Farm Digital Twin — Pending Tasks Ledger
 
 > Generated automatically by `tools/gen_status.py` from `tasks.yaml`.
-> Total Pending Tasks: 26 / 33
+> Total Pending Tasks: 27 / 34
 
 ## Wave: WAVE_0
 
@@ -146,3 +146,10 @@
 - **Tier**: T2 | **Status**: PARTIAL
 - **Key Files**: `farm_twin/db/repositories.py`, `farm_twin/models/crop/engine.py`, `farm_twin/calibration/prior_range_job.py`, `farm_twin/gis/sentinel.py`, `farm_twin/assimilation/enkf.py`, `docs/HALO_READINESS.md`, `docs/benchmarks/prior_range_orchestration_smoke.json`
 - **Exact Next Step**: Supply accepted posterior/prior draws and ten-year weather; do not promote emulator until D1 gates pass; HALO owner implements internals.
+
+## Wave: NON_HALO
+
+### [N01] Non-HALO study execution, evidence boundaries and research safeguards
+- **Tier**: T2 | **Status**: PASS1
+- **Key Files**: `farm_twin/research/worker.py`, `farm_twin/db/research_permissions.py`, `farm_twin/research/water_replay.py`, `farm_twin/research/fpo_milp.py`, `farm_twin/ml/residual.py`
+- **Exact Next Step**: Supply independent field data and provision production roles. Native wheat reference checks pass; field validation remains open.

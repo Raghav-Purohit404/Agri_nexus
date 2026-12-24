@@ -1,0 +1,52 @@
+[
+  {
+    "phase": "A",
+    "status": "PARTIAL",
+    "evidence": "V2 reconciliation in report"
+  },
+  {
+    "phase": "B",
+    "status": "NOT_STARTED",
+    "evidence": "Unified study execution incomplete"
+  },
+  {
+    "phase": "C",
+    "status": "PARTIAL",
+    "evidence": "Adaptive climate candidate and nested replay"
+  },
+  {
+    "phase": "D",
+    "status": "NOT_STARTED",
+    "evidence": "FT01 advanced inference incomplete"
+  },
+  {
+    "phase": "E",
+    "status": "NOT_STARTED",
+    "evidence": "Multistage control incomplete"
+  },
+  {
+    "phase": "F",
+    "status": "NOT_STARTED",
+    "evidence": "Dedicated dashboards incomplete"
+  },
+  {
+    "phase": "G",
+    "status": "NOT_STARTED",
+    "evidence": "Financial extensions incomplete"
+  },
+  {
+    "phase": "H",
+    "status": "NOT_STARTED",
+    "evidence": "Matched-budget study incomplete"
+  },
+  {
+    "phase": "I",
+    "status": "NOT_STARTED",
+    "evidence": "FastTwin and uncertainty work outstanding"
+  },
+  {
+    "phase": "J",
+    "status": "NOT_STARTED",
+    "evidence": "Broader evaluation outstanding"
+  }
+]

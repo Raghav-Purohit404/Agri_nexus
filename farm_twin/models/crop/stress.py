@@ -30,6 +30,18 @@ from __future__ import annotations
 import math
 
 from farm_twin.core.errors import MissingDataError
+from farm_twin.models.soil.water_balance import WaterLayer, root_zone_water
+
+
+def effective_depletion_fraction(layers: list[WaterLayer], root_depth_m: float, top_depth_m: float) -> float:
+    """Use the wetter of the root zone and topsoil for crop water stress."""
+    if root_depth_m <= 0 or top_depth_m <= 0:
+        raise ValueError("stress evaluation depths must be positive")
+    zones = [root_zone_water(layers, depth) for depth in (root_depth_m, top_depth_m)]
+    fractions = [zone.depletion_mm / zone.taw_mm for zone in zones if zone.taw_mm > 0]
+    if not fractions:
+        raise ValueError("stress evaluation requires positive available water")
+    return min(1.0, max(0.0, min(fractions)))
 
 
 def water_stress(
@@ -85,7 +97,7 @@ def nitrogen_stress(
 ) -> float:
     if min(uptake_potential_kg_ha, biomass_increment_t_ha, biomass_t_ha) < 0:
         raise ValueError("nitrogen and biomass values cannot be negative")
-    demand_kg_ha = (a_pct * max(biomass_t_ha, 1e-9) ** (-b)) * biomass_increment_t_ha * 10
+    demand_kg_ha = (a_pct * math.pow(max(biomass_t_ha, 1e-9), -b)) * biomass_increment_t_ha * 10
     return min(1.0, max(0.0, uptake_potential_kg_ha / max(1e-12, demand_kg_ha)))
 
 

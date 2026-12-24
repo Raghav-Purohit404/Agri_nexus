@@ -1,10 +1,12 @@
 """Optional baseline short-horizon alert nowcasts; outputs are not crop-model forecasts."""
 
 from __future__ import annotations
+from typing import Any
+from numpy.typing import NDArray
 import numpy as np
 
 
-def persistence_nowcast(observations: np.ndarray, horizon: int = 7) -> np.ndarray:
+def persistence_nowcast(observations: NDArray[Any], horizon: int = 7) -> NDArray[Any]:
     values = np.asarray(observations, float)
     if horizon < 1 or values.ndim != 1:
         raise ValueError("observations must be a vector and horizon positive")

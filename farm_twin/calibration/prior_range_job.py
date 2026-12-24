@@ -6,6 +6,7 @@ simulator adapter; the job records every input/output and range membership.
 """
 
 from __future__ import annotations
+from numpy.typing import NDArray
 
 from dataclasses import dataclass
 import hashlib
@@ -47,9 +48,9 @@ def _atomic_json(path: Path, value: dict[str, Any]) -> None:
 
 def run_prior_range_job(
     *,
-    draws: np.ndarray,
-    prior_bounds: np.ndarray,
-    simulator: Callable[[np.ndarray], Any],
+    draws: NDArray[Any],
+    prior_bounds: NDArray[Any],
+    simulator: Callable[[NDArray[Any]], Any],
     output_dir: str | Path,
     simulator_version: str,
     simulator_hash: str,
@@ -57,7 +58,7 @@ def run_prior_range_job(
     code_commit: str,
     seed: int,
     chunk_size: int = 256,
-    in_range_bounds: np.ndarray | None = None,
+    in_range_bounds: NDArray[Any] | None = None,
     max_new_runs: int | None = None,
 ) -> PriorRangeJobResult:
     """Run supplied draws in durable chunks, verifying log/checkpoint on resume.

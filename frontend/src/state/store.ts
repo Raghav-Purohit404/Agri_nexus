@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { crops } from '../api/fixtures';
 import type { Layout, PlotDTO, Zone, LandUse, IrrigationKind } from '../api/types';
-import { moveRingVertex, paintRegion, pointInMP, toMP, type PaintZone, type Point, type Ring } from '../geometry/geom';
+import { moveRingVertex, paintRegion, pointInMP, splitByLine, mpArea, toMP, type PaintZone, type Point, type Ring } from '../geometry/geom';
 
 type Tool = 'select'|'paint'|'erase'|'split';
 interface PlannerState {
@@ -24,10 +24,18 @@ export const usePlanner = create<PlannerState>((set,get)=>({
     const clean=zones.map((zone)=>({...zone,geometryFt:(zone as unknown as PaintZone).mp}));
     set({layouts:{...s.layouts,[p.id]:{plotId:p.id,zones:clean}},history:{...s.history,[p.id]:[...(s.history[p.id]??[]),before].slice(-100)},future:{...s.future,[p.id]:[]}});
   },
-  erase:(id)=>{const s=get(),p=s.selectedPlotId,layout=s.layouts[p]!;set({layouts:{...s.layouts,[p]:{...layout,zones:layout.zones.filter(z=>z.id!==id)}},history:{...s.history,[p]:[...(s.history[p]??[]),layout].slice(-100)},future:{...s.future,[p]:[]},selectedZoneId:undefined});},
+  erase:(id)=>{const s=get(),p=s.selectedPlotId,layout=s.layouts[p]!;if(layout.zones.find(z=>z.id===id)?.locked)return;set({layouts:{...s.layouts,[p]:{...layout,zones:layout.zones.filter(z=>z.id!==id)}},history:{...s.history,[p]:[...(s.history[p]??[]),layout].slice(-100)},future:{...s.future,[p]:[]},selectedZoneId:undefined});},
   moveVertex:(zoneId,polygonIndex,vertexIndex,point)=>{const s=get(),p=s.selectedPlotId,plot=s.plots.find(item=>item.id===p)!,layout=s.layouts[p]!,zone=layout.zones.find(item=>item.id===zoneId);if(!zone||!pointInMP(point,toMP(plot.boundaryFt)))return false;const polygon=zone.geometryFt[polygonIndex];if(!polygon)return false;const ring=moveRingVertex(polygon[0]!,vertexIndex,point);if(!ring)return false;const geometryFt=zone.geometryFt.map((item,index)=>index===polygonIndex?[ring,...item.slice(1)]:item);set({layouts:{...s.layouts,[p]:{...layout,zones:layout.zones.map(item=>item.id===zoneId?{...item,geometryFt}:item)}},history:{...s.history,[p]:[...(s.history[p]??[]),layout].slice(-100)},future:{...s.future,[p]:[]},selectedZoneId:zoneId});return true;},
   toggleLock:(id)=>{const s=get(),p=s.selectedPlotId,l=s.layouts[p]!,old=l.zones.find(z=>z.id===id);if(!old)return;set({layouts:{...s.layouts,[p]:{...l,zones:l.zones.map(z=>z.id===id?{...z,locked:!z.locked}:z)}},history:{...s.history,[p]:[...(s.history[p]??[]),l].slice(-100)}});},
-  split:(_id,_ring)=>{},
+  split:(id,line)=>{
+    const s=get(),p=s.selectedPlotId,l=s.layouts[p]!,zone=l.zones.find(z=>z.id===id);
+    if(!zone||zone.locked||line.length<2)return;
+    const [a,b]=splitByLine(zone.geometryFt,line[0]!,line[1]!);
+    if(mpArea(a)<=0.01||mpArea(b)<=0.01)return;
+    const second={...zone,id:zone.id+'-split-'+crypto.randomUUID(),geometryFt:b};
+    set({layouts:{...s.layouts,[p]:{...l,zones:l.zones.flatMap(z=>z.id===id?[{...z,geometryFt:a},second]:[z])}},
+      selectedZoneId:second.id,history:{...s.history,[p]:[...(s.history[p]??[]),l].slice(-100)},future:{...s.future,[p]:[]}});
+  },
   undo:()=>{const s=get(),p=s.selectedPlotId,h=s.history[p]??[];if(!h.length)return;const prior=h[h.length-1]!;set({layouts:{...s.layouts,[p]:prior},history:{...s.history,[p]:h.slice(0,-1)},future:{...s.future,[p]:[...(s.future[p]??[]),s.layouts[p]! ]}});},
   redo:()=>{const s=get(),p=s.selectedPlotId,f=s.future[p]??[];if(!f.length)return;set({layouts:{...s.layouts,[p]:f[f.length-1]!},future:{...s.future,[p]:f.slice(0,-1)},history:{...s.history,[p]:[...(s.history[p]??[]),s.layouts[p]! ]}});},
   reset:()=>{const s=get();set({layouts:empty(s.plots),history:{},future:{},selectedZoneId:undefined});},

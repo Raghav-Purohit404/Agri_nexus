@@ -156,7 +156,7 @@ def extract_text_tables(content: bytes, file_format: str) -> str:
         image = Image.open(io.BytesIO(content)) if file_format == "IMAGE" else None
         if image is None:
             raise NotImplementedError("scanned-PDF rasterization requires a configured Tesseract/Poppler pipeline")
-        return pytesseract.image_to_string(image)
+        return str(pytesseract.image_to_string(image))
     raise ValueError(f"unsupported parser format {file_format}")
 
 

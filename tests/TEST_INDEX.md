@@ -9,6 +9,7 @@ A CI test verifies that this file is kept up to date.
 | [`tests/halo/test_encoder.py`](tests/halo/test_encoder.py) | 1 | tests/halo/test_encoder.py |
 | [`tests/halo/test_no_torch_import_in_core.py`](tests/halo/test_no_torch_import_in_core.py) | 1 | tests/halo/test_no_torch_import_in_core.py |
 | [`tests/halo/test_types.py`](tests/halo/test_types.py) | 4 | tests/halo/test_types.py |
+| [`tests/test_adaptive_climate.py`](tests/test_adaptive_climate.py) | 3 | No description |
 | [`tests/test_agent_checkpoint_restart.py`](tests/test_agent_checkpoint_restart.py) | 1 | No description |
 | [`tests/test_agents.py`](tests/test_agents.py) | 0 | tests/test_agents.py |
 | [`tests/test_agents_deep.py`](tests/test_agents_deep.py) | 14 | No description |
@@ -16,7 +17,9 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_api_entrypoints.py`](tests/test_api_entrypoints.py) | 1 | Entry-point configuration guards for the deployed API and job worker. |
 | [`tests/test_aquacrop_reference_engine.py`](tests/test_aquacrop_reference_engine.py) | 3 | Real AquaCrop-OSPy adapter regression tests against the pinned Tunis fixture. |
 | [`tests/test_assimilation.py`](tests/test_assimilation.py) | 4 | tests/test_assimilation.py |
+| [`tests/test_bayes_diagnostics.py`](tests/test_bayes_diagnostics.py) | 3 | Numerical guards for posterior weighting and chain diagnostics. |
 | [`tests/test_calibration_backends.py`](tests/test_calibration_backends.py) | 4 | tests/test_calibration_backends.py |
+| [`tests/test_climate_history_comparison.py`](tests/test_climate_history_comparison.py) | 2 | No description |
 | [`tests/test_coach.py`](tests/test_coach.py) | 2 | Tests for the W5-B Coach MVP components. |
 | [`tests/test_coach_deep.py`](tests/test_coach_deep.py) | 9 | No description |
 | [`tests/test_composed_engine.py`](tests/test_composed_engine.py) | 7 | tests/test_composed_engine.py |
@@ -28,18 +31,22 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_document_review.py`](tests/test_document_review.py) | 3 | No description |
 | [`tests/test_dssat_availability.py`](tests/test_dssat_availability.py) | 1 | No description |
 | [`tests/test_dummy_agents.py`](tests/test_dummy_agents.py) | 1 | tests/test_dummy_agents.py |
-| [`tests/test_edition_coverage_foundations.py`](tests/test_edition_coverage_foundations.py) | 9 | Behavioral tests for previously unexercised finance and FarmState contracts. |
+| [`tests/test_edition_coverage_foundations.py`](tests/test_edition_coverage_foundations.py) | 10 | Behavioral tests for previously unexercised finance and FarmState contracts. |
 | [`tests/test_edition_halo_seams.py`](tests/test_edition_halo_seams.py) | 3 | Tests for non-HALO integration seams; no HALO implementation is imported. |
 | [`tests/test_emulator.py`](tests/test_emulator.py) | 3 | tests/test_emulator.py |
 | [`tests/test_engine_edge_branches.py`](tests/test_engine_edge_branches.py) | 3 | Exercise FarmStateEngine scenario, intervention, and state-lineage branches. |
 | [`tests/test_evaporation_reference.py`](tests/test_evaporation_reference.py) | 2 | Daily soil evaporation comparison against the pinned AquaCrop reference. |
 | [`tests/test_experiment_manifests.py`](tests/test_experiment_manifests.py) | 3 | No description |
 | [`tests/test_experiment_reproduction_honesty.py`](tests/test_experiment_reproduction_honesty.py) | 1 | Historical E1-E4 scripts must never emit their former fabricated metrics. |
+| [`tests/test_fpo_recourse.py`](tests/test_fpo_recourse.py) | 3 | No description |
 | [`tests/test_golden_pv.py`](tests/test_golden_pv.py) | 3 | Solar-position regression checks against the retained Jodhpur reference fixture. |
 | [`tests/test_halo_integration.py`](tests/test_halo_integration.py) | 2 | Boundary tests for the intentionally unimplemented HALO package. |
 | [`tests/test_hardening.py`](tests/test_hardening.py) | 4 | No description |
+| [`tests/test_historical_experts.py`](tests/test_historical_experts.py) | 2 | No description |
 | [`tests/test_hydraulics.py`](tests/test_hydraulics.py) | 3 | tests/test_hydraulics.py |
+| [`tests/test_implementation_audit.py`](tests/test_implementation_audit.py) | 2 | Check the static implementation audit without requiring a database. |
 | [`tests/test_ingestion.py`](tests/test_ingestion.py) | 4 | tests/test_ingestion.py |
+| [`tests/test_job_lease_fencing_postgis.py`](tests/test_job_lease_fencing_postgis.py) | 1 | No description |
 | [`tests/test_job_worker_postgis.py`](tests/test_job_worker_postgis.py) | 1 | PostgreSQL-backed worker loop integration checks. |
 | [`tests/test_live_provider_fixtures.py`](tests/test_live_provider_fixtures.py) | 3 | Contract checks over genuine provider responses captured from Jodhpur queries. |
 | [`tests/test_load_test_api.py`](tests/test_load_test_api.py) | 1 | No description |
@@ -47,8 +54,11 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_ml.py`](tests/test_ml.py) | 5 | No description |
 | [`tests/test_mlops.py`](tests/test_mlops.py) | 7 | No description |
 | [`tests/test_mlops_deep.py`](tests/test_mlops_deep.py) | 5 | Branch and contract coverage for MLOps pipeline routing and registry state. |
+| [`tests/test_multistage.py`](tests/test_multistage.py) | 2 | No description |
 | [`tests/test_mypy_baseline.py`](tests/test_mypy_baseline.py) | 1 | No description |
+| [`tests/test_native_crop_water_stress.py`](tests/test_native_crop_water_stress.py) | 9 | No description |
 | [`tests/test_native_engine_warning.py`](tests/test_native_engine_warning.py) | 1 | No description |
+| [`tests/test_nonhalo_regressions.py`](tests/test_nonhalo_regressions.py) | 4 | No description |
 | [`tests/test_optimization.py`](tests/test_optimization.py) | 4 | tests/test_optimization.py |
 | [`tests/test_p09_p16_contracts.py`](tests/test_p09_p16_contracts.py) | 8 | P09-P16 pure contract tests; runtime execution requires the project's Python 3.11 extras. |
 | [`tests/test_persistence_repositories.py`](tests/test_persistence_repositories.py) | 1 | Restart-proof repositories exercised against the real PostGIS database. |
@@ -58,10 +68,23 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_provider_resilience.py`](tests/test_provider_resilience.py) | 2 | No description |
 | [`tests/test_readiness.py`](tests/test_readiness.py) | 1 | No description |
 | [`tests/test_real_aquacrop_emulator_benchmark.py`](tests/test_real_aquacrop_emulator_benchmark.py) | 7 | Tests for the reproducible real AquaCrop emulator benchmark helpers. |
+| [`tests/test_regional_history_comparison.py`](tests/test_regional_history_comparison.py) | 2 | No description |
+| [`tests/test_research_api.py`](tests/test_research_api.py) | 1 | Research job lifecycle through the application and real PostGIS. |
+| [`tests/test_research_calibration_climate_edges.py`](tests/test_research_calibration_climate_edges.py) | 6 | No description |
+| [`tests/test_research_extended.py`](tests/test_research_extended.py) | 4 | No description |
+| [`tests/test_research_extended_science.py`](tests/test_research_extended_science.py) | 3 | Numerical invariants for expanded research workflows. |
+| [`tests/test_research_persistence.py`](tests/test_research_persistence.py) | 8 | Research persistence and deterministic checkpoint recovery on PostGIS. |
+| [`tests/test_research_protocols.py`](tests/test_research_protocols.py) | 3 | Executable protocol boundaries, imported records and decision trees. |
+| [`tests/test_research_role_isolation.py`](tests/test_research_role_isolation.py) | 2 | Exercise prediction/evaluation grants in an isolated PostGIS transaction. |
+| [`tests/test_research_runner.py`](tests/test_research_runner.py) | 2 | No description |
+| [`tests/test_research_science.py`](tests/test_research_science.py) | 6 | No description |
+| [`tests/test_research_scientific_depth.py`](tests/test_research_scientific_depth.py) | 6 | Numerical and optimization checks for the extended research kernels. |
+| [`tests/test_research_temporal.py`](tests/test_research_temporal.py) | 4 | No description |
+| [`tests/test_research_water.py`](tests/test_research_water.py) | 3 | Water-model handoff and censored outage checks. |
 | [`tests/test_resumable_prior_range_job.py`](tests/test_resumable_prior_range_job.py) | 2 | Tests for resumable chunk orchestration outside the reserved HALO package. |
 | [`tests/test_root_depth_reference.py`](tests/test_root_depth_reference.py) | 2 | Root growth bounds for the crop season engine. |
 | [`tests/test_runtime_config.py`](tests/test_runtime_config.py) | 4 | No description |
-| [`tests/test_runtime_services.py`](tests/test_runtime_services.py) | 1 | Runtime authentication and API persistence are integration-tested with real PostGIS. |
+| [`tests/test_runtime_services.py`](tests/test_runtime_services.py) | 2 | Runtime authentication and API persistence are integration-tested with real PostGIS. |
 | [`tests/test_sbom.py`](tests/test_sbom.py) | 1 | No description |
 | [`tests/test_scientific_kernels.py`](tests/test_scientific_kernels.py) | 6 | Hand-checkable scientific and domain contract tests for P01–P08. |
 | [`tests/test_secrets_scan.py`](tests/test_secrets_scan.py) | 2 | No description |
@@ -70,13 +93,14 @@ A CI test verifies that this file is kept up to date.
 | [`tests/test_soil_kriging.py`](tests/test_soil_kriging.py) | 2 | tests/test_soil_kriging.py |
 | [`tests/test_spacing.py`](tests/test_spacing.py) | 7 | tests/test_spacing.py |
 | [`tests/test_stress_reference.py`](tests/test_stress_reference.py) | 3 | Water stress threshold adjustment tests against AquaCrop-OSPy. |
+| [`tests/test_study_batch.py`](tests/test_study_batch.py) | 6 | No description |
 | [`tests/test_tabular_import.py`](tests/test_tabular_import.py) | 3 | No description |
 | [`tests/test_test_index_freshness.py`](tests/test_test_index_freshness.py) | 1 | tests/test_test_index_freshness.py |
 | [`tests/test_tunis_wheat_golden.py`](tests/test_tunis_wheat_golden.py) | 3 | tests/test_tunis_wheat_golden.py |
 | [`tests/test_w2a_goldens.py`](tests/test_w2a_goldens.py) | 7 | tests/test_w2a_goldens.py |
 
-**Total test files**: 69
-**Total test functions**: 261
+**Total test files**: 93
+**Total test functions**: 350
 
 ## Detailed File Index
 
@@ -117,6 +141,13 @@ A CI test verifies that this file is kept up to date.
 - **`test_modality_enum_values`**: No description
 - **`test_observation_tuple_and_set`**: No description
 - **`test_posterior_result_instantiation`**: No description
+
+### [`tests/test_adaptive_climate.py`](tests/test_adaptive_climate.py)
+*No description*
+
+- **`test_forecasts_are_causal_and_weights_normalized`**: No description
+- **`test_missing_year_resets_and_invalid_inputs_fail`**: No description
+- **`test_nested_selection_does_not_use_test_outcomes`**: No description
 
 ### [`tests/test_agent_checkpoint_restart.py`](tests/test_agent_checkpoint_restart.py)
 *No description*
@@ -178,6 +209,13 @@ A CI test verifies that this file is kept up to date.
 - **`test_enkf_scalar_analysis_matches_closed_form_update_exactly`**: With a supplied ensemble and perturbations, the EnKF analysis is the Kalman update.
 - **`test_gaspari_cohn_and_inflation`**: Gaspari-Cohn is 1.0 at r=0, 0.0 at r>=2c, and inflation scales anomalies.
 
+### [`tests/test_bayes_diagnostics.py`](tests/test_bayes_diagnostics.py)
+*Numerical guards for posterior weighting and chain diagnostics.*
+
+- **`test_hierarchical_shrinkage_and_unidentified_fallback`**: No description
+- **`test_importance_weights_allow_zero_likelihood_but_reject_invalid_values`**: No description
+- **`test_rhat_rejects_nonfinite_or_constant_chains`**: No description
+
 ### [`tests/test_calibration_backends.py`](tests/test_calibration_backends.py)
 *tests/test_calibration_backends.py*
 
@@ -185,6 +223,12 @@ A CI test verifies that this file is kept up to date.
 - **`test_identifiability_rules`**: Identifiability flags under-determined parameters or missing yield modality.
 - **`test_multiplier_conjugate_exact_formula`**: MultiplierBackend posterior mean matches exact Normal-Normal conjugate f_hat formula.
 - **`test_plot_level_requires_five_observations_per_parameter_and_contraction_below_twenty_percent`**: No description
+
+### [`tests/test_climate_history_comparison.py`](tests/test_climate_history_comparison.py)
+*No description*
+
+- **`test_history_comparison_missing_years_and_empty`**: No description
+- **`test_history_comparisons_separate_origins_and_are_causal`**: No description
 
 ### [`tests/test_coach.py`](tests/test_coach.py)
 *Tests for the W5-B Coach MVP components.*
@@ -274,6 +318,7 @@ A CI test verifies that this file is kept up to date.
 *Behavioral tests for previously unexercised finance and FarmState contracts.*
 
 - **`test_calibration_scores_pairwise_missing_data_and_ensemble_metrics`**: No description
+- **`test_canonical_hash_orders_unordered_values`**: No description
 - **`test_event_bus_retries_failed_handler_and_scheduler_orders_by_plot`**: No description
 - **`test_finance_metrics_and_missing_cost_inputs`**: No description
 - **`test_net_metering_credit_expiry_and_pumping_cost_provenance_boundary`**: No description
@@ -322,6 +367,13 @@ A CI test verifies that this file is kept up to date.
 
 - **`test_e1_e4_scripts_report_not_run_until_required_evidence_exists`**: No description
 
+### [`tests/test_fpo_recourse.py`](tests/test_fpo_recourse.py)
+*No description*
+
+- **`test_delayed_receipt_cannot_fund_dispatch_cost`**: No description
+- **`test_grade_inventory_lots_and_transport_reconcile`**: No description
+- **`test_reject_fractional_paise_per_lot`**: No description
+
 ### [`tests/test_golden_pv.py`](tests/test_golden_pv.py)
 *Solar-position regression checks against the retained Jodhpur reference fixture.*
 
@@ -343,12 +395,24 @@ A CI test verifies that this file is kept up to date.
 - **`test_release_notes_include_all_four_levels`**: No description
 - **`test_sbom_is_cyclonedx_and_does_not_guess_unknown_licences`**: No description
 
+### [`tests/test_historical_experts.py`](tests/test_historical_experts.py)
+*No description*
+
+- **`test_experts_missing_and_invalid`**: No description
+- **`test_experts_use_only_contiguous_past`**: No description
+
 ### [`tests/test_hydraulics.py`](tests/test_hydraulics.py)
 *tests/test_hydraulics.py*
 
 - **`test_emitter_and_hazen_williams_golden`**: Spec Digest 3.8: Hazen-Williams L=50m, D=32mm, C=150, Q=1.8 m3/h -> 0.73 m.
 - **`test_pump_power_and_specific_energy_golden`**: Spec Digest 3.8: 0.38 kW and 0.1635 kWh/m3.
 - **`test_uniformity_and_power_windows_and_partial_wetting`**: EU, CU, power-window scheduling, and dual-Kc partial wetting.
+
+### [`tests/test_implementation_audit.py`](tests/test_implementation_audit.py)
+*Check the static implementation audit without requiring a database.*
+
+- **`test_audit_distinguishes_missing_files_and_test_files`**: No description
+- **`test_stubs_ignore_docstrings_and_real_implementations`**: No description
 
 ### [`tests/test_ingestion.py`](tests/test_ingestion.py)
 *tests/test_ingestion.py*
@@ -357,6 +421,11 @@ A CI test verifies that this file is kept up to date.
 - **`test_sentinel_scl_boa_indices_and_subpixel_74m2`**: SCL keeps {4,5,6}, BOA offset applied from metadata, 74 m^2 plot flagged sub-pixel.
 - **`test_soil_report_csv_clarification_and_texture`**: Soil report CSV ingestion extracts MEASURED observations, flags missing units, classifies texture.
 - **`test_wind_10m_to_2m_conversion`**: FAO-56 10 m -> 2 m wind conversion: 3.0 m/s -> 2.24 m/s.
+
+### [`tests/test_job_lease_fencing_postgis.py`](tests/test_job_lease_fencing_postgis.py)
+*No description*
+
+- **`test_reclaimed_job_rejects_stale_attempt_and_honours_retry_delay`**: No description
 
 ### [`tests/test_job_worker_postgis.py`](tests/test_job_worker_postgis.py)
 *PostgreSQL-backed worker loop integration checks.*
@@ -411,15 +480,42 @@ A CI test verifies that this file is kept up to date.
 - **`test_registry_rejected_candidate_cannot_be_retired_or_promoted`**: No description
 - **`test_t13_pipeline_runs_emulator_and_requires_full_simulator_out_of_range`**: No description
 
+### [`tests/test_multistage.py`](tests/test_multistage.py)
+*No description*
+
+- **`test_tree_rejects_inconsistent_observations`**: No description
+- **`test_tree_shared_history_and_storage_balance`**: No description
+
 ### [`tests/test_mypy_baseline.py`](tests/test_mypy_baseline.py)
 *No description*
 
 - **`test_mypy_baseline_counts_only_error_diagnostics`**: No description
 
+### [`tests/test_native_crop_water_stress.py`](tests/test_native_crop_water_stress.py)
+*No description*
+
+- **`test_evaporation_uses_adjusted_green_cover`**: No description
+- **`test_infiltration_transmits_water_through_wet_compartment`**: No description
+- **`test_reference_smt_zone_at_curve_number_boundary`**: No description
+- **`test_root_depth_limits_transpiration_extraction`**: No description
+- **`test_smt_accounts_for_expected_water_fluxes_and_rain`**: No description
+- **`test_stress_uses_wetter_of_topsoil_and_root_zone`**: No description
+- **`test_stressed_canopy_resumes_growth_after_rewatering`**: No description
+- **`test_transpiration_coefficient_ages_after_five_days`**: No description
+- **`test_transpiration_declines_with_green_canopy`**: No description
+
 ### [`tests/test_native_engine_warning.py`](tests/test_native_engine_warning.py)
 *No description*
 
 - **`test_native_engine_result_always_exposes_reference_mismatch_warning`**: No description
+
+### [`tests/test_nonhalo_regressions.py`](tests/test_nonhalo_regressions.py)
+*No description*
+
+- **`test_fast_twin_hash_tracks_targets_and_rejects_ood`**: No description
+- **`test_noncontiguous_options_and_budget_feasible_regret`**: No description
+- **`test_promotion_requires_matching_finite_metrics_and_seasons`**: No description
+- **`test_residual_training_and_promotion_require_independent_plot_seasons`**: No description
 
 ### [`tests/test_optimization.py`](tests/test_optimization.py)
 *tests/test_optimization.py*
@@ -503,6 +599,108 @@ A CI test verifies that this file is kept up to date.
 - **`test_season_features_use_only_the_selected_seasons_daily_forcing`**: No description
 - **`test_year_blocked_skill_interval_resamples_whole_paired_year_blocks`**: No description
 
+### [`tests/test_regional_history_comparison.py`](tests/test_regional_history_comparison.py)
+*No description*
+
+- **`test_regional_duplicate_rejected`**: No description
+- **`test_regional_histories_do_not_mix_regions`**: No description
+
+### [`tests/test_research_api.py`](tests/test_research_api.py)
+*Research job lifecycle through the application and real PostGIS.*
+
+- **`test_research_job_round_trip`**: No description
+
+### [`tests/test_research_calibration_climate_edges.py`](tests/test_research_calibration_climate_edges.py)
+*No description*
+
+- **`test_calibration_is_bounded_and_rejects_invalid_inputs`**: No description
+- **`test_censoring_invalid_and_empirical_tail`**: No description
+- **`test_censoring_likelihood`**: No description
+- **`test_climatology_common_origins_and_index_availability`**: No description
+- **`test_daily_annual_import_requires_complete_year`**: No description
+- **`test_isotonic_ties_and_unknown_method`**: No description
+
+### [`tests/test_research_extended.py`](tests/test_research_extended.py)
+*No description*
+
+- **`test_channel_and_oracle`**: No description
+- **`test_recourse_and_capabilities`**: No description
+- **`test_search_and_tensor`**: No description
+- **`test_statistics_and_request`**: No description
+
+### [`tests/test_research_extended_science.py`](tests/test_research_extended_science.py)
+*Numerical invariants for expanded research workflows.*
+
+- **`test_climate_indices_and_no_future_years`**: No description
+- **`test_noaa_parser_and_offline_cache`**: No description
+- **`test_response_and_circuit_budget`**: No description
+
+### [`tests/test_research_persistence.py`](tests/test_research_persistence.py)
+*Research persistence and deterministic checkpoint recovery on PostGIS.*
+
+- **`test_cancel_during_study_does_not_publish`**: No description
+- **`test_checkpoint_resume_matches_uninterrupted`**: No description
+- **`test_execution_lifecycle_and_outcome_order`**: No description
+- **`test_persistent_snapshot_and_revision`**: No description
+- **`test_persistent_study_dispatch_and_replay`**: No description
+- **`test_research_workspace_api`**: No description
+- **`test_stale_worker_cannot_publish_study_checkpoint`**: No description
+- **`test_worker_rejects_corrupted_checkpoint_before_publishing`**: No description
+
+### [`tests/test_research_protocols.py`](tests/test_research_protocols.py)
+*Executable protocol boundaries, imported records and decision trees.*
+
+- **`test_deadline_tree_and_coherence`**: No description
+- **`test_ingestion_and_index_reject_invalid`**: No description
+- **`test_report_and_study_outputs`**: No description
+
+### [`tests/test_research_role_isolation.py`](tests/test_research_role_isolation.py)
+*Exercise prediction/evaluation grants in an isolated PostGIS transaction.*
+
+- **`test_research_role_grants_deny_prediction_outcomes`**: No description
+- **`test_restricted_prediction_worker_can_fence_and_publish`**: No description
+
+### [`tests/test_research_runner.py`](tests/test_research_runner.py)
+*No description*
+
+- **`test_heat_runner_reuses_first_replication`**: No description
+- **`test_research_requests_reject_unusable_seeds`**: No description
+
+### [`tests/test_research_science.py`](tests/test_research_science.py)
+*No description*
+
+- **`test_blocked_evaluation`**: No description
+- **`test_finance`**: No description
+- **`test_heat_boundary_and_stage`**: No description
+- **`test_irrigation_exact`**: No description
+- **`test_quantum_and_search`**: No description
+- **`test_water_conservation`**: No description
+
+### [`tests/test_research_scientific_depth.py`](tests/test_research_scientific_depth.py)
+*Numerical and optimization checks for the extended research kernels.*
+
+- **`test_calibration_is_monotone`**: No description
+- **`test_censoring_probabilities`**: No description
+- **`test_climate_is_causal_and_missing_is_not_zero`**: No description
+- **`test_fpo_inventory_and_liquidity_solver`**: No description
+- **`test_mpc_nonanticipative_and_risk`**: No description
+- **`test_protocol_freeze_and_insufficient`**: No description
+
+### [`tests/test_research_temporal.py`](tests/test_research_temporal.py)
+*No description*
+
+- **`test_conflicting_revision_and_missing`**: No description
+- **`test_late_ingestion_is_not_historical_evidence`**: No description
+- **`test_late_revision_and_outcome_do_not_change_snapshot`**: No description
+- **`test_replay_commits_before_truth_and_resumes`**: No description
+
+### [`tests/test_research_water.py`](tests/test_research_water.py)
+*Water-model handoff and censored outage checks.*
+
+- **`test_controller_carries_channel_and_soil_across_days`**: No description
+- **`test_litres_to_daily_water_model`**: No description
+- **`test_outage_survival_is_conditional_and_decreasing`**: No description
+
 ### [`tests/test_resumable_prior_range_job.py`](tests/test_resumable_prior_range_job.py)
 *Tests for resumable chunk orchestration outside the reserved HALO package.*
 
@@ -526,6 +724,7 @@ A CI test verifies that this file is kept up to date.
 ### [`tests/test_runtime_services.py`](tests/test_runtime_services.py)
 *Runtime authentication and API persistence are integration-tested with real PostGIS.*
 
+- **`test_missing_signing_secret_fails_closed`**: No description
 - **`test_runtime_service_authenticates_seed_user_and_reads_postgis_property`**: No description
 
 ### [`tests/test_sbom.py`](tests/test_sbom.py)
@@ -586,6 +785,16 @@ A CI test verifies that this file is kept up to date.
 - **`test_cold_transpiration_stress_is_bounded_and_matches_reference_curve`**: No description
 - **`test_et0_adjustment_changes_stress_threshold_at_high_et0`**: No description
 - **`test_et0_adjustment_preserves_no_stress_threshold_at_low_et0`**: No description
+
+### [`tests/test_study_batch.py`](tests/test_study_batch.py)
+*No description*
+
+- **`test_cli_resolves_runner_before_entrypoint`**: No description
+- **`test_configuration_cannot_change_on_resume`**: No description
+- **`test_invalid_time_budget_rejected`**: No description
+- **`test_resume_detects_manifest_tampering`**: No description
+- **`test_resume_matches_uninterrupted_and_detects_corruption`**: No description
+- **`test_time_budget_stops_only_between_completed_units`**: No description
 
 ### [`tests/test_tabular_import.py`](tests/test_tabular_import.py)
 *No description*

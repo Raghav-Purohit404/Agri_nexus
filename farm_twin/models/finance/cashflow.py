@@ -19,7 +19,7 @@ TESTS: NPV/IRR vs textbook example (CF = -1000, 300x5, r=10 % -> NPV = 137.24; I
 from __future__ import annotations
 
 import math
-from typing import Sequence
+from typing import Any, Sequence
 
 import numpy as np
 from pydantic import BaseModel, Field
@@ -104,7 +104,7 @@ def risk_metrics(npv_scenarios: Sequence[float], alpha: float = 0.9) -> dict[str
     return {
         "mean_npv": float(values.mean()),
         "var_lower": float(np.quantile(values, 1 - alpha)),
-        "cvar_lower": cvar_lower_tail(values, alpha),
+        "cvar_lower": cvar_lower_tail(values.tolist(), alpha),
         "probability_negative": float(np.mean(values < 0)),
         "downside_deviation": float(np.sqrt(np.mean(np.minimum(values - values.mean(), 0) ** 2))),
     }
@@ -157,7 +157,7 @@ def apply_net_metering(
 class CashflowResult(BaseModel):
     series: list[float]
     kpis: dict[str, float | None]
-    assumptions: list[dict] = Field(default_factory=list)
+    assumptions: list[dict[str, Any]] = Field(default_factory=list)
     currency: str = "INR"
 
 
